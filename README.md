@@ -19,4 +19,4 @@ npm run preview
 - [GitHub Pages and DNS](docs/DEPLOYMENT.md)
 - [Playlist data](src/data/playlists.ts)
 
-The approved original artwork is still needed. The site publishes 18 recovered Spotify playlists from `src/data/playlists.ts`; their membership in the original approved set is still unconfirmed. The record graphic on the homepage is a temporary decoration, not the approved logo.
+The supplied brand identity board is in `public/brand/` and its primary artwork appears on the homepage; separate logo and font files are still needed. The site publishes 18 recovered Spotify playlists from `src/data/playlists.ts`; their membership in the original approved set is still unconfirmed.
