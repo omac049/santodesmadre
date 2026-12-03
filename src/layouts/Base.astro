@@ -1,0 +1,22 @@
+---
+import '../styles/global.css';
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Santo Desmadre', url: Astro.site?.href };
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width" />
+  <title>{title}</title><meta name="description" content={description} />
+  <link rel="canonical" href={canonical} /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:type" content="website" /><meta property="og:url" content={canonical} />
+  <meta name="theme-color" content="#171714" />
+  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="header wrap"><a class="wordmark" href="/" aria-label="Santo Desmadre home">SANTO <span>✦</span> DESMADRE</a><nav aria-label="Main navigation"><a href="/playlists/">Playlists</a><a href="/#about">Our story</a></nav></header>
+  <main id="content"><slot /></main>
+  <footer class="wrap footer"><div><a class="wordmark" href="/">SANTO <span>✦</span> DESMADRE</a><p>In good music we trust.</p></div><div><p lang="es">Bendito sea el desmadre.</p><small>Independent music discovery · {new Date().getFullYear()}</small></div></footer>
+</body></html>

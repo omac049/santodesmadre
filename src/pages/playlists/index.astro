@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro';
+import { playlists } from '../../data/playlists';
+---
+<Base title="Playlists | Santo Desmadre" description="Explore music selections from Santo Desmadre, spanning hip-hop, Latin sounds, Mexican classics and more.">
+<section class="wrap page-intro"><p class="eyebrow">The collection</p><h1 class="page-title">Find your<br />sound.</h1><p class="intro">Records for the ride, the gathering, and everything in between.</p></section>
+<section class="wrap section">{playlists.length ? <div class="grid">{playlists.map((playlist, i) => <a class="card" href={`/playlists/${playlist.slug}/`}><span class="eyebrow">Selection / {String(i + 1).padStart(2, '0')}</span><div><h2 style="font-size:1.6rem;letter-spacing:normal">{playlist.title}</h2><p>{playlist.description}</p></div><span class="arrow" aria-hidden="true">↗</span></a>)}</div> : <p class="empty">Our playlist collection is coming soon.</p>}</section>
+</Base>

@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { playlists } from '../data/playlists';
+---
+<Base title="Santo Desmadre | In good music we trust" description="Independent music discovery from hip-hop and Latin sounds to Mexican classics and beyond.">
+  <section class="hero wrap"><div><p class="eyebrow">Independent music discovery · Música sin fronteras</p><h1>Santo<br /><em>Desmadre.</em></h1><p class="intro">Good music has a way of bringing people together. Find your next favorite sound, from the underground to the carne asada.</p><div class="actions"><a class="button" href="/playlists/">Explore the playlists ↗</a><a href="#about" lang="es">Nuestra historia ↓</a></div></div><div class="disc" aria-hidden="true"><div class="disc-inner">IN GOOD<br />MUSIC<br />WE TRUST<br />✦</div></div></section>
+  <div class="ribbon">Hip-hop &nbsp; ✦ &nbsp; Latin &nbsp; ✦ &nbsp; Mexican classics &nbsp; ✦ &nbsp; R&amp;B &nbsp; ✦ &nbsp; No borders</div>
+  <section class="section wrap"><div class="section-head"><div><p class="eyebrow">Curated for the moment</p><h2>Find your<br />sound.</h2></div><a href="/playlists/">View all playlists ↗</a></div>{playlists.length ? <div class="grid">{playlists.slice(0, 6).map((playlist, i) => <a class="card" href={`/playlists/${playlist.slug}/`}><span class="eyebrow">Selection / {String(i + 1).padStart(2, '0')}</span><div><h3>{playlist.title}</h3><p>{playlist.description}</p></div><span class="arrow" aria-hidden="true">↗</span></a>)}</div> : <p class="empty">Our playlist collection is coming soon.</p>}</section>
+  <section class="section wrap story" id="about"><div><p class="eyebrow">The spirit behind the sound</p><h2>Music with<br />no borders.</h2></div><div><p>Santo Desmadre is an independent music discovery project built on the sounds we love: old-school records, new voices, heavy bass, and songs that bring everyone to the table.</p><p>From the first song to the last round, there’s always room for one more.</p><p lang="es"><strong>Bendito sea el desmadre.</strong></p></div></section>
+</Base>

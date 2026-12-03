@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import { playlists } from '../../data/playlists';
+export function getStaticPaths() { return playlists.map(playlist => ({ params: { slug: playlist.slug }, props: { playlist } })); }
+const { playlist } = Astro.props;
+---
+<Base title={`${playlist.title} | Santo Desmadre`} description={playlist.description}>
+<article class="wrap detail"><a class="back" href="/playlists/">← All playlists</a><p class="eyebrow">Santo Desmadre / Spotify selection</p><h1>{playlist.title}</h1><p>{playlist.description}</p><div class="actions"><a class="button" href={playlist.spotifyUrl} target="_blank" rel="noopener noreferrer">Listen on Spotify ↗</a></div></article>
+</Base>
