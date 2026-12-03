@@ -1,0 +1,14 @@
+---
+import type { Playlist } from '../data/playlists';
+interface Props { playlist: Playlist; index: number; heading?: 'h2' | 'h3'; }
+const { playlist, index, heading = 'h3' } = Astro.props;
+const Heading = heading;
+const examples: Record<string, number> = { 'barras-bass': 0, 'asada-after-hours': 2, 'midnight-in-the-602': 3, 'crate-digger-s-gold': 4, 'guitarras-y-recuerdos': 5 };
+const example = examples[playlist.slug];
+---
+<a class="playlist-card" href={`/playlists/${playlist.slug}/`} data-playlist data-search={`${playlist.title} ${playlist.description}`}>
+  <div class:list={['cover', { 'cover--art': example !== undefined }]} style={example !== undefined ? `--cover-position: ${example * 20}%` : undefined} aria-hidden="true">
+    {example === undefined && <><span class="cover-label">SANTO<br />DESMADRE <b>✦</b></span><span class="cover-record"></span><span class="cover-number">SD / {String(index + 1).padStart(2, '0')}</span></>}
+  </div>
+  <div class="card-body"><div class="card-meta"><span>CURATED PLAYLIST</span><span>↗</span></div><Heading>{playlist.title}</Heading><p>{playlist.description}</p><span class="card-link">Explore playlist <span aria-hidden="true">→</span></span></div>
+</a>

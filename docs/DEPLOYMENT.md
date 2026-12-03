@@ -11,4 +11,4 @@ The workflow builds on pushes to `main` and supports manual runs. It deploys the
 5. Wait for DNS and the certificate, then enable **Enforce HTTPS** in Pages. Verify both apex and `www`, redirects, canonical URLs, sitemap, robots, and an actual successful workflow. DNS can take up to 24 hours.
 6. Add the site to Search Console, verify ownership and submit `https://santodesmother.com/sitemap-index.xml`. Add analytics only after IDs and privacy requirements are agreed.
 
-Pages settings, DNS, HTTPS, and production deployment have not been configured or verified by this project handoff.
+As checked on 2026-12-03, the apex domain points to GitHub Pages, HTTPS is enforced, and Pages is configured to deploy using GitHub Actions. The `www` CNAME currently points at the apex and HTTPS for `www` failed certificate hostname validation; see `LAUNCH.md` for the remaining fix and recheck after changing DNS.

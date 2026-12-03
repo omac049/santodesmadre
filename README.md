@@ -17,6 +17,7 @@ npm run preview
 - [Project brief](docs/PROJECT.md)
 - [Brand guide](docs/BRAND.md)
 - [GitHub Pages and DNS](docs/DEPLOYMENT.md)
+- [Launch status](docs/LAUNCH.md)
 - [Playlist data](src/data/playlists.ts)
 
 The supplied brand identity board is in `public/brand/` and its primary artwork appears on the homepage; separate logo and font files are still needed. The site publishes 18 recovered Spotify playlists from `src/data/playlists.ts`; their membership in the original approved set is still unconfirmed.
