@@ -1,14 +1,52 @@
 ---
 import type { Playlist } from '../data/playlists';
-interface Props { playlist: Playlist; index: number; heading?: 'h2' | 'h3'; }
-const { playlist, index, heading = 'h3' } = Astro.props;
+import { getPlaylistMeta } from '../data/playlistMeta';
+
+interface Props {
+  playlist: Playlist;
+  index: number;
+  heading?: 'h2' | 'h3';
+  eager?: boolean;
+}
+
+const { playlist, index, heading = 'h3', eager = false } = Astro.props;
 const Heading = heading;
-const examples: Record<string, number> = { 'barras-bass': 0, 'asada-after-hours': 2, 'midnight-in-the-602': 3, 'crate-digger-s-gold': 4, 'guitarras-y-recuerdos': 5 };
-const example = examples[playlist.slug];
+const meta = getPlaylistMeta(playlist.slug);
+const searchHaystack = `${playlist.title} ${playlist.description} ${meta.genreLabel} ${meta.languageLabel}`;
 ---
-<a class="playlist-card" href={`/playlists/${playlist.slug}/`} data-playlist data-search={`${playlist.title} ${playlist.description}`}>
-  <div class:list={['cover', { 'cover--art': example !== undefined }]} style={example !== undefined ? `--cover-position: ${example * 20}%` : undefined} aria-hidden="true">
-    {example === undefined && <><span class="cover-label">SANTO<br />DESMADRE <b>✦</b></span><span class="cover-record"></span><span class="cover-number">SD / {String(index + 1).padStart(2, '0')}</span></>}
+<a
+  class="playlist-card"
+  href={`/playlists/${playlist.slug}/`}
+  data-playlist
+  data-genre={meta.genreKey}
+  data-language={meta.language}
+  data-search={searchHaystack}
+>
+  <div class:list={['cover', { 'cover--art': Boolean(meta.coverImage) }]} aria-hidden="true">
+    {meta.coverImage ? (
+      <img
+        src={meta.coverImage}
+        alt=""
+        width="236"
+        height="236"
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    ) : (
+      <>
+        <span class="cover-label">SANTO<br />DESMADRE <b>✦</b></span>
+        <span class="cover-record"></span>
+        <span class="cover-number">SD / {String(index + 1).padStart(2, '0')}</span>
+      </>
+    )}
   </div>
-  <div class="card-body"><div class="card-meta"><span>CURATED PLAYLIST</span><span>↗</span></div><Heading>{playlist.title}</Heading><p>{playlist.description}</p><span class="card-link">Explore playlist <span aria-hidden="true">→</span></span></div>
+  <div class="card-body">
+    <div class="card-meta">
+      <span>{meta.genreLabel} · {meta.languageLabel}</span>
+      <span aria-hidden="true">↗</span>
+    </div>
+    <Heading>{playlist.title}</Heading>
+    <p>{playlist.description}</p>
+    <span class="card-link">Explore playlist <span aria-hidden="true">→</span></span>
+  </div>
 </a>

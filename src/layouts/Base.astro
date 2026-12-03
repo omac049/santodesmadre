@@ -1,23 +1,94 @@
 ---
 import '../styles/global.css';
-interface Props { title: string; description: string; }
-const { title, description } = Astro.props;
+
+interface Props {
+  title: string;
+  description: string;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+  robots?: string;
+}
+
+const { title, description, structuredData, robots } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL('/brand/social-preview.jpg', Astro.site);
-const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Santo Desmadre', url: Astro.site?.href };
+const siteUrl = Astro.site?.href ?? 'https://santodesmother.com/';
+
+const websiteSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Santo Desmadre',
+  url: siteUrl,
+  description: 'Independent bilingual music discovery brand spanning hip-hop, Latin, Mexican classics, and R&B.',
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${siteUrl}playlists/?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
+
+const schemas = structuredData
+  ? [websiteSchema, ...(Array.isArray(structuredData) ? structuredData : [structuredData])]
+  : [websiteSchema];
+
+const pathname = Astro.url.pathname;
+const isPlaylistsSection = pathname.startsWith('/playlists');
 ---
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width" />
-  <title>{title}</title><meta name="description" content={description} />
-  <link rel="canonical" href={canonical} /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:type" content="website" /><meta property="og:url" content={canonical} />
-  <meta property="og:site_name" content="Santo Desmadre" /><meta property="og:image" content={socialImage} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={socialImage} /><link rel="icon" type="image/png" href="/brand/icon.png" /><meta name="theme-color" content="#171714" />
-  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {robots && <meta name="robots" content={robots} />}
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:site_name" content="Santo Desmadre" />
+  <meta property="og:image" content={socialImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content={socialImage} />
+  <link rel="icon" type="image/png" href="/brand/icon.png" />
+  <link rel="apple-touch-icon" href="/brand/icon.png" />
+  <meta name="theme-color" content="#171714" />
+  {schemas.map((item) => (
+    <script type="application/ld+json" set:html={JSON.stringify(item).replace(/</g, '\\u003c')} />
+  ))}
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
-  <header class="header wrap"><a class="wordmark" href="/" aria-label="Santo Desmadre home">SANTO <span>✦</span> DESMADRE</a><nav aria-label="Main navigation"><a href="/playlists/">Playlists</a><a href="/#about">Our story</a></nav></header>
+  <header class="header wrap">
+    <a class="wordmark" href="/" aria-label="Santo Desmadre home" aria-current={pathname === '/' ? 'page' : undefined}>
+      SANTO <span>✦</span> DESMADRE
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="/playlists/" aria-current={isPlaylistsSection ? 'page' : undefined}>Playlists</a>
+      <a href="/#about">Our story</a>
+    </nav>
+  </header>
   <main id="content"><slot /></main>
-  <footer class="wrap footer"><div><a class="wordmark" href="/">SANTO <span>✦</span> DESMADRE</a><p>In good music we trust.</p></div><div><p lang="es">Bendito sea el desmadre.</p><small>Independent music discovery · {new Date().getFullYear()}</small></div></footer>
-</body></html>
+  <footer class="wrap footer">
+    <div class="footer-brand">
+      <a class="wordmark" href="/">SANTO <span>✦</span> DESMADRE</a>
+      <p>In good music we trust.</p>
+      <p lang="es" class="footer-tagline">Bendito sea el desmadre.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="/">Home</a>
+      <a href="/playlists/">All 18 playlists</a>
+      <a href="/playlists/?genre=hip-hop">Hip-Hop</a>
+      <a href="/playlists/?genre=latin">Latin &amp; Fiesta</a>
+      <a href="/playlists/?genre=mexican">Mexican Classics</a>
+      <a href="/playlists/?genre=rnb-soul">R&amp;B &amp; Soul</a>
+      <a href="/#about">Our story</a>
+    </nav>
+    <div class="footer-meta">
+      <small>Independent music discovery · {new Date().getFullYear()}</small>
+    </div>
+  </footer>
+</body>
+</html>

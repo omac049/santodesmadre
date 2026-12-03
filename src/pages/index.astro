@@ -2,15 +2,116 @@
 import Base from '../layouts/Base.astro';
 import PlaylistCard from '../components/PlaylistCard.astro';
 import { playlists } from '../data/playlists';
-const featuredSlugs = ['barras-bass', 'asada-after-hours', 'midnight-in-the-602', 'crate-digger-s-gold', 'guitarras-y-recuerdos', 'rap-espanol-sin-filtro'];
-const featured = featuredSlugs.map(slug => playlists.find(playlist => playlist.slug === slug)).filter(playlist => playlist !== undefined);
+import { GENRE_FILTERS } from '../data/playlistMeta';
+
+const featuredSlugs = [
+  'barras-bass',
+  'asada-after-hours',
+  'midnight-in-the-602',
+  'crate-digger-s-gold',
+  'guitarras-y-recuerdos',
+  'rap-espanol-sin-filtro',
+];
+const featured = featuredSlugs
+  .map((slug) => playlists.find((playlist) => playlist.slug === slug))
+  .filter((playlist) => playlist !== undefined);
+
+const siteUrl = Astro.site?.href ?? 'https://santodesmother.com/';
+const featuredSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Santo Desmadre Featured Playlists',
+  numberOfItems: featured.length,
+  itemListElement: featured.map((playlist, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: playlist.title,
+    url: `${siteUrl}playlists/${playlist.slug}/`,
+  })),
+};
 ---
-<Base title="Santo Desmadre | In good music we trust" description="Independent music discovery from hip-hop and Latin sounds to Mexican classics and beyond.">
+<Base
+  title="Santo Desmadre | In good music we trust"
+  description="Independent bilingual music discovery spanning hip-hop, Latin, Mexican classics, R&B, and underground selections."
+  structuredData={featuredSchema}
+>
   <section class="hero wrap">
-    <div class="hero-copy"><p class="eyebrow"><span>✦</span> INDEPENDENT MUSIC DISCOVERY</p><h1><span class="sr-only">Santo Desmadre: </span>Good music.<br /><em>Good</em> desmadre.</h1><p class="intro">From underground hip-hop to the songs that bring everyone to the carne asada. Find your next favorite sound.</p><div class="actions"><a class="button" href="/playlists/">Explore the playlists <span aria-hidden="true">↗</span></a><a class="text-link" href="#about">Our story <span aria-hidden="true">↓</span></a></div><p class="hero-note"><span lang="es">Música sin fronteras.</span> &nbsp; Made for the music.</p></div>
-    <div class="hero-visual"><div class="hero-art-label"><span>THE SOUND OF SANTO DESMADRE</span><span>✦ &nbsp; EST. FOR THE MUSIC</span></div><div class="brand-art"><img src="/brand/primary-logo.webp" alt="Santo Desmadre vintage tattoo-style logo with a vinyl record, cactus and the words Bendito sea el desmadre" width="768" height="510" fetchpriority="high" /></div><div class="hero-art-caption"><span>IN GOOD MUSIC WE TRUST.</span><span lang="es">BENDITO SEA EL DESMADRE.</span></div></div>
+    <div class="hero-copy">
+      <p class="eyebrow"><span>✦</span> INDEPENDENT MUSIC DISCOVERY</p>
+      <h1><span class="sr-only">Santo Desmadre: </span>Good music.<br /><em>Good</em> desmadre.</h1>
+      <p class="intro">From underground hip-hop to the songs that bring everyone to the carne asada. {playlists.length} handpicked Spotify playlists across English and Spanish, ready to explore on Spotify.</p>
+      <div class="actions">
+        <a class="button" href="/playlists/">Explore all {playlists.length} playlists <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="#about">Our story <span aria-hidden="true">↓</span></a>
+      </div>
+      <p class="hero-note"><span lang="es">Música sin fronteras.</span> &nbsp; Made for the music.</p>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-art-label"><span>THE SOUND OF SANTO DESMADRE</span><span>✦ &nbsp; EST. FOR THE MUSIC</span></div>
+      <div class="brand-art">
+        <img
+          src="/brand/primary-logo.webp"
+          alt="Santo Desmadre vintage tattoo-style logo with a vinyl record, cactus and the words Bendito sea el desmadre"
+          width="768"
+          height="510"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="hero-art-caption"><span>IN GOOD MUSIC WE TRUST.</span><span lang="es">BENDITO SEA EL DESMADRE.</span></div>
+    </div>
   </section>
-  <div class="ribbon" aria-label="Hip-hop, Latin, Mexican classics and R and B"><div class="wrap">HIP-HOP <span>✦</span> LATIN <span>✦</span> MEXICAN CLASSICS <span>✦</span> R&amp;B <span>✦</span> NO BORDERS</div></div>
-  <section class="section wrap"><div class="section-head"><div><p class="eyebrow"><span>01 /</span> THE COLLECTION</p><h2>Find your sound<span class="period">.</span></h2><p class="section-subtitle">A little something for every kind of night.</p></div><a class="text-link section-link" href="/playlists/">See all {playlists.length} playlists <span aria-hidden="true">↗</span></a></div><div class="grid">{featured.map((playlist, i) => <PlaylistCard playlist={playlist} index={i} />)}</div><a class="button button--outline mobile-action" href="/playlists/">Explore all playlists <span aria-hidden="true">↗</span></a></section>
-  <section class="section wrap story" id="about"><div><p class="eyebrow"><span>02 /</span> THE SPIRIT BEHIND THE SOUND</p><h2>Music with<br />no borders<span class="period">.</span></h2></div><div class="story-copy"><p>Santo Desmadre is an independent music discovery project built on the sounds we love: old-school records, new voices, heavy bass, and songs that bring everyone to the table.</p><p>From the first song to the last round, there’s always room for one more.</p><p class="story-signoff" lang="es">Bendito sea el desmadre. <span>✦</span></p></div></section>
+
+  <nav class="ribbon" aria-label="Browse playlists by genre">
+    <div class="wrap">
+      {GENRE_FILTERS.map((genre, i) => (
+        <>
+          <a class="ribbon-link" href={`/playlists/?genre=${genre.key}`}>
+            {genre.shortLabel.toUpperCase()}
+          </a>
+          {i < GENRE_FILTERS.length - 1 && <span aria-hidden="true">✦</span>}
+        </>
+      ))}
+      <span aria-hidden="true">✦</span>
+      <a class="ribbon-link" href="/playlists/">ALL {playlists.length} PLAYLISTS</a>
+    </div>
+  </nav>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><span>01 /</span> THE COLLECTION</p>
+        <h2>Find your sound<span class="period">.</span></h2>
+        <p class="section-subtitle">A little something for every kind of night. Jump into a featured mix or browse by vibe.</p>
+      </div>
+      <a class="text-link section-link" href="/playlists/">See all {playlists.length} playlists <span aria-hidden="true">↗</span></a>
+    </div>
+
+    <div class="genre-strip" role="navigation" aria-label="Filter by genre">
+      {GENRE_FILTERS.map((genre) => (
+        <a class="genre-pill" href={`/playlists/?genre=${genre.key}`}>
+          <span>{genre.label}</span>
+          <small>{genre.count}</small>
+        </a>
+      ))}
+    </div>
+
+    <div class="grid">
+      {featured.map((playlist, i) => (
+        <PlaylistCard playlist={playlist} index={i} eager={i < 3} />
+      ))}
+    </div>
+    <a class="button button--outline mobile-action" href="/playlists/">Explore all {playlists.length} playlists <span aria-hidden="true">↗</span></a>
+  </section>
+
+  <section class="section wrap story" id="about">
+    <div>
+      <p class="eyebrow"><span>02 /</span> THE SPIRIT BEHIND THE SOUND</p>
+      <h2>Music with<br />no borders<span class="period">.</span></h2>
+    </div>
+    <div class="story-copy">
+      <p>Santo Desmadre is an independent music discovery project built on the sounds we love: old-school records, new voices, heavy bass, and songs that bring everyone to the table.</p>
+      <p>From the first song to the last round, there’s always room for one more.</p>
+      <p class="story-signoff" lang="es">Bendito sea el desmadre. <span>✦</span></p>
+    </div>
+  </section>
 </Base>

@@ -2,26 +2,182 @@
 import Base from '../../layouts/Base.astro';
 import PlaylistCard from '../../components/PlaylistCard.astro';
 import { playlists } from '../../data/playlists';
+import { GENRE_FILTERS } from '../../data/playlistMeta';
+
+const siteUrl = Astro.site?.href ?? 'https://santodesmother.com/';
+const collectionSchemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Santo Desmadre Playlists',
+    description: 'Explore all 18 music selections from Santo Desmadre across hip-hop, Latin sounds, Mexican classics, and R&B.',
+    url: `${siteUrl}playlists/`,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: playlists.length,
+      itemListElement: playlists.map((playlist, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: playlist.title,
+        url: `${siteUrl}playlists/${playlist.slug}/`,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+      { '@type': 'ListItem', position: 2, name: 'Playlists', item: `${siteUrl}playlists/` },
+    ],
+  },
+];
 ---
-<Base title="Playlists | Santo Desmadre" description="Explore music selections from Santo Desmadre, spanning hip-hop, Latin sounds, Mexican classics and more.">
-  <section class="wrap page-intro"><p class="eyebrow"><span>✦</span> THE COLLECTION</p><h1 class="page-title">Find your sound<span class="period">.</span></h1><p class="intro">Records for the ride, the gathering, and everything in between.</p></section>
-  <section class="wrap collection" aria-label="Playlist collection"><div class="collection-bar"><p class="collection-count" id="playlist-count" aria-live="polite">{playlists.length} playlists</p><div class="search-wrap" hidden><label class="sr-only" for="playlist-search">Search playlists</label><span aria-hidden="true">⌕</span><input id="playlist-search" type="search" placeholder="Search playlists" autocomplete="off" /></div></div><div class="grid" id="playlist-grid">{playlists.map((playlist, i) => <PlaylistCard playlist={playlist} index={i} heading="h2" />)}</div><p class="empty" id="no-results" hidden>No playlists found. Try another search.</p></section>
+<Base
+  title="All 18 Playlists | Santo Desmadre"
+  description="Browse and filter 18 Santo Desmadre Spotify playlists spanning hip-hop, Latin sounds, Mexican classics, R&B, and soul."
+  structuredData={collectionSchemas}
+>
+  <section class="wrap page-intro">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Playlists</span>
+    </nav>
+    <p class="eyebrow"><span>✦</span> THE COLLECTION</p>
+    <h1 class="page-title">Find your sound<span class="period">.</span></h1>
+    <p class="intro">Records for the ride, the gathering, and everything in between. Filter by genre or search by mood, title, or language.</p>
+  </section>
+
+  <section class="wrap collection" aria-label="Playlist collection">
+    <div class="filter-bar" hidden>
+      <div class="filter-chips" role="group" aria-label="Filter playlists by genre">
+        <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">
+          All <span>{playlists.length}</span>
+        </button>
+        {GENRE_FILTERS.map((genre) => (
+          <button class="filter-chip" type="button" data-filter={genre.key} aria-pressed="false">
+            {genre.label} <span>{genre.count}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="collection-bar">
+      <p class="collection-count" id="playlist-count" aria-live="polite">
+        Showing {playlists.length} of {playlists.length} playlists
+      </p>
+      <div class="search-wrap" hidden>
+        <label class="sr-only" for="playlist-search">Search playlists by title, mood, or genre</label>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="playlist-search" type="search" placeholder="Search mood, title, genre…" autocomplete="off" />
+        <button class="search-clear" id="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+    </div>
+
+    <div class="grid" id="playlist-grid">
+      {playlists.map((playlist, i) => (
+        <PlaylistCard playlist={playlist} index={i} heading="h2" eager={i < 6} />
+      ))}
+    </div>
+
+    <div class="empty" id="no-results" hidden>
+      <p>No playlists matched your current filter or search.</p>
+      <button class="button button--outline" id="reset-filters" type="button">Show all {playlists.length} playlists</button>
+    </div>
+  </section>
+
   <script>
     const input = document.querySelector<HTMLInputElement>('#playlist-search');
-    const wrapper = document.querySelector<HTMLElement>('.search-wrap');
+    const searchWrapper = document.querySelector<HTMLElement>('.search-wrap');
+    const clearButton = document.querySelector<HTMLButtonElement>('#search-clear');
+    const filterBar = document.querySelector<HTMLElement>('.filter-bar');
+    const filterButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
     const cards = [...document.querySelectorAll<HTMLElement>('[data-playlist]')];
     const count = document.querySelector<HTMLElement>('#playlist-count');
     const empty = document.querySelector<HTMLElement>('#no-results');
-    if (input && wrapper && count && empty) {
-      wrapper.hidden = false;
-      const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-      input.addEventListener('input', () => {
-        const query = normalize(input.value.trim());
+    const resetButton = document.querySelector<HTMLButtonElement>('#reset-filters');
+
+    if (input && searchWrapper && filterBar && count && empty) {
+      searchWrapper.hidden = false;
+      filterBar.hidden = false;
+
+      const normalize = (value: string) =>
+        value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+      const validGenres = new Set(filterButtons.map((btn) => btn.dataset.filter || 'all'));
+      const params = new URLSearchParams(window.location.search);
+      const initialGenre = params.get('genre') || 'all';
+      let activeGenre = validGenres.has(initialGenre) ? initialGenre : 'all';
+      const initialQuery = params.get('q') || '';
+      if (initialQuery) input.value = initialQuery;
+
+      const syncUrl = (genre: string, queryRaw: string) => {
+        const nextParams = new URLSearchParams();
+        if (genre !== 'all') nextParams.set('genre', genre);
+        if (queryRaw) nextParams.set('q', queryRaw);
+        const queryString = nextParams.toString();
+        const nextUrl = `${window.location.pathname}${queryString ? `?${queryString}` : ''}`;
+        window.history.replaceState(null, '', nextUrl);
+      };
+
+      const applyFilters = () => {
+        const rawQuery = input.value.trim();
+        const query = normalize(rawQuery);
         let visible = 0;
-        for (const card of cards) { const match = normalize(card.dataset.search || '').includes(query); card.hidden = !match; if (match) visible++; }
-        count.textContent = `${visible} ${visible === 1 ? 'playlist' : 'playlists'}`;
+
+        for (const button of filterButtons) {
+          const isActive = button.dataset.filter === activeGenre;
+          button.classList.toggle('is-active', isActive);
+          button.setAttribute('aria-pressed', String(isActive));
+        }
+
+        if (clearButton) clearButton.hidden = rawQuery.length === 0;
+
+        for (const card of cards) {
+          const matchesGenre = activeGenre === 'all' || card.dataset.genre === activeGenre;
+          const matchesQuery = !query || normalize(card.dataset.search || '').includes(query);
+          const match = matchesGenre && matchesQuery;
+          card.hidden = !match;
+          if (match) visible++;
+        }
+
+        const total = cards.length;
+        count.textContent =
+          visible === total
+            ? `Showing ${total} of ${total} playlists`
+            : `Showing ${visible} of ${total} ${total === 1 ? 'playlist' : 'playlists'}`;
         empty.hidden = visible !== 0;
-      });
+        syncUrl(activeGenre, rawQuery);
+      };
+
+      for (const button of filterButtons) {
+        button.addEventListener('click', () => {
+          activeGenre = button.dataset.filter || 'all';
+          applyFilters();
+        });
+      }
+
+      input.addEventListener('input', applyFilters);
+
+      if (clearButton) {
+        clearButton.addEventListener('click', () => {
+          input.value = '';
+          applyFilters();
+          input.focus();
+        });
+      }
+
+      if (resetButton) {
+        resetButton.addEventListener('click', () => {
+          activeGenre = 'all';
+          input.value = '';
+          applyFilters();
+          input.focus();
+        });
+      }
+
+      applyFilters();
     }
   </script>
 </Base>

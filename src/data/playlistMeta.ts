@@ -1,0 +1,105 @@
+import type { Playlist } from './playlists';
+import { playlists } from './playlists';
+
+export type GenreKey = 'hip-hop' | 'latin' | 'mexican' | 'rnb-soul';
+export type LanguageKey = 'en' | 'es' | 'bilingual';
+
+export interface PlaylistMeta {
+  genreKey: GenreKey;
+  genreLabel: string;
+  language: LanguageKey;
+  languageLabel: string;
+  schemaLanguage: string | string[];
+  coverImage?: string;
+}
+
+export const GENRE_META: Record<GenreKey, { label: string; shortLabel: string; description: string }> = {
+  'hip-hop': {
+    label: 'Hip-Hop & Rap',
+    shortLabel: 'Hip-Hop',
+    description: 'Boom bap, underground lyricism, cruising beats, and Latin bars.',
+  },
+  latin: {
+    label: 'Latin & Fiesta',
+    shortLabel: 'Latin & Fiesta',
+    description: 'Cumbia sonidera, rock en español, old-school perreo, and late-night asada anthems.',
+  },
+  mexican: {
+    label: 'Mexican Classics',
+    shortLabel: 'Mexican Classics',
+    description: 'Norteñas, corridos, rancheras, mariachi, and timeless heartache ballads.',
+  },
+  'rnb-soul': {
+    label: 'R&B, Soul & Funk',
+    shortLabel: 'R&B & Soul',
+    description: 'Late-night desert R&B, velvet basslines, dusty breaks, and crate-dug soul.',
+  },
+};
+
+const LANGUAGE_LABELS: Record<LanguageKey, { label: string; schema: string | string[] }> = {
+  en: { label: 'English', schema: 'en' },
+  es: { label: 'Español', schema: 'es' },
+  bilingual: { label: 'Bilingual', schema: ['en', 'es'] },
+};
+
+const COVER_SLUGS = new Set([
+  'barras-bass',
+  'asada-after-hours',
+  'midnight-in-the-602',
+  'crate-digger-s-gold',
+  'guitarras-y-recuerdos',
+]);
+
+const PLAYLIST_CLASSIFICATION: Record<string, { genreKey: GenreKey; language: LanguageKey }> = {
+  'rap-espanol-sin-filtro': { genreKey: 'hip-hop', language: 'es' },
+  'low-rpm-cruising-hip-hop': { genreKey: 'hip-hop', language: 'en' },
+  'below-the-radar-underground': { genreKey: 'hip-hop', language: 'bilingual' },
+  'barras-bass': { genreKey: 'hip-hop', language: 'bilingual' },
+  'golden-era-no-skips': { genreKey: 'hip-hop', language: 'en' },
+  'asada-after-hours': { genreKey: 'latin', language: 'es' },
+  'crate-digger-s-gold': { genreKey: 'rnb-soul', language: 'en' },
+  'guitarras-y-recuerdos': { genreKey: 'latin', language: 'es' },
+  'midnight-in-the-602': { genreKey: 'rnb-soul', language: 'en' },
+  'sabor-a-barrio': { genreKey: 'latin', language: 'es' },
+  'el-tio-del-norte': { genreKey: 'mexican', language: 'es' },
+  'dolidas-pero-sabrosas': { genreKey: 'mexican', language: 'es' },
+  'la-tia-puso-el-ambiente': { genreKey: 'latin', language: 'es' },
+  'puro-viejo-sabroso': { genreKey: 'mexican', language: 'es' },
+  'perreo-de-la-vieja-escuela': { genreKey: 'latin', language: 'es' },
+  'pen-game-elite-hip-hop': { genreKey: 'hip-hop', language: 'en' },
+  'soul-on-wax-boom-bap': { genreKey: 'hip-hop', language: 'en' },
+  'concrete-cocaine': { genreKey: 'hip-hop', language: 'en' },
+};
+
+export function getPlaylistMeta(slug: string): PlaylistMeta {
+  const entry = PLAYLIST_CLASSIFICATION[slug] ?? { genreKey: 'hip-hop' as const, language: 'bilingual' as const };
+  const lang = LANGUAGE_LABELS[entry.language];
+  return {
+    genreKey: entry.genreKey,
+    genreLabel: GENRE_META[entry.genreKey].label,
+    language: entry.language,
+    languageLabel: lang.label,
+    schemaLanguage: lang.schema,
+    coverImage: COVER_SLUGS.has(slug) ? `/brand/covers/${slug}.webp` : undefined,
+  };
+}
+
+export const GENRE_FILTERS = (Object.keys(GENRE_META) as GenreKey[]).map((key) => ({
+  key,
+  ...GENRE_META[key],
+  count: playlists.filter((p) => getPlaylistMeta(p.slug).genreKey === key).length,
+}));
+
+export function getRelatedPlaylists(current: Playlist, limit = 3): Playlist[] {
+  const currentMeta = getPlaylistMeta(current.slug);
+  const sameGenre = playlists.filter(
+    (item) => item.slug !== current.slug && getPlaylistMeta(item.slug).genreKey === currentMeta.genreKey,
+  );
+  if (sameGenre.length >= limit) {
+    return sameGenre.slice(0, limit);
+  }
+  const rest = playlists.filter(
+    (item) => item.slug !== current.slug && getPlaylistMeta(item.slug).genreKey !== currentMeta.genreKey,
+  );
+  return [...sameGenre, ...rest].slice(0, limit);
+}
