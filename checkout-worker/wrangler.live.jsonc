@@ -13,7 +13,7 @@
     {
       "binding": "ORDER_EVENTS",
       "database_name": "santo-desmadre-orders",
-      "database_id": "REPLACE_WITH_PRODUCTION_D1_DATABASE_ID",
+      "database_id": "dd301ecd-1e02-41ef-96eb-658a649ae5ec",
       "migrations_dir": "migrations"
     }
   ]

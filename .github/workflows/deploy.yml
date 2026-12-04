@@ -23,6 +23,9 @@ jobs:
       - run: node --test checkout-worker/test/*.test.mjs
       - run: npm run check
       - run: npm run build
+        env:
+          PUBLIC_MERCH_LIVE: ${{ vars.PUBLIC_MERCH_LIVE }}
+          PUBLIC_CHECKOUT_API: ${{ vars.PUBLIC_CHECKOUT_API }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
