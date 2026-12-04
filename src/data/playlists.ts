@@ -144,5 +144,35 @@ export const playlists: Playlist[] = [
     "title": "Desert Focus, No Lyrics",
     "description": "Instrumental chillhop, downtempo and ambient beats for deep work. No words, no distractions, just the next task.",
     "spotifyUrl": "https://open.spotify.com/playlist/3DeGM1qFPAhyGpO8zL3HR4"
+  },
+  {
+    "slug": "la-vieja-escuela-nunca-muere",
+    "title": "La Vieja Escuela Nunca Muere",
+    "description": "Rancheras, norteñas y clásicos mexicanos que se saben de memoria en cada casa. Para los que crecieron con la radio del abuelo prendida.",
+    "spotifyUrl": "https://open.spotify.com/playlist/6YOxXUlseixawCp8CJko5f"
+  },
+  {
+    "slug": "corridos-de-ayer-y-siempre",
+    "title": "Corridos de Ayer y Siempre",
+    "description": "Corridos clásicos y música norteña con historia. Acordeón, bajo sexto y relatos que se cantan de generación en generación.",
+    "spotifyUrl": "https://open.spotify.com/playlist/3TkUWuLDrOt4FrQetNNE2E"
+  },
+  {
+    "slug": "boom-bap-after-dark",
+    "title": "Boom Bap After Dark",
+    "description": "Underground hip-hop for the late shift. Gritty drums, dusty loops and raw lyricism after the streetlights come on.",
+    "spotifyUrl": "https://open.spotify.com/playlist/33JjZcyT7HkQ9oo97Cbrli"
+  },
+  {
+    "slug": "barras-en-espanol",
+    "title": "Barras en Español",
+    "description": "Rap latino con letras pesadas y cultura underground. Del barrio a la cabina, puras barras en nuestro idioma.",
+    "spotifyUrl": "https://open.spotify.com/playlist/6UHgl2uQEfWYRk49axfj1c"
+  },
+  {
+    "slug": "puro-cumbion-de-la-tia",
+    "title": "Puro Cumbión de la Tía",
+    "description": "Cumbias que no pueden faltar en la fiesta familiar. La tía ya agarró la bocina y de aquí nadie se sienta.",
+    "spotifyUrl": "https://open.spotify.com/playlist/3trZDfIhM9VjTyzmCKWTDZ"
   }
 ];

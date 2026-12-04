@@ -78,6 +78,11 @@ const PLAYLIST_CLASSIFICATION: Record<string, { genreKey: GenreKey; language: La
   'merengue-de-marquesina': { genreKey: 'latin', language: 'es' },
   'lofi-study-hall': { genreKey: 'lofi-focus', language: 'en' },
   'desert-focus-no-lyrics': { genreKey: 'lofi-focus', language: 'en' },
+  'la-vieja-escuela-nunca-muere': { genreKey: 'mexican', language: 'es' },
+  'corridos-de-ayer-y-siempre': { genreKey: 'mexican', language: 'es' },
+  'boom-bap-after-dark': { genreKey: 'hip-hop', language: 'en' },
+  'barras-en-espanol': { genreKey: 'hip-hop', language: 'es' },
+  'puro-cumbion-de-la-tia': { genreKey: 'latin', language: 'es' },
 };
 
 export function getPlaylistMeta(slug: string): PlaylistMeta {
