@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { playlists } from '../data/playlists';
 
 interface Props {
   title: string;
@@ -80,7 +81,7 @@ const isPlaylistsSection = pathname.startsWith('/playlists');
     </div>
     <nav class="footer-nav" aria-label="Footer navigation">
       <a href="/">Home</a>
-      <a href="/playlists/">All 18 playlists</a>
+      <a href="/playlists/">All {playlists.length} playlists</a>
       <a href="/merch/">Merch</a>
       <a href="/playlists/?genre=hip-hop">Hip-Hop</a>
       <a href="/playlists/?genre=latin">Latin &amp; Fiesta</a>

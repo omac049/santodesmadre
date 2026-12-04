@@ -10,7 +10,7 @@ const collectionSchemas = [
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: 'Santo Desmadre Playlists',
-    description: 'Explore all 18 music selections from Santo Desmadre across hip-hop, Latin sounds, Mexican classics, and R&B.',
+    description: `Explore all ${playlists.length} music selections from Santo Desmadre across hip-hop, Latin sounds, Mexican classics, R&B, and lofi focus.`,
     url: `${siteUrl}playlists/`,
     mainEntity: {
       '@type': 'ItemList',
@@ -34,8 +34,8 @@ const collectionSchemas = [
 ];
 ---
 <Base
-  title="All 18 Playlists | Santo Desmadre"
-  description="Browse and filter 18 Santo Desmadre Spotify playlists spanning hip-hop, Latin sounds, Mexican classics, R&B, and soul."
+  title={`All ${playlists.length} Playlists | Santo Desmadre`}
+  description={`Browse and filter ${playlists.length} Santo Desmadre Spotify playlists spanning hip-hop, salsa and merengue, Mexican classics, R&B, soul, and lofi study beats.`}
   structuredData={collectionSchemas}
 >
   <section class="wrap page-intro">

@@ -1,7 +1,7 @@
 import type { Playlist } from './playlists';
 import { playlists } from './playlists';
 
-export type GenreKey = 'hip-hop' | 'latin' | 'mexican' | 'rnb-soul';
+export type GenreKey = 'hip-hop' | 'latin' | 'mexican' | 'rnb-soul' | 'lofi-focus';
 export type LanguageKey = 'en' | 'es' | 'bilingual';
 
 export interface PlaylistMeta {
@@ -22,7 +22,7 @@ export const GENRE_META: Record<GenreKey, { label: string; shortLabel: string; d
   latin: {
     label: 'Latin & Fiesta',
     shortLabel: 'Latin & Fiesta',
-    description: 'Cumbia sonidera, rock en español, old-school perreo, and late-night asada anthems.',
+    description: 'Salsa, merengue, cumbia sonidera, rock en español, old-school perreo, and late-night asada anthems.',
   },
   mexican: {
     label: 'Mexican Classics',
@@ -33,6 +33,11 @@ export const GENRE_META: Record<GenreKey, { label: string; shortLabel: string; d
     label: 'R&B, Soul & Funk',
     shortLabel: 'R&B & Soul',
     description: 'Late-night desert R&B, velvet basslines, dusty breaks, and crate-dug soul.',
+  },
+  'lofi-focus': {
+    label: 'Lofi & Focus',
+    shortLabel: 'Lofi & Focus',
+    description: 'Lofi beats and instrumental chillhop for studying, deep work, and late-night focus.',
   },
 };
 
@@ -69,6 +74,10 @@ const PLAYLIST_CLASSIFICATION: Record<string, { genreKey: GenreKey; language: La
   'pen-game-elite-hip-hop': { genreKey: 'hip-hop', language: 'en' },
   'soul-on-wax-boom-bap': { genreKey: 'hip-hop', language: 'en' },
   'concrete-cocaine': { genreKey: 'hip-hop', language: 'en' },
+  'salsa-brava-y-sabrosa': { genreKey: 'latin', language: 'es' },
+  'merengue-de-marquesina': { genreKey: 'latin', language: 'es' },
+  'lofi-study-hall': { genreKey: 'lofi-focus', language: 'en' },
+  'desert-focus-no-lyrics': { genreKey: 'lofi-focus', language: 'en' },
 };
 
 export function getPlaylistMeta(slug: string): PlaylistMeta {
@@ -88,7 +97,7 @@ export const GENRE_FILTERS = (Object.keys(GENRE_META) as GenreKey[]).map((key) =
   key,
   ...GENRE_META[key],
   count: playlists.filter((p) => getPlaylistMeta(p.slug).genreKey === key).length,
-}));
+})).filter((genre) => genre.count > 0);
 
 export function getRelatedPlaylists(current: Playlist, limit = 3): Playlist[] {
   const currentMeta = getPlaylistMeta(current.slug);
