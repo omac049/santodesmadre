@@ -18,7 +18,7 @@
 
 ## Artwork and typography
 
-The supplied [brand identity board](../public/brand/santo-desmadre-brand-identity-board.png) contains the primary logo, simplified logo, sacred-heart vinyl icon, monochrome logo, badge, taglines and example playlist covers. The site displays the primary artwork from this board. The separate original logo and font files have not yet been supplied; the board is a single raster image. Keep lettering as Santo Desmadre.
+The supplied [brand identity board](../public/brand/santo-desmadre-brand-identity-board.png) contains the primary logo, simplified logo, sacred-heart vinyl icon, monochrome logo, badge, taglines and example playlist covers. The original board is preserved as a reference. The site now displays the refined standalone sacred-heart vinyl logo in `public/brand/santo-desmadre-logo-commercial.png`. The separate original logo and font files have not yet been supplied; the board is a single raster image. Keep lettering as Santo Desmadre.
 
 The board names **Breezy Vintage / Custom** for the primary lettering, **Breezy Serif Bold** for subheads, and **Inter / Montserrat** for body text. These are visual references on the supplied board; font files and licensing have not been verified. The website currently uses system-font fallbacks.
 

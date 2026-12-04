@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const pieces = [
+  { number: '01', name: 'Sacred Heart T-Shirt', detail: 'Black · Unisex', price: 'From $29' },
+  { number: '02', name: 'Sacred Heart Hoodie', detail: 'Black · Unisex', price: 'From $55' },
+  { number: '03', name: 'Die-Cut Sticker', detail: '3 inches · Satin finish', price: '$7' },
+];
+---
+<Base title="Merch | Santo Desmadre" description="Discover the upcoming Santo Desmadre Sacred Heart collection: a T-shirt, hoodie and die-cut sticker.">
+  <section class="wrap merch">
+    <div class="merch-hero">
+      <div>
+        <p class="eyebrow"><span>THE FIRST DROP /</span> COMING SOON</p>
+        <h1 class="page-title">Wear the music<span class="period">.</span></h1>
+        <p class="intro">A little sacred heart. A little vinyl. A whole lot of desmadre. Our first collection is in the works.</p>
+        <a class="button button--outline" href="/playlists/">Find your soundtrack <span aria-hidden="true">↗</span></a>
+      </div>
+      <img class="merch-art" src="/brand/logo-commercial-web.webp" alt="Santo Desmadre sacred heart and vinyl artwork" width="1536" height="1024" />
+    </div>
+    <div class="merch-heading"><div><p class="eyebrow">SANTO DESMADRE / 001</p><h2>Meet the collection</h2></div><p>Print-on-demand pieces inspired by music and culture.</p></div>
+    <div class="merch-grid">
+      {pieces.map((piece) => <article class="merch-card"><span class="merch-number">{piece.number} / THE FIRST DROP</span><h3>{piece.name}</h3><p>{piece.detail}</p><div class="merch-card-bottom"><strong>{piece.price}</strong><span>Coming soon</span></div></article>)}
+    </div>
+    <p class="merch-footnote">Prices shown are planned in USD and may change. Shipping will be available within the United States when the store opens.</p>
+  </section>
+</Base>
+<style>
+  .merch { padding-block: clamp(3rem, 7vw, 7rem); }
+  .merch-hero { display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,5vw,6rem); align-items:center; }
+  .merch-hero .button { margin-top:1.3rem; }
+  .merch-art { width:100%; height:auto; border:1px solid #6f5d3f; }
+  .merch-heading { display:flex; align-items:end; justify-content:space-between; gap:2rem; margin-top:clamp(4rem,8vw,8rem); border-bottom:1px solid #6f5d3f; padding-bottom:1.25rem; }
+  .merch-heading h2 { font:900 clamp(2rem,4vw,3.5rem)/1 var(--font-serif); margin:.3rem 0 0; }
+  .merch-heading > p, .merch-footnote { color:var(--muted); line-height:1.6; }
+  .merch-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:1.5rem; }
+  .merch-card { min-height:15rem; border:1px solid #6f5d3f; padding:1.5rem; display:flex; flex-direction:column; background:#211f1a; }
+  .merch-number { color:var(--gold); font-size:.75rem; font-weight:700; letter-spacing:.1em; }
+  .merch-card h3 { font:800 1.7rem/1.05 var(--font-serif); margin:2rem 0 .4rem; }
+  .merch-card p { color:var(--muted); margin:0 0 2rem; }
+  .merch-card-bottom { display:flex; flex-wrap:wrap; gap:.5rem; justify-content:space-between; align-items:center; margin-top:auto; }
+  .merch-card-bottom span { color:var(--gold); font-size:.8rem; text-transform:uppercase; letter-spacing:.05em; }
+  .merch-footnote { max-width:48rem; font-size:.875rem; margin-top:1.5rem; }
+  @media(max-width:700px) { .merch-hero,.merch-grid { grid-template-columns:1fr; } .merch-heading { align-items:start; flex-direction:column; gap:.5rem; } .merch-card { min-height:12rem; } }
+</style>

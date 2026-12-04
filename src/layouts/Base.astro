@@ -10,7 +10,7 @@ interface Props {
 
 const { title, description, structuredData, robots } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const socialImage = new URL('/brand/social-preview.jpg', Astro.site);
+const socialImage = new URL('/brand/logo-commercial-social.jpg', Astro.site);
 const siteUrl = Astro.site?.href ?? 'https://santodesmother.com/';
 
 const websiteSchema: Record<string, unknown> = {
@@ -67,6 +67,7 @@ const isPlaylistsSection = pathname.startsWith('/playlists');
     </a>
     <nav aria-label="Main navigation">
       <a href="/playlists/" aria-current={isPlaylistsSection ? 'page' : undefined}>Playlists</a>
+      <a href="/merch/" aria-current={pathname.startsWith('/merch') ? 'page' : undefined}>Merch</a>
       <a href="/#about">Our story</a>
     </nav>
   </header>
@@ -80,6 +81,7 @@ const isPlaylistsSection = pathname.startsWith('/playlists');
     <nav class="footer-nav" aria-label="Footer navigation">
       <a href="/">Home</a>
       <a href="/playlists/">All 18 playlists</a>
+      <a href="/merch/">Merch</a>
       <a href="/playlists/?genre=hip-hop">Hip-Hop</a>
       <a href="/playlists/?genre=latin">Latin &amp; Fiesta</a>
       <a href="/playlists/?genre=mexican">Mexican Classics</a>

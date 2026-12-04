@@ -20,4 +20,4 @@ npm run preview
 - [Launch status](docs/LAUNCH.md)
 - [Playlist data](src/data/playlists.ts)
 
-The supplied brand identity board is in `public/brand/` and its primary artwork appears on the homepage; separate logo and font files are still needed. The site publishes 18 recovered Spotify playlists from `src/data/playlists.ts`; their membership in the original approved set is still unconfirmed.
+The supplied brand identity board and refined standalone logo are in `public/brand/`. The homepage uses the refined logo; original editable vector and font files are not yet available. The site publishes 18 recovered Spotify playlists from `src/data/playlists.ts`; their membership in the original approved set is still unconfirmed.
