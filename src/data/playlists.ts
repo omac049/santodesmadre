@@ -174,5 +174,65 @@ export const playlists: Playlist[] = [
     "title": "Puro Cumbión de la Tía",
     "description": "Cumbias que no pueden faltar en la fiesta familiar. La tía ya agarró la bocina y de aquí nadie se sienta.",
     "spotifyUrl": "https://open.spotify.com/playlist/3trZDfIhM9VjTyzmCKWTDZ"
+  },
+  {
+    "slug": "bachata-bendita",
+    "title": "Bachata Bendita",
+    "description": "Bachata pa' dedicar, pa' llorar y pa' bailar pegadito. Del Bronx a Santo Domingo, de Aventura a Juan Luis Guerra.",
+    "spotifyUrl": "https://open.spotify.com/playlist/3CKeeyHIjqQwKQkUtuFb65"
+  },
+  {
+    "slug": "tejano-de-oro",
+    "title": "Tejano de Oro",
+    "description": "Selena, La Mafia, Intocable y puro sonido tejano. Del Valle de Texas pa'l mundo, con acordeón y teclado.",
+    "spotifyUrl": "https://open.spotify.com/playlist/1aUQtDzViyOO8KQZzSIera"
+  },
+  {
+    "slug": "freestyle-pa-los-viejitos",
+    "title": "Freestyle Pa' Los Viejitos",
+    "description": "Old-school freestyle from the roller rink to the backyard. Drum machines, heartbreak and the songs your tías still dance to.",
+    "spotifyUrl": "https://open.spotify.com/playlist/7viu9ghiR94RDXOfyG4btC"
+  },
+  {
+    "slug": "lowrider-oldies",
+    "title": "Lowrider Oldies",
+    "description": "Sunday cruise music. Sweet soul, doo-wop and Chicano oldies for slow rides, hydraulics and the whole block outside.",
+    "spotifyUrl": "https://open.spotify.com/playlist/2B8YCyZAgeGZtU9ybVXm4o"
+  },
+  {
+    "slug": "corridos-tumbados",
+    "title": "Corridos Tumbados",
+    "description": "La nueva escuela del corrido. Requintos, trap y historias de la calle, de Hermosillo a L.A.",
+    "spotifyUrl": "https://open.spotify.com/playlist/6aBFHmdRPb2Xjhplqy6jr4"
+  },
+  {
+    "slug": "sudor-y-sabor",
+    "title": "Sudor y Sabor",
+    "description": "Workout fuel in two languages. Hip-hop, reggaetón and big hooks with enough bass to finish the last set.",
+    "spotifyUrl": "https://open.spotify.com/playlist/2jTNFFKqH7fanrukGi29QM"
+  },
+  {
+    "slug": "atardecer-en-el-desierto",
+    "title": "Atardecer en el Desierto",
+    "description": "Golden hour on the patio. Mellow psych, bossa, Latin indie and slow grooves while the sky turns orange.",
+    "spotifyUrl": "https://open.spotify.com/playlist/2sIeS9sKXSK6RkLqndGrSG"
+  },
+  {
+    "slug": "road-trip-pal-rancho",
+    "title": "Road Trip Pa'l Rancho",
+    "description": "Tank full, snacks ready, the whole family singing along. Bilingual classics for long highways and border crossings.",
+    "spotifyUrl": "https://open.spotify.com/playlist/1h7qKmFwTDdTNHJItJEOKm"
+  },
+  {
+    "slug": "boleros-de-medianoche",
+    "title": "Boleros de Medianoche",
+    "description": "Tríos, requintos y romance de los que ya no se escriben. Boleros para la serenata, la copa y el último baile.",
+    "spotifyUrl": "https://open.spotify.com/playlist/4KevMH0m0xRkxxhSebYeWE"
+  },
+  {
+    "slug": "banda-pa-la-pista",
+    "title": "Banda Pa' la Pista",
+    "description": "Tuba, tambora y metales a todo volumen. Banda sinaloense para la boda, la quince y la pista llena.",
+    "spotifyUrl": "https://open.spotify.com/playlist/63lwyV5vuGXvIQEWQostdA"
   }
 ];

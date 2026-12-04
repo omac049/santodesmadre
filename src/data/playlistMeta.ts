@@ -35,9 +35,9 @@ export const GENRE_META: Record<GenreKey, { label: string; shortLabel: string; d
     description: 'Late-night desert R&B, velvet basslines, dusty breaks, and crate-dug soul.',
   },
   'lofi-focus': {
-    label: 'Lofi & Focus',
-    shortLabel: 'Lofi & Focus',
-    description: 'Lofi beats and instrumental chillhop for studying, deep work, and late-night focus.',
+    label: 'Lofi, Chill & Focus',
+    shortLabel: 'Chill & Focus',
+    description: 'Lofi beats, instrumental chillhop, and sunset grooves for studying, deep work, and slowing down.',
   },
 };
 
@@ -83,6 +83,16 @@ const PLAYLIST_CLASSIFICATION: Record<string, { genreKey: GenreKey; language: La
   'boom-bap-after-dark': { genreKey: 'hip-hop', language: 'en' },
   'barras-en-espanol': { genreKey: 'hip-hop', language: 'es' },
   'puro-cumbion-de-la-tia': { genreKey: 'latin', language: 'es' },
+  'bachata-bendita': { genreKey: 'latin', language: 'es' },
+  'tejano-de-oro': { genreKey: 'mexican', language: 'es' },
+  'freestyle-pa-los-viejitos': { genreKey: 'rnb-soul', language: 'en' },
+  'lowrider-oldies': { genreKey: 'rnb-soul', language: 'en' },
+  'corridos-tumbados': { genreKey: 'mexican', language: 'es' },
+  'sudor-y-sabor': { genreKey: 'hip-hop', language: 'bilingual' },
+  'atardecer-en-el-desierto': { genreKey: 'lofi-focus', language: 'bilingual' },
+  'road-trip-pal-rancho': { genreKey: 'latin', language: 'bilingual' },
+  'boleros-de-medianoche': { genreKey: 'mexican', language: 'es' },
+  'banda-pa-la-pista': { genreKey: 'mexican', language: 'es' },
 };
 
 export function getPlaylistMeta(slug: string): PlaylistMeta {
