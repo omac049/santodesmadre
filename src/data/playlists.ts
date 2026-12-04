@@ -1,6 +1,6 @@
 /**
  * Approved Spotify playlists for Santo Desmadre.
- * Salsa Brava y Sabrosa was added 2026-12-04; merengue, lofi and focus are pending below.
+ * Salsa, merengue, lofi study and focus playlists were added 2026-12-04.
  * 17 of 18 match the original set. Barras & bass is the only exception:
  * it keeps the approved current 40-track ID (2ZFGtchrjQgEszKBkdphfp);
  * the original 50-track ID was 0zC25GcfdJdmH38D9XlRwA (do not swap without owner approval).
@@ -126,28 +126,23 @@ export const playlists: Playlist[] = [
     "title": "Salsa Brava y Sabrosa",
     "description": "De Fania a la salsa romántica. Trombones, timbales y soneos para bailar pegadito hasta que cierren el salón.",
     "spotifyUrl": "https://open.spotify.com/playlist/0xJS3z9hrbbSRPRs9ea1ba"
+  },
+  {
+    "slug": "merengue-de-marquesina",
+    "title": "Merengue de Marquesina",
+    "description": "Güira, tambora y puro merengue de los 80 y 90. El que no baila con esto es porque no ha llegado a la fiesta.",
+    "spotifyUrl": "https://open.spotify.com/playlist/4iyFkGBAz2Jd4LcFPA9eK1"
+  },
+  {
+    "slug": "lofi-study-hall",
+    "title": "Lofi Study Hall",
+    "description": "Dusty lofi beats, jazzy chords and soft vinyl crackle. Put on your headphones, open the books and stay a while.",
+    "spotifyUrl": "https://open.spotify.com/playlist/1WOk6lArTTwi62Ab6xwP42"
+  },
+  {
+    "slug": "desert-focus-no-lyrics",
+    "title": "Desert Focus, No Lyrics",
+    "description": "Instrumental chillhop, downtempo and ambient beats for deep work. No words, no distractions, just the next task.",
+    "spotifyUrl": "https://open.spotify.com/playlist/3DeGM1qFPAhyGpO8zL3HR4"
   }
 ];
-
-/*
- * Pending until their Spotify playlists exist (swap in real IDs, then move into the list above):
- *   {
- *     "slug": "merengue-de-marquesina",
- *     "title": "Merengue de Marquesina",
- *     "description": "Güira, tambora y puro merengue de los 80 y 90. El que no baila con esto es porque no ha llegado a la fiesta.",
- *     "spotifyUrl": "https://open.spotify.com/playlist/MERENGUE_ID"
- *   },
- *   {
- *     "slug": "lofi-study-hall",
- *     "title": "Lofi Study Hall",
- *     "description": "Dusty lofi beats, jazzy chords and soft vinyl crackle. Put on your headphones, open the books and stay a while.",
- *     "spotifyUrl": "https://open.spotify.com/playlist/LOFI_ID"
- *   },
- *   {
- *     "slug": "desert-focus-no-lyrics",
- *     "title": "Desert Focus, No Lyrics",
- *     "description": "Instrumental chillhop, downtempo and ambient beats for deep work. No words, no distractions, just the next task.",
- *     "spotifyUrl": "https://open.spotify.com/playlist/FOCUS_ID"
- *   }
- */
-
