@@ -13,7 +13,7 @@ Astro builds `src/pages/` into static files. Playlist records live in `src/data/
 
 ## Constraints
 - Read `docs/BRAND.md`, `docs/PROJECT.md`, and `docs/DEPLOYMENT.md` before related changes.
-- Keep the approved brand name and domain distinct; do not invent approved assets, playlist names, descriptions, or links. The 18 published Spotify candidates are not verified as the original set.
+- Keep the approved brand name and domain distinct; do not invent approved assets, playlist names, descriptions, or links. 17 of the 18 published Spotify playlists match the original set; `Barras & bass` is the only exception (keep the approved current 40-track ID `2ZFGtchrjQgEszKBkdphfp`; the original 50-track ID was `0zC25GcfdJdmH38D9XlRwA` — do not swap without asking).
 - The supplied brand identity board is in `public/brand/`; preserve it as the source reference. Separate logo and font files are not yet available.
 - Preserve existing files and user changes. Do not commit or push unless explicitly asked.
 - Use canonical URLs under https://santodesmother.com/; only emit hreflang for real translated counterparts.
