@@ -100,6 +100,14 @@ export function validateCart(items) {
   return items;
 }
 
+// Stripe sets `refunded: true` on a charge only when it is refunded in full.
+export function isFullRefund(charge) {
+  if (charge?.refunded === true) return true;
+  const amount = Number(charge?.amount);
+  const refundedAmount = Number(charge?.amount_refunded);
+  return Number.isInteger(amount) && amount > 0 && Number.isInteger(refundedAmount) && refundedAmount >= amount;
+}
+
 async function handleStripeRefundOrDispute(event, eventId, env, stripeFetch) {
   const obj = event.data?.object || {};
   const paymentIntent = typeof obj.payment_intent === 'string' && /^pi_[A-Za-z0-9_]+$/.test(obj.payment_intent)
@@ -132,12 +140,34 @@ async function handleStripeRefundOrDispute(event, eventId, env, stripeFetch) {
     return reply({ error: 'Order tracking unavailable; retry scheduled' }, 503, false);
   }
 
+  // A partial refund (e.g. one item, or shipping) must not cancel the whole order.
+  // Only a full refund cancels an unconfirmed draft; partial refunds go to an operator.
+  if (outcome === 'refunded' && !isFullRefund(obj)) {
+    try {
+      await recordOrderEvent(env.ORDER_EVENTS, {
+        sessionId: session.id,
+        eventId,
+        outcome: 'review_required',
+        reason: 'partial_refund',
+      });
+    } catch {
+      console.error(JSON.stringify({ event: 'order_review_write_failed', session_id: session.id }));
+      return reply({ error: 'Order tracking unavailable; retry scheduled' }, 503, false);
+    }
+    console.error(JSON.stringify({ event: 'order_review_required', session_id: session.id, external_id: externalId, code: 'partial_refund' }));
+    return reply({ received: true, fulfillment: 'review_required', code: 'partial_refund' }, 202, false);
+  }
+
   let cancelResult;
   try {
     cancelResult = await cancelDraftOrder(externalId, env.PRINTFUL_API_KEY, stripeFetch);
   } catch (err) {
     if (err instanceof OrderReviewError) {
-      await recordOrderEvent(env.ORDER_EVENTS, { sessionId: session.id, eventId, outcome: 'review_required', reason: err.code });
+      try {
+        await recordOrderEvent(env.ORDER_EVENTS, { sessionId: session.id, eventId, outcome: 'review_required', reason: err.code });
+      } catch {
+        return reply({ error: 'Order tracking unavailable; retry scheduled' }, 503, false);
+      }
       console.error(JSON.stringify({ event: 'order_review_required', session_id: session.id, code: err.code }));
       return reply({ received: true, fulfillment: 'review_required', code: err.code }, 202, false);
     }
@@ -145,26 +175,35 @@ async function handleStripeRefundOrDispute(event, eventId, env, stripeFetch) {
   }
 
   if (cancelResult.status === 'canceled') {
-    await recordOrderEvent(env.ORDER_EVENTS, {
-      sessionId: session.id,
-      eventId,
-      outcome: 'printful_canceled',
-      reason: outcome,
-      draftId: cancelResult.id,
-    });
+    try {
+      await recordOrderEvent(env.ORDER_EVENTS, {
+        sessionId: session.id,
+        eventId,
+        outcome: 'printful_canceled',
+        reason: outcome,
+        draftId: cancelResult.id,
+      });
+    } catch {
+      // The draft is already canceled; a retry finds it canceled and records nothing new.
+      console.error(JSON.stringify({ event: 'order_event_write_failed', session_id: session.id }));
+    }
     console.log(JSON.stringify({ event: 'printful_draft_canceled', session_id: session.id, external_id: externalId, cause: outcome }));
     return reply({ received: true, action: 'draft_canceled', external_id: externalId }, 200, false);
   }
 
   if (cancelResult.status === 'already_submitted') {
     const code = outcome === 'disputed' ? 'dispute_after_submission' : 'refund_after_submission';
-    await recordOrderEvent(env.ORDER_EVENTS, {
-      sessionId: session.id,
-      eventId,
-      outcome: 'review_required',
-      reason: code,
-      draftId: cancelResult.id,
-    });
+    try {
+      await recordOrderEvent(env.ORDER_EVENTS, {
+        sessionId: session.id,
+        eventId,
+        outcome: 'review_required',
+        reason: code,
+        draftId: cancelResult.id,
+      });
+    } catch {
+      return reply({ error: 'Order tracking unavailable; retry scheduled' }, 503, false);
+    }
     console.error(JSON.stringify({
       event: 'order_review_required',
       session_id: session.id,
@@ -321,29 +360,61 @@ async function handleStripeWebhook(request, env, stripeFetch) {
   }
 }
 
-async function handlePrintfulWebhook(request, env) {
-  if (request.method !== 'POST') return reply({ error: 'Method not allowed' }, 405, false);
-  if (!env.PRINTFUL_WEBHOOK_SECRET || !env.ORDER_EVENTS) {
-    return reply({ error: 'Printful webhook is not configured' }, 503, false);
-  }
+function hexToBytes(hex) {
+  if (typeof hex !== 'string' || hex.length === 0 || hex.length % 2 !== 0 || !/^[0-9a-fA-F]+$/.test(hex)) return null;
+  const out = new Uint8Array(hex.length / 2);
+  for (let i = 0; i < out.length; i++) out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+  return out;
+}
 
+// Printful API v2 webhooks sign the raw body with HMAC-SHA256. The signature arrives as hex in
+// `x-pf-webhook-signature`; the key is the hex-encoded secret returned when the webhook is configured.
+export async function verifyPrintfulSignature(raw, signature, hexKey) {
+  const keyBytes = hexToBytes(hexKey);
+  if (!keyBytes || typeof signature !== 'string' || !signature) return false;
+  const key = await crypto.subtle.importKey('raw', keyBytes, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const mac = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(raw)));
+  const expected = Array.from(mac, b => b.toString(16).padStart(2, '0')).join('');
+  return constantTimeEqual(signature.trim().toLowerCase(), expected);
+}
+
+// Accepts either a signed Printful v2 delivery, or a v1 delivery to a URL carrying the shared
+// token (`/api/printful-webhook?token=...`), because v1 webhooks send no auth header of their own.
+async function isAuthorizedPrintfulDelivery(request, raw, env) {
+  const signature = request.headers.get('x-pf-webhook-signature');
+  if (signature && env.PRINTFUL_WEBHOOK_SIGNING_KEY) {
+    return verifyPrintfulSignature(raw, signature, env.PRINTFUL_WEBHOOK_SIGNING_KEY);
+  }
+  if (!env.PRINTFUL_WEBHOOK_SECRET) return false;
+  const token = new URL(request.url).searchParams.get('token') || '';
+  if (token) return constantTimeEqual(token, env.PRINTFUL_WEBHOOK_SECRET);
   const authHeader = request.headers.get('Authorization') || '';
   const bearer = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
   const supplied = bearer || (request.headers.get('X-Printful-Webhook-Secret') || '').trim();
-  if (!await constantTimeEqual(supplied, env.PRINTFUL_WEBHOOK_SECRET)) {
-    return reply({ error: 'Unauthorized' }, 401, false);
+  return constantTimeEqual(supplied, env.PRINTFUL_WEBHOOK_SECRET);
+}
+
+async function handlePrintfulWebhook(request, env) {
+  if (request.method !== 'POST') return reply({ error: 'Method not allowed' }, 405, false);
+  if ((!env.PRINTFUL_WEBHOOK_SECRET && !env.PRINTFUL_WEBHOOK_SIGNING_KEY) || !env.ORDER_EVENTS) {
+    return reply({ error: 'Printful webhook is not configured' }, 503, false);
   }
 
   const bodyResult = await readBodyLimited(request, 65536);
   if (bodyResult.error === 'too_large') return reply({ error: 'Request too large' }, 413, false);
   if (bodyResult.error) return reply({ error: 'Invalid request' }, 400, false);
 
+  if (!await isAuthorizedPrintfulDelivery(request, bodyResult.text, env)) {
+    return reply({ error: 'Unauthorized' }, 401, false);
+  }
+
   let payload;
   try { payload = JSON.parse(bodyResult.text); } catch { return reply({ error: 'Invalid JSON' }, 400, false); }
 
   const type = typeof payload?.type === 'string' ? payload.type : '';
-  const order = payload?.data?.order || {};
-  const externalId = typeof order.external_id === 'string' ? order.external_id : '';
+  const order = payload?.data?.order || payload?.data?.shipment?.order || {};
+  const rawExternalId = order.external_id ?? payload?.data?.external_id;
+  const externalId = typeof rawExternalId === 'string' ? rawExternalId : '';
   if (!/^sd-[0-9a-f]{28}$/.test(externalId)) {
     return reply({ received: true, ignored: true }, 200, false);
   }
@@ -353,6 +424,8 @@ async function handlePrintfulWebhook(request, env) {
     order_put_hold: { outcome: 'printful_hold', alert: true },
     order_canceled: { outcome: 'printful_canceled', alert: false },
     package_shipped: { outcome: 'printful_shipped', alert: false },
+    // API v2 event names.
+    shipment_sent: { outcome: 'printful_shipped', alert: false },
   };
   const mapping = outcomeMap[type];
   if (!mapping) return reply({ received: true, ignored: true }, 200, false);

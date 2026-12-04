@@ -1,6 +1,19 @@
 ---
 import Base from '../../layouts/Base.astro';
-const testPreview = import.meta.env.PUBLIC_MERCH_TEST_PREVIEW === 'true';
+
+// Shop modes: off by default (coming-soon page). `PUBLIC_MERCH_LIVE=true` renders the live shop and
+// needs `PUBLIC_CHECKOUT_API` (the live Worker's https origin). `PUBLIC_MERCH_TEST_PREVIEW=true`
+// renders the noindex test shop against the test Worker. Live wins if both are set.
+const checkoutApi = (import.meta.env.PUBLIC_CHECKOUT_API ?? '').trim().replace(/\/+$/, '');
+const liveShop = import.meta.env.PUBLIC_MERCH_LIVE === 'true';
+if (liveShop && !/^https:\/\/[^/]+$/.test(checkoutApi)) {
+  throw new Error('PUBLIC_MERCH_LIVE=true requires PUBLIC_CHECKOUT_API to be an https origin, e.g. https://santo-desmadre-checkout.example.workers.dev');
+}
+const testPreview = !liveShop && import.meta.env.PUBLIC_MERCH_TEST_PREVIEW === 'true';
+const shopEnabled = liveShop || testPreview;
+const shopApi = liveShop ? checkoutApi : 'https://santo-desmadre-checkout-test.omar-seogears.workers.dev';
+const shopPathPrefix = liveShop ? '/api/' : '/api/test-';
+const label = liveShop ? '' : 'test ';
 
 const pieces = [
   { number: '01', name: 'Sacred Heart T-Shirt', detail: 'Black · Unisex', price: 'From $29' },
@@ -12,38 +25,43 @@ const pieces = [
   <section class="wrap merch">
     <div class="merch-hero">
       <div>
-        <p class="eyebrow"><span>THE FIRST DROP /</span> COMING SOON</p>
+        <p class="eyebrow"><span>THE FIRST DROP /</span> {liveShop ? 'NOW AVAILABLE' : 'COMING SOON'}</p>
         <h1 class="page-title">Wear the music<span class="period">.</span></h1>
-        <p class="intro">A little sacred heart. A little vinyl. A whole lot of desmadre. Our first collection is in the works.</p>
+        <p class="intro">A little sacred heart. A little vinyl. A whole lot of desmadre. {liveShop ? 'Our first collection is here.' : 'Our first collection is in the works.'}</p>
         <a class="button button--outline" href="/playlists/">Find your soundtrack <span aria-hidden="true">↗</span></a>
       </div>
       <img class="merch-art" src="/brand/logo-commercial-web.webp" alt="Santo Desmadre sacred heart and vinyl artwork" width="1536" height="1024" />
     </div>
     <div class="merch-heading"><div><p class="eyebrow">SANTO DESMADRE / 001</p><h2>Meet the collection</h2></div><p>Print-on-demand pieces inspired by music and culture.</p></div>
     <div class="merch-grid">
-      {pieces.map((piece) => <article class="merch-card"><span class="merch-number">{piece.number} / THE FIRST DROP</span><h3>{piece.name}</h3><p>{piece.detail}</p><div class="merch-card-bottom"><strong>{piece.price}</strong><span>Coming soon</span></div></article>)}
+      {pieces.map((piece) => <article class="merch-card"><span class="merch-number">{piece.number} / THE FIRST DROP</span><h3>{piece.name}</h3><p>{piece.detail}</p><div class="merch-card-bottom"><strong>{piece.price}</strong><span>{liveShop ? 'Available now' : 'Coming soon'}</span></div></article>)}
     </div>
-    <p class="merch-footnote">Prices shown are planned in USD and may change. Shipping will be available within the United States when the store opens.</p>
-    {testPreview && <section class="test-shop" aria-labelledby="test-shop-title" data-test-shop>
-      <p class="eyebrow">STORE PREVIEW / TEST MODE</p>
-      <h2 id="test-shop-title">Try the collection</h2>
-      <p>This is a test shop. No real payment will be taken. Use test details only.</p>
+    {liveShop
+      ? <p class="merch-footnote">Prices are in USD. We ship within the United States. Sales tax is calculated at checkout. Each piece is printed to order.</p>
+      : <p class="merch-footnote">Prices shown are planned in USD and may change. Shipping will be available within the United States when the store opens.</p>}
+    {shopEnabled && <section class="test-shop" id="shop" aria-labelledby="test-shop-title" data-shop data-api={shopApi} data-path-prefix={shopPathPrefix} data-mode={liveShop ? 'live' : 'test'}>
+      <p class="eyebrow">{liveShop ? 'SHOP / SANTO DESMADRE 001' : 'STORE PREVIEW / TEST MODE'}</p>
+      <h2 id="test-shop-title">{liveShop ? 'Get yours' : 'Try the collection'}</h2>
+      <p data-shop-outcome role="status" tabindex="-1" hidden></p>
+      {liveShop
+        ? <p>Pick your size and quantity, check shipping, then pay securely with Stripe.</p>
+        : <p>This is a test shop. No real payment will be taken. Use test details only.</p>}
       <form data-shop-form>
         <div class="test-shop-products">
           <fieldset><legend>Sacred Heart T-Shirt</legend><label for="tee-size">Size</label><select id="tee-size" name="tee"><option value="">None</option><option value="tee-s">S — $29</option><option value="tee-m">M — $29</option><option value="tee-l">L — $29</option><option value="tee-xl">XL — $29</option><option value="tee-2xl">2XL — $31</option><option value="tee-3xl">3XL — $33</option></select><label for="tee-qty">Quantity</label><input id="tee-qty" name="teeQty" type="number" min="1" max="5" value="1" /></fieldset>
           <fieldset><legend>Sacred Heart Hoodie</legend><label for="hoodie-size">Size</label><select id="hoodie-size" name="hoodie"><option value="">None</option><option value="hoodie-s">S — $55</option><option value="hoodie-m">M — $55</option><option value="hoodie-l">L — $55</option><option value="hoodie-xl">XL — $55</option><option value="hoodie-2xl">2XL — $57</option><option value="hoodie-3xl">3XL — $59</option></select><label for="hoodie-qty">Quantity</label><input id="hoodie-qty" name="hoodieQty" type="number" min="1" max="5" value="1" /></fieldset>
           <fieldset><legend>Die-Cut Sticker — $7</legend><label for="sticker-qty">Quantity</label><input id="sticker-qty" name="stickerQty" type="number" min="0" max="5" value="0" /></fieldset>
         </div>
-        <fieldset class="test-shop-destination"><legend>Estimate shipping</legend><p>Enter a US state and ZIP code. Stripe calculates test tax at checkout.</p><label for="shipping-state">State</label><select id="shipping-state" name="state" required><option value="">Select a state</option>{'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ').map((state) => <option value={state}>{state}</option>)}</select><label for="shipping-zip">ZIP code</label><input id="shipping-zip" name="zip" inputmode="numeric" pattern="[0-9]{5}(-[0-9]{4})?" autocomplete="postal-code" required /></fieldset>
-        <div class="test-shop-actions"><button type="button" class="button button--outline" data-quote>Get test shipping</button><button type="submit" class="button">Continue to test checkout</button></div>
+        <fieldset class="test-shop-destination"><legend>Estimate shipping</legend><p>Enter a US state and ZIP code. Stripe calculates {label}tax at checkout.</p><label for="shipping-state">State</label><select id="shipping-state" name="state" required><option value="">Select a state</option>{'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ').map((state) => <option value={state}>{state}</option>)}</select><label for="shipping-zip">ZIP code</label><input id="shipping-zip" name="zip" inputmode="numeric" pattern="[0-9]{5}(-[0-9]{4})?" autocomplete="postal-code" required /></fieldset>
+        <div class="test-shop-actions"><button type="button" class="button button--outline" data-quote>Get {label}shipping</button><button type="submit" class="button">Continue to {label}checkout</button></div>
         <p data-shop-status role="status" aria-live="polite"></p>
       </form>
-      <noscript>Enable JavaScript to try the test checkout.</noscript>
+      <noscript>Enable JavaScript to use {label}checkout.</noscript>
     </section>}
   </section>
 </Base>
 <script>
-  import '../../scripts/merch-test';
+  import '../../scripts/merch-shop';
 </script>
 <style>
   .merch { padding-block: clamp(3rem, 7vw, 7rem); }
@@ -71,5 +89,6 @@ const pieces = [
   .test-shop-destination { margin-top:1rem; }
   .test-shop-actions { display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem; }
   .test-shop [data-shop-status] { min-height:1.5em; }
+  .test-shop [data-shop-outcome] { border:1px solid var(--gold); padding:1rem; color:var(--cream, #e9d6ae); }
   @media(max-width:700px) { .merch-hero,.merch-grid,.test-shop-products { grid-template-columns:1fr; } .merch-heading { align-items:start; flex-direction:column; gap:.5rem; } .merch-card { min-height:12rem; } }
 </style>

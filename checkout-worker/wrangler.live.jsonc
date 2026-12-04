@@ -2,6 +2,7 @@
   // Dedicated LIVE checkout Worker configuration (kept separate from santo-desmadre-checkout-test).
   // Before deploying live: create a production D1 database (`wrangler d1 create santo-desmadre-orders`),
   // replace database_id below, apply migrations 0001-0003, and set live secrets via `wrangler secret put`.
+  // Secrets and webhook setup: see "Live Worker and shop settings" in checkout-worker/README.md.
   "name": "santo-desmadre-checkout",
   "main": "src/live.mjs",
   "compatibility_date": "2026-12-03",

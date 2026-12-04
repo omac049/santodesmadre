@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
-import { handleLive } from '../src/live.mjs';
+import { handleLive, isFullRefund, verifyPrintfulSignature } from '../src/live.mjs';
 import { deriveExternalId, makeDraft } from '../src/fulfillment.mjs';
 import { APPROVED_ARTWORK_FILE_ID } from '../src/catalog.mjs';
 
@@ -251,7 +251,7 @@ test('refund cancels unconfirmed draft automatically, but flags submitted order 
     throw new Error(`Unexpected URL: ${url}`);
   };
 
-  const refundRaw = JSON.stringify({ id: 'evt_refund_1', livemode: true, type: 'charge.refunded', data: { object: { payment_intent: 'pi_live_12345' } } });
+  const refundRaw = JSON.stringify({ id: 'evt_refund_1', livemode: true, type: 'charge.refunded', data: { object: { payment_intent: 'pi_live_12345', amount: 3655, amount_refunded: 3655, refunded: true } } });
   const r1 = await handleLive(new Request('https://live.example/api/stripe-webhook', {
     method: 'POST',
     headers: { 'Stripe-Signature': sign(refundRaw, env.STRIPE_LIVE_WEBHOOK_SECRET) },
@@ -311,4 +311,67 @@ test('printful webhook requires auth, records failure/shipped events, and admin 
   assert.equal(adminData.review_required.length, 1);
   assert.equal(adminData.review_required[0].outcome, 'printful_failed');
   assert.equal(adminData.review_required[0].session_id, extId);
+});
+
+test('partial refund never cancels the draft and flags the order for review', async () => {
+  const db = createTestD1();
+  const env = baseEnv(db);
+  const sess = liveSession('cs_live_partialref1');
+  let printfulCalls = 0;
+  const fake = async (url) => {
+    if (url.includes('checkout/sessions?payment_intent=')) return Response.json({ data: [{ id: sess.id }] });
+    if (url.includes('printful.com')) { printfulCalls++; return Response.json({ result: {} }); }
+    throw new Error(`Unexpected URL: ${url}`);
+  };
+  const raw = JSON.stringify({
+    id: 'evt_partial_1',
+    livemode: true,
+    type: 'charge.refunded',
+    data: { object: { payment_intent: 'pi_live_12345', amount: 3655, amount_refunded: 700, refunded: false } },
+  });
+  const res = await handleLive(new Request('https://live.example/api/stripe-webhook', {
+    method: 'POST',
+    headers: { 'Stripe-Signature': sign(raw, env.STRIPE_LIVE_WEBHOOK_SECRET) },
+    body: raw,
+  }), env, fake);
+  assert.equal(res.status, 202);
+  assert.deepEqual(await res.json(), { received: true, fulfillment: 'review_required', code: 'partial_refund' });
+  assert.equal(printfulCalls, 0);
+  const rows = db.raw.prepare('SELECT outcome, reason FROM order_events ORDER BY id ASC').all().map(r => `${r.outcome}:${r.reason}`);
+  assert.deepEqual(rows, ['refunded:charge.refunded', 'review_required:partial_refund']);
+});
+
+test('isFullRefund only treats a fully refunded charge as full', () => {
+  assert.equal(isFullRefund({ refunded: true }), true);
+  assert.equal(isFullRefund({ amount: 1000, amount_refunded: 1000 }), true);
+  assert.equal(isFullRefund({ amount: 1000, amount_refunded: 999, refunded: false }), false);
+  assert.equal(isFullRefund({}), false);
+});
+
+test('printful webhook accepts v2 HMAC signatures and v1 URL tokens, rejects forgeries', async () => {
+  const db = createTestD1();
+  const signingKey = 'a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90';
+  const env = { ...baseEnv(db), PRINTFUL_WEBHOOK_SIGNING_KEY: signingKey };
+  const extId = await deriveExternalId('cs_live_pfsigned01');
+  const raw = JSON.stringify({ type: 'shipment_sent', created: 1796400100, data: { order: { id: 901, external_id: extId } } });
+  const goodSig = createHmac('sha256', Buffer.from(signingKey, 'hex')).update(raw).digest('hex');
+
+  const post = (headers, query = '') => handleLive(new Request(`https://live.example/api/printful-webhook${query}`, {
+    method: 'POST', headers, body: raw,
+  }), env);
+
+  assert.equal((await post({ 'x-pf-webhook-signature': '00'.repeat(32) })).status, 401);
+  // Signature over a different body must fail.
+  const otherSig = createHmac('sha256', Buffer.from(signingKey, 'hex')).update(raw + ' ').digest('hex');
+  assert.equal((await post({ 'x-pf-webhook-signature': otherSig })).status, 401);
+
+  const signed = await post({ 'x-pf-webhook-signature': goodSig });
+  assert.equal(signed.status, 200);
+  assert.deepEqual(await signed.json(), { received: true, outcome: 'printful_shipped', external_id: extId });
+
+  // v1 deliveries carry no auth header; the shared token travels in the registered URL.
+  assert.equal((await post({}, '?token=wrong')).status, 401);
+  assert.equal((await post({})).status, 401);
+  assert.equal((await post({}, `?token=${env.PRINTFUL_WEBHOOK_SECRET}`)).status, 200);
+  assert.equal(await verifyPrintfulSignature(raw, goodSig, 'not-hex'), false);
 });
