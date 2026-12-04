@@ -1,4 +1,16 @@
-// Product IDs verified against the private Printful API store. Test data only.
+// Product IDs verified against the private Printful API store.
+export const APPROVED_ARTWORK_FILE_ID = 1131766359;
+
+// The Stripe account default is digital services; these products are physical goods.
+export const TAX_CODES = Object.freeze({
+  apparel: 'txcd_30011000',
+  physicalGoods: 'txcd_99999999',
+});
+
+export function getTaxCode(itemId) {
+  return itemId.startsWith('sticker-') ? TAX_CODES.physicalGoods : TAX_CODES.apparel;
+}
+
 export const catalog = Object.freeze({
   'tee-s': { title: 'Sacred Heart T-Shirt — S', cents: 2900, variant: 4016, sync: 5687061272 },
   'tee-m': { title: 'Sacred Heart T-Shirt — M', cents: 2900, variant: 4017, sync: 5687061277 },

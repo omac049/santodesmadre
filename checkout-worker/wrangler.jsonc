@@ -4,5 +4,13 @@
   "compatibility_date": "2026-12-03",
   "compatibility_flags": ["nodejs_compat"],
   "upload_source_maps": true,
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "ORDER_EVENTS",
+      "database_name": "santo-desmadre-orders-test",
+      "database_id": "90ca0dec-1f0c-47df-8659-cad61772635a",
+      "migrations_dir": "migrations"
+    }
+  ]
 }

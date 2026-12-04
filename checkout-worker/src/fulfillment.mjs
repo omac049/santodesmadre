@@ -1,6 +1,13 @@
-// Test-mode fulfillment creates only Printful drafts; it never confirms an order.
+// Fulfillment helpers for creating unconfirmed Printful drafts and reconciling order state.
 import { catalog } from './catalog.mjs';
 import { getShippingQuote, validateDestination, withTimeout } from './shipping.mjs';
+
+export const SUBMITTED_STATUSES = Object.freeze(new Set(['pending', 'inreview', 'inprocess', 'partial', 'fulfilled']));
+
+export async function deriveExternalId(sessionId) {
+  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sessionId)));
+  return `sd-${Array.from(hash.slice(0, 14), b => b.toString(16).padStart(2, '0')).join('')}`;
+}
 
 export class OrderReviewError extends Error {
   constructor(code, message, details = {}) {
@@ -68,6 +75,10 @@ function parseOrderItems(meta) {
     const id = match[1];
     const quantity = Number(match[2]);
     const product = catalog[id];
+    const snapshotKey = `catalog_snapshot_${key.slice(5)}`;
+    if (meta[snapshotKey] !== `${product.cents}:${product.variant}:${product.sync}`) {
+      throw new OrderReviewError('catalog_changed', 'The catalog changed after checkout');
+    }
     subtotal += product.cents * quantity;
     cartItems.push({ id, quantity });
     printfulItems.push({ sync_variant_id: product.sync, quantity });
@@ -78,15 +89,16 @@ function parseOrderItems(meta) {
 
 export async function makeDraft(session, options = {}) {
   const { allowAddressChange = false } = options;
+  const live = options.expectedMode === 'live';
   if (
     !session ||
-    !/^cs_test_[A-Za-z0-9_-]{8,128}$/.test(session.id || '') ||
-    session.livemode !== false ||
+    !(live ? /^cs_live_[A-Za-z0-9_-]{8,128}$/ : /^cs_test_[A-Za-z0-9_-]{8,128}$/).test(session.id || '') ||
+    session.livemode !== live ||
     session.status !== 'complete' ||
     session.payment_status !== 'paid' ||
     session.currency !== 'usd'
   ) {
-    throw new OrderReviewError('invalid_session', 'Session is not a paid test order');
+    throw new OrderReviewError('invalid_session', 'Session is not a paid order in the expected mode');
   }
 
   const meta = session.metadata || {};
@@ -137,8 +149,7 @@ export async function makeDraft(session, options = {}) {
     }
   }
 
-  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(session.id)));
-  const external_id = `sd-${Array.from(hash.slice(0, 14), b => b.toString(16).padStart(2, '0')).join('')}`;
+  const external_id = await deriveExternalId(session.id);
 
   const draft = {
     external_id,
@@ -162,33 +173,16 @@ export async function makeDraft(session, options = {}) {
   return draft;
 }
 
-export async function createDraft(session, token, request = fetch) {
+export async function createDraft(session, token, request = fetch, options = {}) {
+  const { expectedMode = 'test', allowSubmitted = false } = options;
   if (!token) throw new TransientFulfillmentError('printful_not_configured', 'Printful not configured');
 
-  const { draft, cartItems, destination, destinationChanged, quotedShipping } = await makeDraft(session, { allowAddressChange: true });
+  const { draft, cartItems, destination, destinationChanged, quotedShipping } = await makeDraft(session, {
+    allowAddressChange: true,
+    expectedMode,
+  });
 
-  // If the shopper edited their US delivery address inside Stripe Checkout, re-quote Printful
-  // for the final address. Accept automatically when the live rate is <= what they already paid;
-  // flag for review only if shipping would actually be undercharged.
   let requotedShippingCents = null;
-  if (destinationChanged) {
-    let liveQuote;
-    try {
-      liveQuote = await getShippingQuote(cartItems, destination, token, request);
-    } catch (err) {
-      if (err?.transient || !err?.status) {
-        throw new TransientFulfillmentError('shipping_requote_unavailable', 'Could not verify live shipping for updated address');
-      }
-      throw new OrderReviewError('shipping_requote_failed', 'Updated shipping address could not be quoted');
-    }
-    requotedShippingCents = liveQuote.cents;
-    if (liveQuote.cents > quotedShipping) {
-      throw new OrderReviewError('shipping_undercharged', 'Updated shipping address costs more than paid shipping', {
-        quoted_shipping_cents: quotedShipping,
-        live_shipping_cents: liveQuote.cents,
-      });
-    }
-  }
 
   const headers = { Authorization: `Bearer ${token}`, 'X-PF-Store-Id': '19178238', 'Content-Type': 'application/json' };
   const lookup = async () => {
@@ -206,9 +200,11 @@ export async function createDraft(session, token, request = fetch) {
       throw new TransientFulfillmentError('printful_lookup_failed', 'Could not verify existing draft', { status: response.status });
     }
     const data = await response.json();
-    if (data.result?.external_id !== draft.external_id || data.result?.status !== 'draft') {
+    const status = data.result?.status;
+    const validStatus = status === 'draft' || (allowSubmitted && SUBMITTED_STATUSES.has(status));
+    if (data.result?.external_id !== draft.external_id || !validStatus) {
       throw new OrderReviewError('existing_order_non_draft', 'Existing order needs review', {
-        existing_status: data.result?.status ?? null,
+        existing_status: status ?? null,
       });
     }
     return data.result;
@@ -216,7 +212,34 @@ export async function createDraft(session, token, request = fetch) {
 
   const existing = await lookup();
   if (existing) {
-    return { created: false, id: existing.id, external_id: draft.external_id, destinationChanged, requotedShippingCents };
+    return {
+      created: false,
+      alreadySubmitted: SUBMITTED_STATUSES.has(existing.status),
+      status: existing.status,
+      id: existing.id,
+      external_id: draft.external_id,
+      destinationChanged,
+      requotedShippingCents,
+    };
+  }
+
+  // Rates can change even when the customer leaves their address untouched.
+  // Existing drafts are reconciled first so retries do not change an order's outcome.
+  let liveQuote;
+  try {
+    liveQuote = await getShippingQuote(cartItems, destination, token, request);
+  } catch (err) {
+    if (err?.transient || !err?.status) {
+      throw new TransientFulfillmentError('shipping_requote_unavailable', 'Could not verify current shipping');
+    }
+    throw new OrderReviewError('shipping_requote_failed', 'Shipping address could not be quoted');
+  }
+  requotedShippingCents = liveQuote.cents;
+  if (liveQuote.cents > quotedShipping) {
+    throw new OrderReviewError('shipping_undercharged', 'Current shipping costs more than paid shipping', {
+      quoted_shipping_cents: quotedShipping,
+      live_shipping_cents: liveQuote.cents,
+    });
   }
 
   let response;
@@ -231,7 +254,15 @@ export async function createDraft(session, token, request = fetch) {
     try {
       const reconciled = await lookup();
       if (reconciled) {
-        return { created: false, id: reconciled.id, external_id: draft.external_id, destinationChanged, requotedShippingCents };
+        return {
+          created: false,
+          alreadySubmitted: SUBMITTED_STATUSES.has(reconciled.status),
+          status: reconciled.status,
+          id: reconciled.id,
+          external_id: draft.external_id,
+          destinationChanged,
+          requotedShippingCents,
+        };
       }
     } catch {
       // Fall through to transient retry error below.
@@ -243,7 +274,15 @@ export async function createDraft(session, token, request = fetch) {
     // Reconcile first in case a concurrent webhook delivery created the same external_id.
     const found = await lookup();
     if (found) {
-      return { created: false, id: found.id, external_id: draft.external_id, destinationChanged, requotedShippingCents };
+      return {
+        created: false,
+        alreadySubmitted: SUBMITTED_STATUSES.has(found.status),
+        status: found.status,
+        id: found.id,
+        external_id: draft.external_id,
+        destinationChanged,
+        requotedShippingCents,
+      };
     }
     if (response.status === 429 || response.status >= 500 || response.status === 401 || response.status === 403) {
       throw new TransientFulfillmentError('printful_create_unavailable', 'Printful temporarily unavailable', { status: response.status });
@@ -257,5 +296,49 @@ export async function createDraft(session, token, request = fetch) {
       status: data.result?.status ?? null,
     });
   }
-  return { created: true, id: data.result.id, external_id: draft.external_id, destinationChanged, requotedShippingCents };
+  return {
+    created: true,
+    alreadySubmitted: false,
+    status: 'draft',
+    id: data.result.id,
+    external_id: draft.external_id,
+    destinationChanged,
+    requotedShippingCents,
+  };
+}
+
+// Cancels a Printful order ONLY if it is still an unconfirmed draft.
+// Orders already submitted for production are never auto-canceled and require manual review.
+export async function cancelDraftOrder(externalId, token, request = fetch) {
+  if (!token) throw new TransientFulfillmentError('printful_not_configured', 'Printful not configured');
+  const headers = { Authorization: `Bearer ${token}`, 'X-PF-Store-Id': '19178238' };
+  let lookupRes;
+  try {
+    lookupRes = await request(`https://api.printful.com/orders/@${externalId}`, withTimeout({ headers }));
+  } catch {
+    throw new TransientFulfillmentError('printful_lookup_network', 'Could not reach Printful');
+  }
+  if (lookupRes.status === 404) return { status: 'not_found', id: null };
+  if (!lookupRes.ok) {
+    throw new TransientFulfillmentError('printful_lookup_failed', 'Could not check Printful order', { status: lookupRes.status });
+  }
+  const order = (await lookupRes.json()).result;
+  if (!order || order.external_id !== externalId) {
+    throw new OrderReviewError('order_mismatch', 'Unexpected Printful order');
+  }
+  if (order.status === 'canceled') return { status: 'already_canceled', id: order.id ?? null };
+  if (order.status !== 'draft') {
+    return { status: 'already_submitted', orderStatus: order.status, id: order.id ?? null };
+  }
+
+  let deleteRes;
+  try {
+    deleteRes = await request(`https://api.printful.com/orders/@${externalId}`, withTimeout({ method: 'DELETE', headers }));
+  } catch {
+    throw new TransientFulfillmentError('printful_cancel_network', 'Could not cancel Printful draft');
+  }
+  if (!deleteRes.ok) {
+    throw new TransientFulfillmentError('printful_cancel_failed', 'Failed to cancel Printful draft', { status: deleteRes.status });
+  }
+  return { status: 'canceled', id: order.id ?? null };
 }

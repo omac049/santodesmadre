@@ -3,6 +3,7 @@
 import { catalog } from './catalog.mjs';
 import { getShippingQuote, validateDestination, withTimeout } from './shipping.mjs';
 import { verifyStripeSignature, createDraft, OrderReviewError, TransientFulfillmentError } from './fulfillment.mjs';
+import { recordOrderEvent } from './order-events.mjs';
 
 const origin = 'https://santodesmother.com';
 const SESSION_TTL_SECONDS = 30 * 60;
@@ -107,8 +108,18 @@ export async function handle(request, env, stripeFetch = fetch) {
       return reply({ received: true, payment: 'pending' }, 200, false);
     }
 
+    const eventId = typeof event.id === 'string' && /^evt_[A-Za-z0-9_-]{1,128}$/.test(event.id) ? event.id : null;
+    if (!eventId) return reply({ error: 'Invalid event ID' }, 400, false);
+    try {
+      await recordOrderEvent(env.ORDER_EVENTS, { sessionId: id, eventId, outcome: 'received' });
+    } catch {
+      console.error(JSON.stringify({ event: 'order_event_write_failed', session_id: id }));
+      return reply({ error: 'Order tracking unavailable; retry scheduled' }, 503, false);
+    }
+
     try {
       const result = await createDraft(session, env.PRINTFUL_API_KEY, stripeFetch);
+      await recordOrderEvent(env.ORDER_EVENTS, { sessionId: id, eventId, outcome: 'draft', draftId: result.id });
       console.log(JSON.stringify({
         event: 'printful_draft_reconciled',
         session_id: id,
@@ -120,6 +131,12 @@ export async function handle(request, env, stripeFetch = fetch) {
       return reply({ received: true, fulfillment: 'draft', created: result.created, external_id: result.external_id }, 200, false);
     } catch (err) {
       if (err instanceof OrderReviewError) {
+        try {
+          await recordOrderEvent(env.ORDER_EVENTS, { sessionId: id, eventId, outcome: 'review_required', reason: err.code });
+        } catch {
+          console.error(JSON.stringify({ event: 'order_review_write_failed', session_id: id }));
+          return reply({ error: 'Order tracking unavailable; retry scheduled' }, 503, false);
+        }
         console.error(JSON.stringify({ event: 'order_review_required', session_id: id, code: err.code, ...err.details }));
         return reply({ received: true, fulfillment: 'review_required', code: err.code }, 202, false);
       }
@@ -181,8 +198,11 @@ export async function handle(request, env, stripeFetch = fetch) {
     form.set(`line_items[${i}][price_data][currency]`, 'usd');
     form.set(`line_items[${i}][price_data][unit_amount]`, String(catalog[item.id].cents));
     form.set(`line_items[${i}][price_data][product_data][name]`, catalog[item.id].title);
+    // The account default is for digital services; these items are physical goods.
+    form.set(`line_items[${i}][price_data][product_data][tax_code]`, item.id.startsWith('sticker-') ? 'txcd_99999999' : 'txcd_30011000');
     form.set(`line_items[${i}][quantity]`, String(item.quantity));
     form.set(`metadata[item_${i}]`, `${item.id}:${item.quantity}`);
+    form.set(`metadata[catalog_snapshot_${i}]`, `${catalog[item.id].cents}:${catalog[item.id].variant}:${catalog[item.id].sync}`);
   });
 
   let response;

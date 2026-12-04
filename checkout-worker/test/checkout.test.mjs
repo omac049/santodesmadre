@@ -11,12 +11,24 @@ test('server prices control the session and checkout remains in test mode', asyn
   const response = await handle(req({ items: [{ id: 'tee-m', quantity: 2, cents: 1 }] }), env, async (url, options) => { if (url.includes('printful.com')) { const body=JSON.parse(options.body); assert.equal(body.items[0].variant_id, 4017); return quote(); } form = options.body; return Response.json({ livemode: false, url: 'https://checkout.stripe.com/c/pay/cs_test_fixture' }); });
   assert.equal(response.status, 200);
   assert.equal(form.get('line_items[0][price_data][unit_amount]'), '2900');
+  assert.equal(form.get('line_items[0][price_data][product_data][tax_code]'), 'txcd_30011000');
   assert.equal(form.get('line_items[0][quantity]'), '2');
+  assert.equal(form.get('metadata[catalog_snapshot_0]'), '2900:4017:5687061277');
   assert.equal(form.get('shipping_options[0][shipping_rate_data][fixed_amount][amount]'), '495');
   assert.equal(form.get('automatic_tax[enabled]'), 'true');
   const expiresAt = Number(form.get('expires_at'));
   const now = Math.floor(Date.now() / 1000);
   assert.ok(expiresAt >= now + 1700 && expiresAt <= now + 1900);
+});
+test('stickers use the physical goods tax category', async () => {
+  let form;
+  const response = await handle(req({ items: [{ id: 'sticker-3', quantity: 1 }] }), env, async (url, options) => {
+    if (url.includes('printful.com')) return quote();
+    form = options.body;
+    return Response.json({ livemode: false, url: 'https://checkout.stripe.com/c/pay/cs_test_fixture' });
+  });
+  assert.equal(response.status, 200);
+  assert.equal(form.get('line_items[0][price_data][product_data][tax_code]'), 'txcd_99999999');
 });
 test('destination accepts lowercase state and ZIP+4 formatting', async () => {
   let sentRecipient;
