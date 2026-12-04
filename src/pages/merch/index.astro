@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { contactEmailReady } from '../../data/store';
 
 // Shop modes: off by default (coming-soon page). `PUBLIC_MERCH_LIVE=true` renders the live shop and
 // needs `PUBLIC_CHECKOUT_API` (the live Worker's https origin). `PUBLIC_MERCH_TEST_PREVIEW=true`
@@ -8,6 +9,9 @@ const checkoutApi = (import.meta.env.PUBLIC_CHECKOUT_API ?? '').trim().replace(/
 const liveShop = import.meta.env.PUBLIC_MERCH_LIVE === 'true';
 if (liveShop && !/^https:\/\/[^/]+$/.test(checkoutApi)) {
   throw new Error('PUBLIC_MERCH_LIVE=true requires PUBLIC_CHECKOUT_API to be an https origin, e.g. https://santo-desmadre-checkout.example.workers.dev');
+}
+if (liveShop && !contactEmailReady) {
+  throw new Error('PUBLIC_MERCH_LIVE=true requires CONTACT_EMAIL in src/data/store.ts (the policy pages need a real customer contact address).');
 }
 const testPreview = !liveShop && import.meta.env.PUBLIC_MERCH_TEST_PREVIEW === 'true';
 const shopEnabled = liveShop || testPreview;
@@ -37,7 +41,7 @@ const pieces = [
       {pieces.map((piece) => <article class="merch-card"><span class="merch-number">{piece.number} / THE FIRST DROP</span><h3>{piece.name}</h3><p>{piece.detail}</p><div class="merch-card-bottom"><strong>{piece.price}</strong><span>{liveShop ? 'Available now' : 'Coming soon'}</span></div></article>)}
     </div>
     {liveShop
-      ? <p class="merch-footnote">Prices are in USD. We ship within the United States. Sales tax is calculated at checkout. Each piece is printed to order.</p>
+      ? <p class="merch-footnote">Prices are in USD. We ship within the United States. Sales tax is calculated at checkout. Each piece is printed to order. See <a href="/shipping/">shipping</a>, <a href="/returns/">returns</a>, <a href="/private-policy/">privacy</a> and <a href="/tos/">terms</a>.</p>
       : <p class="merch-footnote">Prices shown are planned in USD and may change. Shipping will be available within the United States when the store opens.</p>}
     {shopEnabled && <section class="test-shop" id="shop" aria-labelledby="test-shop-title" data-shop data-api={shopApi} data-path-prefix={shopPathPrefix} data-mode={liveShop ? 'live' : 'test'}>
       <p class="eyebrow">{liveShop ? 'SHOP / SANTO DESMADRE 001' : 'STORE PREVIEW / TEST MODE'}</p>

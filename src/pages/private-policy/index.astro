@@ -1,0 +1,36 @@
+---
+import PolicyPage from '../../components/PolicyPage.astro';
+---
+<PolicyPage
+  title="Privacy | Santo Desmadre"
+  heading="Privacy"
+  eyebrow="PRIVACY"
+  description="What information Santo Desmadre collects when you browse the site or buy merch, who processes it, and how to contact us."
+  intro="We collect only what we need to run the site and get your order to you. We don’t sell your information."
+>
+  <h2>Browsing the site</h2>
+  <p>This website is static and hosted on GitHub Pages. We don’t run advertising trackers or set our own cookies. Like most web hosts, GitHub may log technical information such as your IP address when you visit. Playlist links take you to Spotify, which has its own privacy policy.</p>
+
+  <h2>Buying merch</h2>
+  <p>When you check out, you enter your name, email, shipping address and payment details on a secure page run by <strong>Stripe</strong>, our payment processor. We never see or store your full card number.</p>
+  <p>To make and ship your order, we share the items, your name and your shipping address with <strong>Printful</strong>, our print and fulfillment partner.</p>
+  <p>Our checkout service runs on <strong>Cloudflare</strong>. It keeps a short order log (order and event IDs, status and dates) so we can track fulfillment, and it does not store your name, email, address or payment details. To prevent abuse, it counts checkout requests using a one-way hash of your IP address rather than the address itself.</p>
+
+  <h2>How we use your information</h2>
+  <ul>
+    <li>to take payment, calculate tax, and print and ship your order,</li>
+    <li>to send receipts, shipping updates and replies to your questions,</li>
+    <li>to handle refunds, replacements, disputes and fraud prevention,</li>
+    <li>to keep records required by law, such as tax records.</li>
+  </ul>
+  <p>We don’t send marketing email unless you’ve asked to hear from us.</p>
+
+  <h2>Who processes your information</h2>
+  <p>Stripe, Printful and Cloudflare process information on our behalf to run the store, and each handles it under its own privacy policy. We don’t sell or rent your personal information.</p>
+
+  <h2>Your choices</h2>
+  <p>You can ask us what information we hold about you from an order, or ask us to correct or delete it where we’re not required to keep it. Contact us using the email below.</p>
+
+  <h2>Changes</h2>
+  <p>If we change this policy, we’ll update the date at the top of this page.</p>
+</PolicyPage>

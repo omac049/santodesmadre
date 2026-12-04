@@ -1,0 +1,36 @@
+---
+import PolicyPage from '../../components/PolicyPage.astro';
+import { CLAIM_WINDOW_DAYS } from '../../data/store';
+---
+<PolicyPage
+  title="Returns & Replacements | Santo Desmadre"
+  heading="Returns & replacements"
+  eyebrow="RETURNS"
+  description="Santo Desmadre merch is printed to order. We replace or refund misprinted, defective or damaged items reported within 30 days of delivery."
+  intro="Each piece is printed just for you, so we can’t take back items you’ve changed your mind about. If something arrives wrong, we’ll make it right."
+>
+  <h2>What we’ll replace or refund</h2>
+  <p>If your item arrives <strong>misprinted, defective or damaged</strong>, or we sent the <strong>wrong item or size</strong>, contact us within <strong>{CLAIM_WINDOW_DAYS} days of delivery</strong>. We’ll send a free replacement, or a refund to your original payment method if a replacement isn’t possible or you’d prefer one.</p>
+  <p>To help us sort it out quickly, please include:</p>
+  <ul>
+    <li>your order number from your Stripe receipt,</li>
+    <li>a clear photo of the problem, and of the label if it’s the wrong size or item.</li>
+  </ul>
+  <p>You won’t need to send the item back unless we ask.</p>
+
+  <h2>What we can’t accept</h2>
+  <ul>
+    <li>Returns or exchanges because you changed your mind or ordered the wrong size. Please check the size options before ordering.</li>
+    <li>Items damaged by washing, wear or use after delivery.</li>
+    <li>Claims reported more than {CLAIM_WINDOW_DAYS} days after delivery.</li>
+  </ul>
+
+  <h2>Canceling an order</h2>
+  <p>Because production starts soon after payment, we can’t promise to cancel an order. Contact us as soon as possible; if it hasn’t gone into production, we’ll cancel it and refund you in full.</p>
+
+  <h2>Refund timing</h2>
+  <p>Approved refunds go back to your original payment method through Stripe. Your bank usually shows the refund within 5–10 business days.</p>
+
+  <h2>Your legal rights</h2>
+  <p>This policy doesn’t limit any rights you have under applicable consumer protection law.</p>
+</PolicyPage>
