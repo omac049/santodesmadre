@@ -70,12 +70,14 @@ if (shop && /^https:\/\//.test(api)) {
   const statusEl = shop.querySelector<HTMLElement>('[data-shop-status]');
   const outcomeEl = shop.querySelector<HTMLElement>('[data-shop-outcome]');
   let bag = loadBag();
+  let busy = false;
 
   const render = () => {
     if (!bagEl || !itemsEl || !countEl || !subtotalEl || !checkoutBtn) return;
     const count = bag.reduce((n, l) => n + l.quantity, 0);
     const subtotal = bag.reduce((n, l) => n + l.cents * l.quantity, 0);
-    bagEl.hidden = count === 0;
+    bagEl.toggleAttribute('data-empty', count === 0);
+    if (!busy) checkoutBtn.disabled = count === 0;
     countEl.textContent = `${count} item${count === 1 ? '' : 's'}`;
     subtotalEl.textContent = usd.format(subtotal / 100);
     checkoutBtn.innerHTML = `Checkout (${count}) <span aria-hidden="true">→</span>`;
@@ -137,8 +139,10 @@ if (shop && /^https:\/\//.test(api)) {
 
   let leaving = false;
   checkoutBtn?.addEventListener('click', async () => {
-    if (!bag.length || !statusEl) return;
+    if (!bag.length || !statusEl || busy) return;
+    busy = true;
     checkoutBtn.disabled = true;
+    checkoutBtn.setAttribute('aria-busy', 'true');
     statusEl.textContent = `Opening secure ${label}checkout…`;
     try {
       const response = await fetch(`${api}${pathPrefix}checkout`, {
@@ -156,13 +160,18 @@ if (shop && /^https:\/\//.test(api)) {
     } catch {
       statusEl.textContent = 'Checkout is temporarily unavailable. Please try again in a moment.';
     } finally {
-      if (!leaving) checkoutBtn.disabled = false;
+      if (!leaving) { busy = false; checkoutBtn.removeAttribute('aria-busy'); checkoutBtn.disabled = bag.length === 0; }
     }
   });
 
   // Coming back from Stripe with the Back button restores the page from cache: re-enable checkout.
   window.addEventListener('pageshow', (event) => {
-    if (event.persisted && checkoutBtn) { checkoutBtn.disabled = false; leaving = false; if (statusEl) statusEl.textContent = ''; }
+    if (event.persisted && checkoutBtn) {
+      busy = false; leaving = false;
+      checkoutBtn.removeAttribute('aria-busy');
+      checkoutBtn.disabled = bag.length === 0;
+      if (statusEl) statusEl.textContent = '';
+    }
   });
 
   if (outcomeEl) showCheckoutOutcome(outcomeEl, () => { bag = []; saveBag(bag); });

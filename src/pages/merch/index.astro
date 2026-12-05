@@ -78,16 +78,17 @@ const testBanner = testPreview;
       </div>
 
       {shopEnabled && (
-        <aside class="bag" data-bag hidden aria-labelledby="bag-title">
+        <aside class="bag" data-bag data-empty aria-labelledby="bag-title">
           <div class="bag-inner">
             <div class="bag-head">
               <h2 id="bag-title">Your bag</h2>
               <span class="bag-count" data-bag-count></span>
             </div>
             <ul class="bag-items" data-bag-items></ul>
-            <div class="bag-total"><span>Subtotal</span><strong data-bag-subtotal></strong></div>
+            <p class="bag-empty" data-bag-empty>Your bag is empty. Pick a size and add something.</p>
+            <div class="bag-total"><span>Subtotal</span><strong data-bag-subtotal>$0.00</strong></div>
             <p class="bag-note">US shipping and {label}sales tax are added at checkout.</p>
-            <button type="button" class="button checkout-button" data-checkout>Checkout <span aria-hidden="true">→</span></button>
+            <button type="button" class="button checkout-button" data-checkout disabled>Checkout <span aria-hidden="true">→</span></button>
             <p class="bag-status" data-shop-status role="status" aria-live="polite"></p>
           </div>
         </aside>
@@ -108,7 +109,8 @@ const testBanner = testPreview;
   .merch-intro .intro { max-width: 40rem; }
   .shop-test-note { color: var(--gold); border: 1px dashed var(--gold); padding: .75rem 1rem; display: inline-block; }
   .shop { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: clamp(1.5rem, 4vw, 3rem); }
-  .shop:has(.bag:not([hidden])) { grid-template-columns: minmax(0, 1fr) 20rem; align-items: start; }
+  /* The bag column is always reserved on desktop so adding the first item doesn't resize the cards. */
+  .shop[data-shop] { grid-template-columns: minmax(0, 1fr) 20rem; align-items: start; }
   .shop-outcome { grid-column: 1 / -1; border: 1px solid var(--gold); padding: 1rem 1.25rem; margin: 0; color: var(--cream); background: #211f1a; }
   .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.25rem; }
   .product { display: flex; flex-direction: column; border: 1px solid #6f5d3f; background: #211f1a; }
@@ -145,17 +147,21 @@ const testBanner = testPreview;
   :global(.bag-item-side) { text-align: right; font-size: .88rem; }
   :global(.bag .bag-remove) { appearance: none; background: transparent; border: 0; box-shadow: none; text-transform: none; letter-spacing: 0; min-height: 0; color: var(--gold); font: inherit; font-size: .78rem; text-decoration: underline; cursor: pointer; padding: 0; }
   .bag-total { display: flex; justify-content: space-between; border-top: 1px solid #6f5d3f; padding-top: .75rem; font-size: 1.05rem; }
+  .bag-empty { color: var(--muted); font-size: .88rem; margin: 0; }
+  .bag[data-empty] .bag-items, .bag:not([data-empty]) .bag-empty { display: none; }
   .bag-note { color: var(--muted); font-size: .8rem; margin: 0; }
   .checkout-button { width: 100%; justify-content: center; min-height: 3.25rem; font-size: 1rem; }
-  .checkout-button[disabled], .add-button[disabled] { opacity: .6; cursor: progress; }
+  .checkout-button[disabled] { opacity: .5; cursor: not-allowed; }
+  .checkout-button[aria-busy="true"] { opacity: .7; cursor: progress; }
   .bag-status { min-height: 1.2em; margin: 0; font-size: .85rem; color: var(--cream); }
   .merch-footnote { color: var(--muted); line-height: 1.6; max-width: 48rem; font-size: .875rem; margin-top: 2rem; }
   @media (max-width: 900px) {
-    .shop:has(.bag:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
-    .shop:has(.bag:not([hidden])) .product-grid { padding-bottom: 6rem; }
+    .shop[data-shop] { grid-template-columns: minmax(0, 1fr); }
+    .shop:has(.bag:not([data-empty])) .product-grid { padding-bottom: 6rem; }
+    .bag[data-empty] { display: none; }
     .bag { position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 20; border-width: 1px 0 0; box-shadow: 0 -10px 30px #0008; }
     .bag-inner { padding: .9rem 1.5rem calc(.9rem + env(safe-area-inset-bottom)); gap: .5rem; }
-    .bag-items, .bag-note, .bag-head .bag-count { display: none; }
+    .bag .bag-items, .bag-note, .bag-empty, .bag-head .bag-count { display: none; }
     .bag-head { display: none; }
     .bag-total { border: 0; padding: 0; }
   }
