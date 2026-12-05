@@ -401,6 +401,17 @@ nav[aria-label="Main navigation"] a[aria-current="page"] {
   .pager-link--next { text-align: left; }
 }
 
+/* Small phones (390px iPhones and narrower): keep all three nav links inside the header. */
+@media (max-width: 420px) {
+  .header { gap: .6rem; }
+  .wordmark { font-size: .92rem; letter-spacing: -.05em; }
+  nav[aria-label="Main navigation"] { gap: .55rem; font-size: .62rem; letter-spacing: .04em; }
+}
+/* Very narrow screens (under 360px): stack the nav under the wordmark instead of overflowing. */
+@media (max-width: 359px) {
+  .header { height: auto; flex-direction: column; gap: .7rem; padding-block: 1rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .button, .playlist-card, .genre-pill, .filter-chip, .pager-link { transition: none; }
