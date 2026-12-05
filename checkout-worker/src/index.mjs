@@ -1,7 +1,7 @@
 // TEST ONLY: this Worker creates Stripe test sessions and Printful drafts; it never confirms orders.
 // Prices are controlled here, never accepted from the browser.
 import { catalog } from './catalog.mjs';
-import { getShippingQuote, validateDestination, withTimeout } from './shipping.mjs';
+import { getCustomerShippingQuote, validateDestination, withTimeout } from './shipping.mjs';
 import { verifyStripeSignature, createDraft, OrderReviewError, TransientFulfillmentError } from './fulfillment.mjs';
 import { recordOrderEvent } from './order-events.mjs';
 
@@ -172,7 +172,7 @@ export async function handle(request, env, stripeFetch = fetch) {
   if (!destination) return reply({ error: 'Valid US state and five-digit ZIP required' }, 400);
 
   let quote;
-  try { quote = await getShippingQuote(items, destination, env.PRINTFUL_API_KEY, stripeFetch); }
+  try { quote = await getCustomerShippingQuote(items, destination, env.PRINTFUL_API_KEY, stripeFetch); }
   catch { return reply({ error: 'Shipping quote unavailable' }, 502); }
   if (url.pathname === '/api/test-shipping') return reply({ shipping_cents: quote.cents, currency: 'usd' });
 

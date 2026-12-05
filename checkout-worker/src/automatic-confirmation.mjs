@@ -2,7 +2,7 @@
 // Never imported by the test-only Worker (src/index.mjs).
 import { APPROVED_ARTWORK_FILE_ID } from './catalog.mjs';
 import { makeDraft, OrderReviewError, SUBMITTED_STATUSES, TransientFulfillmentError } from './fulfillment.mjs';
-import { getShippingQuote, withTimeout } from './shipping.mjs';
+import { getCustomerShippingQuote, isSticker, MAX_STICKER_SHIPPING_SUBSIDY_CENTS, withTimeout } from './shipping.mjs';
 
 export async function confirmPaidLiveDraft({ sessionId, env, request = fetch, expectedArtworkFileId = APPROVED_ARTWORK_FILE_ID }) {
   if (env.LIVE_AUTOMATIC_FULFILLMENT !== 'true' || !/^(sk|rk)_live_/.test(env.STRIPE_LIVE_SECRET_KEY || '') || !env.PRINTFUL_API_KEY) {
@@ -64,14 +64,16 @@ export async function confirmPaidLiveDraft({ sessionId, env, request = fetch, ex
   if (order.costs?.currency !== 'USD' || productionCost === null || draftShipping === null) {
     throw new OrderReviewError('production_cost_unavailable', 'Printful cost could not be verified');
   }
-  if (draftShipping > quotedShipping) {
+  // Sticker shipping is partly covered by the shop, so Printful may charge a bit more than the customer paid.
+  const allowedSubsidy = cartItems.some(item => isSticker(item.id)) ? MAX_STICKER_SHIPPING_SUBSIDY_CENTS : 0;
+  if (draftShipping > quotedShipping + allowedSubsidy) {
     throw new OrderReviewError('shipping_undercharged', 'Printful draft shipping exceeds the amount paid');
   }
   if (productionCost > session.amount_subtotal + quotedShipping) {
     throw new OrderReviewError('production_cost_exceeds_revenue', 'Printful cost exceeds collected item and shipping revenue');
   }
   let rate;
-  try { rate = await getShippingQuote(cartItems, destination, env.PRINTFUL_API_KEY, request); }
+  try { rate = await getCustomerShippingQuote(cartItems, destination, env.PRINTFUL_API_KEY, request); }
   catch { throw new TransientFulfillmentError('shipping_unavailable', 'Unable to verify current shipping'); }
   if (rate.cents > quotedShipping) throw new OrderReviewError('shipping_undercharged', 'Shipping costs exceed the amount paid');
 
