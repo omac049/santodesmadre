@@ -22,7 +22,7 @@ async function fixture(options = {}) {
     const result = db.prepare(sql).run(...args);
     return { success: true, meta: { changes: Number(result.changes) } };
   } }) }) };
-  const paid = session();
+  const paid = options.session ? options.session() : session();
   const expected = await makeDraft(paid, { allowAddressChange: true, expectedMode: 'live' });
   let order = { external_id: expected.draft.external_id, status: 'draft', shipping: 'STANDARD', recipient: expected.draft.recipient, items: expected.draft.items.map(item => ({ ...item, files: [{ type: 'default', id: options.artworkChanged ? 42 : 1131766359, status: 'ok' }] })), costs: { currency: 'USD', total: options.cost || '20.00', shipping: options.draftShipping || '4.95' } };
   let confirmations = 0;
@@ -46,6 +46,24 @@ test('confirms only a verified paid live order with matching items and covered s
   assert.deepEqual(await f.run(), { status: 'pending', reconciled: false });
   assert.deepEqual(await f.run(), { status: 'pending', reconciled: true });
   assert.equal(f.count(), 1);
+});
+
+const stickerSession = () => {
+  const s = session();
+  return { ...s, amount_subtotal: 700, amount_total: 899,
+    payment_intent: { ...s.payment_intent, latest_charge: { ...s.payment_intent.latest_charge, amount: 899, amount_captured: 899 } },
+    total_details: { amount_shipping: 199, amount_tax: 0, amount_discount: 0 },
+    metadata: { ...s.metadata, item_0: 'sticker-3:1', catalog_snapshot_0: '700:24965:5687061655', quoted_shipping_cents: '199' } };
+};
+
+test('confirms a sticker order whose flat shipping the shop partly covers', async () => {
+  const f = await fixture({ session: stickerSession, draftShipping: '4.99', cost: '7.50' });
+  assert.deepEqual(await f.run(), { status: 'pending', reconciled: false });
+  for (const options of [{ draftShipping: '9.00', cost: '7.50' }, { draftShipping: '4.99', cost: '9.50' }]) {
+    const held = await fixture({ session: stickerSession, ...options });
+    await assert.rejects(() => held.run());
+    assert.equal(held.count(), 0);
+  }
 });
 
 test('reconciles a confirmation whose response was lost without confirming twice', async () => {

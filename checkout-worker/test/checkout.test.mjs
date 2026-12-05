@@ -59,8 +59,25 @@ test('Worker entry point uses fetch even when Cloudflare supplies a context', as
   } finally { globalThis.fetch = previous; }
 });
 test('shipping quote returns only validated provider prices', async () => {
-  const response = await handle(req({ items:[{id:'sticker-3', quantity:1}] }, undefined, '/api/test-shipping'), env, async () => quote());
+  const response = await handle(req({ items:[{id:'tee-m', quantity:1}] }, undefined, '/api/test-shipping'), env, async () => quote());
   assert.deepEqual(await response.json(), { shipping_cents:495, currency:'usd' });
-  const failed = await handle(req({items:[{id:'sticker-3',quantity:1}]}, undefined, '/api/test-shipping'), env, async () => Response.json({result:[{id:'STANDARD',rate:'-5.00',currency:'USD'}]}));
+  const failed = await handle(req({items:[{id:'tee-m',quantity:1}]}, undefined, '/api/test-shipping'), env, async () => Response.json({result:[{id:'STANDARD',rate:'-5.00',currency:'USD'}]}));
   assert.equal(failed.status, 502);
+});
+test('sticker-only orders ship for a flat rate without asking Printful', async () => {
+  let calls = 0;
+  const response = await handle(req({ items:[{id:'sticker-3', quantity:3}] }, undefined, '/api/test-shipping'), env, async () => { calls++; return quote(); });
+  assert.deepEqual(await response.json(), { shipping_cents:199, currency:'usd' });
+  assert.equal(calls, 0);
+  const badZip = await handle(req({ items:[{id:'sticker-3', quantity:1}], destination:{state:'AZ',zip:'x'} }, undefined, '/api/test-shipping'), env, async () => quote());
+  assert.equal(badZip.status, 400);
+});
+test('stickers added to apparel cost the flat sticker rate on top of the apparel quote', async () => {
+  let quotedItems;
+  const response = await handle(req({ items:[{id:'tee-m', quantity:1}, {id:'sticker-3', quantity:2}] }, undefined, '/api/test-shipping'), env, async (_url, options) => {
+    quotedItems = JSON.parse(options.body).items;
+    return quote();
+  });
+  assert.deepEqual(await response.json(), { shipping_cents:694, currency:'usd' });
+  assert.deepEqual(quotedItems, [{ variant_id: 4017, quantity: 1 }]);
 });
