@@ -1,0 +1,84 @@
+---
+// Cross-sell from playlist pages to the merch shop. Styles are scoped here so the
+// shared stylesheet (and the merch page layout) stay untouched.
+import { merchProducts, usd, fromPrice } from '../data/merch';
+import { merchLive } from '../data/shopStatus';
+
+interface Props {
+  /** Playlist title, used to tailor the heading on playlist pages. */
+  playlistTitle?: string;
+  /** Where the callout sits; keeps the heading id unique. */
+  source: string;
+}
+
+const { playlistTitle, source } = Astro.props;
+const shopHref = '/merch/';
+const heading = playlistTitle ? 'Rep the sound you just found' : 'Wear the music';
+---
+<section class="merch-callout wrap" aria-labelledby={`merch-callout-${source}`}>
+  <div class="mc-inner">
+    <div class="mc-copy">
+      <p class="eyebrow"><span>✦</span> {merchLive ? 'THE FIRST DROP · NOW AVAILABLE' : 'THE FIRST DROP · COMING SOON'}</p>
+      <h2 id={`merch-callout-${source}`}>{heading}<span class="period">.</span></h2>
+      <p class="mc-text">
+        {playlistTitle
+          ? <>Like <em>{playlistTitle}</em>? Every Santo Desmadre order keeps these playlists coming and the project independent.</>
+          : <>Every Santo Desmadre order keeps the playlists coming and the project independent.</>}
+        {' '}The Sacred Heart collection is printed to order and ships in the US.
+      </p>
+      <a class="button" href={shopHref}>
+        {merchLive ? 'Shop the drop' : 'Preview the drop'} <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    <ul class="mc-products" role="list">
+      {merchProducts.map((product) => (
+        <li>
+          <a href={shopHref} class="mc-product">
+            <img src={product.image} alt={product.imageAlt} width="1000" height="1000" loading="lazy" decoding="async" />
+            <span class="mc-name">{product.name}</span>
+            <span class="mc-price">{merchLive ? `From ${usd(fromPrice(product))}` : 'Coming soon'}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .merch-callout { padding-block: clamp(3rem, 6vw, 5rem); border-bottom: 1px solid var(--line); }
+  .mc-inner {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+    align-items: center;
+    padding: clamp(1.5rem, 3.5vw, 2.75rem);
+    border: 1px solid #dcb57560;
+    background: linear-gradient(135deg, #8c242b26, transparent 60%), var(--surface);
+  }
+  .mc-copy h2 { font: 900 clamp(2rem, 3.6vw, 3.4rem)/1 var(--font-serif); letter-spacing: -.035em; margin: .2em 0 .4em; }
+  .mc-text { color: var(--muted); line-height: 1.65; max-width: 30rem; margin: 0 0 1.5rem; }
+  .mc-text em { color: var(--cream); font-style: italic; }
+  .mc-products { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+  .mc-product { display: flex; flex-direction: column; gap: .35rem; text-decoration: none; }
+  .mc-product img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: #0b0b0b;
+    border: 1px solid var(--line);
+    transition: transform 200ms var(--ease-out), border-color 150ms ease;
+  }
+  .mc-product:hover img { transform: translateY(-3px); border-color: var(--gold); }
+  .mc-name { font-size: .82rem; font-weight: 700; line-height: 1.3; margin-top: .35rem; }
+  .mc-price { font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+  @media (max-width: 760px) {
+    .mc-inner { grid-template-columns: 1fr; }
+    .mc-products { gap: .6rem; }
+    .mc-name { font-size: .74rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mc-product img { transition: none; }
+    .mc-product:hover img { transform: none; }
+  }
+</style>

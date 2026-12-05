@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { contactEmailReady } from '../../data/store';
 import { merchProducts, usd, fromPrice } from '../../data/merch';
+import { merchStructuredData } from '../../data/merchSchema';
 
 // Shop modes: off by default (coming-soon page). `PUBLIC_MERCH_LIVE=true` renders the live shop and
 // needs `PUBLIC_CHECKOUT_API` (the live Worker's https origin). `PUBLIC_MERCH_TEST_PREVIEW=true`
@@ -22,7 +23,7 @@ const label = liveShop ? '' : 'test ';
 
 const testBanner = testPreview;
 ---
-<Base title="Merch | Santo Desmadre" description={liveShop ? "Shop the Santo Desmadre Sacred Heart collection: a black T-shirt, hoodie and die-cut sticker, printed to order and shipped in the US." : "Discover the upcoming Santo Desmadre Sacred Heart collection: a T-shirt, hoodie and die-cut sticker."} robots={testPreview ? 'noindex, nofollow' : undefined}>
+<Base title="Merch | Santo Desmadre" description={liveShop ? "Shop the Santo Desmadre Sacred Heart collection: a black T-shirt, hoodie and die-cut sticker, printed to order and shipped in the US." : "Discover the upcoming Santo Desmadre Sacred Heart collection: a T-shirt, hoodie and die-cut sticker."} robots={testPreview ? 'noindex, nofollow' : undefined} structuredData={merchStructuredData(Astro.site?.href ?? 'https://santodesmother.com/')}>
   <section class="wrap merch">
     <div class="merch-intro">
       <p class="eyebrow"><span>THE FIRST DROP /</span> {liveShop ? 'NOW AVAILABLE' : testBanner ? 'TEST MODE' : 'COMING SOON'}</p>

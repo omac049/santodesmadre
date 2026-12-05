@@ -17,7 +17,7 @@ import { GENRE_FILTERS } from '../data/playlistMeta';
     </div>
     <div class="genre-strip" role="navigation" aria-label="Browse by genre">
       {GENRE_FILTERS.map((genre) => (
-        <a class="genre-pill" href={`/playlists/?genre=${genre.key}`}>
+        <a class="genre-pill" href={`/playlists/genre/${genre.key}/`}>
           <span>{genre.label}</span>
           <small>{genre.count}</small>
         </a>

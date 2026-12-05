@@ -1,17 +1,22 @@
 ---
 import '../styles/global.css';
 import { playlists } from '../data/playlists';
+import { GENRE_FILTERS } from '../data/playlistMeta';
 
 interface Props {
   title: string;
   description: string;
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
   robots?: string;
+  /** Square or wide share image path; defaults to the 1200x630 brand card. */
+  image?: { src: string; width: number; height: number; alt?: string };
+  ogType?: 'website' | 'music.playlist' | 'article';
 }
 
-const { title, description, structuredData, robots } = Astro.props;
+const { title, description, structuredData, robots, image, ogType = 'website' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const socialImage = new URL('/brand/logo-commercial-social.jpg', Astro.site);
+const shareImage = image ?? { src: '/brand/logo-commercial-social.jpg', width: 1200, height: 630, alt: 'Santo Desmadre — In good music we trust' };
+const socialImage = new URL(shareImage.src, Astro.site);
 const siteUrl = Astro.site?.href ?? 'https://santodesmother.com/';
 
 const websiteSchema: Record<string, unknown> = {
@@ -27,8 +32,18 @@ const websiteSchema: Record<string, unknown> = {
   },
 };
 
+const organizationSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Santo Desmadre',
+  url: siteUrl,
+  logo: new URL('/brand/icon.png', siteUrl).href,
+  slogan: 'In good music we trust.',
+};
+
+const baseSchemas = Astro.url.pathname === '/' ? [websiteSchema, organizationSchema] : [websiteSchema];
 const schemas = structuredData
-  ? [websiteSchema, ...(Array.isArray(structuredData) ? structuredData : [structuredData])]
+  ? [...baseSchemas, ...(Array.isArray(structuredData) ? structuredData : [structuredData])]
   : [websiteSchema];
 
 const pathname = Astro.url.pathname;
@@ -45,13 +60,17 @@ const isPlaylistsSection = pathname.startsWith('/playlists');
   <link rel="canonical" href={canonical} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={ogType} />
   <meta property="og:url" content={canonical} />
   <meta property="og:site_name" content="Santo Desmadre" />
   <meta property="og:image" content={socialImage} />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:image:width" content={String(shareImage.width)} />
+  <meta property="og:image:height" content={String(shareImage.height)} />
+  {shareImage.alt && <meta property="og:image:alt" content={shareImage.alt} />}
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content={shareImage.width > shareImage.height ? 'summary_large_image' : 'summary'} />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={socialImage} />
   <link rel="icon" type="image/png" href="/brand/icon.png" />
   <link rel="apple-touch-icon" href="/brand/icon.png" />
@@ -83,10 +102,9 @@ const isPlaylistsSection = pathname.startsWith('/playlists');
       <a href="/">Home</a>
       <a href="/playlists/">All {playlists.length} playlists</a>
       <a href="/merch/">Merch</a>
-      <a href="/playlists/?genre=hip-hop">Hip-Hop</a>
-      <a href="/playlists/?genre=latin">Latin &amp; Fiesta</a>
-      <a href="/playlists/?genre=mexican">Mexican Classics</a>
-      <a href="/playlists/?genre=rnb-soul">R&amp;B &amp; Soul</a>
+      {GENRE_FILTERS.map((genre) => (
+        <a href={`/playlists/genre/${genre.key}/`}>{genre.shortLabel}</a>
+      ))}
       <a href="/#about">Our story</a>
       <a href="/shipping/">Shipping</a>
       <a href="/returns/">Returns</a>

@@ -1,0 +1,102 @@
+---
+// Indexable genre hubs. /playlists/?genre= filters run in the browser and share one canonical URL,
+// so search engines never see them; these static pages give each genre a real landing page.
+import Base from '../../../layouts/Base.astro';
+import PlaylistCard from '../../../components/PlaylistCard.astro';
+import MerchCallout from '../../../components/MerchCallout.astro';
+import { playlists } from '../../../data/playlists';
+import { GENRE_FILTERS, getPlaylistMeta } from '../../../data/playlistMeta';
+
+export function getStaticPaths() {
+  return GENRE_FILTERS.map((genre) => ({ params: { genre: genre.key }, props: { genre } }));
+}
+
+const { genre } = Astro.props;
+const genrePlaylists = playlists.filter((p) => getPlaylistMeta(p.slug).genreKey === genre.key);
+const otherGenres = GENRE_FILTERS.filter((g) => g.key !== genre.key);
+const siteUrl = Astro.site?.href ?? 'https://santodesmother.com/';
+const pageUrl = `${siteUrl}playlists/genre/${genre.key}/`;
+const countLabel = `${genrePlaylists.length} ${genrePlaylists.length === 1 ? 'playlist' : 'playlists'}`;
+const description = `${genrePlaylists.length} hand-picked ${genre.label} ${genrePlaylists.length === 1 ? 'playlist' : 'playlists'} on Spotify from Santo Desmadre. ${genre.description}`;
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `${genre.label} Playlists`,
+    description,
+    url: pageUrl,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: genrePlaylists.length,
+      itemListElement: genrePlaylists.map((playlist, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: playlist.title,
+        url: `${siteUrl}playlists/${playlist.slug}/`,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+      { '@type': 'ListItem', position: 2, name: 'Playlists', item: `${siteUrl}playlists/` },
+      { '@type': 'ListItem', position: 3, name: genre.label, item: pageUrl },
+    ],
+  },
+];
+---
+<Base
+  title={`${genre.label} Playlists on Spotify | Santo Desmadre`}
+  description={description}
+  structuredData={schemas}
+>
+  <section class="wrap page-intro">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/playlists/">Playlists</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{genre.label}</span>
+    </nav>
+    <p class="eyebrow"><span>✦</span> {countLabel.toUpperCase()}</p>
+    <h1 class="page-title">{genre.label}<span class="period">.</span></h1>
+    <p class="intro">{genre.description} Every playlist is free to stream on Spotify.</p>
+  </section>
+
+  <section class="wrap collection" aria-label={`${genre.label} playlists`}>
+    <div class="grid">
+      {genrePlaylists.map((playlist, i) => (
+        <PlaylistCard
+          playlist={playlist}
+          index={playlists.findIndex((entry) => entry.slug === playlist.slug)}
+          heading="h2"
+          eager={i < 6}
+        />
+      ))}
+    </div>
+  </section>
+
+  <MerchCallout source="genre" />
+
+  <section class="section wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><span>✦</span> KEEP DIGGING</p>
+        <h2>Other sounds<span class="period">.</span></h2>
+      </div>
+      <a class="text-link section-link" href="/playlists/">All {playlists.length} playlists <span aria-hidden="true">↗</span></a>
+    </div>
+    <ul class="genre-links" role="list">
+      {otherGenres.map((g) => (
+        <li><a class="detail-tag" href={`/playlists/genre/${g.key}/`}>{g.label} <span>· {g.count}</span></a></li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .genre-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+</style>

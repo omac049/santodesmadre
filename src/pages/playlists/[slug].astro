@@ -1,8 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PlaylistCard from '../../components/PlaylistCard.astro';
+import MerchCallout from '../../components/MerchCallout.astro';
 import { playlists } from '../../data/playlists';
-import { getPlaylistMeta, getRelatedPlaylists } from '../../data/playlistMeta';
+import { GENRE_META, getPlaylistMeta, getRelatedPlaylists } from '../../data/playlistMeta';
 
 export function getStaticPaths() {
   return playlists.map((playlist) => ({ params: { slug: playlist.slug }, props: { playlist } }));
@@ -16,6 +17,10 @@ const meta = getPlaylistMeta(playlist.slug);
 const related = getRelatedPlaylists(playlist, 3);
 
 const siteUrl = Astro.site?.href ?? 'https://santodesmother.com/';
+const genrePath = `/playlists/genre/${meta.genreKey}/`;
+const seoSuffix = ' Free on Spotify, curated by Santo Desmadre.';
+const baseDescription = playlist.description.trim().replace(/([^.!?])$/, '$1.');
+const seoDescription = (baseDescription + seoSuffix).length <= 165 ? baseDescription + seoSuffix : baseDescription;
 const pageUrl = `${siteUrl}playlists/${playlist.slug}/`;
 
 const detailSchemas = [
@@ -28,6 +33,7 @@ const detailSchemas = [
     genre: meta.genreLabel,
     inLanguage: meta.schemaLanguage,
     sameAs: playlist.spotifyUrl,
+    author: { '@type': 'Organization', name: 'Santo Desmadre', url: siteUrl },
     ...(meta.coverImage ? { image: new URL(meta.coverImage, siteUrl).href } : {}),
   },
   {
@@ -36,15 +42,17 @@ const detailSchemas = [
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
       { '@type': 'ListItem', position: 2, name: 'Playlists', item: `${siteUrl}playlists/` },
-      { '@type': 'ListItem', position: 3, name: playlist.title, item: pageUrl },
+      { '@type': 'ListItem', position: 3, name: meta.genreLabel, item: `${siteUrl}playlists/genre/${meta.genreKey}/` },
+      { '@type': 'ListItem', position: 4, name: playlist.title, item: pageUrl },
     ],
   },
 ];
 ---
 <Base
-  title={`${playlist.title} — ${meta.genreLabel} Playlist | Santo Desmadre`}
-  description={playlist.description}
+  title={`${playlist.title} — ${GENRE_META[meta.genreKey].shortLabel} Playlist | Santo Desmadre`}
+  description={seoDescription}
   structuredData={detailSchemas}
+  ogType="music.playlist"
 >
   <article class="wrap detail">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -52,13 +60,15 @@ const detailSchemas = [
       <span aria-hidden="true">/</span>
       <a href="/playlists/">Playlists</a>
       <span aria-hidden="true">/</span>
+      <a href={genrePath}>{meta.genreLabel}</a>
+      <span aria-hidden="true">/</span>
       <span aria-current="page">{playlist.title}</span>
     </nav>
 
     <div class="detail-grid">
       <div>
         <div class="detail-tags">
-          <a class="detail-tag" href={`/playlists/?genre=${meta.genreKey}`}>{meta.genreLabel}</a>
+          <a class="detail-tag" href={genrePath}>{meta.genreLabel}</a>
           <span class="detail-tag detail-tag--muted">{meta.languageLabel}</span>
         </div>
         <h1>{playlist.title}<span class="period">.</span></h1>
@@ -108,13 +118,15 @@ const detailSchemas = [
     </nav>
   </article>
 
+  <MerchCallout playlistTitle={playlist.title} source="playlist" />
+
   <section class="section wrap next-section">
     <div class="section-head">
       <div>
         <p class="eyebrow"><span>✦</span> KEEP LISTENING</p>
         <h2>More in {meta.genreLabel}<span class="period">.</span></h2>
       </div>
-      <a class="text-link section-link" href={`/playlists/?genre=${meta.genreKey}`}>
+      <a class="text-link section-link" href={genrePath}>
         Browse {meta.genreLabel} <span aria-hidden="true">↗</span>
       </a>
     </div>

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PlaylistCard from '../components/PlaylistCard.astro';
+import MerchCallout from '../components/MerchCallout.astro';
 import { playlists } from '../data/playlists';
 import { GENRE_FILTERS } from '../data/playlistMeta';
 
@@ -31,8 +32,8 @@ const featuredSchema = {
 };
 ---
 <Base
-  title="Santo Desmadre | In good music we trust"
-  description="Independent bilingual music discovery spanning hip-hop, Latin, Mexican classics, R&B, and underground selections."
+  title="Santo Desmadre | Hip-Hop, Latin & Mexican Classics Spotify Playlists"
+  description={`${playlists.length} free, hand-picked Spotify playlists in English and Spanish: underground hip-hop, salsa, cumbia, corridos, R&B and lofi. Plus Sacred Heart merch.`}
   structuredData={featuredSchema}
 >
   <section class="hero wrap">
@@ -65,7 +66,7 @@ const featuredSchema = {
     <div class="wrap">
       {GENRE_FILTERS.map((genre, i) => (
         <>
-          <a class="ribbon-link" href={`/playlists/?genre=${genre.key}`}>
+          <a class="ribbon-link" href={`/playlists/genre/${genre.key}/`}>
             {genre.shortLabel.toUpperCase()}
           </a>
           {i < GENRE_FILTERS.length - 1 && <span aria-hidden="true">✦</span>}
@@ -88,7 +89,7 @@ const featuredSchema = {
 
     <div class="genre-strip" role="navigation" aria-label="Filter by genre">
       {GENRE_FILTERS.map((genre) => (
-        <a class="genre-pill" href={`/playlists/?genre=${genre.key}`}>
+        <a class="genre-pill" href={`/playlists/genre/${genre.key}/`}>
           <span>{genre.label}</span>
           <small>{genre.count}</small>
         </a>
@@ -102,6 +103,8 @@ const featuredSchema = {
     </div>
     <a class="button button--outline mobile-action" href="/playlists/">Explore all {playlists.length} playlists <span aria-hidden="true">↗</span></a>
   </section>
+
+  <MerchCallout source="home" />
 
   <section class="section wrap story" id="about">
     <div>
