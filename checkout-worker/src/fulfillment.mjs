@@ -1,6 +1,6 @@
 // Fulfillment helpers for creating unconfirmed Printful drafts and reconciling order state.
 import { catalog } from './catalog.mjs';
-import { getShippingQuote, validateDestination, withTimeout } from './shipping.mjs';
+import { getCustomerShippingQuote, validateDestination, withTimeout } from './shipping.mjs';
 
 export const SUBMITTED_STATUSES = Object.freeze(new Set(['pending', 'inreview', 'inprocess', 'partial', 'fulfilled']));
 
@@ -227,7 +227,7 @@ export async function createDraft(session, token, request = fetch, options = {})
   // Existing drafts are reconciled first so retries do not change an order's outcome.
   let liveQuote;
   try {
-    liveQuote = await getShippingQuote(cartItems, destination, token, request);
+    liveQuote = await getCustomerShippingQuote(cartItems, destination, token, request);
   } catch (err) {
     if (err?.transient || !err?.status) {
       throw new TransientFulfillmentError('shipping_requote_unavailable', 'Could not verify current shipping');

@@ -2,7 +2,7 @@
 // Strictly enforces live Stripe keys/events only and refuses any test credentials or events.
 // Prices, catalog snapshots, and shipping quotes are controlled server-side.
 import { catalog, getTaxCode } from './catalog.mjs';
-import { getShippingQuote, validateDestination, withTimeout } from './shipping.mjs';
+import { getCustomerShippingQuote, validateDestination, withTimeout } from './shipping.mjs';
 import {
   verifyStripeSignature,
   createDraft,
@@ -562,7 +562,7 @@ export async function handleLive(request, env, stripeFetch = fetch) {
   if (!destination) return reply({ error: 'Valid US state and five-digit ZIP required' }, 400);
 
   let quote;
-  try { quote = await getShippingQuote(items, destination, env.PRINTFUL_API_KEY, stripeFetch); }
+  try { quote = await getCustomerShippingQuote(items, destination, env.PRINTFUL_API_KEY, stripeFetch); }
   catch { return reply({ error: 'Shipping quote unavailable' }, 502); }
   if (!isCheckout) return reply({ shipping_cents: quote.cents, currency: 'usd' });
 
