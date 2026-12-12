@@ -1,6 +1,6 @@
 // Production helper for confirming a verified live Printful draft after payment.
 // Never imported by the test-only Worker (src/index.mjs).
-import { APPROVED_ARTWORK_FILE_ID } from './catalog.mjs';
+import { APPROVED_ARTWORK_FILE_ID, catalog } from './catalog.mjs';
 import { makeDraft, OrderReviewError, SUBMITTED_STATUSES, TransientFulfillmentError } from './fulfillment.mjs';
 import { getCustomerShippingQuote, isSticker, MAX_STICKER_SHIPPING_SUBSIDY_CENTS, withTimeout } from './shipping.mjs';
 
@@ -27,6 +27,9 @@ export async function confirmPaidLiveDraft({ sessionId, env, request = fetch, ex
     throw new OrderReviewError('payment_needs_review', 'Payment is refunded, disputed, or could not be verified');
   }
   const { draft, cartItems, destination, quotedShipping } = await makeDraft(session, { allowAddressChange: true, expectedMode: 'live' });
+  if (cartItems.some(({ id }) => catalog[id].manualReview)) {
+    throw new OrderReviewError('tanda_manual_review', 'This cart needs manual approval');
+  }
   const headers = { Authorization: `Bearer ${env.PRINTFUL_API_KEY}`, 'X-PF-Store-Id': '19178238', 'Content-Type': 'application/json' };
   const lookup = async () => {
     let response;
@@ -45,7 +48,7 @@ export async function confirmPaidLiveDraft({ sessionId, env, request = fetch, ex
       ['name', 'address1', 'address2', 'city', 'state_code', 'country_code', 'zip'].some(key => String(actualAddress[key] || '').trim().toUpperCase() !== String(draft.recipient[key] || '').trim().toUpperCase())) {
     throw new OrderReviewError('order_mismatch', 'Printful order differs from the paid order');
   }
-  // Every current catalog variant uses the same reviewed Printful file. Any new
+  // Every auto-confirmable variant uses the same reviewed Printful file. Any new
   // placement or changed file must be explicitly reviewed before confirmation.
   if (order.items.some(item => {
     if (!Array.isArray(item.files)) return true;

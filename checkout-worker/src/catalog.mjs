@@ -1,17 +1,38 @@
+import tanda from './tanda.json' with { type: 'json' };
+
 // Product IDs verified against the private Printful API store.
 export const APPROVED_ARTWORK_FILE_ID = 1131766359;
 
 // The Stripe account default is digital services; these products are physical goods.
 export const TAX_CODES = Object.freeze({
+  hats: 'txcd_30060006',
+  bags: 'txcd_30060001',
   apparel: 'txcd_30011000',
   physicalGoods: 'txcd_99999999',
 });
 
 export function getTaxCode(itemId) {
-  return itemId.startsWith('sticker-') ? TAX_CODES.physicalGoods : TAX_CODES.apparel;
+  const group = catalog[itemId]?.group;
+  if (group === 'Dad hat' || group === 'Beanie') return TAX_CODES.hats;
+  if (group === 'Tote') return TAX_CODES.bags;
+  if (group === 'Art print' || itemId.startsWith('sticker-')) return TAX_CODES.physicalGoods;
+  return TAX_CODES.apparel;
 }
 
+// Keep the original snapshot format for in-flight Sacred Heart sessions.
+export function catalogSnapshot(id) {
+  const { cents, variant, sync, file, fileType } = catalog[id];
+  return [cents, variant, sync, ...(file ? [file, fileType] : [])].join(':');
+}
+
+const release = Object.fromEntries(tanda.flatMap(product =>
+  product.variants.map(({ id, label, ...binding }) => [id, Object.freeze({
+    ...binding, title: product.name + ' — ' + label, group: product.group, manualReview: true,
+  })])
+));
+
 export const catalog = Object.freeze({
+  ...release,
   'tee-s': { title: 'Sacred Heart T-Shirt — S', cents: 2900, variant: 4016, sync: 5687061272 },
   'tee-m': { title: 'Sacred Heart T-Shirt — M', cents: 2900, variant: 4017, sync: 5687061277 },
   'tee-l': { title: 'Sacred Heart T-Shirt — L', cents: 2900, variant: 4018, sync: 5687061281 },

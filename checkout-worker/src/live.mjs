@@ -1,7 +1,7 @@
 // LIVE PRODUCTION WORKER (separate from santo-desmadre-checkout-test).
 // Strictly enforces live Stripe keys/events only and refuses any test credentials or events.
 // Prices, catalog snapshots, and shipping quotes are controlled server-side.
-import { catalog, getTaxCode } from './catalog.mjs';
+import { catalog, catalogSnapshot, getTaxCode } from './catalog.mjs';
 import { getCustomerShippingQuote, validateDestination, withTimeout } from './shipping.mjs';
 import {
   verifyStripeSignature,
@@ -298,6 +298,18 @@ async function handleStripeWebhook(request, env, stripeFetch) {
       });
     }
 
+    // One unconfirmed draft for the whole cart, including any Sacred Heart lines.
+    if (draftResult.review) {
+      if (draftResult.alreadySubmitted) {
+        return reply({ received: true, fulfillment: 'submitted', reconciled: true }, 200, false);
+      }
+      await recordOrderEvent(env.ORDER_EVENTS, {
+        sessionId: id, eventId, outcome: 'review_required',
+        reason: draftResult.review, draftId: draftResult.id,
+      });
+      return reply({ received: true, fulfillment: 'review_required', code: draftResult.review }, 202, false);
+    }
+
     if (autoConfirm) {
       const confirmed = await confirmPaidLiveDraft({ sessionId: id, env, request: stripeFetch });
       await recordOrderEvent(env.ORDER_EVENTS, {
@@ -591,7 +603,7 @@ export async function handleLive(request, env, stripeFetch = fetch) {
     form.set(`line_items[${i}][price_data][product_data][tax_code]`, getTaxCode(item.id));
     form.set(`line_items[${i}][quantity]`, String(item.quantity));
     form.set(`metadata[item_${i}]`, `${item.id}:${item.quantity}`);
-    form.set(`metadata[catalog_snapshot_${i}]`, `${catalog[item.id].cents}:${catalog[item.id].variant}:${catalog[item.id].sync}`);
+    form.set(`metadata[catalog_snapshot_${i}]`, catalogSnapshot(item.id));
   });
 
   let response;

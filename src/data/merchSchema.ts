@@ -1,11 +1,12 @@
-import { merchProducts } from './merch';
+import { cards } from './studioMerch';
 import { merchLive } from './shopStatus';
 
 // schema.org Product data for /merch/. Offers are only emitted while the live shop is on,
 // so search engines never show a price for something that cannot be bought.
 export function merchStructuredData(siteUrl: string): Record<string, unknown>[] {
   const shopUrl = `${siteUrl}merch/`;
-  const products = merchProducts.map((product) => {
+  const products = cards.map((product) => {
+    const url = shopUrl + '#' + product.key;
     const cents = product.variants.map((v) => v.cents);
     const low = (Math.min(...cents) / 100).toFixed(2);
     const high = (Math.max(...cents) / 100).toFixed(2);
@@ -13,9 +14,10 @@ export function merchStructuredData(siteUrl: string): Record<string, unknown>[] 
       '@context': 'https://schema.org',
       '@type': 'Product',
       name: `Santo Desmadre ${product.name}`,
-      description: `${product.name} from the Santo Desmadre Sacred Heart collection. ${product.detail}.`,
+      description: [product.copy, product.name, product.chapter ?? 'Sacred Heart', product.detail].filter(Boolean).join(' · '),
+      sku: product.defaultVariant,
       image: new URL(product.image, siteUrl).href,
-      url: shopUrl,
+      url,
       brand: { '@type': 'Brand', name: 'Santo Desmadre' },
       ...(merchLive
         ? {
@@ -26,7 +28,7 @@ export function merchStructuredData(siteUrl: string): Record<string, unknown>[] 
               highPrice: high,
               offerCount: product.variants.length,
               availability: 'https://schema.org/InStock',
-              url: shopUrl,
+              url,
             },
           }
         : {}),

@@ -1,7 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { contactEmailReady } from '../../data/store';
-import { merchProducts, usd, fromPrice } from '../../data/merch';
+import StudioFilters from '../../components/StudioFilters.astro';
+import { studio, cards, expanded } from '../../data/studioMerch';
+import { usd, fromPrice } from '../../data/merch';
 import { merchStructuredData } from '../../data/merchSchema';
 
 // Shop modes: off by default (coming-soon page). `PUBLIC_MERCH_LIVE=true` renders the live shop and
@@ -16,33 +18,37 @@ if (liveShop && !contactEmailReady) {
   throw new Error('PUBLIC_MERCH_LIVE=true requires CONTACT_EMAIL in src/data/store.ts (the policy pages need a real customer contact address).');
 }
 const testPreview = !liveShop && import.meta.env.PUBLIC_MERCH_TEST_PREVIEW === 'true';
-const shopEnabled = liveShop || testPreview;
-const shopApi = liveShop ? checkoutApi : 'https://santo-desmadre-checkout-test.omar-seogears.workers.dev';
-const shopPathPrefix = liveShop ? '/api/' : '/api/test-';
+const shopEnabled = studio || liveShop || testPreview;
+const shopApi = studio ? '' : liveShop ? checkoutApi : 'https://santo-desmadre-checkout-test.omar-seogears.workers.dev';
+const shopPathPrefix = studio ? '/studio/' : liveShop ? '/api/' : '/api/test-';
 const label = liveShop ? '' : 'test ';
 
 const testBanner = testPreview;
 ---
-<Base title="Merch | Santo Desmadre" description={liveShop ? "Shop the Santo Desmadre Sacred Heart collection: a black T-shirt, hoodie and die-cut sticker, printed to order and shipped in the US." : "Discover the upcoming Santo Desmadre Sacred Heart collection: a T-shirt, hoodie and die-cut sticker."} robots={testPreview ? 'noindex, nofollow' : undefined} structuredData={merchStructuredData(Astro.site?.href ?? 'https://santodesmother.com/')}>
+<Base title="Merch | Santo Desmadre" description={studio ? 'Tanda 01 · Private digital review' : liveShop ? "Shop Tanda 01 and Sacred Heart by Santo Desmadre. Mexican-American streetwear, embroidered hats, totes, stickers and art prints made to order. US shipping." : "Discover the upcoming Santo Desmadre Sacred Heart collection: a T-shirt, hoodie and die-cut sticker."} robots={studio || testPreview ? 'noindex, nofollow' : undefined} structuredData={studio ? undefined : merchStructuredData(Astro.site?.href ?? 'https://santodesmother.com/')}>
   <section class="wrap merch">
     <div class="merch-intro">
-      <p class="eyebrow"><span>THE FIRST DROP /</span> {liveShop ? 'NOW AVAILABLE' : testBanner ? 'TEST MODE' : 'COMING SOON'}</p>
+      <p class="eyebrow"><span>{expanded ? 'TANDA 01 /' : 'THE FIRST DROP /'}</span> {studio ? 'PRIVATE PREVIEW' : liveShop ? 'NOW AVAILABLE' : testBanner ? 'TEST MODE' : 'COMING SOON'}</p>
       <h1 class="page-title">Wear the music<span class="period">.</span></h1>
-      <p class="intro">A little sacred heart. A little vinyl. A whole lot of desmadre. {shopEnabled ? 'Pick a size, add it to your bag and check out securely with Stripe.' : 'Our first collection is in the works.'}</p>
+      {expanded ? <p class="intro"><span lang="es">Del último baile al primer café.</span> Explore six collections, from neon shop signs to the last ride home.</p> : <p class="intro">A little sacred heart. A little vinyl. A whole lot of desmadre. {shopEnabled ? 'Pick a size, add it to your bag and check out securely with Stripe.' : 'Our first collection is in the works.'}</p>}
+      {studio && <p class="shop-test-note">Digital review · Proposed prices · Stripe test mode only. No charges or orders.</p>}
       {testBanner && <p class="shop-test-note">Test shop: no real payment is taken. Use Stripe test card details only.</p>}
     </div>
 
-    <div class="shop" data-shop={shopEnabled ? '' : undefined} data-api={shopEnabled ? shopApi : undefined} data-path-prefix={shopEnabled ? shopPathPrefix : undefined} data-mode={liveShop ? 'live' : 'test'}>
+    {expanded && <StudioFilters />}
+    <div class="shop" data-shop={shopEnabled ? '' : undefined} data-api={shopEnabled ? shopApi : undefined} data-path-prefix={shopEnabled ? shopPathPrefix : undefined} data-mode={studio ? 'studio' : liveShop ? 'live' : 'test'}>
       <p class="shop-outcome" data-shop-outcome role="status" tabindex="-1" hidden></p>
       <div class="product-grid">
-        {merchProducts.map((product) => {
+        {cards.map((product) => {
           const def = product.variants.find((v) => v.id === product.defaultVariant) ?? product.variants[0];
           return (
-            <article class="product" data-product={product.key}>
+            <article class="product" id={product.key} data-product={product.key} data-collection={product.chapter} data-category={product.group}>
               <div class="product-media"><img src={product.image} alt={product.imageAlt} width="1000" height="1000" loading="lazy" decoding="async" /></div>
               <div class="product-info">
+                {expanded && <p class="edition">{product.number && product.number + " / "}{product.chapter}</p>}
                 <h2 class="product-name">{product.name}</h2>
                 <p class="product-detail">{product.detail}</p>
+                {product.copy && <details><summary>Behind the design</summary><p>{product.copy}</p><p lang="es">{product.es}</p></details>}
                 <p class="product-price" data-price>{shopEnabled ? usd(def.cents) : `From ${usd(fromPrice(product))}`}</p>
                 {shopEnabled ? (
                   <form class="product-form" data-product-form>
@@ -84,10 +90,16 @@ const testBanner = testPreview;
               <h2 id="bag-title">Your bag</h2>
               <span class="bag-count" data-bag-count></span>
             </div>
+            <button class="toggle-bag" type="button" aria-expanded="false">View bag</button>
             <ul class="bag-items" data-bag-items></ul>
             <p class="bag-empty" data-bag-empty>Your bag is empty. Pick a size and add something.</p>
             <div class="bag-total"><span>Subtotal</span><strong data-bag-subtotal>$0.00</strong></div>
-            <p class="bag-note">US shipping and {label}sales tax are added at checkout.</p>
+            <div class="destination">
+              <label>US state<input data-state aria-label="US state" maxlength="2" placeholder="AZ" autocomplete="shipping address-level1" value={studio ? "AZ" : undefined} /></label>
+              <label>ZIP code<input data-zip aria-label="ZIP code" maxlength="5" inputmode="numeric" placeholder="85701" autocomplete="shipping postal-code" value={studio ? "85701" : undefined} /></label>
+            </div>
+            {liveShop && <div class="shipping"><button data-quote type="button" disabled>Estimate US shipping</button> <output data-estimate aria-live="polite"></output></div>}
+            <p class="bag-note">Final US shipping and {label}sales tax appear before you pay.</p>
             <button type="button" class="button checkout-button" data-checkout disabled>Checkout <span aria-hidden="true">→</span></button>
             <p class="bag-status" data-shop-status role="status" aria-live="polite"></p>
           </div>
@@ -96,8 +108,8 @@ const testBanner = testPreview;
       {shopEnabled && <noscript><p class="shop-test-note">Enable JavaScript to check out.</p></noscript>}
     </div>
 
-    {liveShop || testBanner
-      ? <p class="merch-footnote">Prices are in USD. We ship within the United States. Each piece is printed to order, so please check your size. See <a href="/shipping/">shipping</a>, <a href="/returns/">returns</a>, <a href="/private-policy/">privacy</a> and <a href="/tos/">terms</a>.</p>
+    {studio || liveShop || testBanner
+      ? <p class="merch-footnote">Prices are in USD. We ship within the United States. Each piece is made to order, so please check your size. See <a href="/shipping/">shipping</a>, <a href="/returns/">returns</a>, <a href="/private-policy/">privacy</a> and <a href="/tos/">terms</a>.</p>
       : <p class="merch-footnote">Prices shown are planned in USD and may change. Shipping will be available within the United States when the store opens.</p>}
   </section>
 </Base>
@@ -105,6 +117,27 @@ const testBanner = testPreview;
   import '../../scripts/merch-shop';
 </script>
 <style>
+  .shop[data-shop] .product-media img { object-fit:contain; background:white; }
+  .shop[data-shop] .product-media { max-height:none; }
+  .shop[data-shop] .product-info { padding:1.1rem; }
+  .product[hidden] { display:none; }
+  .product { scroll-margin-top: 6rem; }
+  .edition { color:var(--gold); font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; margin:0; }
+  details { font-size:.9rem; margin:.5rem 0; }
+  summary,.toggle-bag { cursor:pointer; color:var(--gold); }
+  .destination { display:flex; gap:.75rem; font-size:.82rem; }
+  .destination input { display:block; width:100%; padding:.55rem; color:var(--cream); border:1px solid #756543; background:#171714; font:inherit; }
+  .shipping { display:flex; justify-content:space-between; font-size:.9rem; }
+  .shipping button { padding:0; color:var(--gold); background:none; border:none; text-decoration:underline; cursor:pointer; }
+  .shipping button:disabled { opacity:.6; cursor:default; }
+  .toggle-bag { display:none; }
+  .shop[data-shop] .bag-inner { max-height:90dvh; overflow:auto; }
+  @media(max-width:900px) {
+    .shop[data-shop] .toggle-bag {display:block; border:none; background:none; text-align:left; text-decoration:underline;}
+    .shop[data-shop] .bag:has(.toggle-bag[aria-expanded=true]) .bag-items { display:flex; max-height:27dvh; }
+    .shop[data-shop] .bag:has(.toggle-bag[aria-expanded=false]) :is(.destination,.shipping) { display:none; }
+    .destination input { font-size:1rem; }
+  }
   .merch { padding-block: clamp(2.5rem, 6vw, 5rem); }
   .merch-intro .intro { max-width: 40rem; }
   .shop-test-note { color: var(--gold); border: 1px dashed var(--gold); padding: .75rem 1rem; display: inline-block; }
@@ -157,7 +190,7 @@ const testBanner = testPreview;
   .merch-footnote { color: var(--muted); line-height: 1.6; max-width: 48rem; font-size: .875rem; margin-top: 2rem; }
   @media (max-width: 900px) {
     .shop[data-shop] { grid-template-columns: minmax(0, 1fr); }
-    .shop:has(.bag:not([data-empty])) .product-grid { padding-bottom: 6rem; }
+    .shop:has(.bag:not([data-empty])) .product-grid { padding-bottom: 13rem; }
     .bag[data-empty] { display: none; }
     .bag { position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 20; border-width: 1px 0 0; box-shadow: 0 -10px 30px #0008; }
     .bag-inner { padding: .9rem 1.5rem calc(.9rem + env(safe-area-inset-bottom)); gap: .5rem; }

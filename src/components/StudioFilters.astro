@@ -1,0 +1,45 @@
+---
+import { cards } from '../data/studioMerch';
+const distinct = (key: 'chapter' | 'group') => [...new Set(cards.map(p => p[key]))];
+---
+<div class="tools" data-filters>
+  <label>Collection<select data-collection><option value="">All collections</option>{distinct('chapter').map(name => <option>{name}</option>)}</select></label>
+  <label>Product<select data-category><option value="">All products</option>{distinct('group').map(name => <option>{name}</option>)}</select></label>
+  <label>Search<input type="search" data-find placeholder="Search in English or Spanish" /></label>
+  <button type="button" data-clear>Clear filters</button>
+  <output aria-live="polite" data-count>{cards.length} products</output>
+</div>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-filters]');
+  if (root) {
+    const chapter = root.querySelector<HTMLSelectElement>('[data-collection]')!;
+    const product = root.querySelector<HTMLSelectElement>('[data-category]')!;
+    const find = root.querySelector<HTMLInputElement>('[data-find]')!;
+    const list = [...document.querySelectorAll<HTMLElement>('[data-product]')];
+    const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    const filter = () => {
+      for (const el of list) {
+        el.hidden = !!((chapter.value && chapter.value !== el.dataset.collection) ||
+          (product.value && product.value !== el.dataset.category) ||
+          !fold(el.textContent || '').includes(fold(find.value.trim())));
+      }
+      const count = list.filter(el => !el.hidden).length;
+      root.querySelector('[data-count]')!.textContent = count ? count + (count === 1 ? ' product' : ' products') : 'No matches. Clear filters to start over.';
+    };
+    root.addEventListener('input', filter);
+    root.querySelector('[data-clear]')!.addEventListener('click', () => {
+      chapter.value = product.value = find.value = '';
+      filter();
+    });
+  }
+</script>
+<style>
+  .tools { display:flex; align-items:end; flex-wrap:wrap; gap:1rem; margin:2rem 0 0; }
+  label { display:grid; gap:.4rem; color:var(--gold); font-weight:700; font-size:.85rem; }
+  select,input { background:#211f1a; color:var(--cream); font:inherit; padding:.8rem; border:1px solid #756543; }
+  input { min-width:16rem; }
+  button,output { padding:.75rem 0; color:var(--gold); background:none; border:none; }
+  button { text-decoration:underline; cursor:pointer; }
+  output { margin-left:auto; }
+  @media(max-width:640px){ label {width:100%} select,input { width:100%; min-width:0; font-size:1rem; } }
+</style>

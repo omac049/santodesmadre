@@ -8,26 +8,37 @@ const api = shop?.dataset.api ?? '';
 const pathPrefix = shop?.dataset.pathPrefix ?? '';
 const isLive = shop?.dataset.mode === 'live';
 const label = isLive ? '' : 'test ';
-const STORAGE_KEY = isLive ? 'sd-bag' : 'sd-bag-test';
+const studio = shop?.dataset.mode === 'studio' && location.origin === 'http://127.0.0.1:4318';
+const STORAGE_KEY = studio ? 'sd-tanda-01' : isLive ? 'sd-bag' : 'sd-bag-test';
 const MAX_QTY = 5;
 const MAX_LINES = 10;
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
-
-// The Worker needs a US destination to quote shipping. US Standard rates are flat across states,
-// and Stripe Checkout collects the real address; the Worker re-quotes against it after payment
-// and flags any undercharge for review, so a default quote destination is safe here.
-const QUOTE_DESTINATION = { state: 'AZ', zip: '85001' };
 
 interface BagLine { id: string; name: string; size: string; cents: number; image: string; quantity: number }
 
 function loadBag(): BagLine[] {
   try {
     const raw = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '[]');
-    return Array.isArray(raw) ? raw.filter((l) => l && typeof l.id === 'string' && Number.isInteger(l.quantity)) : [];
+    const restored: BagLine[] = [];
+    if (!Array.isArray(raw)) return restored;
+    const variants = new Map(Array.from(document.querySelectorAll<HTMLInputElement>('[data-product-form] input[name="variant"]'), v => [v.value, v]));
+    for (const row of raw) {
+      const v = variants.get(row?.id);
+      const card = v?.closest('[data-product]');
+      if (!v || !card || !Number.isInteger(row.quantity) || row.quantity < 1 || row.quantity > MAX_QTY) continue;
+      restored.push({
+        id: v.value, quantity: row.quantity, cents: Number(v.dataset.cents), size: v.dataset.label ?? '',
+        name: card.querySelector('.product-name')?.textContent?.trim() ?? '',
+        image: card.querySelector('.product-media img')?.getAttribute('src') ?? '',
+      });
+      variants.delete(v.value);
+      if (restored.length === MAX_LINES) break;
+    }
+    return restored;
   } catch { return []; }
 }
 function saveBag(bag: BagLine[]) {
-  try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(bag)); } catch { /* private mode */ }
+  try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(bag.map(({ id, quantity }) => ({ id, quantity })))); } catch { /* private mode */ }
 }
 
 function showCheckoutOutcome(outcome: HTMLElement, clearBag: () => void) {
@@ -35,11 +46,11 @@ function showCheckoutOutcome(outcome: HTMLElement, clearBag: () => void) {
   const result = params.get('checkout');
   const messages: Record<string, string> = {
     success: isLive
-      ? 'Thank you, your order is in. Stripe will email your receipt.'
+      ? 'Thanks for visiting checkout. Check your email for a Stripe receipt to confirm payment.'
       : 'Test payment complete. No real order was placed.',
     cancelled: `${isLive ? 'Checkout' : 'Test checkout'} was cancelled and you were not charged. Your bag is still here.`,
   };
-  const message = result ? messages[result] : undefined;
+  const message = result && Object.hasOwn(messages, result) ? messages[result] : undefined;
   if (!message) return;
   if (result === 'success') clearBag();
   outcome.textContent = message;
@@ -55,13 +66,14 @@ async function errorMessage(response: Response): Promise<string> {
   if (response.status === 400) {
     try {
       const data = await response.json();
+      if (data?.error === 'Valid US state and five-digit ZIP required') return 'Check your US state and ZIP code.';
       if (data?.error === 'Invalid cart') return 'Please check your bag: up to 5 of each item.';
     } catch { /* fall through */ }
   }
   return `Checkout is temporarily unavailable. Please try again in a moment.`;
 }
 
-if (shop && /^https:\/\//.test(api)) {
+if (shop && (studio || /^https:\/\//.test(api))) {
   const bagEl = shop.querySelector<HTMLElement>('[data-bag]');
   const itemsEl = shop.querySelector<HTMLElement>('[data-bag-items]');
   const countEl = shop.querySelector<HTMLElement>('[data-bag-count]');
@@ -69,10 +81,67 @@ if (shop && /^https:\/\//.test(api)) {
   const checkoutBtn = shop.querySelector<HTMLButtonElement>('[data-checkout]');
   const statusEl = shop.querySelector<HTMLElement>('[data-shop-status]');
   const outcomeEl = shop.querySelector<HTMLElement>('[data-shop-outcome]');
+  const toggle = shop.querySelector<HTMLButtonElement>('.toggle-bag');
+  toggle?.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded',String(expanded));
+    toggle.textContent = expanded ? 'Hide bag' : 'View bag';
+  });
   let bag = loadBag();
   let busy = false;
 
+  const state = shop.querySelector<HTMLInputElement>('[data-state]')!;
+  const zip = shop.querySelector<HTMLInputElement>('[data-zip]')!;
+  const quote = shop.querySelector<HTMLButtonElement>('[data-quote]');
+  const estimate = shop.querySelector<HTMLElement>('[data-estimate]');
+  let revision = 0;
+  const invalidateQuote = () => {
+    revision++;
+    if (estimate) estimate.textContent = '';
+    if (quote) quote.disabled = !bag.length || busy;
+    if (statusEl && !busy) statusEl.textContent = '';
+  };
+  for (const input of [state, zip]) input.addEventListener('input', invalidateQuote);
+
+  const payload = () => {
+    const destination = { state: state.value.trim().toUpperCase(), zip: zip.value.trim() };
+    if (!/^[A-Z]{2}$/.test(destination.state) || !/^\d{5}$/.test(destination.zip)) {
+      if (toggle?.getAttribute('aria-expanded') === 'false') toggle.click();
+      if (statusEl) statusEl.textContent = 'Enter your two-letter US state and five-digit ZIP.';
+      (/^[A-Z]{2}$/.test(destination.state) ? zip : state).focus();
+      return null;
+    }
+    return JSON.stringify({ items: bag.map(({ id, quantity }) => ({ id, quantity })), destination });
+  };
+  quote?.addEventListener('click', async () => {
+    if (!estimate || !statusEl || busy || !bag.length) return;
+    const body = payload();
+    if (!body) return;
+    const current = ++revision;
+    quote.disabled = true;
+    estimate.textContent = 'Checking…';
+    statusEl.textContent = '';
+    try {
+      const response = await fetch(api + pathPrefix + 'shipping', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body, signal: AbortSignal.timeout(15000),
+      });
+      if (!response.ok) {
+        const message = await errorMessage(response);
+        if (revision === current) { estimate.textContent = ''; statusEl.textContent = message; }
+        return;
+      }
+      const { shipping_cents: cents, currency } = await response.json();
+      if (currency !== 'usd' || !Number.isSafeInteger(cents) || cents < 0) throw Error('Invalid rate');
+      if (revision === current) estimate.textContent = usd.format(cents / 100);
+    } catch {
+      if (revision === current) estimate.textContent = 'Try again';
+    } finally {
+      if (revision === current) quote.disabled = false;
+    }
+  });
+
   const render = () => {
+    invalidateQuote();
     if (!bagEl || !itemsEl || !countEl || !subtotalEl || !checkoutBtn) return;
     const count = bag.reduce((n, l) => n + l.quantity, 0);
     const subtotal = bag.reduce((n, l) => n + l.cents * l.quantity, 0);
@@ -94,7 +163,7 @@ if (shop && /^https:\/\//.test(api)) {
       const price = document.createElement('div'); price.textContent = usd.format((line.cents * line.quantity) / 100);
       const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'bag-remove'; remove.textContent = 'Remove';
       remove.setAttribute('aria-label', `Remove ${line.name} ${line.size}`);
-      remove.addEventListener('click', () => { bag = bag.filter((l) => l.id !== line.id); saveBag(bag); render(); });
+      remove.addEventListener('click', () => { if (busy) return; bag = bag.filter((l) => l.id !== line.id); saveBag(bag); render(); });
       side.append(price, remove);
       li.append(img, mid, side);
       return li;
@@ -118,7 +187,7 @@ if (shop && /^https:\/\//.test(api)) {
       event.preventDefault();
       const v = selected();
       const qty = Number((form.elements.namedItem('quantity') as HTMLSelectElement).value) || 1;
-      if (!v || !statusEl) return;
+      if (busy || !v || !statusEl) return;
       const existing = bag.find((l) => l.id === v.value);
       if (existing) {
         existing.quantity = Math.min(MAX_QTY, existing.quantity + qty);
@@ -140,7 +209,11 @@ if (shop && /^https:\/\//.test(api)) {
   let leaving = false;
   checkoutBtn?.addEventListener('click', async () => {
     if (!bag.length || !statusEl || busy) return;
+    const body = payload();
+    if (!body) return;
     busy = true;
+    invalidateQuote();
+    state.disabled = zip.disabled = true;
     checkoutBtn.disabled = true;
     checkoutBtn.setAttribute('aria-busy', 'true');
     statusEl.textContent = `Opening secure ${label}checkout…`;
@@ -148,7 +221,7 @@ if (shop && /^https:\/\//.test(api)) {
       const response = await fetch(`${api}${pathPrefix}checkout`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ items: bag.map((l) => ({ id: l.id, quantity: l.quantity })), destination: QUOTE_DESTINATION }),
+        body,
         signal: AbortSignal.timeout(20000),
       });
       if (!response.ok) { statusEl.textContent = await errorMessage(response); return; }
@@ -160,14 +233,15 @@ if (shop && /^https:\/\//.test(api)) {
     } catch {
       statusEl.textContent = 'Checkout is temporarily unavailable. Please try again in a moment.';
     } finally {
-      if (!leaving) { busy = false; checkoutBtn.removeAttribute('aria-busy'); checkoutBtn.disabled = bag.length === 0; }
+      if (!leaving) { busy = state.disabled = zip.disabled = false; if (quote) quote.disabled = false; checkoutBtn.removeAttribute('aria-busy'); checkoutBtn.disabled = bag.length === 0; }
     }
   });
 
   // Coming back from Stripe with the Back button restores the page from cache: re-enable checkout.
   window.addEventListener('pageshow', (event) => {
     if (event.persisted && checkoutBtn) {
-      busy = false; leaving = false;
+      busy = state.disabled = zip.disabled = false; leaving = false;
+      invalidateQuote();
       checkoutBtn.removeAttribute('aria-busy');
       checkoutBtn.disabled = bag.length === 0;
       if (statusEl) statusEl.textContent = '';

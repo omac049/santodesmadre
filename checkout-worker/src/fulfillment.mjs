@@ -1,5 +1,5 @@
 // Fulfillment helpers for creating unconfirmed Printful drafts and reconciling order state.
-import { catalog } from './catalog.mjs';
+import { catalog, catalogSnapshot, APPROVED_ARTWORK_FILE_ID } from './catalog.mjs';
 import { getCustomerShippingQuote, validateDestination, withTimeout } from './shipping.mjs';
 
 export const SUBMITTED_STATUSES = Object.freeze(new Set(['pending', 'inreview', 'inprocess', 'partial', 'fulfilled']));
@@ -76,7 +76,7 @@ function parseOrderItems(meta) {
     const quantity = Number(match[2]);
     const product = catalog[id];
     const snapshotKey = `catalog_snapshot_${key.slice(5)}`;
-    if (meta[snapshotKey] !== `${product.cents}:${product.variant}:${product.sync}`) {
+    if (meta[snapshotKey] !== catalogSnapshot(id)) {
       throw new OrderReviewError('catalog_changed', 'The catalog changed after checkout');
     }
     subtotal += product.cents * quantity;
@@ -173,6 +173,34 @@ export async function makeDraft(session, options = {}) {
   return draft;
 }
 
+// A new collection or mixed order always stops for the operator. Distinguish a
+// mismatched draft from a verified draft waiting for permission to produce.
+export function draftReview(cart, items) {
+  if (!cart.some(line => catalog[line.id].manualReview)) return {};
+  const mismatch = { review: 'artwork_changed' };
+  if (!Array.isArray(items) || cart.length !== items.length) return mismatch;
+  for (const { id, quantity } of cart) {
+    const product = catalog[id];
+    const item = items.find(i => i?.sync_variant_id === product.sync);
+    const art = Array.isArray(item?.files) && item.files.filter(f => f?.type !== 'preview');
+    if (item?.quantity !== quantity || item.variant_id !== product.variant ||
+        art.length !== 1 || art[0]?.status !== 'ok' ||
+        art[0].id !== (product.file ?? APPROVED_ARTWORK_FILE_ID) ||
+        art[0].type !== (product.fileType ?? 'default')) return mismatch;
+    const thread = {
+      'sd01-aguja': ['thread_colors_front_large', ['#FFFFFF', '#CC3333']],
+      'sd01-maguey': ['thread_colors', ['#01784E', '#FFCC00', '#CC3333']],
+    }[id];
+    if (thread) {
+      const option = key => Array.isArray(item.options) && item.options.find(o => o.id === key)?.value;
+      const colors = option(thread[0]);
+      if (option('embroidery_type') !== 'flat' || !Array.isArray(colors) ||
+          [...colors].sort().join() !== [...thread[1]].sort().join()) return mismatch;
+    }
+  }
+  return { review: 'tanda_manual_review' };
+}
+
 export async function createDraft(session, token, request = fetch, options = {}) {
   const { expectedMode = 'test', allowSubmitted = false } = options;
   if (!token) throw new TransientFulfillmentError('printful_not_configured', 'Printful not configured');
@@ -217,6 +245,7 @@ export async function createDraft(session, token, request = fetch, options = {})
       alreadySubmitted: SUBMITTED_STATUSES.has(existing.status),
       status: existing.status,
       id: existing.id,
+      ...draftReview(cartItems, existing.items),
       external_id: draft.external_id,
       destinationChanged,
       requotedShippingCents,
@@ -259,6 +288,7 @@ export async function createDraft(session, token, request = fetch, options = {})
           alreadySubmitted: SUBMITTED_STATUSES.has(reconciled.status),
           status: reconciled.status,
           id: reconciled.id,
+          ...draftReview(cartItems, reconciled.items),
           external_id: draft.external_id,
           destinationChanged,
           requotedShippingCents,
@@ -279,6 +309,7 @@ export async function createDraft(session, token, request = fetch, options = {})
         alreadySubmitted: SUBMITTED_STATUSES.has(found.status),
         status: found.status,
         id: found.id,
+        ...draftReview(cartItems, found.items),
         external_id: draft.external_id,
         destinationChanged,
         requotedShippingCents,
@@ -301,6 +332,7 @@ export async function createDraft(session, token, request = fetch, options = {})
     alreadySubmitted: false,
     status: 'draft',
     id: data.result.id,
+    ...draftReview(cartItems, data.result.items),
     external_id: draft.external_id,
     destinationChanged,
     requotedShippingCents,

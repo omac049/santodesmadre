@@ -1,6 +1,6 @@
 // TEST ONLY: this Worker creates Stripe test sessions and Printful drafts; it never confirms orders.
 // Prices are controlled here, never accepted from the browser.
-import { catalog } from './catalog.mjs';
+import { catalog, catalogSnapshot, getTaxCode } from './catalog.mjs';
 import { getCustomerShippingQuote, validateDestination, withTimeout } from './shipping.mjs';
 import { verifyStripeSignature, createDraft, OrderReviewError, TransientFulfillmentError } from './fulfillment.mjs';
 import { recordOrderEvent } from './order-events.mjs';
@@ -199,10 +199,10 @@ export async function handle(request, env, stripeFetch = fetch) {
     form.set(`line_items[${i}][price_data][unit_amount]`, String(catalog[item.id].cents));
     form.set(`line_items[${i}][price_data][product_data][name]`, catalog[item.id].title);
     // The account default is for digital services; these items are physical goods.
-    form.set(`line_items[${i}][price_data][product_data][tax_code]`, item.id.startsWith('sticker-') ? 'txcd_99999999' : 'txcd_30011000');
+    form.set(`line_items[${i}][price_data][product_data][tax_code]`, getTaxCode(item.id));
     form.set(`line_items[${i}][quantity]`, String(item.quantity));
     form.set(`metadata[item_${i}]`, `${item.id}:${item.quantity}`);
-    form.set(`metadata[catalog_snapshot_${i}]`, `${catalog[item.id].cents}:${catalog[item.id].variant}:${catalog[item.id].sync}`);
+    form.set(`metadata[catalog_snapshot_${i}]`, catalogSnapshot(item.id));
   });
 
   let response;

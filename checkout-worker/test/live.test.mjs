@@ -4,8 +4,8 @@ import { createHmac } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import { handleLive, isFullRefund, verifyPrintfulSignature } from '../src/live.mjs';
-import { deriveExternalId, makeDraft } from '../src/fulfillment.mjs';
-import { APPROVED_ARTWORK_FILE_ID } from '../src/catalog.mjs';
+import { deriveExternalId, draftReview, makeDraft } from '../src/fulfillment.mjs';
+import { catalog, catalogSnapshot, getTaxCode, APPROVED_ARTWORK_FILE_ID } from '../src/catalog.mjs';
 
 function createTestD1() {
   const db = new DatabaseSync(':memory:');
@@ -374,4 +374,76 @@ test('printful webhook accepts v2 HMAC signatures and v1 URL tokens, rejects for
   assert.equal((await post({})).status, 401);
   assert.equal((await post({}, `?token=${env.PRINTFUL_WEBHOOK_SECRET}`)).status, 200);
   assert.equal(await verifyPrintfulSignature(raw, goodSig, 'not-hex'), false);
+});
+
+test('all released variants bind prices, artwork and placement to one unique fulfillment record', async () => {
+  const products = JSON.parse(readFileSync(new URL('../src/tanda.json', import.meta.url)));
+  assert.equal(products.length, 21);
+  assert.equal(new Set(products.map(p => p.chapter)).size, 6);
+  assert.equal(new Set(products.map(p => p.group)).size, 9);
+  assert.equal(new Set(products.map(p => p.variants[0].file)).size, 21);
+  assert.equal(new Set(Object.values(catalog).map(v => v.sync)).size, 94);
+  assert.equal(Object.keys(catalog).length, 94);
+  for (const p of products) {
+    assert.ok(p.variants.some(v => v.id === p.defaultVariant));
+    assert.ok(readFileSync(new URL('../../public' + p.image, import.meta.url)).length > 1000);
+    for (const v of p.variants) {
+      assert.equal(catalog[v.id].manualReview, true);
+      assert.equal(catalogSnapshot(v.id), [v.cents, v.variant, v.sync, v.file, v.fileType].join(':'));
+      assert.equal(v.id.startsWith('sticker-'), p.group === 'Satin sticker');
+      assert.equal(getTaxCode(v.id), ({
+        'Art print': 'txcd_99999999', 'Satin sticker': 'txcd_99999999',
+        Tote: 'txcd_30060001', 'Dad hat': 'txcd_30060006', Beanie: 'txcd_30060006',
+      })[p.group] ?? 'txcd_30011000');
+    }
+  }
+  assert.deepEqual(['tee-m','hoodie-m','sticker-3'].map(id => catalog[id].cents), [2900,5500,700]);
+});
+
+test('mixed paid cart produces one reviewable draft, never an automatic confirmation', async () => {
+  const db = createTestD1();
+  const env = baseEnv(db);
+  const original = liveSession();
+  const hat = catalog['sd01-aguja'];
+  const sess = {
+    ...original,
+    metadata: { ...original.metadata, item_1: 'sd01-aguja:1', catalog_snapshot_1: catalogSnapshot('sd01-aguja') },
+  };
+  sess.amount_subtotal += hat.cents;
+  sess.amount_total += hat.cents;
+  const charge = sess.payment_intent.latest_charge;
+  charge.amount = charge.amount_captured = sess.amount_total;
+  const raw = JSON.stringify({ id: 'evt_mixed', livemode: true, type: 'checkout.session.completed', data: { object: { id: sess.id } } });
+  const req = () => new Request('https://live.example/api/stripe-webhook', {
+    method: 'POST', headers: { 'Stripe-Signature': sign(raw, env.STRIPE_LIVE_WEBHOOK_SECRET) }, body: raw,
+  });
+  let order;
+  const posts = [];
+  const fake = async (url, opts) => {
+    if (url.includes('stripe.com')) return Response.json(sess);
+    if (url.includes('/shipping/rates')) return Response.json({ result: [{ id: 'STANDARD', rate: '4.95', currency: 'USD' }] });
+    if (opts.method === 'POST') posts.push(url);
+    if (url.endsWith('/orders?confirm=false')) {
+      const draft = JSON.parse(opts.body);
+      assert.deepEqual(draft.items.map(i => i.sync_variant_id), [catalog['tee-m'].sync, hat.sync]);
+      order = { ...draft, id: 881, status: 'draft', items: [
+        { ...draft.items[0], variant_id: 4017, files: [{ type: 'default', id: APPROVED_ARTWORK_FILE_ID, status: 'ok' }] },
+        { ...draft.items[1], variant_id: hat.variant, files: [{ type: hat.fileType, id: hat.file, status: 'ok' }],
+          options: [{ id: 'embroidery_type', value: 'flat' }, { id: 'thread_colors_front_large', value: ['#FFFFFF','#CC3333'] }] },
+      ] };
+    }
+    return order ? Response.json({ result: order }) : new Response('', { status: 404 });
+  };
+  for (const expected of ['tanda_manual_review', 'artwork_changed', 'catalog_changed']) {
+    const res = await handleLive(req(), env, fake);
+    assert.equal(res.status, 202);
+    assert.equal((await res.json()).code, expected);
+    if (expected === 'tanda_manual_review') {
+      order.items[1].options[1].value.pop();
+      assert.equal(draftReview([{id:'sd01-aguja',quantity:1}], [order.items[1]]).review, 'artwork_changed');
+      order.items[1].files[0].id = 42;
+    } else sess.metadata.catalog_snapshot_1 += ':changed';
+  }
+  assert.deepEqual(posts, ['https://api.printful.com/orders?confirm=false']);
+  assert.equal(db.raw.prepare("SELECT count(*) AS n FROM order_events WHERE outcome='review_required'").get().n, 3);
 });

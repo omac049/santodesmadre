@@ -1,7 +1,8 @@
 ---
 // Cross-sell from playlist pages to the merch shop. Styles are scoped here so the
 // shared stylesheet (and the merch page layout) stay untouched.
-import { merchProducts, usd, fromPrice } from '../data/merch';
+import { featured, expanded, studio } from '../data/studioMerch';
+import { usd, fromPrice } from '../data/merch';
 import { merchLive } from '../data/shopStatus';
 
 interface Props {
@@ -18,25 +19,25 @@ const heading = playlistTitle ? 'Rep the sound you just found' : 'Wear the music
 <section class="merch-callout wrap" aria-labelledby={`merch-callout-${source}`}>
   <div class="mc-inner">
     <div class="mc-copy">
-      <p class="eyebrow"><span>✦</span> {merchLive ? 'THE FIRST DROP · NOW AVAILABLE' : 'THE FIRST DROP · COMING SOON'}</p>
+      <p class="eyebrow"><span>✦</span> {studio ? 'PRIVATE PREVIEW · TANDA 01' : merchLive ? 'TANDA 01 · NOW AVAILABLE' : 'THE FIRST DROP · COMING SOON'}</p>
       <h2 id={`merch-callout-${source}`}>{heading}<span class="period">.</span></h2>
       <p class="mc-text">
         {playlistTitle
           ? <>Like <em>{playlistTitle}</em>? Every Santo Desmadre order keeps these playlists coming and the project independent.</>
           : <>Every Santo Desmadre order keeps the playlists coming and the project independent.</>}
-        {' '}The Sacred Heart collection is printed to order and ships in the US.
+        {' '}{expanded ? 'Explore six new collections and the original Sacred Heart drop.' : 'The Sacred Heart collection is printed to order and ships in the US.'}
       </p>
       <a class="button" href={shopHref}>
         {merchLive ? 'Shop the drop' : 'Preview the drop'} <span aria-hidden="true">→</span>
       </a>
     </div>
     <ul class="mc-products" role="list">
-      {merchProducts.map((product) => (
+      {featured.map((product) => (
         <li>
-          <a href={shopHref} class="mc-product">
+          <a href={expanded ? shopHref + "#" + product.key : shopHref} class="mc-product">
             <img src={product.image} alt={product.imageAlt} width="1000" height="1000" loading="lazy" decoding="async" />
             <span class="mc-name">{product.name}</span>
-            <span class="mc-price">{merchLive ? `From ${usd(fromPrice(product))}` : 'Coming soon'}</span>
+            <span class="mc-price">{merchLive || studio ? `From ${usd(fromPrice(product))}` : 'Coming soon'}</span>
           </a>
         </li>
       ))}

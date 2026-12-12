@@ -1,0 +1,1046 @@
+[
+  {
+    "key": "surco",
+    "name": "Último Surco · Oversized tee",
+    "chapter": "Santos y Pecadores",
+    "group": "Oversized tee",
+    "number": "01",
+    "detail": "Faded Black",
+    "image": "/tanda/surco.webp",
+    "imageAlt": "Último Surco · Oversized tee · Faded Black. A watchful eye opens in the last groove. A flame rises where the needle lifts.",
+    "copy": "A watchful eye opens in the last groove. A flame rises where the needle lifts.",
+    "es": "Un ojo se abre en el último surco. Donde se levanta la aguja, prende la llama.",
+    "defaultVariant": "sd01-surco-m",
+    "variants": [
+      {
+        "id": "sd01-surco-s",
+        "label": "S",
+        "cents": 4900,
+        "variant": 17569,
+        "sync": 5711404881,
+        "file": 1142539723,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-surco-m",
+        "label": "M",
+        "cents": 4900,
+        "variant": 17574,
+        "sync": 5711404883,
+        "file": 1142539723,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-surco-l",
+        "label": "L",
+        "cents": 4900,
+        "variant": 17579,
+        "sync": 5711404884,
+        "file": 1142539723,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-surco-xl",
+        "label": "XL",
+        "cents": 4900,
+        "variant": 17584,
+        "sync": 5711404885,
+        "file": 1142539723,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-surco-2xl",
+        "label": "2XL",
+        "cents": 4900,
+        "variant": 17589,
+        "sync": 5711404886,
+        "file": 1142539723,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-surco-3xl",
+        "label": "3XL",
+        "cents": 4900,
+        "variant": 17594,
+        "sync": 5711404887,
+        "file": 1142539723,
+        "fileType": "default"
+      }
+    ]
+  },
+  {
+    "key": "transbordo",
+    "name": "Milagro del Transbordo · Hoodie",
+    "chapter": "Santos y Pecadores",
+    "group": "Hoodie",
+    "number": "02",
+    "detail": "Black",
+    "image": "/tanda/transbordo.webp",
+    "imageAlt": "Milagro del Transbordo · Hoodie · Black. A winged two-for-one ticket for everyone who made the last connection by a miracle.",
+    "copy": "A winged two-for-one ticket for everyone who made the last connection by a miracle.",
+    "es": "Un boleto alado de dos por uno para quienes alcanzaron la última conexión de milagro.",
+    "defaultVariant": "sd01-transbordo-m",
+    "variants": [
+      {
+        "id": "sd01-transbordo-s",
+        "label": "S",
+        "cents": 6400,
+        "variant": 5530,
+        "sync": 5711405056,
+        "file": 1142539930,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-transbordo-m",
+        "label": "M",
+        "cents": 6400,
+        "variant": 5531,
+        "sync": 5711405057,
+        "file": 1142539930,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-transbordo-l",
+        "label": "L",
+        "cents": 6400,
+        "variant": 5532,
+        "sync": 5711405058,
+        "file": 1142539930,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-transbordo-xl",
+        "label": "XL",
+        "cents": 6400,
+        "variant": 5533,
+        "sync": 5711405059,
+        "file": 1142539930,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-transbordo-2xl",
+        "label": "2XL",
+        "cents": 6400,
+        "variant": 5534,
+        "sync": 5711405060,
+        "file": 1142539930,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-transbordo-3xl",
+        "label": "3XL",
+        "cents": 6400,
+        "variant": 5535,
+        "sync": 5711405061,
+        "file": 1142539930,
+        "fileType": "default"
+      }
+    ]
+  },
+  {
+    "key": "lunes",
+    "name": "San Lunes · T-shirt",
+    "chapter": "Santos y Pecadores",
+    "group": "T-shirt",
+    "number": "03",
+    "detail": "Black",
+    "image": "/tanda/lunes.webp",
+    "imageAlt": "San Lunes · T-shirt · Black. An enamel mug with heavy eyelids takes the Monday shift. Coffee first, miracles later.",
+    "copy": "An enamel mug with heavy eyelids takes the Monday shift. Coffee first, miracles later.",
+    "es": "Una taza de peltre con sueño cubre el turno del lunes. Primero el café, luego los milagros.",
+    "defaultVariant": "sd01-lunes-m",
+    "variants": [
+      {
+        "id": "sd01-lunes-s",
+        "label": "S",
+        "cents": 3400,
+        "variant": 4016,
+        "sync": 5711405208,
+        "file": 1142539923,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-lunes-m",
+        "label": "M",
+        "cents": 3400,
+        "variant": 4017,
+        "sync": 5711405213,
+        "file": 1142539923,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-lunes-l",
+        "label": "L",
+        "cents": 3400,
+        "variant": 4018,
+        "sync": 5711405217,
+        "file": 1142539923,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-lunes-xl",
+        "label": "XL",
+        "cents": 3400,
+        "variant": 4019,
+        "sync": 5711405220,
+        "file": 1142539923,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-lunes-2xl",
+        "label": "2XL",
+        "cents": 3400,
+        "variant": 4020,
+        "sync": 5711405224,
+        "file": 1142539923,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-lunes-3xl",
+        "label": "3XL",
+        "cents": 3400,
+        "variant": 5295,
+        "sync": 5711405228,
+        "file": 1142539923,
+        "fileType": "default"
+      }
+    ]
+  },
+  {
+    "key": "taller",
+    "name": "Taller de Penas · Crewneck",
+    "chapter": "Barrio Gráfico",
+    "group": "Crewneck",
+    "number": "04",
+    "detail": "Black",
+    "image": "/tanda/taller.webp",
+    "imageAlt": "Taller de Penas · Crewneck · Black. The neighborhood repair shop takes broken hearts. Hand-painted sign rhythms in cream and chile red.",
+    "copy": "The neighborhood repair shop takes broken hearts. Hand-painted sign rhythms in cream and chile red.",
+    "es": "Aquí se reparan corazones. Letras de taller en crema y rojo chile.",
+    "defaultVariant": "sd01-taller-m",
+    "variants": [
+      {
+        "id": "sd01-taller-s",
+        "label": "S",
+        "cents": 5400,
+        "variant": 5434,
+        "sync": 5711405254,
+        "file": 1142539920,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-taller-m",
+        "label": "M",
+        "cents": 5400,
+        "variant": 5435,
+        "sync": 5711405255,
+        "file": 1142539920,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-taller-l",
+        "label": "L",
+        "cents": 5400,
+        "variant": 5436,
+        "sync": 5711405256,
+        "file": 1142539920,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-taller-xl",
+        "label": "XL",
+        "cents": 5400,
+        "variant": 5437,
+        "sync": 5711405257,
+        "file": 1142539920,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-taller-2xl",
+        "label": "2XL",
+        "cents": 5400,
+        "variant": 5438,
+        "sync": 5711405259,
+        "file": 1142539920,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-taller-3xl",
+        "label": "3XL",
+        "cents": 5400,
+        "variant": 5439,
+        "sync": 5711405260,
+        "file": 1142539920,
+        "fileType": "default"
+      }
+    ]
+  },
+  {
+    "key": "abarrotes",
+    "name": "Abarrotes El Ritmo · Tote",
+    "chapter": "Barrio Gráfico",
+    "group": "Tote",
+    "number": "05",
+    "detail": "Black · One size",
+    "image": "/tanda/abarrotes.webp",
+    "imageAlt": "Abarrotes El Ritmo · Tote · Black · One size. A corner shop under a striped awning. Carry the groceries home to your own beat.",
+    "copy": "A corner shop under a striped awning. Carry the groceries home to your own beat.",
+    "es": "La tiendita de la esquina bajo un toldo de rayas. Llévate el mandado a tu ritmo.",
+    "defaultVariant": "sd01-abarrotes",
+    "variants": [
+      {
+        "id": "sd01-abarrotes",
+        "label": "One size",
+        "cents": 3200,
+        "variant": 10457,
+        "sync": 5711405441,
+        "file": 1142539943,
+        "fileType": "default"
+      }
+    ]
+  },
+  {
+    "key": "paro",
+    "name": "Tírame Paro · Oversized tee",
+    "chapter": "Barrio Gráfico",
+    "group": "Oversized tee",
+    "number": "06",
+    "detail": "Faded Black",
+    "image": "/tanda/paro.webp",
+    "imageAlt": "Tírame Paro · Oversized tee · Faded Black. A favor in a returnable bottle. Pass it back when your friend needs one.",
+    "copy": "A favor in a returnable bottle. Pass it back when your friend needs one.",
+    "es": "Un favor en envase retornable. Devuélvelo cuando le haga falta a tu compa.",
+    "defaultVariant": "sd01-paro-m",
+    "variants": [
+      {
+        "id": "sd01-paro-s",
+        "label": "S",
+        "cents": 4900,
+        "variant": 17569,
+        "sync": 5711405567,
+        "file": 1142539922,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-paro-m",
+        "label": "M",
+        "cents": 4900,
+        "variant": 17574,
+        "sync": 5711405568,
+        "file": 1142539922,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-paro-l",
+        "label": "L",
+        "cents": 4900,
+        "variant": 17579,
+        "sync": 5711405569,
+        "file": 1142539922,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-paro-xl",
+        "label": "XL",
+        "cents": 4900,
+        "variant": 17584,
+        "sync": 5711405570,
+        "file": 1142539922,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-paro-2xl",
+        "label": "2XL",
+        "cents": 4900,
+        "variant": 17589,
+        "sync": 5711405571,
+        "file": 1142539922,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-paro-3xl",
+        "label": "3XL",
+        "cents": 4900,
+        "variant": 17594,
+        "sync": 5711405572,
+        "file": 1142539922,
+        "fileType": "default"
+      }
+    ]
+  },
+  {
+    "key": "puesto",
+    "name": "Tacos de Madrugada · Art print",
+    "chapter": "Barrio Gráfico",
+    "group": "Art print",
+    "number": "07",
+    "detail": "12″×16″",
+    "image": "/tanda/puesto.webp",
+    "imageAlt": "Tacos de Madrugada · Art print · 12″×16″. The moon clocks in over the last open taco stand. A midnight menu for the kitchen wall.",
+    "copy": "The moon clocks in over the last open taco stand. A midnight menu for the kitchen wall.",
+    "es": "La luna entra de turno en el último puesto abierto. Menú de madrugada para la cocina.",
+    "defaultVariant": "sd01-puesto",
+    "variants": [
+      {
+        "id": "sd01-puesto",
+        "label": "12″×16″",
+        "cents": 3200,
+        "variant": 1349,
+        "sync": 5711405604,
+        "file": 1142539917,
+        "fileType": "default"
+      }
+    ]
+  },
+  {
+    "key": "desvelada",
+    "name": "La Desvelada · Satin sticker",
+    "chapter": "La Lotería del Desmadre",
+    "group": "Satin sticker",
+    "number": "08",
+    "detail": "3″×3″",
+    "image": "/tanda/desvelada.webp",
+    "imageAlt": "La Desvelada · Satin sticker · 3″×3″. Card 08. A wide-eyed owl guards the last pot of café de olla.",
+    "copy": "Card 08. A wide-eyed owl guards the last pot of café de olla.",
+    "es": "Carta 08. Una lechuza desvelada cuida la última olla de café.",
+    "defaultVariant": "sticker-sd01-desvelada",
+    "variants": [
+      {
+        "id": "sticker-sd01-desvelada",
+        "label": "3″×3″",
+        "cents": 1300,
+        "variant": 24965,
+        "sync": 5711405807,
+        "file": 1142539941,
+        "fileType": "default"
+      }
+    ]
+  },
+  {
+    "key": "camion",
+    "name": "El Último Camión · Satin sticker",
+    "chapter": "La Lotería del Desmadre",
+    "group": "Satin sticker",
+    "number": "09",
+    "detail": "3″×3″",
+    "image": "/tanda/camion.webp",
+    "imageAlt": "El Último Camión · Satin sticker · 3″×3″. Card 09. A green bus cuts through a crescent moon to get you home.",
+    "copy": "Card 09. A green bus cuts through a crescent moon to get you home.",
+    "es": "Carta 09. Un camión verde atraviesa la media luna para llevarte a casa.",
+    "defaultVariant": "sticker-sd01-camion",
+    "variants": [
+      {
+        "id": "sticker-sd01-camion",
+        "label": "3″×3″",
+        "cents": 1300,
+        "variant": 24965,
+        "sync": 5711406228,
+        "file": 1142539931,
+        "fileType": "default"
+      }
+    ]
+  },
+  {
+    "key": "pilon",
+    "name": "El Pilón · Satin sticker",
+    "chapter": "La Lotería del Desmadre",
+    "group": "Satin sticker",
+    "number": "10",
+    "detail": "3″×3″",
+    "image": "/tanda/pilon.webp",
+    "imageAlt": "El Pilón · Satin sticker · 3″×3″. Card 10. The extra concha jumps out of the bag before anyone can claim it.",
+    "copy": "Card 10. The extra concha jumps out of the bag before anyone can claim it.",
+    "es": "Carta 10. La concha de pilón salta de la bolsa antes de que alguien se la gane.",
+    "defaultVariant": "sticker-sd01-pilon",
+    "variants": [
+      {
+        "id": "sticker-sd01-pilon",
+        "label": "3″×3″",
+        "cents": 1300,
+        "variant": 24965,
+        "sync": 5711407656,
+        "file": 1142539932,
+        "fileType": "default"
+      }
+    ]
+  },
+  {
+    "key": "valiente",
+    "name": "El Valiente · Art print",
+    "chapter": "La Lotería del Desmadre",
+    "group": "Art print",
+    "number": "11",
+    "detail": "12″×16″",
+    "image": "/tanda/valiente.webp",
+    "imageAlt": "El Valiente · Art print · 12″×16″. Card 11. A masked challenger fills the ring in bright red, maize and turquoise.",
+    "copy": "Card 11. A masked challenger fills the ring in bright red, maize and turquoise.",
+    "es": "Carta 11. Un retador enmascarado llena el cuadrilátero de rojo, maíz y turquesa.",
+    "defaultVariant": "sd01-valiente",
+    "variants": [
+      {
+        "id": "sd01-valiente",
+        "label": "12″×16″",
+        "cents": 3200,
+        "variant": 1349,
+        "sync": 5711407946,
+        "file": 1142539925,
+        "fileType": "default"
+      }
+    ]
+  },
+  {
+    "key": "alacran",
+    "name": "Pica Bonito · Hoodie",
+    "chapter": "Tinta Rebelde",
+    "group": "Hoodie",
+    "number": "12",
+    "detail": "Black",
+    "image": "/tanda/alacran.webp",
+    "imageAlt": "Pica Bonito · Hoodie · Black. A curled scorpion turns its tail into a question mark. The answer might sting.",
+    "copy": "A curled scorpion turns its tail into a question mark. The answer might sting.",
+    "es": "Un alacrán curva la cola en forma de pregunta. La respuesta pica.",
+    "defaultVariant": "sd01-alacran-m",
+    "variants": [
+      {
+        "id": "sd01-alacran-s",
+        "label": "S",
+        "cents": 6400,
+        "variant": 5530,
+        "sync": 5711408066,
+        "file": 1142539937,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-alacran-m",
+        "label": "M",
+        "cents": 6400,
+        "variant": 5531,
+        "sync": 5711408067,
+        "file": 1142539937,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-alacran-l",
+        "label": "L",
+        "cents": 6400,
+        "variant": 5532,
+        "sync": 5711408068,
+        "file": 1142539937,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-alacran-xl",
+        "label": "XL",
+        "cents": 6400,
+        "variant": 5533,
+        "sync": 5711408069,
+        "file": 1142539937,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-alacran-2xl",
+        "label": "2XL",
+        "cents": 6400,
+        "variant": 5534,
+        "sync": 5711408070,
+        "file": 1142539937,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-alacran-3xl",
+        "label": "3XL",
+        "cents": 6400,
+        "variant": 5535,
+        "sync": 5711408071,
+        "file": 1142539937,
+        "fileType": "default"
+      }
+    ]
+  },
+  {
+    "key": "vuelta",
+    "name": "Lado B · T-shirt",
+    "chapter": "Tinta Rebelde",
+    "group": "T-shirt",
+    "number": "13",
+    "detail": "Black",
+    "image": "/tanda/vuelta.webp",
+    "imageAlt": "Lado B · T-shirt · Black. A swallow unspools a cassette on its way home. Flip the tape for the return trip.",
+    "copy": "A swallow unspools a cassette on its way home. Flip the tape for the return trip.",
+    "es": "Una golondrina desenreda un casete camino a casa. Dale la vuelta para el regreso.",
+    "defaultVariant": "sd01-vuelta-m",
+    "variants": [
+      {
+        "id": "sd01-vuelta-s",
+        "label": "S",
+        "cents": 3400,
+        "variant": 4016,
+        "sync": 5711408195,
+        "file": 1142539949,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-vuelta-m",
+        "label": "M",
+        "cents": 3400,
+        "variant": 4017,
+        "sync": 5711408196,
+        "file": 1142539949,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-vuelta-l",
+        "label": "L",
+        "cents": 3400,
+        "variant": 4018,
+        "sync": 5711408198,
+        "file": 1142539949,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-vuelta-xl",
+        "label": "XL",
+        "cents": 3400,
+        "variant": 4019,
+        "sync": 5711408199,
+        "file": 1142539949,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-vuelta-2xl",
+        "label": "2XL",
+        "cents": 3400,
+        "variant": 4020,
+        "sync": 5711408200,
+        "file": 1142539949,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-vuelta-3xl",
+        "label": "3XL",
+        "cents": 3400,
+        "variant": 5295,
+        "sync": 5711408202,
+        "file": 1142539949,
+        "fileType": "default"
+      }
+    ]
+  },
+  {
+    "key": "chispa",
+    "name": "Mala Influencia · Crewneck",
+    "chapter": "Tinta Rebelde",
+    "group": "Crewneck",
+    "number": "14",
+    "detail": "Black",
+    "image": "/tanda/chispa.webp",
+    "imageAlt": "Mala Influencia · Crewneck · Black. Two lit matches lean into each other. Nobody remembers who started it.",
+    "copy": "Two lit matches lean into each other. Nobody remembers who started it.",
+    "es": "Dos cerillos prendidos se arriman. Nadie se acuerda de quién empezó.",
+    "defaultVariant": "sd01-chispa-m",
+    "variants": [
+      {
+        "id": "sd01-chispa-s",
+        "label": "S",
+        "cents": 5400,
+        "variant": 5434,
+        "sync": 5711408400,
+        "file": 1142539965,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-chispa-m",
+        "label": "M",
+        "cents": 5400,
+        "variant": 5435,
+        "sync": 5711408401,
+        "file": 1142539965,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-chispa-l",
+        "label": "L",
+        "cents": 5400,
+        "variant": 5436,
+        "sync": 5711408402,
+        "file": 1142539965,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-chispa-xl",
+        "label": "XL",
+        "cents": 5400,
+        "variant": 5437,
+        "sync": 5711408403,
+        "file": 1142539965,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-chispa-2xl",
+        "label": "2XL",
+        "cents": 5400,
+        "variant": 5438,
+        "sync": 5711408404,
+        "file": 1142539965,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-chispa-3xl",
+        "label": "3XL",
+        "cents": 5400,
+        "variant": 5439,
+        "sync": 5711408405,
+        "file": 1142539965,
+        "fileType": "default"
+      }
+    ]
+  },
+  {
+    "key": "voy",
+    "name": "Ya Me Voy · Oversized tee",
+    "chapter": "Puro Desmadre",
+    "group": "Oversized tee",
+    "number": "15",
+    "detail": "Faded Black",
+    "image": "/tanda/voy.webp",
+    "imageAlt": "Ya Me Voy · Oversized tee · Faded Black. Three goodbyes, one more song. An exit sign for the friend still on the dance floor.",
+    "copy": "Three goodbyes, one more song. An exit sign for the friend still on the dance floor.",
+    "es": "Tres despedidas y otra canción. Señal de salida para quien sigue en la pista.",
+    "defaultVariant": "sd01-voy-m",
+    "variants": [
+      {
+        "id": "sd01-voy-s",
+        "label": "S",
+        "cents": 4900,
+        "variant": 17569,
+        "sync": 5711408451,
+        "file": 1142539944,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-voy-m",
+        "label": "M",
+        "cents": 4900,
+        "variant": 17574,
+        "sync": 5711408452,
+        "file": 1142539944,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-voy-l",
+        "label": "L",
+        "cents": 4900,
+        "variant": 17579,
+        "sync": 5711408453,
+        "file": 1142539944,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-voy-xl",
+        "label": "XL",
+        "cents": 4900,
+        "variant": 17584,
+        "sync": 5711408454,
+        "file": 1142539944,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-voy-2xl",
+        "label": "2XL",
+        "cents": 4900,
+        "variant": 17589,
+        "sync": 5711408455,
+        "file": 1142539944,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-voy-3xl",
+        "label": "3XL",
+        "cents": 4900,
+        "variant": 17594,
+        "sync": 5711408456,
+        "file": 1142539944,
+        "fileType": "default"
+      }
+    ]
+  },
+  {
+    "key": "fio",
+    "name": "Hoy No Fío · Tote",
+    "chapter": "Puro Desmadre",
+    "group": "Tote",
+    "number": "16",
+    "detail": "Black · One size",
+    "image": "/tanda/fio.webp",
+    "imageAlt": "Hoy No Fío · Tote · Black · One size. An impossible promise on a tear-off calendar. Come back tomorrow for store credit.",
+    "copy": "An impossible promise on a tear-off calendar. Come back tomorrow for store credit.",
+    "es": "La promesa del calendario que nunca cambia. Vuelve mañana por el fiado.",
+    "defaultVariant": "sd01-fio",
+    "variants": [
+      {
+        "id": "sd01-fio",
+        "label": "One size",
+        "cents": 3200,
+        "variant": 10457,
+        "sync": 5711408602,
+        "file": 1142539957,
+        "fileType": "default"
+      }
+    ]
+  },
+  {
+    "key": "modo",
+    "name": "Ni Modo · T-shirt",
+    "chapter": "Puro Desmadre",
+    "group": "T-shirt",
+    "number": "17",
+    "detail": "Black",
+    "image": "/tanda/modo.webp",
+    "imageAlt": "Ni Modo · T-shirt · Black. A losing hand gets the last word. One crooked domino for a long night at the table.",
+    "copy": "A losing hand gets the last word. One crooked domino for a long night at the table.",
+    "es": "Una ficha chueca tiene la última palabra después de una larga noche de dominó.",
+    "defaultVariant": "sd01-modo-m",
+    "variants": [
+      {
+        "id": "sd01-modo-s",
+        "label": "S",
+        "cents": 3400,
+        "variant": 4016,
+        "sync": 5711408663,
+        "file": 1142539971,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-modo-m",
+        "label": "M",
+        "cents": 3400,
+        "variant": 4017,
+        "sync": 5711408664,
+        "file": 1142539971,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-modo-l",
+        "label": "L",
+        "cents": 3400,
+        "variant": 4018,
+        "sync": 5711408665,
+        "file": 1142539971,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-modo-xl",
+        "label": "XL",
+        "cents": 3400,
+        "variant": 4019,
+        "sync": 5711408666,
+        "file": 1142539971,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-modo-2xl",
+        "label": "2XL",
+        "cents": 3400,
+        "variant": 4020,
+        "sync": 5711408667,
+        "file": 1142539971,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-modo-3xl",
+        "label": "3XL",
+        "cents": 3400,
+        "variant": 5295,
+        "sync": 5711408669,
+        "file": 1142539971,
+        "fileType": "default"
+      }
+    ]
+  },
+  {
+    "key": "aire",
+    "name": "Se Me Fue el Santo · Hoodie",
+    "chapter": "Puro Desmadre",
+    "group": "Hoodie",
+    "number": "18",
+    "detail": "Black",
+    "image": "/tanda/aire.webp",
+    "imageAlt": "Se Me Fue el Santo · Hoodie · Black. A heart balloon takes its halo and floats away mid-thought. What was I saying?",
+    "copy": "A heart balloon takes its halo and floats away mid-thought. What was I saying?",
+    "es": "Un corazón se lleva la aureola a medio pensamiento. ¿Qué te estaba diciendo?",
+    "defaultVariant": "sd01-aire-m",
+    "variants": [
+      {
+        "id": "sd01-aire-s",
+        "label": "S",
+        "cents": 6400,
+        "variant": 5530,
+        "sync": 5711408950,
+        "file": 1142539955,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-aire-m",
+        "label": "M",
+        "cents": 6400,
+        "variant": 5531,
+        "sync": 5711408951,
+        "file": 1142539955,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-aire-l",
+        "label": "L",
+        "cents": 6400,
+        "variant": 5532,
+        "sync": 5711408952,
+        "file": 1142539955,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-aire-xl",
+        "label": "XL",
+        "cents": 6400,
+        "variant": 5533,
+        "sync": 5711408953,
+        "file": 1142539955,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-aire-2xl",
+        "label": "2XL",
+        "cents": 6400,
+        "variant": 5534,
+        "sync": 5711408954,
+        "file": 1142539955,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-aire-3xl",
+        "label": "3XL",
+        "cents": 6400,
+        "variant": 5535,
+        "sync": 5711408955,
+        "file": 1142539955,
+        "fileType": "default"
+      }
+    ]
+  },
+  {
+    "key": "aguja",
+    "name": "La Aguja · Dad hat",
+    "chapter": "Desmadre Essentials",
+    "group": "Dad hat",
+    "number": "19",
+    "detail": "Black · One size",
+    "image": "/tanda/aguja.webp",
+    "imageAlt": "La Aguja · Dad hat · Black · One size. A red stylus drops between two white initials. A compact front mark for record runs.",
+    "copy": "A red stylus drops between two white initials. A compact front mark for record runs.",
+    "es": "Una aguja roja cae entre dos iniciales blancas. Para salir a buscar discos.",
+    "defaultVariant": "sd01-aguja",
+    "variants": [
+      {
+        "id": "sd01-aguja",
+        "label": "One size",
+        "cents": 3600,
+        "variant": 7854,
+        "sync": 5711409489,
+        "file": 1142539961,
+        "fileType": "embroidery_front_large"
+      }
+    ]
+  },
+  {
+    "key": "maguey",
+    "name": "Maguey · Beanie",
+    "chapter": "Desmadre Essentials",
+    "group": "Beanie",
+    "number": "20",
+    "detail": "Black · One size",
+    "image": "/tanda/maguey.webp",
+    "imageAlt": "Maguey · Beanie · Black · One size. An agave crown in green and gold with two red berries, stitched across the cuff.",
+    "copy": "An agave crown in green and gold with two red berries, stitched across the cuff.",
+    "es": "Una corona de maguey verde y oro con dos frutos rojos en el doblez.",
+    "defaultVariant": "sd01-maguey",
+    "variants": [
+      {
+        "id": "sd01-maguey",
+        "label": "One size",
+        "cents": 3200,
+        "variant": 8936,
+        "sync": 5711410601,
+        "file": 1142539952,
+        "fileType": "default"
+      }
+    ]
+  },
+  {
+    "key": "cruzado",
+    "name": "Sello Cruzado · Crewneck",
+    "chapter": "Desmadre Essentials",
+    "group": "Crewneck",
+    "number": "21",
+    "detail": "Black",
+    "image": "/tanda/cruzado.webp",
+    "imageAlt": "Sello Cruzado · Crewneck · Black. A diagonal sash and a single spindle pin the two halves of the name together.",
+    "copy": "A diagonal sash and a single spindle pin the two halves of the name together.",
+    "es": "Una franja cruzada y un eje de tornamesa unen las dos mitades del nombre.",
+    "defaultVariant": "sd01-cruzado-m",
+    "variants": [
+      {
+        "id": "sd01-cruzado-s",
+        "label": "S",
+        "cents": 5400,
+        "variant": 5434,
+        "sync": 5711410576,
+        "file": 1142539969,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-cruzado-m",
+        "label": "M",
+        "cents": 5400,
+        "variant": 5435,
+        "sync": 5711410577,
+        "file": 1142539969,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-cruzado-l",
+        "label": "L",
+        "cents": 5400,
+        "variant": 5436,
+        "sync": 5711410578,
+        "file": 1142539969,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-cruzado-xl",
+        "label": "XL",
+        "cents": 5400,
+        "variant": 5437,
+        "sync": 5711410579,
+        "file": 1142539969,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-cruzado-2xl",
+        "label": "2XL",
+        "cents": 5400,
+        "variant": 5438,
+        "sync": 5711410580,
+        "file": 1142539969,
+        "fileType": "default"
+      },
+      {
+        "id": "sd01-cruzado-3xl",
+        "label": "3XL",
+        "cents": 5400,
+        "variant": 5439,
+        "sync": 5711410581,
+        "file": 1142539969,
+        "fileType": "default"
+      }
+    ]
+  }
+]
