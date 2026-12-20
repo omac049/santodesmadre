@@ -1,0 +1,2139 @@
+[
+  {
+    "key": "str-01",
+    "number": "01",
+    "chapter": "Sin Tanto Ruido",
+    "name": "En Camino al Baile tee",
+    "group": "Tees",
+    "detail": "Tees · DTG",
+    "image": "/proofs/73.png",
+    "imageAlt": "En Camino al Baile tee · Printful",
+    "variants": [
+      {
+        "id": "str-01-6b26be03245771",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/73.png"
+      },
+      {
+        "id": "str-01-6b26be03245792",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/73.png"
+      },
+      {
+        "id": "str-01-6b26be032457b8",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/73.png"
+      },
+      {
+        "id": "str-01-6b26be032457c2",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/73.png"
+      },
+      {
+        "id": "str-01-6b26be032457d7",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/proofs/73.png"
+      },
+      {
+        "id": "str-01-6b26be032457e4",
+        "label": "3XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/73.png"
+      },
+      {
+        "id": "str-01-6b26be032457f1",
+        "label": "4XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/proofs/73.png"
+      }
+    ],
+    "defaultVariant": "str-01-6b26be03245771"
+  },
+  {
+    "key": "str-02",
+    "number": "02",
+    "chapter": "Sin Tanto Ruido",
+    "name": "El Enmascarado tee",
+    "group": "Tees",
+    "detail": "Tees · DTG",
+    "image": "/proofs/72.png",
+    "imageAlt": "El Enmascarado tee · Printful",
+    "variants": [
+      {
+        "id": "str-02-6b26be94713078",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/72.png"
+      },
+      {
+        "id": "str-02-6b26be94713099",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/72.png"
+      },
+      {
+        "id": "str-02-6b26be947130b5",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/72.png"
+      },
+      {
+        "id": "str-02-6b26be947130c7",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/72.png"
+      },
+      {
+        "id": "str-02-6b26be947130d4",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/proofs/72.png"
+      },
+      {
+        "id": "str-02-6b26be947130f7",
+        "label": "3XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/72.png"
+      },
+      {
+        "id": "str-02-6b26be94713107",
+        "label": "4XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/proofs/72.png"
+      }
+    ],
+    "defaultVariant": "str-02-6b26be94713078"
+  },
+  {
+    "key": "str-03",
+    "number": "03",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Te Mandé una Canción tee",
+    "group": "Tees",
+    "detail": "Tees · DTG",
+    "image": "/proofs/70.png",
+    "imageAlt": "Te Mandé una Canción tee · Printful",
+    "variants": [
+      {
+        "id": "str-03-6b26bf6c1f24b3",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/70.png"
+      },
+      {
+        "id": "str-03-6b26bf6c1f24e8",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/70.png"
+      },
+      {
+        "id": "str-03-6b26bf6c1f2518",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/70.png"
+      },
+      {
+        "id": "str-03-6b26bf6c1f2522",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/70.png"
+      },
+      {
+        "id": "str-03-6b26bf6c1f2546",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/proofs/70.png"
+      },
+      {
+        "id": "str-03-6b26bf6c1f2596",
+        "label": "3XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/70.png"
+      },
+      {
+        "id": "str-03-6b26bf6c1f25b9",
+        "label": "4XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/proofs/70.png"
+      }
+    ],
+    "defaultVariant": "str-03-6b26bf6c1f24b3"
+  },
+  {
+    "key": "str-04",
+    "number": "04",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Hasta Florecer tee",
+    "group": "Tees",
+    "detail": "Tees · DTG",
+    "image": "/proofs/69.png",
+    "imageAlt": "Hasta Florecer tee · Printful",
+    "variants": [
+      {
+        "id": "str-04-6b26bf6d579ca9",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/69.png"
+      },
+      {
+        "id": "str-04-6b26bf6d579cc3",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/69.png"
+      },
+      {
+        "id": "str-04-6b26bf6d579ce4",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/69.png"
+      },
+      {
+        "id": "str-04-6b26bf6d579cf9",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/69.png"
+      },
+      {
+        "id": "str-04-6b26bf6d579d06",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/proofs/69.png"
+      },
+      {
+        "id": "str-04-6b26bf6d579d29",
+        "label": "3XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/69.png"
+      },
+      {
+        "id": "str-04-6b26bf6d579d39",
+        "label": "4XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/proofs/69.png"
+      }
+    ],
+    "defaultVariant": "str-04-6b26bf6d579ca9"
+  },
+  {
+    "key": "str-05",
+    "number": "05",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Atardecer Sonoro tee",
+    "group": "Tees",
+    "detail": "Tees · DTG",
+    "image": "/proofs/71.png",
+    "imageAlt": "Atardecer Sonoro tee · Printful",
+    "variants": [
+      {
+        "id": "str-05-6b26bf6ac6da66",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/71.png"
+      },
+      {
+        "id": "str-05-6b26bf6ac6da98",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/71.png"
+      },
+      {
+        "id": "str-05-6b26bf6ac6daa4",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/71.png"
+      },
+      {
+        "id": "str-05-6b26bf6ac6dab9",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/71.png"
+      },
+      {
+        "id": "str-05-6b26bf6ac6dad7",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/proofs/71.png"
+      },
+      {
+        "id": "str-05-6b26bf6ac6dae3",
+        "label": "3XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/71.png"
+      },
+      {
+        "id": "str-05-6b26bf6ac6daf6",
+        "label": "4XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/proofs/71.png"
+      }
+    ],
+    "defaultVariant": "str-05-6b26bf6ac6da66"
+  },
+  {
+    "key": "str-06",
+    "number": "06",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Puro Sentimiento tee",
+    "group": "Tees",
+    "detail": "Tees · DTG",
+    "image": "/proofs/68.png",
+    "imageAlt": "Puro Sentimiento tee · Printful",
+    "variants": [
+      {
+        "id": "str-06-6b26c05065b4f4",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/68.png"
+      },
+      {
+        "id": "str-06-6b26c05065b521",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/68.png"
+      },
+      {
+        "id": "str-06-6b26c05065b537",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/68.png"
+      },
+      {
+        "id": "str-06-6b26c05065b547",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/68.png"
+      },
+      {
+        "id": "str-06-6b26c05065b561",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/proofs/68.png"
+      },
+      {
+        "id": "str-06-6b26c05065b571",
+        "label": "3XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/68.png"
+      },
+      {
+        "id": "str-06-6b26c05065b582",
+        "label": "4XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/proofs/68.png"
+      }
+    ],
+    "defaultVariant": "str-06-6b26c05065b4f4"
+  },
+  {
+    "key": "str-07",
+    "number": "07",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Siempre Conmigo tee",
+    "group": "Tees",
+    "detail": "Tees · DTG",
+    "image": "/proofs/67.png",
+    "imageAlt": "Siempre Conmigo tee · Printful",
+    "variants": [
+      {
+        "id": "str-07-6b26c0527c61b2",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/67.png"
+      },
+      {
+        "id": "str-07-6b26c0527c61e6",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/67.png"
+      },
+      {
+        "id": "str-07-6b26c0527c61f8",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/67.png"
+      },
+      {
+        "id": "str-07-6b26c0527c6208",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/67.png"
+      },
+      {
+        "id": "str-07-6b26c0527c6223",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/proofs/67.png"
+      },
+      {
+        "id": "str-07-6b26c0527c6231",
+        "label": "3XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/67.png"
+      },
+      {
+        "id": "str-07-6b26c0527c6242",
+        "label": "4XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/proofs/67.png"
+      }
+    ],
+    "defaultVariant": "str-07-6b26c0527c61b2"
+  },
+  {
+    "key": "str-08",
+    "number": "08",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Pescando Melodías tee",
+    "group": "Tees",
+    "detail": "Tees · DTG",
+    "image": "/proofs/65.png",
+    "imageAlt": "Pescando Melodías tee · Printful",
+    "variants": [
+      {
+        "id": "str-08-6b26c054f3b587",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/65.png"
+      },
+      {
+        "id": "str-08-6b26c054f3b5b6",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/65.png"
+      },
+      {
+        "id": "str-08-6b26c054f3b5d5",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/65.png"
+      },
+      {
+        "id": "str-08-6b26c054f3b5f1",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/65.png"
+      },
+      {
+        "id": "str-08-6b26c054f3b605",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/proofs/65.png"
+      },
+      {
+        "id": "str-08-6b26c054f3b624",
+        "label": "3XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/65.png"
+      },
+      {
+        "id": "str-08-6b26c054f3b637",
+        "label": "4XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/proofs/65.png"
+      }
+    ],
+    "defaultVariant": "str-08-6b26c054f3b587"
+  },
+  {
+    "key": "str-09",
+    "number": "09",
+    "chapter": "Sin Tanto Ruido",
+    "name": "El Filo del Ritmo tee",
+    "group": "Tees",
+    "detail": "Tees · DTG",
+    "image": "/proofs/64.png",
+    "imageAlt": "El Filo del Ritmo tee · Printful",
+    "variants": [
+      {
+        "id": "str-09-6b26c0bcc84309",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/64.png"
+      },
+      {
+        "id": "str-09-6b26c0bcc84321",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/64.png"
+      },
+      {
+        "id": "str-09-6b26c0bcc84333",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/64.png"
+      },
+      {
+        "id": "str-09-6b26c0bcc84348",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/64.png"
+      },
+      {
+        "id": "str-09-6b26c0bcc84355",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/proofs/64.png"
+      },
+      {
+        "id": "str-09-6b26c0bcc84369",
+        "label": "3XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/64.png"
+      },
+      {
+        "id": "str-09-6b26c0bcc84374",
+        "label": "4XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/proofs/64.png"
+      }
+    ],
+    "defaultVariant": "str-09-6b26c0bcc84309"
+  },
+  {
+    "key": "str-10",
+    "number": "10",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Espíritu Musical tee",
+    "group": "Tees",
+    "detail": "Tees · DTG",
+    "image": "/proofs/66.png",
+    "imageAlt": "Espíritu Musical tee · Printful",
+    "variants": [
+      {
+        "id": "str-10-6b26c053a9e219",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/66.png"
+      },
+      {
+        "id": "str-10-6b26c053a9e249",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/66.png"
+      },
+      {
+        "id": "str-10-6b26c053a9e279",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/66.png"
+      },
+      {
+        "id": "str-10-6b26c053a9e284",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/66.png"
+      },
+      {
+        "id": "str-10-6b26c053a9e2a3",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/proofs/66.png"
+      },
+      {
+        "id": "str-10-6b26c053a9e2c8",
+        "label": "3XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/66.png"
+      },
+      {
+        "id": "str-10-6b26c053a9e2e6",
+        "label": "4XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/proofs/66.png"
+      }
+    ],
+    "defaultVariant": "str-10-6b26c053a9e219"
+  },
+  {
+    "key": "str-11",
+    "number": "11",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Nopal sports jersey",
+    "group": "Sport",
+    "detail": "Sport · All-over",
+    "image": "/proofs/5.png",
+    "imageAlt": "Nopal sports jersey · Printful",
+    "variants": [
+      {
+        "id": "str-11-6b26d0e45b3d54",
+        "label": "2XS",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/5.png"
+      },
+      {
+        "id": "str-11-6b26d0e45b3d85",
+        "label": "XS",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/5.png"
+      },
+      {
+        "id": "str-11-6b26d0e45b3da4",
+        "label": "S",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/5.png"
+      },
+      {
+        "id": "str-11-6b26d0e45b3db5",
+        "label": "M",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/5.png"
+      },
+      {
+        "id": "str-11-6b26d0e45b3dd3",
+        "label": "L",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/5.png"
+      },
+      {
+        "id": "str-11-6b26d0e45b3de2",
+        "label": "XL",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/5.png"
+      },
+      {
+        "id": "str-11-6b26d0e45b3df8",
+        "label": "2XL",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/5.png"
+      },
+      {
+        "id": "str-11-6b26d0e45b3e16",
+        "label": "3XL",
+        "cents": 5900,
+        "available": true,
+        "img": "/proofs/5.png"
+      },
+      {
+        "id": "str-11-6b26d2a54b7ca4",
+        "label": "4XL",
+        "cents": 6200,
+        "available": true,
+        "img": "/proofs/0.png"
+      },
+      {
+        "id": "str-11-6b26d2a54b7cc4",
+        "label": "5XL",
+        "cents": 6500,
+        "available": true,
+        "img": "/proofs/0.png"
+      },
+      {
+        "id": "str-11-6b26d2a54b7ce1",
+        "label": "6XL",
+        "cents": 6800,
+        "available": true,
+        "img": "/proofs/0.png"
+      }
+    ],
+    "defaultVariant": "str-11-6b26d0e45b3d54"
+  },
+  {
+    "key": "str-12",
+    "number": "12",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Chile basketball jersey",
+    "group": "Sport",
+    "detail": "Sport · All-over",
+    "image": "/proofs/6.png",
+    "imageAlt": "Chile basketball jersey · Printful",
+    "variants": [
+      {
+        "id": "str-12-6b26d0e3a670e7",
+        "label": "2XS",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/6.png"
+      },
+      {
+        "id": "str-12-6b26d0e3a67108",
+        "label": "XS",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/6.png"
+      },
+      {
+        "id": "str-12-6b26d0e3a67115",
+        "label": "S",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/6.png"
+      },
+      {
+        "id": "str-12-6b26d0e3a67139",
+        "label": "M",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/6.png"
+      },
+      {
+        "id": "str-12-6b26d0e3a67146",
+        "label": "L",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/6.png"
+      },
+      {
+        "id": "str-12-6b26d0e3a67169",
+        "label": "XL",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/6.png"
+      },
+      {
+        "id": "str-12-6b26d0e3a67174",
+        "label": "2XL",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/6.png"
+      },
+      {
+        "id": "str-12-6b26d0e3a67189",
+        "label": "3XL",
+        "cents": 5900,
+        "available": true,
+        "img": "/proofs/6.png"
+      },
+      {
+        "id": "str-12-6b26d2a4453158",
+        "label": "4XL",
+        "cents": 6200,
+        "available": true,
+        "img": "/proofs/1.png"
+      },
+      {
+        "id": "str-12-6b26d2a4453172",
+        "label": "5XL",
+        "cents": 6400,
+        "available": true,
+        "img": "/proofs/1.png"
+      },
+      {
+        "id": "str-12-6b26d2a4453196",
+        "label": "6XL",
+        "cents": 6700,
+        "available": true,
+        "img": "/proofs/1.png"
+      }
+    ],
+    "defaultVariant": "str-12-6b26d0e3a670e7"
+  },
+  {
+    "key": "str-13",
+    "number": "13",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Cobalto mesh shorts",
+    "group": "Sport",
+    "detail": "Sport · All-over",
+    "image": "/proofs/7.png",
+    "imageAlt": "Cobalto mesh shorts · Printful",
+    "variants": [
+      {
+        "id": "str-13-6b26d0e308ac89",
+        "label": "2XS",
+        "cents": 4400,
+        "available": true,
+        "img": "/proofs/7.png"
+      },
+      {
+        "id": "str-13-6b26d0e308aca2",
+        "label": "XS",
+        "cents": 4400,
+        "available": true,
+        "img": "/proofs/7.png"
+      },
+      {
+        "id": "str-13-6b26d0e308acc3",
+        "label": "S",
+        "cents": 4400,
+        "available": true,
+        "img": "/proofs/7.png"
+      },
+      {
+        "id": "str-13-6b26d0e308acd7",
+        "label": "M",
+        "cents": 4400,
+        "available": true,
+        "img": "/proofs/7.png"
+      },
+      {
+        "id": "str-13-6b26d0e308acf6",
+        "label": "L",
+        "cents": 4400,
+        "available": true,
+        "img": "/proofs/7.png"
+      },
+      {
+        "id": "str-13-6b26d0e308ad08",
+        "label": "XL",
+        "cents": 4400,
+        "available": true,
+        "img": "/proofs/7.png"
+      },
+      {
+        "id": "str-13-6b26d0e308ad19",
+        "label": "2XL",
+        "cents": 4600,
+        "available": true,
+        "img": "/proofs/7.png"
+      },
+      {
+        "id": "str-13-6b26d0e308ad22",
+        "label": "3XL",
+        "cents": 4800,
+        "available": true,
+        "img": "/proofs/7.png"
+      },
+      {
+        "id": "str-13-6b26d2a369dfe9",
+        "label": "4XL",
+        "cents": 5100,
+        "available": true,
+        "img": "/proofs/2.png"
+      },
+      {
+        "id": "str-13-6b26d2a369e015",
+        "label": "5XL",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/2.png"
+      },
+      {
+        "id": "str-13-6b26d2a369e026",
+        "label": "6XL",
+        "cents": 5800,
+        "available": true,
+        "img": "/proofs/2.png"
+      }
+    ],
+    "defaultVariant": "str-13-6b26d0e308ac89"
+  },
+  {
+    "key": "str-14",
+    "number": "14",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Vinyl bomber",
+    "group": "Outerwear",
+    "detail": "Outerwear · All-over",
+    "image": "/proofs/18b.png",
+    "imageAlt": "Vinyl bomber · Printful",
+    "variants": [
+      {
+        "id": "str-14-6b26cdfb98c551",
+        "label": "XS",
+        "cents": 9800,
+        "available": true,
+        "img": "/proofs/18b.png"
+      },
+      {
+        "id": "str-14-6b26cdfb98c572",
+        "label": "S",
+        "cents": 9800,
+        "available": true,
+        "img": "/proofs/18b.png"
+      },
+      {
+        "id": "str-14-6b26cdfb98c594",
+        "label": "M",
+        "cents": 9800,
+        "available": true,
+        "img": "/proofs/18b.png"
+      },
+      {
+        "id": "str-14-6b26cdfb98c698",
+        "label": "L",
+        "cents": 9800,
+        "available": true,
+        "img": "/proofs/18b.png"
+      },
+      {
+        "id": "str-14-6b26cdfb98c6a3",
+        "label": "XL",
+        "cents": 9800,
+        "available": true,
+        "img": "/proofs/18b.png"
+      },
+      {
+        "id": "str-14-6b26cdfb98c6c4",
+        "label": "2XL",
+        "cents": 9800,
+        "available": true,
+        "img": "/proofs/18b.png"
+      },
+      {
+        "id": "str-14-6b26cdfb98c6d2",
+        "label": "3XL",
+        "cents": 9800,
+        "available": true,
+        "img": "/proofs/18b.png"
+      }
+    ],
+    "defaultVariant": "str-14-6b26cdfb98c551"
+  },
+  {
+    "key": "str-15",
+    "number": "15",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Plane windbreaker",
+    "group": "Outerwear",
+    "detail": "Outerwear · All-over",
+    "image": "/proofs/17.png",
+    "imageAlt": "Plane windbreaker · Printful",
+    "variants": [
+      {
+        "id": "str-15-6b26ce303d25d1",
+        "label": "XS",
+        "cents": 8400,
+        "available": true,
+        "img": "/proofs/17.png"
+      },
+      {
+        "id": "str-15-6b26ce303d25f5",
+        "label": "S",
+        "cents": 8400,
+        "available": true,
+        "img": "/proofs/17.png"
+      },
+      {
+        "id": "str-15-6b26ce303d2616",
+        "label": "M",
+        "cents": 8400,
+        "available": true,
+        "img": "/proofs/17.png"
+      },
+      {
+        "id": "str-15-6b26ce303d2634",
+        "label": "L",
+        "cents": 8400,
+        "available": true,
+        "img": "/proofs/17.png"
+      },
+      {
+        "id": "str-15-6b26ce303d2646",
+        "label": "XL",
+        "cents": 8400,
+        "available": true,
+        "img": "/proofs/17.png"
+      },
+      {
+        "id": "str-15-6b26ce303d2651",
+        "label": "2XL",
+        "cents": 8400,
+        "available": true,
+        "img": "/proofs/17.png"
+      },
+      {
+        "id": "str-15-6b26ce303d2663",
+        "label": "3XL",
+        "cents": 8400,
+        "available": true,
+        "img": "/proofs/17.png"
+      }
+    ],
+    "defaultVariant": "str-15-6b26ce303d25d1"
+  },
+  {
+    "key": "str-16",
+    "number": "16",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Chile zip hoodie",
+    "group": "Outerwear",
+    "detail": "Outerwear · DTG",
+    "image": "/proofs/32.png",
+    "imageAlt": "Chile zip hoodie · Printful",
+    "variants": [
+      {
+        "id": "str-16-6b26cb99b957c8",
+        "label": "S",
+        "cents": 7200,
+        "available": true,
+        "img": "/proofs/32.png"
+      },
+      {
+        "id": "str-16-6b26cb9ad1ffa6",
+        "label": "M",
+        "cents": 7200,
+        "available": true,
+        "img": "/proofs/31.png"
+      },
+      {
+        "id": "str-16-6b26cb9ad1ffc2",
+        "label": "L",
+        "cents": 7200,
+        "available": true,
+        "img": "/proofs/31.png"
+      },
+      {
+        "id": "str-16-6b26cb3da132f7",
+        "label": "XL",
+        "cents": 7200,
+        "available": true,
+        "img": "/proofs/33.png"
+      },
+      {
+        "id": "str-16-6b26cb3da13312",
+        "label": "2XL",
+        "cents": 7200,
+        "available": true,
+        "img": "/proofs/33.png"
+      },
+      {
+        "id": "str-16-6b26cb3da13329",
+        "label": "3XL",
+        "cents": 7200,
+        "available": true,
+        "img": "/proofs/33.png"
+      },
+      {
+        "id": "str-16-6b26cb3da13341",
+        "label": "4XL",
+        "cents": 7200,
+        "available": true,
+        "img": "/proofs/33.png"
+      },
+      {
+        "id": "str-16-6b26cb3da13351",
+        "label": "5XL",
+        "cents": 7200,
+        "available": true,
+        "img": "/proofs/33.png"
+      }
+    ],
+    "defaultVariant": "str-16-6b26cb99b957c8"
+  },
+  {
+    "key": "str-17",
+    "number": "17",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Ghost denim jacket",
+    "group": "Outerwear",
+    "detail": "Outerwear · DTG",
+    "image": "/proofs/24b.png",
+    "imageAlt": "Ghost denim jacket · Printful",
+    "variants": [
+      {
+        "id": "str-17-6b26cc7b7a23a7",
+        "label": "S",
+        "cents": 9800,
+        "available": true,
+        "img": "/proofs/24b.png"
+      },
+      {
+        "id": "str-17-6b26cc7b7a23c4",
+        "label": "M",
+        "cents": 9800,
+        "available": true,
+        "img": "/proofs/24b.png"
+      },
+      {
+        "id": "str-17-6b26cc7b7a23e2",
+        "label": "L",
+        "cents": 9800,
+        "available": true,
+        "img": "/proofs/24b.png"
+      },
+      {
+        "id": "str-17-6b26cc7b7a23f9",
+        "label": "XL",
+        "cents": 9800,
+        "available": true,
+        "img": "/proofs/24b.png"
+      },
+      {
+        "id": "str-17-6b26cc7b7a2418",
+        "label": "2XL",
+        "cents": 9800,
+        "available": true,
+        "img": "/proofs/24b.png"
+      }
+    ],
+    "defaultVariant": "str-17-6b26cc7b7a23a7"
+  },
+  {
+    "key": "str-18",
+    "number": "18",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Lucha hoodie",
+    "group": "Layers",
+    "detail": "Layers · DTG",
+    "image": "/proofs/59.png",
+    "imageAlt": "Lucha hoodie · Printful",
+    "variants": [
+      {
+        "id": "str-18-6b26c2cc787693",
+        "label": "S",
+        "cents": 6400,
+        "available": true,
+        "img": "/proofs/59.png"
+      },
+      {
+        "id": "str-18-6b26c2ead4ea98",
+        "label": "M",
+        "cents": 6400,
+        "available": true,
+        "img": "/proofs/56.png"
+      },
+      {
+        "id": "str-18-6b26c2e9b93144",
+        "label": "L",
+        "cents": 6400,
+        "available": true,
+        "img": "/proofs/57.png"
+      },
+      {
+        "id": "str-18-6b26c3804f1822",
+        "label": "XL",
+        "cents": 6400,
+        "available": true,
+        "img": "/proofs/53.png"
+      },
+      {
+        "id": "str-18-6b26c3aa89e4f4",
+        "label": "2XL",
+        "cents": 6400,
+        "available": true,
+        "img": "/proofs/52.png"
+      },
+      {
+        "id": "str-18-6b26c3aa89e521",
+        "label": "3XL",
+        "cents": 6400,
+        "available": true,
+        "img": "/proofs/52.png"
+      },
+      {
+        "id": "str-18-6b26c3aa89e545",
+        "label": "4XL",
+        "cents": 6400,
+        "available": true,
+        "img": "/proofs/52.png"
+      },
+      {
+        "id": "str-18-6b26c3aa89e554",
+        "label": "5XL",
+        "cents": 6400,
+        "available": true,
+        "img": "/proofs/52.png"
+      }
+    ],
+    "defaultVariant": "str-18-6b26c2cc787693"
+  },
+  {
+    "key": "str-19",
+    "number": "19",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Sunset crewneck",
+    "group": "Layers",
+    "detail": "Layers · DTG",
+    "image": "/proofs/58.png",
+    "imageAlt": "Sunset crewneck · Printful",
+    "variants": [
+      {
+        "id": "str-19-6b26c2cf186112",
+        "label": "S",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/58.png"
+      },
+      {
+        "id": "str-19-6b26c1f2cf8538",
+        "label": "M",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/61.png"
+      },
+      {
+        "id": "str-19-6b26c1f2cf8569",
+        "label": "L",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/61.png"
+      },
+      {
+        "id": "str-19-6b26c1f2cf8593",
+        "label": "XL",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/61.png"
+      },
+      {
+        "id": "str-19-6b26c1f2cf85b9",
+        "label": "2XL",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/61.png"
+      },
+      {
+        "id": "str-19-6b26c1f2cf85c7",
+        "label": "3XL",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/61.png"
+      }
+    ],
+    "defaultVariant": "str-19-6b26c2cf186112"
+  },
+  {
+    "key": "str-20",
+    "number": "20",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Ghost tank",
+    "group": "Layers",
+    "detail": "Layers · DTG",
+    "image": "/proofs/55.png",
+    "imageAlt": "Ghost tank · Printful",
+    "variants": [
+      {
+        "id": "str-20-6b26c37d38eea2",
+        "label": "S",
+        "cents": 3200,
+        "available": true,
+        "img": "/proofs/55.png"
+      },
+      {
+        "id": "str-20-6b26c37d38eec3",
+        "label": "M",
+        "cents": 3200,
+        "available": true,
+        "img": "/proofs/55.png"
+      },
+      {
+        "id": "str-20-6b26c37d38eee2",
+        "label": "L",
+        "cents": 3200,
+        "available": true,
+        "img": "/proofs/55.png"
+      }
+    ],
+    "defaultVariant": "str-20-6b26c37d38eea2"
+  },
+  {
+    "key": "str-21",
+    "number": "21",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Marigold long sleeve",
+    "group": "Layers",
+    "detail": "Layers · DTG",
+    "image": "/proofs/54.png",
+    "imageAlt": "Marigold long sleeve · Printful",
+    "variants": [
+      {
+        "id": "str-21-6b26c37e1c33f9",
+        "label": "XS",
+        "cents": 4400,
+        "available": true,
+        "img": "/proofs/54.png"
+      },
+      {
+        "id": "str-21-6b26c37e1c3444",
+        "label": "S",
+        "cents": 4400,
+        "available": true,
+        "img": "/proofs/54.png"
+      },
+      {
+        "id": "str-21-6b26c37e1c3472",
+        "label": "M",
+        "cents": 4400,
+        "available": true,
+        "img": "/proofs/54.png"
+      },
+      {
+        "id": "str-21-6b26c37e1c3491",
+        "label": "L",
+        "cents": 4400,
+        "available": true,
+        "img": "/proofs/54.png"
+      },
+      {
+        "id": "str-21-6b26c37e1c34c7",
+        "label": "XL",
+        "cents": 4400,
+        "available": true,
+        "img": "/proofs/54.png"
+      },
+      {
+        "id": "str-21-6b26c37e1c34e4",
+        "label": "2XL",
+        "cents": 4400,
+        "available": true,
+        "img": "/proofs/54.png"
+      }
+    ],
+    "defaultVariant": "str-21-6b26c37e1c33f9"
+  },
+  {
+    "key": "str-22",
+    "number": "22",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Machete joggers",
+    "group": "Layers",
+    "detail": "Layers · DTG",
+    "image": "/proofs/48.png",
+    "imageAlt": "Machete joggers · Printful",
+    "variants": [
+      {
+        "id": "str-22-6b26c636c66329",
+        "label": "XS",
+        "cents": 6200,
+        "available": true,
+        "img": "/proofs/48.png"
+      },
+      {
+        "id": "str-22-6b26c636c66354",
+        "label": "S",
+        "cents": 6200,
+        "available": true,
+        "img": "/proofs/48.png"
+      },
+      {
+        "id": "str-22-6b26c636c66362",
+        "label": "M",
+        "cents": 6200,
+        "available": true,
+        "img": "/proofs/48.png"
+      },
+      {
+        "id": "str-22-6b26c636c66382",
+        "label": "L",
+        "cents": 6200,
+        "available": true,
+        "img": "/proofs/48.png"
+      },
+      {
+        "id": "str-22-6b26c636c66395",
+        "label": "XL",
+        "cents": 6200,
+        "available": true,
+        "img": "/proofs/48.png"
+      },
+      {
+        "id": "str-22-6b26c636c663a8",
+        "label": "2XL",
+        "cents": 6200,
+        "available": true,
+        "img": "/proofs/48.png"
+      }
+    ],
+    "defaultVariant": "str-22-6b26c636c66329"
+  },
+  {
+    "key": "str-23",
+    "number": "23",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Sunset shorts",
+    "group": "Layers",
+    "detail": "Layers · DTG",
+    "image": "/proofs/51.png",
+    "imageAlt": "Sunset shorts · Printful",
+    "variants": [
+      {
+        "id": "str-23-6b26c4f8e4fc78",
+        "label": "S",
+        "cents": 4800,
+        "available": true,
+        "img": "/proofs/51.png"
+      },
+      {
+        "id": "str-23-6b26c4f8e4fc96",
+        "label": "M",
+        "cents": 4800,
+        "available": true,
+        "img": "/proofs/51.png"
+      },
+      {
+        "id": "str-23-6b26c4f8e4fcb6",
+        "label": "L",
+        "cents": 4800,
+        "available": true,
+        "img": "/proofs/51.png"
+      },
+      {
+        "id": "str-23-6b26c4f8e4fcc3",
+        "label": "XL",
+        "cents": 4800,
+        "available": true,
+        "img": "/proofs/51.png"
+      },
+      {
+        "id": "str-23-6b26c4f8e4fce8",
+        "label": "2XL",
+        "cents": 5000,
+        "available": true,
+        "img": "/proofs/51.png"
+      }
+    ],
+    "defaultVariant": "str-23-6b26c4f8e4fc78"
+  },
+  {
+    "key": "str-24",
+    "number": "24",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Ghost socks",
+    "group": "Footwear",
+    "detail": "Footwear · Sublimation",
+    "image": "/proofs/10.png",
+    "imageAlt": "Ghost socks · Printful",
+    "variants": [
+      {
+        "id": "str-24-6b26d05dc6a5d4",
+        "label": "S",
+        "cents": 2200,
+        "available": true,
+        "img": "/proofs/10.png"
+      },
+      {
+        "id": "str-24-6b26cf98713cd4",
+        "label": "M",
+        "cents": 2200,
+        "available": true,
+        "img": "/proofs/12.png"
+      },
+      {
+        "id": "str-24-6b26d05f04a465",
+        "label": "L",
+        "cents": 2200,
+        "available": true,
+        "img": "/proofs/8.png"
+      }
+    ],
+    "defaultVariant": "str-24-6b26d05dc6a5d4"
+  },
+  {
+    "key": "str-25",
+    "number": "25",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Lucha slides",
+    "group": "Footwear",
+    "detail": "Footwear · Sublimation",
+    "image": "/proofs/3.png",
+    "imageAlt": "Lucha slides · Printful",
+    "variants": [
+      {
+        "id": "str-25-6b26d22ccd1289",
+        "label": "6.5",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/3.png"
+      },
+      {
+        "id": "str-25-6b26d22ccd12a2",
+        "label": "7",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/3.png"
+      },
+      {
+        "id": "str-25-6b26d22ccd12c9",
+        "label": "8",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/3.png"
+      },
+      {
+        "id": "str-25-6b26d22ccd12d4",
+        "label": "8.5",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/3.png"
+      },
+      {
+        "id": "str-25-6b26d22ccd12f9",
+        "label": "9.5",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/3.png"
+      },
+      {
+        "id": "str-25-6b26d22ccd1306",
+        "label": "10",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/3.png"
+      },
+      {
+        "id": "str-25-6b26d22ccd1314",
+        "label": "11",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/3.png"
+      },
+      {
+        "id": "str-25-6b26d22ccd1328",
+        "label": "11.5",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/3.png"
+      },
+      {
+        "id": "str-25-6b26d22ccd1341",
+        "label": "12.5",
+        "cents": 5400,
+        "available": true,
+        "img": "/proofs/3.png"
+      }
+    ],
+    "defaultVariant": "str-25-6b26d22ccd1289"
+  },
+  {
+    "key": "str-31",
+    "number": "31",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Vinyl tote",
+    "group": "Bags",
+    "detail": "Bags · DTG",
+    "image": "/proofs/63.png",
+    "imageAlt": "Vinyl tote · Printful",
+    "variants": [
+      {
+        "id": "str-31-6b26c1ef2945d1",
+        "label": "One size",
+        "cents": 3200,
+        "available": true,
+        "img": "/proofs/63.png"
+      }
+    ],
+    "defaultVariant": "str-31-6b26c1ef2945d1"
+  },
+  {
+    "key": "str-32",
+    "number": "32",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Xolo backpack",
+    "group": "Bags",
+    "detail": "Bags · All-over",
+    "image": "/proofs/19.png",
+    "imageAlt": "Xolo backpack · Printful",
+    "variants": [
+      {
+        "id": "str-32-6b26cd2b24b354",
+        "label": "One size",
+        "cents": 6800,
+        "available": true,
+        "img": "/proofs/19.png"
+      }
+    ],
+    "defaultVariant": "str-32-6b26cd2b24b354"
+  },
+  {
+    "key": "str-33",
+    "number": "33",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Lucha waist bag",
+    "group": "Bags",
+    "detail": "Bags · All-over",
+    "image": "/proofs/20.png",
+    "imageAlt": "Lucha waist bag · Printful",
+    "variants": [
+      {
+        "id": "str-33-6b26cd2a7a14f1",
+        "label": "S/M",
+        "cents": 4200,
+        "available": true,
+        "img": "/proofs/20.png"
+      },
+      {
+        "id": "str-33-6b26cd2a7a1518",
+        "label": "M/L",
+        "cents": 4200,
+        "available": true,
+        "img": "/proofs/20.png"
+      }
+    ],
+    "defaultVariant": "str-33-6b26cd2a7a14f1"
+  },
+  {
+    "key": "str-34",
+    "number": "34",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Plane laptop sleeve",
+    "group": "Bags",
+    "detail": "Bags · All-over",
+    "image": "/proofs/25.png",
+    "imageAlt": "Plane laptop sleeve · Printful",
+    "variants": [
+      {
+        "id": "str-34-6b26cc7aef6562",
+        "label": "13″",
+        "cents": 4000,
+        "available": true,
+        "img": "/proofs/25.png"
+      },
+      {
+        "id": "str-34-6b26d22a981f71",
+        "label": "15″",
+        "cents": 4300,
+        "available": true,
+        "img": "/proofs/4.png"
+      }
+    ],
+    "defaultVariant": "str-34-6b26cc7aef6562"
+  },
+  {
+    "key": "str-35",
+    "number": "35",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Ghost youth tee",
+    "group": "Kids",
+    "detail": "Kids · DTG",
+    "image": "/proofs/34.png",
+    "imageAlt": "Ghost youth tee · Printful",
+    "variants": [
+      {
+        "id": "str-35-6b26cb3cd9a471",
+        "label": "XS",
+        "cents": 2600,
+        "available": true,
+        "img": "/proofs/34.png"
+      },
+      {
+        "id": "str-35-6b26cb3cd9a491",
+        "label": "S",
+        "cents": 2600,
+        "available": true,
+        "img": "/proofs/34.png"
+      },
+      {
+        "id": "str-35-6b26cb3cd9a4a7",
+        "label": "M",
+        "cents": 2600,
+        "available": true,
+        "img": "/proofs/34.png"
+      },
+      {
+        "id": "str-35-6b26cb9bdb9e27",
+        "label": "L",
+        "cents": 2600,
+        "available": true,
+        "img": "/proofs/30.png"
+      },
+      {
+        "id": "str-35-6b26cb9bdb9e52",
+        "label": "XL",
+        "cents": 2600,
+        "available": true,
+        "img": "/proofs/30.png"
+      }
+    ],
+    "defaultVariant": "str-35-6b26cb3cd9a471"
+  },
+  {
+    "key": "str-36",
+    "number": "36",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Plane youth hoodie",
+    "group": "Kids",
+    "detail": "Kids · DTG",
+    "image": "/proofs/35.png",
+    "imageAlt": "Plane youth hoodie · Printful",
+    "variants": [
+      {
+        "id": "str-36-6b26cb3c2f8812",
+        "label": "XS",
+        "cents": 4800,
+        "available": true,
+        "img": "/proofs/35.png"
+      },
+      {
+        "id": "str-36-6b26cc1ee9e6a1",
+        "label": "S",
+        "cents": 4800,
+        "available": true,
+        "img": "/proofs/29.png"
+      },
+      {
+        "id": "str-36-6b26cc1f99c356",
+        "label": "M",
+        "cents": 4800,
+        "available": true,
+        "img": "/proofs/28.png"
+      },
+      {
+        "id": "str-36-6b26cc2052cf88",
+        "label": "L",
+        "cents": 4800,
+        "available": true,
+        "img": "/proofs/27.png"
+      },
+      {
+        "id": "str-36-6b26cc211188b4",
+        "label": "XL",
+        "cents": 4800,
+        "available": true,
+        "img": "/proofs/26.png"
+      }
+    ],
+    "defaultVariant": "str-36-6b26cb3c2f8812"
+  },
+  {
+    "key": "str-37",
+    "number": "37",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Sunset bodysuit",
+    "group": "Kids",
+    "detail": "Kids · DTG",
+    "image": "/proofs/50.png",
+    "imageAlt": "Sunset bodysuit · Printful",
+    "variants": [
+      {
+        "id": "str-37-6b26c5ba7f4b28",
+        "label": "12M",
+        "cents": 2600,
+        "available": true,
+        "img": "/proofs/50.png"
+      },
+      {
+        "id": "str-37-6b26c5ba7f4b48",
+        "label": "18M",
+        "cents": 2600,
+        "available": true,
+        "img": "/proofs/50.png"
+      },
+      {
+        "id": "str-37-6b26c5ba7f4b64",
+        "label": "24M",
+        "cents": 2600,
+        "available": true,
+        "img": "/proofs/50.png"
+      }
+    ],
+    "defaultVariant": "str-37-6b26c5ba7f4b28"
+  },
+  {
+    "key": "str-38",
+    "number": "38",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Xolo toddler tee",
+    "group": "Kids",
+    "detail": "Kids · Garment print",
+    "image": "/proofs/49.png",
+    "imageAlt": "Xolo toddler tee · Printful",
+    "variants": [
+      {
+        "id": "str-38-6b26c6066ec9c6",
+        "label": "2",
+        "cents": 2600,
+        "available": true,
+        "img": "/proofs/49.png"
+      },
+      {
+        "id": "str-38-6b26c6066ec9e8",
+        "label": "3",
+        "cents": 2600,
+        "available": true,
+        "img": "/proofs/49.png"
+      },
+      {
+        "id": "str-38-6b26c6066ec9f6",
+        "label": "4",
+        "cents": 2600,
+        "available": true,
+        "img": "/proofs/49.png"
+      },
+      {
+        "id": "str-38-6b26c6066eca01",
+        "label": "5/6",
+        "cents": 2600,
+        "available": true,
+        "img": "/proofs/49.png"
+      }
+    ],
+    "defaultVariant": "str-38-6b26c6066ec9c6"
+  },
+  {
+    "key": "str-40",
+    "number": "40",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Xolo collar",
+    "group": "Pets",
+    "detail": "Pets · All-over",
+    "image": "/proofs/40.png",
+    "imageAlt": "Xolo collar · Printful",
+    "variants": [
+      {
+        "id": "str-40-6b26c8e263b0a3",
+        "label": "S",
+        "cents": 2900,
+        "available": true,
+        "img": "/proofs/40.png"
+      },
+      {
+        "id": "str-40-6b26c8e263b0c8",
+        "label": "M",
+        "cents": 2900,
+        "available": true,
+        "img": "/proofs/40.png"
+      },
+      {
+        "id": "str-40-6b26c8e263b0e6",
+        "label": "L",
+        "cents": 2900,
+        "available": true,
+        "img": "/proofs/40.png"
+      }
+    ],
+    "defaultVariant": "str-40-6b26c8e263b0a3"
+  },
+  {
+    "key": "str-41",
+    "number": "41",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Xolo leash",
+    "group": "Pets",
+    "detail": "Pets · All-over",
+    "image": "/proofs/42.png",
+    "imageAlt": "Xolo leash · Printful",
+    "variants": [
+      {
+        "id": "str-41-6b26c8095dba47",
+        "label": "6 ft.",
+        "cents": 3400,
+        "available": true,
+        "img": "/proofs/42.png"
+      }
+    ],
+    "defaultVariant": "str-41-6b26c8095dba47"
+  },
+  {
+    "key": "str-42",
+    "number": "42",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Xolo feeding mat",
+    "group": "Pets",
+    "detail": "Pets · All-over",
+    "image": "/proofs/43.png",
+    "imageAlt": "Xolo feeding mat · Printful",
+    "variants": [
+      {
+        "id": "str-42-6b26c808dadab8",
+        "label": "Bone shape 19″×14″",
+        "cents": 3600,
+        "available": true,
+        "img": "/proofs/43.png"
+      },
+      {
+        "id": "str-42-6b26c8e805d128",
+        "label": "Bone shape 30″×18″",
+        "cents": 4900,
+        "available": true,
+        "img": "/proofs/39.png"
+      }
+    ],
+    "defaultVariant": "str-42-6b26c808dadab8"
+  },
+  {
+    "key": "str-43",
+    "number": "43",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Ghost straw bottle",
+    "group": "Drinkware",
+    "detail": "Drinkware · Wrap",
+    "image": "/proofs/44.png",
+    "imageAlt": "Ghost straw bottle · Printful",
+    "variants": [
+      {
+        "id": "str-43-6b26c6e0a0da16",
+        "label": "32 oz",
+        "cents": 4100,
+        "available": true,
+        "img": "/proofs/44.png"
+      }
+    ],
+    "defaultVariant": "str-43-6b26c6e0a0da16"
+  },
+  {
+    "key": "str-44",
+    "number": "44",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Xolo tumbler",
+    "group": "Drinkware",
+    "detail": "Drinkware · Wrap",
+    "image": "/proofs/45.png",
+    "imageAlt": "Xolo tumbler · Printful",
+    "variants": [
+      {
+        "id": "str-44-6b26c6e01249b7",
+        "label": "20 oz",
+        "cents": 4200,
+        "available": true,
+        "img": "/proofs/45.png"
+      }
+    ],
+    "defaultVariant": "str-44-6b26c6e01249b7"
+  },
+  {
+    "key": "str-45",
+    "number": "45",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Sunset mug",
+    "group": "Drinkware",
+    "detail": "Drinkware · Wrap",
+    "image": "/proofs/11.png",
+    "imageAlt": "Sunset mug · Printful",
+    "variants": [
+      {
+        "id": "str-45-6b26d05d117153",
+        "label": "11 oz",
+        "cents": 1900,
+        "available": true,
+        "img": "/proofs/11.png"
+      },
+      {
+        "id": "str-45-6b26cf97bc9601",
+        "label": "15 oz",
+        "cents": 1900,
+        "available": true,
+        "img": "/proofs/13.png"
+      },
+      {
+        "id": "str-45-6b26d05e740527",
+        "label": "20 oz",
+        "cents": 2200,
+        "available": true,
+        "img": "/proofs/9.png"
+      }
+    ],
+    "defaultVariant": "str-45-6b26d05d117153"
+  },
+  {
+    "key": "str-46",
+    "number": "46",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Lucha coaster",
+    "group": "Drinkware",
+    "detail": "Drinkware · Full bleed",
+    "image": "/proofs/41.png",
+    "imageAlt": "Lucha coaster · Printful",
+    "variants": [
+      {
+        "id": "str-46-6b26c8e1009b35",
+        "label": "3.74″×3.74″",
+        "cents": 1200,
+        "available": true,
+        "img": "/proofs/41.png"
+      }
+    ],
+    "defaultVariant": "str-46-6b26c8e1009b35"
+  },
+  {
+    "key": "str-47",
+    "number": "47",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Vinyl notebook",
+    "group": "Desk",
+    "detail": "Desk · Full bleed",
+    "image": "/proofs/22.png",
+    "imageAlt": "Vinyl notebook · Printful",
+    "variants": [
+      {
+        "id": "str-47-6b26cd27dca469",
+        "label": "5.5″×8.5″",
+        "cents": 2400,
+        "available": true,
+        "img": "/proofs/22.png"
+      }
+    ],
+    "defaultVariant": "str-47-6b26cd27dca469"
+  },
+  {
+    "key": "str-48",
+    "number": "48",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Heart tough case",
+    "group": "Desk",
+    "detail": "Desk · Full bleed",
+    "image": "/proofs/15.png",
+    "imageAlt": "Heart tough case · Printful",
+    "variants": [
+      {
+        "id": "str-48-6b26cec06f4021",
+        "label": "iPhone 17 Pro Max",
+        "cents": 3200,
+        "available": true,
+        "img": "/proofs/15.png"
+      }
+    ],
+    "defaultVariant": "str-48-6b26cec06f4021"
+  },
+  {
+    "key": "str-49",
+    "number": "49",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Fishing mouse pad",
+    "group": "Desk",
+    "detail": "Desk · Full bleed",
+    "image": "/proofs/46.png",
+    "imageAlt": "Fishing mouse pad · Printful",
+    "variants": [
+      {
+        "id": "str-49-6b26c67f1d95e7",
+        "label": "8.7\"x7.1\"",
+        "cents": 1800,
+        "available": true,
+        "img": "/proofs/46.png"
+      }
+    ],
+    "defaultVariant": "str-49-6b26c67f1d95e7"
+  },
+  {
+    "key": "str-51",
+    "number": "51",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Xolo framed print",
+    "group": "Home",
+    "detail": "Home · Poster",
+    "image": "/proofs/14.png",
+    "imageAlt": "Xolo framed print · Printful",
+    "variants": [
+      {
+        "id": "str-51-6b26cee1ea4b41",
+        "label": "12″×16″",
+        "cents": 5800,
+        "available": true,
+        "img": "/proofs/14.png"
+      }
+    ],
+    "defaultVariant": "str-51-6b26cee1ea4b41"
+  },
+  {
+    "key": "str-52",
+    "number": "52",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Ghost candle",
+    "group": "Home",
+    "detail": "Home · Candle label",
+    "image": "/proofs/47.png",
+    "imageAlt": "Ghost candle · Printful",
+    "variants": [
+      {
+        "id": "str-52-6b26c67e7c7c73",
+        "label": "Unscented",
+        "cents": 2800,
+        "available": true,
+        "img": "/proofs/47.png"
+      }
+    ],
+    "defaultVariant": "str-52-6b26c67e7c7c73"
+  },
+  {
+    "key": "str-53",
+    "number": "53",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Sunset pillow",
+    "group": "Home",
+    "detail": "Home · All-over",
+    "image": "/proofs/21.png",
+    "imageAlt": "Sunset pillow · Printful",
+    "variants": [
+      {
+        "id": "str-53-6b26cd29b763d4",
+        "label": "18″×18″",
+        "cents": 3600,
+        "available": true,
+        "img": "/proofs/21.png"
+      }
+    ],
+    "defaultVariant": "str-53-6b26cd29b763d4"
+  },
+  {
+    "key": "str-54",
+    "number": "54",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Marigold throw",
+    "group": "Home",
+    "detail": "Home · Full bleed",
+    "image": "/proofs/23.png",
+    "imageAlt": "Marigold throw · Printful",
+    "variants": [
+      {
+        "id": "str-54-6b26ccabcc3359",
+        "label": "50″×60″",
+        "cents": 6800,
+        "available": true,
+        "img": "/proofs/23.png"
+      }
+    ],
+    "defaultVariant": "str-54-6b26ccabcc3359"
+  }
+]

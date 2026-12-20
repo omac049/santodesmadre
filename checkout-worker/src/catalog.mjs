@@ -1,3 +1,5 @@
+import bindings from './ruido.json' with {type:'json'};
+import {createHash} from 'node:crypto';
 import tanda from './tanda.json' with { type: 'json' };
 
 // Product IDs verified against the private Printful API store.
@@ -12,6 +14,7 @@ export const TAX_CODES = Object.freeze({
 });
 
 export function getTaxCode(itemId) {
+  if (catalog[itemId]?.ruido) return TAX_CODES[catalog[itemId].taxGroup];
   const group = catalog[itemId]?.group;
   if (group === 'Dad hat' || group === 'Beanie') return TAX_CODES.hats;
   if (group === 'Tote') return TAX_CODES.bags;
@@ -22,6 +25,11 @@ export function getTaxCode(itemId) {
 // Keep the original snapshot format for in-flight Sacred Heart sessions.
 export function catalogSnapshot(id) {
   const { cents, variant, sync, file, fileType } = catalog[id];
+  if (catalog[id].ruido) {
+    const { panels, threads } = catalog[id];
+    const fingerprint = createHash('sha256').update(JSON.stringify([panels, threads])).digest('hex');
+    return [cents,variant,sync,fingerprint].join(':');
+  }
   return [cents, variant, sync, ...(file ? [file, fileType] : [])].join(':');
 }
 
@@ -31,7 +39,10 @@ const release = Object.fromEntries(tanda.flatMap(product =>
   })])
 ));
 
+const ruido = Object.fromEntries(Object.entries(bindings).map(([id, v]) =>
+  [id, Object.freeze({...v, ruido: true, manualReview: true})]));
 export const catalog = Object.freeze({
+  ...ruido,
   ...release,
   'tee-s': { title: 'Sacred Heart T-Shirt — S', cents: 2900, variant: 4016, sync: 5687061272 },
   'tee-m': { title: 'Sacred Heart T-Shirt — M', cents: 2900, variant: 4017, sync: 5687061277 },

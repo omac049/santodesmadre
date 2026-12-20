@@ -1,7 +1,24 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { readFile, readdir, unlink } from 'node:fs/promises';
+
+// Omit unlisted supplier mockups from built artifacts in every mode.
+const listedImages = {
+  name: 'listed-product-images',
+  hooks: {
+    'astro:build:done': async ({dir}) => {
+      const page = await readFile(new URL('index.html',dir), 'utf8');
+      const folder = new URL('proofs/',dir);
+      for (const name of await readdir(folder)) {
+        if (/^\d+[a-z]*\.png$/.test(name) && !page.includes('/proofs/' + name + '"')) {
+          await unlink(new URL(name,folder));
+        }
+      }
+    },
+  },
+};
 
 export default defineConfig({
   site: 'https://santodesmother.com',
-  integrations: [sitemap()],
+  integrations: [listedImages, sitemap({filter: page => new URL(page).pathname !== '/merch/'})],
 });

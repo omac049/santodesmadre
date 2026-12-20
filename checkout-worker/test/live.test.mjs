@@ -382,8 +382,9 @@ test('all released variants bind prices, artwork and placement to one unique ful
   assert.equal(new Set(products.map(p => p.chapter)).size, 6);
   assert.equal(new Set(products.map(p => p.group)).size, 9);
   assert.equal(new Set(products.map(p => p.variants[0].file)).size, 21);
-  assert.equal(new Set(Object.values(catalog).map(v => v.sync)).size, 94);
-  assert.equal(Object.keys(catalog).length, 94);
+  assert.equal(new Set(Object.values(catalog).map(v => v.sync)).size, 312);
+  assert.equal(Object.values(catalog).filter(v => !v.ruido).length, 94);
+  assert.equal(Object.values(catalog).filter(v => v.ruido).length, 218);
   for (const p of products) {
     assert.ok(p.variants.some(v => v.id === p.defaultVariant));
     assert.ok(readFileSync(new URL('../../public' + p.image, import.meta.url)).length > 1000);
@@ -446,4 +447,222 @@ test('mixed paid cart produces one reviewable draft, never an automatic confirma
   }
   assert.deepEqual(posts, ['https://api.printful.com/orders?confirm=false']);
   assert.equal(db.raw.prepare("SELECT count(*) AS n FROM order_events WHERE outcome='review_required'").get().n, 3);
+});
+
+const nuevo = Object.entries(catalog).filter(([,v])=>v.ruido);
+const artOf = p => ({
+  id:p.sync, sync_variant_id:p.sync, variant_id:p.variant, external_id:p.reference,
+  currency:'USD', retail_price:(p.cents/100).toFixed(2), synced:true, availability_status:'active',
+  files:p.panels.map(([type,id])=>({type,id,status:'ok'})),
+  options:p.threads.map(([id,value])=>({id,value:Array.isArray(value)?[...value]:value})),
+});
+
+test('private variant parity, proof exclusions, two-sided art, thread colors and manual review', () => {
+  const cards=JSON.parse(readFileSync(new URL('../../src/data/sinTantoRuido.json',import.meta.url)));
+  assert.equal(cards.length,47);
+  assert.equal(nuevo.length,218);
+  assert.equal(nuevo.filter(([,p])=>p.proofHold).length,0);
+  assert.equal(nuevo.filter(([,p])=>p.exceptionBps).length,20);
+  for(const card of cards) for(const {id,cents,available} of card.variants) {
+    if(!available){assert.equal(catalog[id],undefined);continue;}
+    const p=catalog[id],cart=[{id,quantity:1}];
+    assert.equal(p.cents,cents);
+    assert.equal(p.manualReview,true);
+    assert.equal(p.proofHold,['26','27','28','29','30','50'].includes(card.number));
+    const draft={...artOf(p),quantity:1};
+    assert.equal(draftReview(cart,[draft]).review,'sin_tanto_ruido_manual_review');
+    if(p.setup){
+      const color=draft.options.find(o=>o.id.startsWith('thread_colors')&&o.value.length);
+      color.value.pop();
+      assert.equal(draftReview(cart,[draft]).review,'artwork_changed');
+    }
+    draft.files[0].type='unexpected';
+    assert.equal(draftReview(cart,[draft]).review,'artwork_changed');
+  }
+});
+const reqFor=(id,quantity=1,street=true)=>new Request('https://live.example/api/checkout',{
+  method:'POST',headers:{origin:'https://santodesmother.com','content-type':'application/json','CF-Connecting-IP':'203.0.113.10'},
+  body:JSON.stringify({destination:{state:'AZ',zip:'85003',...(street?{city:'Phoenix',address1:'200 W Washington St'}:{})},items:[{id,quantity,cents:1}]}),
+});
+function fixtureFor(p,{production=1000,alter=()=>{},onForm=()=>{},onQuote=()=>{}}={}){
+  return async (url,opts)=>{
+    if(url.endsWith('/shipping/rates'))return Response.json({result:[{id:'STANDARD',currency:'USD',rate:'4.95'}]});
+    if(url.endsWith('/store/products/'+p.productId)){
+      const variant=artOf(p);alter(variant);
+      return Response.json({code:200,result:{sync_product:{id:p.productId},sync_variants:[variant]}});
+    }
+    if(url.endsWith('/orders/estimate-costs')){
+      const body=JSON.parse(opts.body);
+      assert.ok(body.recipient.city && body.recipient.address1);
+      onQuote(body);
+      assert.equal(body.items[0].sync_variant_id,p.sync);
+      assert.equal(body.items[0].retail_price,(p.cents/100).toFixed(2));
+      return Response.json({code:200,result:{costs:{total:(production+495+100)/100,shipping:4.95,subtotal:production/100,tax:1,currency:'USD'}}});
+    }
+    assert.equal(url,'https://api.stripe.com/v1/checkout/sessions');
+    onForm(opts.body);
+    return Response.json({livemode:true,url:'https://checkout.stripe.com/c/pay/cs_live_fixture'});
+  };
+}
+test('private release switch, approved prices and prepayment cost, stock and artwork checks',async()=>{
+  const env=baseEnv(createTestD1());
+  const [id,p]=nuevo.find(([,v])=>v.title.includes('Chile basketball jersey')&&v.title.endsWith('4XL'));
+  const block=async()=>assert.fail('network must be blocked');
+  assert.equal((await handleLive(reqFor(id),env,block)).status,409);
+  env.SD_RUIDO_RELEASE='enabled';
+  assert.equal((await handleLive(reqFor(id,1,false),env,block)).status,400);
+  assert.equal((await handleLive(reqFor('str-26-unreleased'),env,block)).status,400);
+  for(const alter of [v=>v.retail_price='54.00',v=>v.availability_status='out_of_stock',v=>v.files.pop()]){
+    assert.equal((await handleLive(reqFor(id),env,fixtureFor(p,{alter}))).status,409);
+  }
+  assert.equal((await handleLive(reqFor(id),env,fixtureFor(p,{production:5500}))).status,409);
+  let form;
+  assert.equal((await handleLive(reqFor(id),env,fixtureFor(p,{onForm:x=>form=x}))).status,200);
+  assert.equal(form.get('line_items[0][price_data][unit_amount]'),'6200');
+  assert(!form.toString().includes('Washington'));
+  assert.equal(form.get('metadata[catalog_snapshot_0]'),catalogSnapshot(id));
+  assert.equal(form.get('automatic_tax[enabled]'),'true');
+});
+test('approved low-margin sizes do not waive the minimum for other sizes or carts',async()=>{
+  const env={...baseEnv(createTestD1()),SD_RUIDO_RELEASE:'enabled'};
+  for(const [label,expected] of [['3XL',200],['2XL',409]]){
+    const [id,p]=nuevo.find(([id,p])=>id.startsWith('str-01-')&&p.title.endsWith(label));
+    assert.equal((await handleLive(reqFor(id),env,fixtureFor(p,{production:label==='3XL'?2250:2328}))).status,expected);
+    if(label==='2XL')assert.equal((await handleLive(reqFor(id),env,fixtureFor(p,{production:2327}))).status,200);
+    assert.equal((await handleLive(reqFor(id),env,fixtureFor(p,{production:2950}))).status,409);
+    assert.equal((await handleLive(reqFor(id,2),env,fixtureFor(p,{production:5100}))).status,409);
+  }
+});
+test('simulated paid session rechecks destination and holds changed costs before any draft',async()=>{
+  const env=baseEnv(createTestD1()),sess=liveSession();
+  const [id,p]=nuevo.find(([id,p])=>id.startsWith('str-16-')&&p.title.endsWith('XL'));
+  sess.metadata.item_0=id+':1';sess.metadata.catalog_snapshot_0=catalogSnapshot(id);
+  sess.amount_subtotal=p.cents;sess.amount_total=p.cents+495+260;
+  const raw=JSON.stringify({id:'evt_ruido',livemode:true,type:'checkout.session.completed',data:{object:{id:sess.id}}});
+  const req=()=>new Request('https://live.example/api/stripe-webhook',{method:'POST',headers:{'Stripe-Signature':sign(raw,env.STRIPE_LIVE_WEBHOOK_SECRET)},body:raw});
+  let production=6800,posts=0,order,checks=0;
+  const fake=async(url,opts)=>{
+    if(url.includes('stripe.com'))return Response.json(sess);
+    if(url.includes('/orders/@'))return order?Response.json({result:order}):new Response('',{status:404});
+    if(url.endsWith('/orders?confirm=false')){
+      posts++;
+      order={...JSON.parse(opts.body),id:932,status:'draft',items:[{...artOf(p),quantity:1}]};
+      return Response.json({result:order});
+    }
+    return fixtureFor(p,{production,onQuote:body=>{assert.equal(body.recipient.city,'Phoenix');checks++}})(url,opts);
+  };
+  assert.equal((await (await handleLive(req(),env,fake)).json()).code,'ruido_manual_check');
+  assert.equal(posts,0);
+  production=2850;
+  for(let i=0;i<2;i++) assert.equal((await (await handleLive(req(),env,fake)).json()).code,'sin_tanto_ruido_manual_review');
+  assert.equal(posts,1);assert.equal(checks,2);
+});
+
+test('all 25 approved changes reach Checkout and stale Printful prices are blocked',async()=>{
+  const changes = {
+    'str-01-6b26be032457d7': [3400, 3600],
+    'str-11-6b26d0e45b3e16': [5700, 5900],
+    'str-11-6b26d2a54b7ca4': [6000, 6200],
+    'str-11-6b26d2a54b7cc4': [6300, 6500],
+    'str-11-6b26d2a54b7ce1': [6600, 6800],
+    'str-12-6b26d0e3a67189': [5700, 5900],
+    'str-12-6b26d2a4453158': [6000, 6200],
+    'str-13-6b26d0e308ad19': [4400, 4600],
+    'str-13-6b26d2a369e026': [5700, 5800],
+    'str-23-6b26c4f8e4fce8': [4800, 5000],
+    'str-34-6b26cc7aef6562': [3800, 4000],
+    'str-34-6b26d22a981f71': [4100, 4300],
+    'str-42-6b26c8e805d128': [4700, 4900],
+    'str-43-6b26c6e0a0da16': [3900, 4100],
+    'str-44-6b26c6e01249b7': [3900, 4200],
+    'str-45-6b26d05e740527': [2000, 2200],
+    'str-02-6b26be947130d4': [3400, 3600],
+    'str-03-6b26bf6c1f2546': [3400, 3600],
+    'str-04-6b26bf6d579d06': [3400, 3600],
+    'str-05-6b26bf6ac6dad7': [3400, 3600],
+    'str-06-6b26c05065b561': [3400, 3600],
+    'str-07-6b26c0527c6223': [3400, 3600],
+    'str-08-6b26c054f3b605': [3400, 3600],
+    'str-09-6b26c0bcc84355': [3400, 3600],
+    'str-10-6b26c053a9e2a3': [3400, 3600],
+  };
+  assert.equal(Object.keys(changes).length,25);
+  for(const [id,[oldPrice,newPrice]] of Object.entries(changes)){
+    const env={...baseEnv(createTestD1()),SD_RUIDO_RELEASE:'enabled'};
+    const p=catalog[id];
+    assert.equal(p.cents,newPrice);
+    assert.equal(p.exceptionBps,0);
+    const stale=fixtureFor(p,{alter:v=>v.retail_price=(oldPrice/100).toFixed(2),onForm:()=>assert.fail('stale price reached payment')});
+    assert.equal((await handleLive(reqFor(id),env,stale)).status,409);
+    let form;
+    const response=await handleLive(reqFor(id),env,fixtureFor(p,{onForm:f=>form=f}));
+    assert.equal(response.status,200,id);
+    assert.equal(form.get('line_items[0][price_data][unit_amount]'),String(newPrice));
+    assert.equal(form.get('metadata[catalog_snapshot_0]'),catalogSnapshot(id));
+    assert.equal(form.get('metadata[item_0]'),id+':1');
+    assert.equal(form.get('automatic_tax[enabled]'),'true');
+    env.ORDER_EVENTS.raw.close();
+  }
+});
+test('adult tee price ladder preserves approved exceptions and all six proof holds fail before network',async()=>{
+  for(const [size,price] of [['2XL',3600],['3XL',3400],['4XL',3800]]){
+    const items=nuevo.filter(([id,v])=>/^str-(0[1-9]|10)-/.test(id)&&v.title.endsWith('— '+size));
+    assert.equal(items.length,10);
+    for (const [,v] of items){
+      assert.equal(v.cents,price);
+      assert.equal(Boolean(v.exceptionBps),size!=='2XL');
+    }
+  }
+  const env={...baseEnv(createTestD1()),SD_RUIDO_RELEASE:'enabled'};
+  for(const number of ['26','27','28','29','30','50']){
+    const prefix=(number==='50'?'sticker-':'')+'str-'+number+'-';
+    assert(!nuevo.some(([k])=>k.startsWith(prefix)));
+    const id=prefix+'unreleased';
+    let calls=0;
+    const response=await handleLive(reqFor(id),env,async()=>{calls++;throw Error('no network')});
+    assert.equal(response.status,400,id);
+    assert.equal(calls,0);
+  }
+  env.ORDER_EVENTS.raw.close();
+});
+
+test('2XL tee replay uses the revised amount, queues manual review and never confirms a draft',async()=>{
+  const db=createTestD1(),env=baseEnv(db),session=liveSession();
+  const id='str-01-6b26be032457d7',p=catalog[id];
+  // Synthetic session at the amount checked in the sandbox. All providers are mocked.
+  session.amount_subtotal=3600;
+  session.amount_total=4095;
+  session.total_details.amount_tax=0;
+  Object.assign(session.payment_intent.latest_charge,{amount:4095,amount_captured:4095});
+  Object.assign(session.metadata,{item_0:id+':1',catalog_snapshot_0:catalogSnapshot(id),quoted_zip:'85003'});
+  Object.assign(session.collected_information.shipping_details.address,{postal_code:'85003',line1:'200 W Washington St'});
+  let draft,posts=0,confirmations=0;
+  const fake=async(url,opts)=>{
+    if(url.startsWith('https://api.stripe.com/v1/checkout/sessions/'))return Response.json(session);
+    if(url.includes('/orders/@'))return draft?Response.json({result:draft}):new Response('',{status:404});
+    if(url.endsWith('/orders?confirm=false')){
+      posts++;
+      const body=JSON.parse(opts.body);
+      assert.equal(body.items[0].sync_variant_id,p.sync);
+      draft={...body,id:981,status:'draft',items:[{...artOf(p),quantity:1}]};
+      return Response.json({result:draft});
+    }
+    if(url.includes('/confirm')||url.includes('confirm=true'))confirmations++;
+    if(url.endsWith('/orders/estimate-costs')){
+      assert.equal(JSON.parse(opts.body).items[0].retail_price,'36.00');
+      return Response.json({code:200,result:{costs:{currency:'USD',total:27.27,shipping:5.35,tax:1.83,subtotal:20.09}}});
+    }
+    return fixtureFor(p)(url,opts);
+  };
+  for(const eventId of ['evt_tee_2XL','evt_tee_2XL','evt_tee_2XL_retry']){
+    const raw=JSON.stringify({id:eventId,livemode:true,type:'checkout.session.completed',data:{object:{id:session.id}}});
+    const req=new Request('https://live.example/api/stripe-webhook',{method:'POST',headers:{'Stripe-Signature':sign(raw,env.STRIPE_LIVE_WEBHOOK_SECRET)},body:raw});
+    const result=await handleLive(req,env,fake);
+    assert.equal(result.status,202);
+    assert.equal((await result.json()).code,'sin_tanto_ruido_manual_review');
+  }
+  assert.equal(posts,1);
+  assert.equal(confirmations,0);
+  assert.equal(db.raw.prepare("SELECT COUNT(DISTINCT draft_id) n FROM order_events WHERE outcome='review_required' AND reason='sin_tanto_ruido_manual_review'").get().n,1);
+  db.raw.close();
 });

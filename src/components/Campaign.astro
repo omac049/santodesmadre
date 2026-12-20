@@ -1,0 +1,40 @@
+---
+interface Props {gallery?:boolean; expanded?:boolean}
+const {gallery} = Astro.props;
+const scenes = [
+ 'Record shop · Vinyl and lucha graphic tees','On the court · Nopal and chile jerseys',
+ 'After hours · Bomber and windbreaker','Cobalto · Paper plane and marigold',
+ 'Paseo · Xolo accessories','At the skatepark · Machetes and ghost',
+ 'Cempasúchil · Ghost and marigold','Off duty · Sweats and shorts',
+ 'Recreo · Kids’ streetwear','Golden hour · Vinyl collectors'
+];
+const chapters = ['Graphic tees','Jerseys & mesh shorts','Jackets','Layers','Off duty','Headwear','Bags','Kids','Para el Xolo','Drinkware','Desk & tech','At home'];
+---
+{!gallery ? <section class="campaign">
+  <div class="poster">
+    <p class="kicker"><i aria-hidden="true"></i> {Astro.props.expanded ? 'Collection 02' : 'Next collection · Preview'}</p>
+    <h1 class="display" lang="es">Sin tanto<br/><span>ruido.</span></h1>
+    <p class="tag" lang="es">Se lleva puesto el desmadre.</p>
+    <div class="calls"><a class="buy" href="#shop">{Astro.props.expanded ? 'Shop Sin Tanto Ruido' : 'View shop'} <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2"><path d="M2 2l11 11M3 13h10V3"/></svg></span></a><a href="#lookbook">View lookbook <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2"><path d="M2 14 13 3M3 3h10v10"/></svg></a></div>
+  </div>
+  <div class="reel" data-reel data-labels={JSON.stringify(scenes)} data-start="0" role="region" aria-label="Street style photos" tabindex="0">
+    <button type="button" class="enlarge" aria-label="Enlarge outfit"><img src="/drop/0.webp" srcset="/drop/0-sm.webp 540w, /drop/0.webp 1080w" sizes="(max-width:700px) 100vw, 56vw" fetchpriority="high" width="1080" height="1350" alt={scenes[0]} /></button>
+    <div class="arrows"><button data-prev aria-label="Previous outfit">←</button><span data-position aria-live="polite">01 / 10</span><button data-next aria-label="Next outfit">→</button></div>
+  </div>
+</section> : <>
+  <section class="book" id="lookbook">
+    <div class="wrap">
+      <p class="kicker">Sin Tanto Ruido · Preview</p><h2 class="display">The lookbook<span>.</span></h2>
+      <p>Explore the style concepts. See each item in the shop for its color and print placement.</p>
+      <div class="spreads">{chapters.map((name,i) => <button type="button" data-slide={i} aria-haspopup="dialog">
+        <img src={'/drop/'+(10+i)+'-sm.webp'} alt="" loading="lazy" width="540" height="540" />
+        <span>{name} <b aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2"><path d="M2 14 13 3M3 3h10v10"/></svg></b></span>
+      </button>)}</div>
+    </div>
+  </section>
+  <dialog class="lightbox" aria-label="Collection preview" data-labels={JSON.stringify(chapters)} data-start="10">
+    <button data-close aria-label="Close lookbook">×</button>
+    <img alt="" width="1080" height="1080"/>
+    <div class="arrows"><button data-prev aria-label="Previous image">←</button><span data-position aria-live="polite"></span><button data-next aria-label="Next image">→</button></div>
+  </dialog>
+</>}

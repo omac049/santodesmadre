@@ -1,0 +1,189 @@
+---
+import Base from '../layouts/Base.astro';
+import { contactEmailReady } from '../data/store';
+import Campaign from './Campaign.astro';
+import '../styles/store.css';
+import StudioFilters from '../components/StudioFilters.astro';
+import { studio, cards, expanded, showRuido } from '../data/studioMerch';
+import { usd, fromPrice } from '../data/merch';
+import { merchStructuredData } from '../data/merchSchema';
+
+// Shop modes: off by default (coming-soon page). `PUBLIC_MERCH_LIVE=true` renders the live shop and
+// needs `PUBLIC_CHECKOUT_API` (the live Worker's https origin). `PUBLIC_MERCH_TEST_PREVIEW=true`
+// renders the noindex test shop against the test Worker. Live wins if both are set.
+const checkoutApi = (import.meta.env.PUBLIC_CHECKOUT_API ?? '').trim().replace(/\/+$/, '');
+const liveShop = import.meta.env.PUBLIC_MERCH_LIVE === 'true';
+if (liveShop && !/^https:\/\/[^/]+$/.test(checkoutApi)) {
+  throw new Error('PUBLIC_MERCH_LIVE=true requires PUBLIC_CHECKOUT_API to be an https origin, e.g. https://santo-desmadre-checkout.example.workers.dev');
+}
+if (liveShop && !contactEmailReady) {
+  throw new Error('PUBLIC_MERCH_LIVE=true requires CONTACT_EMAIL in src/data/store.ts (the policy pages need a real customer contact address).');
+}
+const testPreview = !liveShop && import.meta.env.PUBLIC_MERCH_TEST_PREVIEW === 'true';
+const shopEnabled = studio || liveShop || testPreview;
+const shopApi = studio ? '' : liveShop ? checkoutApi : 'https://santo-desmadre-checkout-test.omar-seogears.workers.dev';
+const shopPathPrefix = studio ? '/studio/' : liveShop ? '/api/' : '/api/test-';
+
+
+const testBanner = testPreview;
+---
+<Base bag={shopEnabled} title="Santo Desmadre | Mexican-American Streetwear & Accessories" description={studio ? 'Sin Tanto Ruido · Private review' : 'Explore Santo Desmadre streetwear, graphic tees and accessories. Shop Sin Tanto Ruido and listen to the playlists behind the designs.'} image={{src:'/drop/0.webp',width:1080,height:1350,alt:'Sin Tanto Ruido graphic tees at the record shop'}} robots={studio || testPreview ? 'noindex, nofollow' : undefined} structuredData={studio ? undefined : merchStructuredData(Astro.site?.href ?? 'https://santodesmother.com/')}>
+  <Campaign expanded={showRuido} />
+  <section class="wrap merch" id="shop">
+    <div class="merch-intro">
+      <p class="kicker">{studio ? 'Private preview' : liveShop ? (showRuido ? 'Sin Tanto Ruido + Tanda 01 + Sacred Heart' : 'Tanda 01 + Sacred Heart') : testBanner ? 'Test mode' : 'Coming soon'}</p>
+      <h2 class="display">The shop<span>.</span></h2>
+      {studio && <p class="shop-test-note">Private preview · 47 products · US estimates only. No charges or orders.</p>}
+      {testBanner && <p class="shop-test-note">Test shop: no real payment is taken. Use Stripe test card details only.</p>}
+    </div>
+
+    <StudioFilters />
+    <div class="shop" data-shop={shopEnabled ? '' : undefined} data-api={shopEnabled ? shopApi : undefined} data-path-prefix={shopEnabled ? shopPathPrefix : undefined} data-mode={studio ? 'studio' : liveShop ? 'live' : 'test'}>
+      <p class="shop-outcome" data-shop-outcome role="status" tabindex="-1" hidden></p>
+      <div class="product-grid">
+        {cards.map((product) => {
+          const def = product.variants.find((v) => v.id === product.defaultVariant) ?? product.variants[0];
+          return (
+            <article class="product" id={product.key} data-low={fromPrice(product)} data-product={product.key} data-collection={product.chapter} data-category={product.group}>
+              <button type="button" data-save aria-label={'Save ' + product.name} aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3 12C-3 4 7 0 12 6 17 0 27 4 21 12Z"/></svg></button>
+              <button type="button" class="view" aria-haspopup="dialog">
+                <span class="product-media"><img src={product.image} alt={product.imageAlt} width="1000" height="1000" loading="lazy" decoding="async" /><span class="plus" aria-hidden="true">+</span></span>
+                <span class="summary-line">{product.chapter ?? 'Sacred Heart'}</span>
+                <span class="product-name">{product.name}</span>
+                <span class="starting">{fromPrice(product) !== Math.max(...product.variants.map(v=>v.cents)) && 'From '}{usd(fromPrice(product))}</span>
+              </button>
+              <dialog class="quick" aria-label={product.name}>
+                <button data-close aria-label="Close product">×</button>
+                <img src={product.image} alt={product.imageAlt} loading="lazy" width="800" height="800"/>
+              <div class="product-info">
+                {expanded && <p class="edition">{product.number && product.number + " / "}{product.chapter}</p>}
+                <h3>{product.name}</h3>
+                <p class="product-detail">{product.detail}</p>
+                {product.copy && <details><summary>Behind the design</summary><p>{product.copy}</p><p lang="es">{product.es}</p></details>}
+                <p class="product-price" data-price>{shopEnabled ? usd(def.cents) : `From ${usd(fromPrice(product))}`}</p>
+                {shopEnabled ? (
+                  <form class="product-form" data-product-form>
+                    {product.variants.length > 1 ? (
+                      <fieldset class="sizes">
+                        <legend>Size</legend>
+                        <div class="size-options">
+                          {product.variants.map((v) => (
+                            <label class="size">
+                              <input type="radio" name="variant" value={v.id} data-cents={v.cents} data-label={v.label} disabled={v.available === false} data-photo={v.img} checked={v.id === def.id} />
+                              <span>{v.label}{v.available === false && " · Sold out"}</span>
+                            </label>
+                          ))}
+                        </div>
+                      </fieldset>
+                    ) : (
+                      <input type="hidden" name="variant" value={def.id} data-cents={def.cents} data-label={def.label} />
+                    )}
+                    <div class="product-actions">
+                      <label class="qty"><span class="sr-only">Quantity</span>
+                        <select name="quantity">{[1, 2, 3, 4, 5].map((n) => <option value={n}>{n}</option>)}</select>
+                      </label>
+                      <button type="submit" class="button add-button">Add to bag</button>
+                    </div>
+                  </form>
+                ) : (
+                  <p class="product-soon">Coming soon</p>
+                )}
+              </div>
+              </dialog>
+            </article>
+          );
+        })}
+      </div>
+
+      {shopEnabled && (
+        <dialog class="bag" data-bag data-empty aria-labelledby="bag-title">
+          <div class="bag-inner">
+            <div class="bag-head">
+              <h2 id="bag-title">Your bag</h2>
+              <span class="bag-count" data-bag-count></span>
+            </div>
+            <button data-close aria-label="Close bag">×</button>
+            <ul class="bag-items" data-bag-items></ul>
+            <p class="bag-empty" data-bag-empty>Your bag is empty. Pick a size and add something.</p>
+            <div class="bag-total"><span>Subtotal</span><strong data-bag-subtotal>$0.00</strong></div>
+            {liveShop && showRuido && <div data-address hidden>
+              <p class="bag-note">For Sin Tanto Ruido, we send this address to Printful to check delivery costs before payment. Enter the same address at Stripe.</p>
+              <div class="destination street">
+                <label>Street address<input data-street autocomplete="shipping address-line1" maxlength="120" /></label>
+                <label>City<input data-city autocomplete="shipping address-level2" maxlength="80" /></label>
+              </div>
+            </div>}
+            <div class="destination">
+              <label>US state<input data-state aria-label="US state" maxlength="2" placeholder="AZ" autocomplete="shipping address-level1" value={studio ? "AZ" : undefined} /></label>
+              <label>ZIP code<input data-zip aria-label="ZIP code" maxlength="5" inputmode="numeric" placeholder="85701" autocomplete="shipping postal-code" value={studio ? "85003" : undefined} /></label>
+            </div>
+            {(studio || liveShop) && <div class="shipping"><button data-quote type="button" disabled>Estimate US shipping</button> <output data-estimate aria-live="polite"></output></div>}
+            <p class="bag-note">{studio ? 'Private pricing projection. No payment or order.' : 'Final US shipping and sales tax appear before you pay.'}</p>
+            <button type="button" class="button checkout-button" data-checkout disabled>Checkout <span aria-hidden="true">→</span></button>
+            <p class="bag-status" data-shop-status role="status" aria-live="polite"></p>
+          </div>
+        </dialog>
+      )}
+      {shopEnabled && <noscript><p class="shop-test-note">Enable JavaScript to check out.</p></noscript>}
+    </div>
+
+    {studio || liveShop || testBanner
+      ? <p class="merch-footnote">Prices are in USD. We ship within the United States. Each piece is made to order, so please check your size. See <a href="/shipping/">shipping</a>, <a href="/returns/">returns</a>, <a href="/private-policy/">privacy</a> and <a href="/tos/">terms</a>.</p>
+      : <p class="merch-footnote">Prices shown are planned in USD and may change. Shipping will be available within the United States when the store opens.</p>}
+  </section>
+  <Campaign gallery />
+  <section class="story wrap" id="about">
+    <div><p class="kicker">Santo Desmadre</p><h2 class="display" lang="es">Del clóset al baile<span>.</span></h2></div>
+    <div><p>It started with playlists. Now the last song at the baile and the hand-painted signs on the way home live on our tees, hats and prints.</p><a class="text-link" href="/playlists/">Explore the playlists <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2"><path d="M2 14 13 3M3 3h10v10"/></svg></a></div>
+  </section>
+</Base>
+<script>
+  import '../scripts/merch-shop';
+  import '../scripts/store';
+</script>
+<style>
+  .size input:disabled + span {opacity:.6;text-decoration:line-through}
+  #str-24 img {rotate:180deg}
+  #str-54 img {rotate:-90deg}
+  .destination { display:flex; gap:.75rem; font-size:.82rem; }
+  .destination.street { grid-template-columns:1fr; }
+  .destination input { display:block; width:100%; padding:.55rem; color:var(--cream); border:1px solid #756543; background:#171714; font:inherit; }
+  .shipping { display:flex; justify-content:space-between; font-size:.9rem; }
+  .shipping button { padding:0; color:var(--gold); background:none; border:none; text-decoration:underline; cursor:pointer; }
+  .shipping button:disabled { opacity:.6; cursor:default; }
+  .product-soon { color: var(--gold); text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; margin-top: auto; }
+  .product-form { display: flex; flex-direction: column; gap: .9rem; margin-top: auto; }
+  .sizes { border: 0; padding: 0; margin: 0; }
+  .sizes legend { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: .45rem; }
+  .size-options { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .size { position: relative; }
+  .size input { position: absolute; opacity: 0; width:100%; height:100%; inset: 0; margin: 0; cursor: pointer; }
+  .size span { display: inline-grid; place-items: center; min-width: 2.75rem; height: 2.5rem; padding: 0 .6rem; border: 1px solid #6f5d3f; color: var(--cream); font-weight: 700; font-size: .85rem; }
+  .size input:checked + span { background: var(--cream); color: #171714; border-color: var(--cream); }
+  .size input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .product-actions { display: grid; grid-template-columns: 4.5rem 1fr; gap: .5rem; }
+  .qty select { width: 100%; height: 3rem; background: #171714; color: var(--cream); border: 1px solid #6f5d3f; padding: 0 .6rem; font: inherit; font-weight: 700; }
+  .add-button { width: 100%; justify-content: center; min-height: 3rem; }
+  .add-button.is-added { background: #344d3b; border-color: #344d3b; }
+
+  .bag-inner { padding: 4rem 1.25rem 2rem; display: flex; flex-direction: column; gap: .75rem; }
+  .bag-head { display: flex; align-items: baseline; justify-content: space-between; }
+  .bag-head h2 { font: 800 1.4rem/1 var(--font-serif); margin: 0; }
+  .bag-count { color: var(--muted); font-size: .85rem; }
+  .bag-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; max-height: 40vh; overflow: auto; }
+  :global(.bag-item) { display: grid; grid-template-columns: 3rem 1fr auto; gap: .6rem; align-items: center; }
+  :global(.bag-item img) { width: 3rem; height: 3rem; object-fit: cover; background: #ece6da; }
+  :global(.bag-item-name) { font-size: .88rem; font-weight: 700; color: var(--cream); line-height: 1.25; }
+  :global(.bag-item-meta) { font-size: .8rem; color: var(--muted); }
+  :global(.bag-item-side) { text-align: right; font-size: .88rem; }
+  :global(.bag .bag-remove) { appearance: none; background: transparent; border: 0; box-shadow: none; text-transform: none; letter-spacing: 0; min-height: 0; color: var(--gold); font: inherit; font-size: .78rem; text-decoration: underline; cursor: pointer; padding: 0; }
+  .bag-total { display: flex; justify-content: space-between; border-top: 1px solid #6f5d3f; padding-top: .75rem; font-size: 1.05rem; }
+  .bag-empty { color: var(--muted); font-size: .88rem; margin: 0; }
+  .bag[data-empty] .bag-items, .bag:not([data-empty]) .bag-empty { display: none; }
+  .bag-note { color: var(--muted); font-size: .8rem; margin: 0; }
+  .checkout-button { width: 100%; justify-content: center; min-height: 3.25rem; font-size: 1rem; }
+  .checkout-button[disabled] { opacity: .5; cursor: not-allowed; }
+  .checkout-button[aria-busy="true"] { opacity: .7; cursor: progress; }
+  .bag-status { min-height: 1.2em; margin: 0; font-size: .85rem; color: var(--cream); }
+  .merch-footnote { color: var(--muted); line-height: 1.6; max-width: 48rem; font-size: .875rem; margin-top: 2rem; }
+</style>

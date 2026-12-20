@@ -1,0 +1,5238 @@
+{
+  "str-01-6b26be03245771": {
+    "title": "En Camino al Baile tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510636971,
+    "reference": "6b26be03245771",
+    "variant": 16523,
+    "sync": 5727750146,
+    "panels": [
+      [
+        "default",
+        1150658280
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-01-6b26be03245792": {
+    "title": "En Camino al Baile tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510636971,
+    "reference": "6b26be03245792",
+    "variant": 16524,
+    "sync": 5727750147,
+    "panels": [
+      [
+        "default",
+        1150658280
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-01-6b26be032457b8": {
+    "title": "En Camino al Baile tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510636971,
+    "reference": "6b26be032457b8",
+    "variant": 16525,
+    "sync": 5727750148,
+    "panels": [
+      [
+        "default",
+        1150658280
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-01-6b26be032457c2": {
+    "title": "En Camino al Baile tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510636971,
+    "reference": "6b26be032457c2",
+    "variant": 16526,
+    "sync": 5727750149,
+    "panels": [
+      [
+        "default",
+        1150658280
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-01-6b26be032457d7": {
+    "title": "En Camino al Baile tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 510636971,
+    "reference": "6b26be032457d7",
+    "variant": 16527,
+    "sync": 5727750150,
+    "panels": [
+      [
+        "default",
+        1150658280
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-01-6b26be032457e4": {
+    "title": "En Camino al Baile tee — 3XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510636971,
+    "reference": "6b26be032457e4",
+    "variant": 16528,
+    "sync": 5727750151,
+    "panels": [
+      [
+        "default",
+        1150658280
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-01-6b26be032457f1": {
+    "title": "En Camino al Baile tee — 4XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 510636971,
+    "reference": "6b26be032457f1",
+    "variant": 17507,
+    "sync": 5727750152,
+    "panels": [
+      [
+        "default",
+        1150658280
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-02-6b26be94713078": {
+    "title": "El Enmascarado tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510637444,
+    "reference": "6b26be94713078",
+    "variant": 15114,
+    "sync": 5727754212,
+    "panels": [
+      [
+        "default",
+        1150658283
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-02-6b26be94713099": {
+    "title": "El Enmascarado tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510637444,
+    "reference": "6b26be94713099",
+    "variant": 15115,
+    "sync": 5727754213,
+    "panels": [
+      [
+        "default",
+        1150658283
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-02-6b26be947130b5": {
+    "title": "El Enmascarado tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510637444,
+    "reference": "6b26be947130b5",
+    "variant": 15116,
+    "sync": 5727754214,
+    "panels": [
+      [
+        "default",
+        1150658283
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-02-6b26be947130c7": {
+    "title": "El Enmascarado tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510637444,
+    "reference": "6b26be947130c7",
+    "variant": 15117,
+    "sync": 5727754215,
+    "panels": [
+      [
+        "default",
+        1150658283
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-02-6b26be947130d4": {
+    "title": "El Enmascarado tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 510637444,
+    "reference": "6b26be947130d4",
+    "variant": 15118,
+    "sync": 5727754216,
+    "panels": [
+      [
+        "default",
+        1150658283
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-02-6b26be947130f7": {
+    "title": "El Enmascarado tee — 3XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510637444,
+    "reference": "6b26be947130f7",
+    "variant": 16326,
+    "sync": 5727754217,
+    "panels": [
+      [
+        "default",
+        1150658283
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-02-6b26be94713107": {
+    "title": "El Enmascarado tee — 4XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 510637444,
+    "reference": "6b26be94713107",
+    "variant": 17500,
+    "sync": 5727754218,
+    "panels": [
+      [
+        "default",
+        1150658283
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-03-6b26bf6c1f24b3": {
+    "title": "Te Mandé una Canción tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510638238,
+    "reference": "6b26bf6c1f24b3",
+    "variant": 15124,
+    "sync": 5727759949,
+    "panels": [
+      [
+        "default",
+        1150659038
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-03-6b26bf6c1f24e8": {
+    "title": "Te Mandé una Canción tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510638238,
+    "reference": "6b26bf6c1f24e8",
+    "variant": 15125,
+    "sync": 5727759951,
+    "panels": [
+      [
+        "default",
+        1150659038
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-03-6b26bf6c1f2518": {
+    "title": "Te Mandé una Canción tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510638238,
+    "reference": "6b26bf6c1f2518",
+    "variant": 15126,
+    "sync": 5727759953,
+    "panels": [
+      [
+        "default",
+        1150659038
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-03-6b26bf6c1f2522": {
+    "title": "Te Mandé una Canción tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510638238,
+    "reference": "6b26bf6c1f2522",
+    "variant": 15127,
+    "sync": 5727759955,
+    "panels": [
+      [
+        "default",
+        1150659038
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-03-6b26bf6c1f2546": {
+    "title": "Te Mandé una Canción tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 510638238,
+    "reference": "6b26bf6c1f2546",
+    "variant": 15128,
+    "sync": 5727759957,
+    "panels": [
+      [
+        "default",
+        1150659038
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-03-6b26bf6c1f2596": {
+    "title": "Te Mandé una Canción tee — 3XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510638238,
+    "reference": "6b26bf6c1f2596",
+    "variant": 16335,
+    "sync": 5727759960,
+    "panels": [
+      [
+        "default",
+        1150659038
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-03-6b26bf6c1f25b9": {
+    "title": "Te Mandé una Canción tee — 4XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 510638238,
+    "reference": "6b26bf6c1f25b9",
+    "variant": 17508,
+    "sync": 5727759962,
+    "panels": [
+      [
+        "default",
+        1150659038
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-04-6b26bf6d579ca9": {
+    "title": "Hasta Florecer tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510638242,
+    "reference": "6b26bf6d579ca9",
+    "variant": 15114,
+    "sync": 5727759969,
+    "panels": [
+      [
+        "default",
+        1150659035
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-04-6b26bf6d579cc3": {
+    "title": "Hasta Florecer tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510638242,
+    "reference": "6b26bf6d579cc3",
+    "variant": 15115,
+    "sync": 5727759970,
+    "panels": [
+      [
+        "default",
+        1150659035
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-04-6b26bf6d579ce4": {
+    "title": "Hasta Florecer tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510638242,
+    "reference": "6b26bf6d579ce4",
+    "variant": 15116,
+    "sync": 5727759971,
+    "panels": [
+      [
+        "default",
+        1150659035
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-04-6b26bf6d579cf9": {
+    "title": "Hasta Florecer tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510638242,
+    "reference": "6b26bf6d579cf9",
+    "variant": 15117,
+    "sync": 5727759972,
+    "panels": [
+      [
+        "default",
+        1150659035
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-04-6b26bf6d579d06": {
+    "title": "Hasta Florecer tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 510638242,
+    "reference": "6b26bf6d579d06",
+    "variant": 15118,
+    "sync": 5727759973,
+    "panels": [
+      [
+        "default",
+        1150659035
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-04-6b26bf6d579d29": {
+    "title": "Hasta Florecer tee — 3XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510638242,
+    "reference": "6b26bf6d579d29",
+    "variant": 16326,
+    "sync": 5727759974,
+    "panels": [
+      [
+        "default",
+        1150659035
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-04-6b26bf6d579d39": {
+    "title": "Hasta Florecer tee — 4XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 510638242,
+    "reference": "6b26bf6d579d39",
+    "variant": 17500,
+    "sync": 5727759975,
+    "panels": [
+      [
+        "default",
+        1150659035
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-05-6b26bf6ac6da66": {
+    "title": "Atardecer Sonoro tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510638229,
+    "reference": "6b26bf6ac6da66",
+    "variant": 16523,
+    "sync": 5727759897,
+    "panels": [
+      [
+        "default",
+        1150659031
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-05-6b26bf6ac6da98": {
+    "title": "Atardecer Sonoro tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510638229,
+    "reference": "6b26bf6ac6da98",
+    "variant": 16524,
+    "sync": 5727759898,
+    "panels": [
+      [
+        "default",
+        1150659031
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-05-6b26bf6ac6daa4": {
+    "title": "Atardecer Sonoro tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510638229,
+    "reference": "6b26bf6ac6daa4",
+    "variant": 16525,
+    "sync": 5727759899,
+    "panels": [
+      [
+        "default",
+        1150659031
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-05-6b26bf6ac6dab9": {
+    "title": "Atardecer Sonoro tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510638229,
+    "reference": "6b26bf6ac6dab9",
+    "variant": 16526,
+    "sync": 5727759900,
+    "panels": [
+      [
+        "default",
+        1150659031
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-05-6b26bf6ac6dad7": {
+    "title": "Atardecer Sonoro tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 510638229,
+    "reference": "6b26bf6ac6dad7",
+    "variant": 16527,
+    "sync": 5727759901,
+    "panels": [
+      [
+        "default",
+        1150659031
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-05-6b26bf6ac6dae3": {
+    "title": "Atardecer Sonoro tee — 3XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510638229,
+    "reference": "6b26bf6ac6dae3",
+    "variant": 16528,
+    "sync": 5727759902,
+    "panels": [
+      [
+        "default",
+        1150659031
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-05-6b26bf6ac6daf6": {
+    "title": "Atardecer Sonoro tee — 4XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 510638229,
+    "reference": "6b26bf6ac6daf6",
+    "variant": 17507,
+    "sync": 5727759903,
+    "panels": [
+      [
+        "default",
+        1150659031
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-06-6b26c05065b4f4": {
+    "title": "Puro Sentimiento tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510639251,
+    "reference": "6b26c05065b4f4",
+    "variant": 15124,
+    "sync": 5727773323,
+    "panels": [
+      [
+        "default",
+        1150659041
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-06-6b26c05065b521": {
+    "title": "Puro Sentimiento tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510639251,
+    "reference": "6b26c05065b521",
+    "variant": 15125,
+    "sync": 5727773324,
+    "panels": [
+      [
+        "default",
+        1150659041
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-06-6b26c05065b537": {
+    "title": "Puro Sentimiento tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510639251,
+    "reference": "6b26c05065b537",
+    "variant": 15126,
+    "sync": 5727773325,
+    "panels": [
+      [
+        "default",
+        1150659041
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-06-6b26c05065b547": {
+    "title": "Puro Sentimiento tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510639251,
+    "reference": "6b26c05065b547",
+    "variant": 15127,
+    "sync": 5727773326,
+    "panels": [
+      [
+        "default",
+        1150659041
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-06-6b26c05065b561": {
+    "title": "Puro Sentimiento tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 510639251,
+    "reference": "6b26c05065b561",
+    "variant": 15128,
+    "sync": 5727773327,
+    "panels": [
+      [
+        "default",
+        1150659041
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-06-6b26c05065b571": {
+    "title": "Puro Sentimiento tee — 3XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510639251,
+    "reference": "6b26c05065b571",
+    "variant": 16335,
+    "sync": 5727773328,
+    "panels": [
+      [
+        "default",
+        1150659041
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-06-6b26c05065b582": {
+    "title": "Puro Sentimiento tee — 4XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 510639251,
+    "reference": "6b26c05065b582",
+    "variant": 17508,
+    "sync": 5727773329,
+    "panels": [
+      [
+        "default",
+        1150659041
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-07-6b26c0527c61b2": {
+    "title": "Siempre Conmigo tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510639277,
+    "reference": "6b26c0527c61b2",
+    "variant": 15114,
+    "sync": 5727773390,
+    "panels": [
+      [
+        "default",
+        1150659044
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-07-6b26c0527c61e6": {
+    "title": "Siempre Conmigo tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510639277,
+    "reference": "6b26c0527c61e6",
+    "variant": 15115,
+    "sync": 5727773391,
+    "panels": [
+      [
+        "default",
+        1150659044
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-07-6b26c0527c61f8": {
+    "title": "Siempre Conmigo tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510639277,
+    "reference": "6b26c0527c61f8",
+    "variant": 15116,
+    "sync": 5727773392,
+    "panels": [
+      [
+        "default",
+        1150659044
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-07-6b26c0527c6208": {
+    "title": "Siempre Conmigo tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510639277,
+    "reference": "6b26c0527c6208",
+    "variant": 15117,
+    "sync": 5727773393,
+    "panels": [
+      [
+        "default",
+        1150659044
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-07-6b26c0527c6223": {
+    "title": "Siempre Conmigo tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 510639277,
+    "reference": "6b26c0527c6223",
+    "variant": 15118,
+    "sync": 5727773394,
+    "panels": [
+      [
+        "default",
+        1150659044
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-07-6b26c0527c6231": {
+    "title": "Siempre Conmigo tee — 3XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510639277,
+    "reference": "6b26c0527c6231",
+    "variant": 16326,
+    "sync": 5727773395,
+    "panels": [
+      [
+        "default",
+        1150659044
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-07-6b26c0527c6242": {
+    "title": "Siempre Conmigo tee — 4XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 510639277,
+    "reference": "6b26c0527c6242",
+    "variant": 17500,
+    "sync": 5727773396,
+    "panels": [
+      [
+        "default",
+        1150659044
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-08-6b26c054f3b587": {
+    "title": "Pescando Melodías tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510639289,
+    "reference": "6b26c054f3b587",
+    "variant": 16523,
+    "sync": 5727773466,
+    "panels": [
+      [
+        "default",
+        1150659042
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-08-6b26c054f3b5b6": {
+    "title": "Pescando Melodías tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510639289,
+    "reference": "6b26c054f3b5b6",
+    "variant": 16524,
+    "sync": 5727773467,
+    "panels": [
+      [
+        "default",
+        1150659042
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-08-6b26c054f3b5d5": {
+    "title": "Pescando Melodías tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510639289,
+    "reference": "6b26c054f3b5d5",
+    "variant": 16525,
+    "sync": 5727773468,
+    "panels": [
+      [
+        "default",
+        1150659042
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-08-6b26c054f3b5f1": {
+    "title": "Pescando Melodías tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510639289,
+    "reference": "6b26c054f3b5f1",
+    "variant": 16526,
+    "sync": 5727773469,
+    "panels": [
+      [
+        "default",
+        1150659042
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-08-6b26c054f3b605": {
+    "title": "Pescando Melodías tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 510639289,
+    "reference": "6b26c054f3b605",
+    "variant": 16527,
+    "sync": 5727773470,
+    "panels": [
+      [
+        "default",
+        1150659042
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-08-6b26c054f3b624": {
+    "title": "Pescando Melodías tee — 3XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510639289,
+    "reference": "6b26c054f3b624",
+    "variant": 16528,
+    "sync": 5727773471,
+    "panels": [
+      [
+        "default",
+        1150659042
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-08-6b26c054f3b637": {
+    "title": "Pescando Melodías tee — 4XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 510639289,
+    "reference": "6b26c054f3b637",
+    "variant": 17507,
+    "sync": 5727773472,
+    "panels": [
+      [
+        "default",
+        1150659042
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-09-6b26c0bcc84309": {
+    "title": "El Filo del Ritmo tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510639627,
+    "reference": "6b26c0bcc84309",
+    "variant": 15114,
+    "sync": 5727776639,
+    "panels": [
+      [
+        "default",
+        1150659047
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-09-6b26c0bcc84321": {
+    "title": "El Filo del Ritmo tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510639627,
+    "reference": "6b26c0bcc84321",
+    "variant": 15115,
+    "sync": 5727776640,
+    "panels": [
+      [
+        "default",
+        1150659047
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-09-6b26c0bcc84333": {
+    "title": "El Filo del Ritmo tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510639627,
+    "reference": "6b26c0bcc84333",
+    "variant": 15116,
+    "sync": 5727776641,
+    "panels": [
+      [
+        "default",
+        1150659047
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-09-6b26c0bcc84348": {
+    "title": "El Filo del Ritmo tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510639627,
+    "reference": "6b26c0bcc84348",
+    "variant": 15117,
+    "sync": 5727776642,
+    "panels": [
+      [
+        "default",
+        1150659047
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-09-6b26c0bcc84355": {
+    "title": "El Filo del Ritmo tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 510639627,
+    "reference": "6b26c0bcc84355",
+    "variant": 15118,
+    "sync": 5727776643,
+    "panels": [
+      [
+        "default",
+        1150659047
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-09-6b26c0bcc84369": {
+    "title": "El Filo del Ritmo tee — 3XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510639627,
+    "reference": "6b26c0bcc84369",
+    "variant": 16326,
+    "sync": 5727776644,
+    "panels": [
+      [
+        "default",
+        1150659047
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-09-6b26c0bcc84374": {
+    "title": "El Filo del Ritmo tee — 4XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 510639627,
+    "reference": "6b26c0bcc84374",
+    "variant": 17500,
+    "sync": 5727776645,
+    "panels": [
+      [
+        "default",
+        1150659047
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-10-6b26c053a9e219": {
+    "title": "Espíritu Musical tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510639281,
+    "reference": "6b26c053a9e219",
+    "variant": 15124,
+    "sync": 5727773434,
+    "panels": [
+      [
+        "default",
+        1150659049
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-10-6b26c053a9e249": {
+    "title": "Espíritu Musical tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510639281,
+    "reference": "6b26c053a9e249",
+    "variant": 15125,
+    "sync": 5727773435,
+    "panels": [
+      [
+        "default",
+        1150659049
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-10-6b26c053a9e279": {
+    "title": "Espíritu Musical tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510639281,
+    "reference": "6b26c053a9e279",
+    "variant": 15126,
+    "sync": 5727773436,
+    "panels": [
+      [
+        "default",
+        1150659049
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-10-6b26c053a9e284": {
+    "title": "Espíritu Musical tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510639281,
+    "reference": "6b26c053a9e284",
+    "variant": 15127,
+    "sync": 5727773437,
+    "panels": [
+      [
+        "default",
+        1150659049
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-10-6b26c053a9e2a3": {
+    "title": "Espíritu Musical tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 510639281,
+    "reference": "6b26c053a9e2a3",
+    "variant": 15128,
+    "sync": 5727773439,
+    "panels": [
+      [
+        "default",
+        1150659049
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-10-6b26c053a9e2c8": {
+    "title": "Espíritu Musical tee — 3XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 510639281,
+    "reference": "6b26c053a9e2c8",
+    "variant": 16335,
+    "sync": 5727773440,
+    "panels": [
+      [
+        "default",
+        1150659049
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-10-6b26c053a9e2e6": {
+    "title": "Espíritu Musical tee — 4XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 510639281,
+    "reference": "6b26c053a9e2e6",
+    "variant": 17508,
+    "sync": 5727773441,
+    "panels": [
+      [
+        "default",
+        1150659049
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-11-6b26d0e45b3d54": {
+    "title": "Nopal sports jersey — 2XS",
+    "cents": 5400,
+    "group": "Sport",
+    "productId": 510669968,
+    "reference": "6b26d0e45b3d54",
+    "variant": 16258,
+    "sync": 5727903557,
+    "panels": [
+      [
+        "back",
+        1150659053
+      ],
+      [
+        "default",
+        1150659046
+      ],
+      [
+        "sleeve_left",
+        1150659052
+      ],
+      [
+        "sleeve_right",
+        1150659052
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-11-6b26d0e45b3d85": {
+    "title": "Nopal sports jersey — XS",
+    "cents": 5400,
+    "group": "Sport",
+    "productId": 510669968,
+    "reference": "6b26d0e45b3d85",
+    "variant": 16259,
+    "sync": 5727903558,
+    "panels": [
+      [
+        "back",
+        1150659053
+      ],
+      [
+        "default",
+        1150659046
+      ],
+      [
+        "sleeve_left",
+        1150659052
+      ],
+      [
+        "sleeve_right",
+        1150659052
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-11-6b26d0e45b3da4": {
+    "title": "Nopal sports jersey — S",
+    "cents": 5400,
+    "group": "Sport",
+    "productId": 510669968,
+    "reference": "6b26d0e45b3da4",
+    "variant": 16260,
+    "sync": 5727903559,
+    "panels": [
+      [
+        "back",
+        1150659053
+      ],
+      [
+        "default",
+        1150659046
+      ],
+      [
+        "sleeve_left",
+        1150659052
+      ],
+      [
+        "sleeve_right",
+        1150659052
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-11-6b26d0e45b3db5": {
+    "title": "Nopal sports jersey — M",
+    "cents": 5400,
+    "group": "Sport",
+    "productId": 510669968,
+    "reference": "6b26d0e45b3db5",
+    "variant": 16261,
+    "sync": 5727903560,
+    "panels": [
+      [
+        "back",
+        1150659053
+      ],
+      [
+        "default",
+        1150659046
+      ],
+      [
+        "sleeve_left",
+        1150659052
+      ],
+      [
+        "sleeve_right",
+        1150659052
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-11-6b26d0e45b3dd3": {
+    "title": "Nopal sports jersey — L",
+    "cents": 5400,
+    "group": "Sport",
+    "productId": 510669968,
+    "reference": "6b26d0e45b3dd3",
+    "variant": 16262,
+    "sync": 5727903561,
+    "panels": [
+      [
+        "back",
+        1150659053
+      ],
+      [
+        "default",
+        1150659046
+      ],
+      [
+        "sleeve_left",
+        1150659052
+      ],
+      [
+        "sleeve_right",
+        1150659052
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-11-6b26d0e45b3de2": {
+    "title": "Nopal sports jersey — XL",
+    "cents": 5400,
+    "group": "Sport",
+    "productId": 510669968,
+    "reference": "6b26d0e45b3de2",
+    "variant": 16263,
+    "sync": 5727903562,
+    "panels": [
+      [
+        "back",
+        1150659053
+      ],
+      [
+        "default",
+        1150659046
+      ],
+      [
+        "sleeve_left",
+        1150659052
+      ],
+      [
+        "sleeve_right",
+        1150659052
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-11-6b26d0e45b3df8": {
+    "title": "Nopal sports jersey — 2XL",
+    "cents": 5400,
+    "group": "Sport",
+    "productId": 510669968,
+    "reference": "6b26d0e45b3df8",
+    "variant": 16264,
+    "sync": 5727903563,
+    "panels": [
+      [
+        "back",
+        1150659053
+      ],
+      [
+        "default",
+        1150659046
+      ],
+      [
+        "sleeve_left",
+        1150659052
+      ],
+      [
+        "sleeve_right",
+        1150659052
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-11-6b26d0e45b3e16": {
+    "title": "Nopal sports jersey — 3XL",
+    "cents": 5900,
+    "group": "Sport",
+    "productId": 510669968,
+    "reference": "6b26d0e45b3e16",
+    "variant": 16265,
+    "sync": 5727903564,
+    "panels": [
+      [
+        "back",
+        1150659053
+      ],
+      [
+        "default",
+        1150659046
+      ],
+      [
+        "sleeve_left",
+        1150659052
+      ],
+      [
+        "sleeve_right",
+        1150659052
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-11-6b26d2a54b7ca4": {
+    "title": "Nopal sports jersey — 4XL",
+    "cents": 6200,
+    "group": "Sport",
+    "productId": 510673163,
+    "reference": "6b26d2a54b7ca4",
+    "variant": 16266,
+    "sync": 5727916676,
+    "panels": [
+      [
+        "back",
+        1150659053
+      ],
+      [
+        "default",
+        1150659046
+      ],
+      [
+        "sleeve_left",
+        1150659052
+      ],
+      [
+        "sleeve_right",
+        1150659052
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-11-6b26d2a54b7cc4": {
+    "title": "Nopal sports jersey — 5XL",
+    "cents": 6500,
+    "group": "Sport",
+    "productId": 510673163,
+    "reference": "6b26d2a54b7cc4",
+    "variant": 16267,
+    "sync": 5727916677,
+    "panels": [
+      [
+        "back",
+        1150659053
+      ],
+      [
+        "default",
+        1150659046
+      ],
+      [
+        "sleeve_left",
+        1150659052
+      ],
+      [
+        "sleeve_right",
+        1150659052
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-11-6b26d2a54b7ce1": {
+    "title": "Nopal sports jersey — 6XL",
+    "cents": 6800,
+    "group": "Sport",
+    "productId": 510673163,
+    "reference": "6b26d2a54b7ce1",
+    "variant": 16268,
+    "sync": 5727916678,
+    "panels": [
+      [
+        "back",
+        1150659053
+      ],
+      [
+        "default",
+        1150659046
+      ],
+      [
+        "sleeve_left",
+        1150659052
+      ],
+      [
+        "sleeve_right",
+        1150659052
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-12-6b26d0e3a670e7": {
+    "title": "Chile basketball jersey — 2XS",
+    "cents": 5400,
+    "group": "Sport",
+    "productId": 510669964,
+    "reference": "6b26d0e3a670e7",
+    "variant": 21290,
+    "sync": 5727903546,
+    "panels": [
+      [
+        "back",
+        1150659063
+      ],
+      [
+        "default",
+        1150659051
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-12-6b26d0e3a67108": {
+    "title": "Chile basketball jersey — XS",
+    "cents": 5400,
+    "group": "Sport",
+    "productId": 510669964,
+    "reference": "6b26d0e3a67108",
+    "variant": 21291,
+    "sync": 5727903547,
+    "panels": [
+      [
+        "back",
+        1150659063
+      ],
+      [
+        "default",
+        1150659051
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-12-6b26d0e3a67115": {
+    "title": "Chile basketball jersey — S",
+    "cents": 5400,
+    "group": "Sport",
+    "productId": 510669964,
+    "reference": "6b26d0e3a67115",
+    "variant": 21292,
+    "sync": 5727903548,
+    "panels": [
+      [
+        "back",
+        1150659063
+      ],
+      [
+        "default",
+        1150659051
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-12-6b26d0e3a67139": {
+    "title": "Chile basketball jersey — M",
+    "cents": 5400,
+    "group": "Sport",
+    "productId": 510669964,
+    "reference": "6b26d0e3a67139",
+    "variant": 21293,
+    "sync": 5727903549,
+    "panels": [
+      [
+        "back",
+        1150659063
+      ],
+      [
+        "default",
+        1150659051
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-12-6b26d0e3a67146": {
+    "title": "Chile basketball jersey — L",
+    "cents": 5400,
+    "group": "Sport",
+    "productId": 510669964,
+    "reference": "6b26d0e3a67146",
+    "variant": 21294,
+    "sync": 5727903550,
+    "panels": [
+      [
+        "back",
+        1150659063
+      ],
+      [
+        "default",
+        1150659051
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-12-6b26d0e3a67169": {
+    "title": "Chile basketball jersey — XL",
+    "cents": 5400,
+    "group": "Sport",
+    "productId": 510669964,
+    "reference": "6b26d0e3a67169",
+    "variant": 21295,
+    "sync": 5727903551,
+    "panels": [
+      [
+        "back",
+        1150659063
+      ],
+      [
+        "default",
+        1150659051
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-12-6b26d0e3a67174": {
+    "title": "Chile basketball jersey — 2XL",
+    "cents": 5400,
+    "group": "Sport",
+    "productId": 510669964,
+    "reference": "6b26d0e3a67174",
+    "variant": 21296,
+    "sync": 5727903552,
+    "panels": [
+      [
+        "back",
+        1150659063
+      ],
+      [
+        "default",
+        1150659051
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-12-6b26d0e3a67189": {
+    "title": "Chile basketball jersey — 3XL",
+    "cents": 5900,
+    "group": "Sport",
+    "productId": 510669964,
+    "reference": "6b26d0e3a67189",
+    "variant": 21297,
+    "sync": 5727903553,
+    "panels": [
+      [
+        "back",
+        1150659063
+      ],
+      [
+        "default",
+        1150659051
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-12-6b26d2a4453158": {
+    "title": "Chile basketball jersey — 4XL",
+    "cents": 6200,
+    "group": "Sport",
+    "productId": 510673160,
+    "reference": "6b26d2a4453158",
+    "variant": 21298,
+    "sync": 5727916671,
+    "panels": [
+      [
+        "back",
+        1150659063
+      ],
+      [
+        "default",
+        1150659051
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-12-6b26d2a4453172": {
+    "title": "Chile basketball jersey — 5XL",
+    "cents": 6400,
+    "group": "Sport",
+    "productId": 510673160,
+    "reference": "6b26d2a4453172",
+    "variant": 21299,
+    "sync": 5727916672,
+    "panels": [
+      [
+        "back",
+        1150659063
+      ],
+      [
+        "default",
+        1150659051
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-12-6b26d2a4453196": {
+    "title": "Chile basketball jersey — 6XL",
+    "cents": 6700,
+    "group": "Sport",
+    "productId": 510673160,
+    "reference": "6b26d2a4453196",
+    "variant": 21300,
+    "sync": 5727916673,
+    "panels": [
+      [
+        "back",
+        1150659063
+      ],
+      [
+        "default",
+        1150659051
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-13-6b26d0e308ac89": {
+    "title": "Cobalto mesh shorts — 2XS",
+    "cents": 4400,
+    "group": "Sport",
+    "productId": 510669962,
+    "reference": "6b26d0e308ac89",
+    "variant": 17388,
+    "sync": 5727903470,
+    "panels": [
+      [
+        "back",
+        1150659107
+      ],
+      [
+        "default",
+        1150659056
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-13-6b26d0e308aca2": {
+    "title": "Cobalto mesh shorts — XS",
+    "cents": 4400,
+    "group": "Sport",
+    "productId": 510669962,
+    "reference": "6b26d0e308aca2",
+    "variant": 17389,
+    "sync": 5727903475,
+    "panels": [
+      [
+        "back",
+        1150659107
+      ],
+      [
+        "default",
+        1150659056
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-13-6b26d0e308acc3": {
+    "title": "Cobalto mesh shorts — S",
+    "cents": 4400,
+    "group": "Sport",
+    "productId": 510669962,
+    "reference": "6b26d0e308acc3",
+    "variant": 17390,
+    "sync": 5727903478,
+    "panels": [
+      [
+        "back",
+        1150659107
+      ],
+      [
+        "default",
+        1150659056
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-13-6b26d0e308acd7": {
+    "title": "Cobalto mesh shorts — M",
+    "cents": 4400,
+    "group": "Sport",
+    "productId": 510669962,
+    "reference": "6b26d0e308acd7",
+    "variant": 17391,
+    "sync": 5727903483,
+    "panels": [
+      [
+        "back",
+        1150659107
+      ],
+      [
+        "default",
+        1150659056
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-13-6b26d0e308acf6": {
+    "title": "Cobalto mesh shorts — L",
+    "cents": 4400,
+    "group": "Sport",
+    "productId": 510669962,
+    "reference": "6b26d0e308acf6",
+    "variant": 17392,
+    "sync": 5727903488,
+    "panels": [
+      [
+        "back",
+        1150659107
+      ],
+      [
+        "default",
+        1150659056
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-13-6b26d0e308ad08": {
+    "title": "Cobalto mesh shorts — XL",
+    "cents": 4400,
+    "group": "Sport",
+    "productId": 510669962,
+    "reference": "6b26d0e308ad08",
+    "variant": 17393,
+    "sync": 5727903493,
+    "panels": [
+      [
+        "back",
+        1150659107
+      ],
+      [
+        "default",
+        1150659056
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-13-6b26d0e308ad19": {
+    "title": "Cobalto mesh shorts — 2XL",
+    "cents": 4600,
+    "group": "Sport",
+    "productId": 510669962,
+    "reference": "6b26d0e308ad19",
+    "variant": 17394,
+    "sync": 5727903499,
+    "panels": [
+      [
+        "back",
+        1150659107
+      ],
+      [
+        "default",
+        1150659056
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-13-6b26d0e308ad22": {
+    "title": "Cobalto mesh shorts — 3XL",
+    "cents": 4800,
+    "group": "Sport",
+    "productId": 510669962,
+    "reference": "6b26d0e308ad22",
+    "variant": 17395,
+    "sync": 5727903501,
+    "panels": [
+      [
+        "back",
+        1150659107
+      ],
+      [
+        "default",
+        1150659056
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-13-6b26d2a369dfe9": {
+    "title": "Cobalto mesh shorts — 4XL",
+    "cents": 5100,
+    "group": "Sport",
+    "productId": 510673152,
+    "reference": "6b26d2a369dfe9",
+    "variant": 17396,
+    "sync": 5727916647,
+    "panels": [
+      [
+        "back",
+        1150659107
+      ],
+      [
+        "default",
+        1150659056
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-13-6b26d2a369e015": {
+    "title": "Cobalto mesh shorts — 5XL",
+    "cents": 5400,
+    "group": "Sport",
+    "productId": 510673152,
+    "reference": "6b26d2a369e015",
+    "variant": 17397,
+    "sync": 5727916648,
+    "panels": [
+      [
+        "back",
+        1150659107
+      ],
+      [
+        "default",
+        1150659056
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-13-6b26d2a369e026": {
+    "title": "Cobalto mesh shorts — 6XL",
+    "cents": 5800,
+    "group": "Sport",
+    "productId": 510673152,
+    "reference": "6b26d2a369e026",
+    "variant": 17398,
+    "sync": 5727916649,
+    "panels": [
+      [
+        "back",
+        1150659107
+      ],
+      [
+        "default",
+        1150659056
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-14-6b26cdfb98c551": {
+    "title": "Vinyl bomber — XS",
+    "cents": 9800,
+    "group": "Outerwear",
+    "productId": 510667430,
+    "reference": "6b26cdfb98c551",
+    "variant": 10877,
+    "sync": 5727889418,
+    "panels": [
+      [
+        "back",
+        1150659075
+      ],
+      [
+        "default",
+        1150659111
+      ],
+      [
+        "details",
+        1150659114
+      ],
+      [
+        "sleeve_left",
+        1150659111
+      ],
+      [
+        "sleeve_right",
+        1150659111
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-14-6b26cdfb98c572": {
+    "title": "Vinyl bomber — S",
+    "cents": 9800,
+    "group": "Outerwear",
+    "productId": 510667430,
+    "reference": "6b26cdfb98c572",
+    "variant": 10878,
+    "sync": 5727889419,
+    "panels": [
+      [
+        "back",
+        1150659075
+      ],
+      [
+        "default",
+        1150659111
+      ],
+      [
+        "details",
+        1150659114
+      ],
+      [
+        "sleeve_left",
+        1150659111
+      ],
+      [
+        "sleeve_right",
+        1150659111
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-14-6b26cdfb98c594": {
+    "title": "Vinyl bomber — M",
+    "cents": 9800,
+    "group": "Outerwear",
+    "productId": 510667430,
+    "reference": "6b26cdfb98c594",
+    "variant": 10879,
+    "sync": 5727889420,
+    "panels": [
+      [
+        "back",
+        1150659075
+      ],
+      [
+        "default",
+        1150659111
+      ],
+      [
+        "details",
+        1150659114
+      ],
+      [
+        "sleeve_left",
+        1150659111
+      ],
+      [
+        "sleeve_right",
+        1150659111
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-14-6b26cdfb98c698": {
+    "title": "Vinyl bomber — L",
+    "cents": 9800,
+    "group": "Outerwear",
+    "productId": 510667430,
+    "reference": "6b26cdfb98c698",
+    "variant": 10880,
+    "sync": 5727889421,
+    "panels": [
+      [
+        "back",
+        1150659075
+      ],
+      [
+        "default",
+        1150659111
+      ],
+      [
+        "details",
+        1150659114
+      ],
+      [
+        "sleeve_left",
+        1150659111
+      ],
+      [
+        "sleeve_right",
+        1150659111
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-14-6b26cdfb98c6a3": {
+    "title": "Vinyl bomber — XL",
+    "cents": 9800,
+    "group": "Outerwear",
+    "productId": 510667430,
+    "reference": "6b26cdfb98c6a3",
+    "variant": 10881,
+    "sync": 5727889422,
+    "panels": [
+      [
+        "back",
+        1150659075
+      ],
+      [
+        "default",
+        1150659111
+      ],
+      [
+        "details",
+        1150659114
+      ],
+      [
+        "sleeve_left",
+        1150659111
+      ],
+      [
+        "sleeve_right",
+        1150659111
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-14-6b26cdfb98c6c4": {
+    "title": "Vinyl bomber — 2XL",
+    "cents": 9800,
+    "group": "Outerwear",
+    "productId": 510667430,
+    "reference": "6b26cdfb98c6c4",
+    "variant": 10882,
+    "sync": 5727889423,
+    "panels": [
+      [
+        "back",
+        1150659075
+      ],
+      [
+        "default",
+        1150659111
+      ],
+      [
+        "details",
+        1150659114
+      ],
+      [
+        "sleeve_left",
+        1150659111
+      ],
+      [
+        "sleeve_right",
+        1150659111
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-14-6b26cdfb98c6d2": {
+    "title": "Vinyl bomber — 3XL",
+    "cents": 9800,
+    "group": "Outerwear",
+    "productId": 510667430,
+    "reference": "6b26cdfb98c6d2",
+    "variant": 10883,
+    "sync": 5727889424,
+    "panels": [
+      [
+        "back",
+        1150659075
+      ],
+      [
+        "default",
+        1150659111
+      ],
+      [
+        "details",
+        1150659114
+      ],
+      [
+        "sleeve_left",
+        1150659111
+      ],
+      [
+        "sleeve_right",
+        1150659111
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-15-6b26ce303d25d1": {
+    "title": "Plane windbreaker — XS",
+    "cents": 8400,
+    "group": "Outerwear",
+    "productId": 510667606,
+    "reference": "6b26ce303d25d1",
+    "variant": 15707,
+    "sync": 5727890275,
+    "panels": [
+      [
+        "back",
+        1150659089
+      ],
+      [
+        "default",
+        1150659071
+      ],
+      [
+        "facing",
+        1150659089
+      ],
+      [
+        "hood",
+        1150659089
+      ],
+      [
+        "hood_inner",
+        1150659089
+      ],
+      [
+        "sleeve_left",
+        1150659089
+      ],
+      [
+        "sleeve_right",
+        1150659089
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-15-6b26ce303d25f5": {
+    "title": "Plane windbreaker — S",
+    "cents": 8400,
+    "group": "Outerwear",
+    "productId": 510667606,
+    "reference": "6b26ce303d25f5",
+    "variant": 15708,
+    "sync": 5727890276,
+    "panels": [
+      [
+        "back",
+        1150659089
+      ],
+      [
+        "default",
+        1150659071
+      ],
+      [
+        "facing",
+        1150659089
+      ],
+      [
+        "hood",
+        1150659089
+      ],
+      [
+        "hood_inner",
+        1150659089
+      ],
+      [
+        "sleeve_left",
+        1150659089
+      ],
+      [
+        "sleeve_right",
+        1150659089
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-15-6b26ce303d2616": {
+    "title": "Plane windbreaker — M",
+    "cents": 8400,
+    "group": "Outerwear",
+    "productId": 510667606,
+    "reference": "6b26ce303d2616",
+    "variant": 15709,
+    "sync": 5727890277,
+    "panels": [
+      [
+        "back",
+        1150659089
+      ],
+      [
+        "default",
+        1150659071
+      ],
+      [
+        "facing",
+        1150659089
+      ],
+      [
+        "hood",
+        1150659089
+      ],
+      [
+        "hood_inner",
+        1150659089
+      ],
+      [
+        "sleeve_left",
+        1150659089
+      ],
+      [
+        "sleeve_right",
+        1150659089
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-15-6b26ce303d2634": {
+    "title": "Plane windbreaker — L",
+    "cents": 8400,
+    "group": "Outerwear",
+    "productId": 510667606,
+    "reference": "6b26ce303d2634",
+    "variant": 15710,
+    "sync": 5727890278,
+    "panels": [
+      [
+        "back",
+        1150659089
+      ],
+      [
+        "default",
+        1150659071
+      ],
+      [
+        "facing",
+        1150659089
+      ],
+      [
+        "hood",
+        1150659089
+      ],
+      [
+        "hood_inner",
+        1150659089
+      ],
+      [
+        "sleeve_left",
+        1150659089
+      ],
+      [
+        "sleeve_right",
+        1150659089
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-15-6b26ce303d2646": {
+    "title": "Plane windbreaker — XL",
+    "cents": 8400,
+    "group": "Outerwear",
+    "productId": 510667606,
+    "reference": "6b26ce303d2646",
+    "variant": 15711,
+    "sync": 5727890279,
+    "panels": [
+      [
+        "back",
+        1150659089
+      ],
+      [
+        "default",
+        1150659071
+      ],
+      [
+        "facing",
+        1150659089
+      ],
+      [
+        "hood",
+        1150659089
+      ],
+      [
+        "hood_inner",
+        1150659089
+      ],
+      [
+        "sleeve_left",
+        1150659089
+      ],
+      [
+        "sleeve_right",
+        1150659089
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-15-6b26ce303d2651": {
+    "title": "Plane windbreaker — 2XL",
+    "cents": 8400,
+    "group": "Outerwear",
+    "productId": 510667606,
+    "reference": "6b26ce303d2651",
+    "variant": 15712,
+    "sync": 5727890280,
+    "panels": [
+      [
+        "back",
+        1150659089
+      ],
+      [
+        "default",
+        1150659071
+      ],
+      [
+        "facing",
+        1150659089
+      ],
+      [
+        "hood",
+        1150659089
+      ],
+      [
+        "hood_inner",
+        1150659089
+      ],
+      [
+        "sleeve_left",
+        1150659089
+      ],
+      [
+        "sleeve_right",
+        1150659089
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-15-6b26ce303d2663": {
+    "title": "Plane windbreaker — 3XL",
+    "cents": 8400,
+    "group": "Outerwear",
+    "productId": 510667606,
+    "reference": "6b26ce303d2663",
+    "variant": 15713,
+    "sync": 5727890281,
+    "panels": [
+      [
+        "back",
+        1150659089
+      ],
+      [
+        "default",
+        1150659071
+      ],
+      [
+        "facing",
+        1150659089
+      ],
+      [
+        "hood",
+        1150659089
+      ],
+      [
+        "hood_inner",
+        1150659089
+      ],
+      [
+        "sleeve_left",
+        1150659089
+      ],
+      [
+        "sleeve_right",
+        1150659089
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-16-6b26cb99b957c8": {
+    "title": "Chile zip hoodie — S",
+    "cents": 7200,
+    "group": "Outerwear",
+    "productId": 510665273,
+    "reference": "6b26cb99b957c8",
+    "variant": 17327,
+    "sync": 5727875809,
+    "panels": [
+      [
+        "default",
+        1150711883
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-16-6b26cb9ad1ffa6": {
+    "title": "Chile zip hoodie — M",
+    "cents": 7200,
+    "group": "Outerwear",
+    "productId": 510665278,
+    "reference": "6b26cb9ad1ffa6",
+    "variant": 17328,
+    "sync": 5727875823,
+    "panels": [
+      [
+        "default",
+        1150711908
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-16-6b26cb9ad1ffc2": {
+    "title": "Chile zip hoodie — L",
+    "cents": 7200,
+    "group": "Outerwear",
+    "productId": 510665278,
+    "reference": "6b26cb9ad1ffc2",
+    "variant": 17329,
+    "sync": 5727875824,
+    "panels": [
+      [
+        "default",
+        1150711908
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-16-6b26cb3da132f7": {
+    "title": "Chile zip hoodie — XL",
+    "cents": 7200,
+    "group": "Outerwear",
+    "productId": 510664966,
+    "reference": "6b26cb3da132f7",
+    "variant": 17330,
+    "sync": 5727874121,
+    "panels": [
+      [
+        "default",
+        1150710537
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-16-6b26cb3da13312": {
+    "title": "Chile zip hoodie — 2XL",
+    "cents": 7200,
+    "group": "Outerwear",
+    "productId": 510664966,
+    "reference": "6b26cb3da13312",
+    "variant": 17331,
+    "sync": 5727874122,
+    "panels": [
+      [
+        "default",
+        1150710537
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-16-6b26cb3da13329": {
+    "title": "Chile zip hoodie — 3XL",
+    "cents": 7200,
+    "group": "Outerwear",
+    "productId": 510664966,
+    "reference": "6b26cb3da13329",
+    "variant": 17332,
+    "sync": 5727874123,
+    "panels": [
+      [
+        "default",
+        1150710537
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-16-6b26cb3da13341": {
+    "title": "Chile zip hoodie — 4XL",
+    "cents": 7200,
+    "group": "Outerwear",
+    "productId": 510664966,
+    "reference": "6b26cb3da13341",
+    "variant": 17333,
+    "sync": 5727874124,
+    "panels": [
+      [
+        "default",
+        1150710537
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-16-6b26cb3da13351": {
+    "title": "Chile zip hoodie — 5XL",
+    "cents": 7200,
+    "group": "Outerwear",
+    "productId": 510664966,
+    "reference": "6b26cb3da13351",
+    "variant": 17334,
+    "sync": 5727874125,
+    "panels": [
+      [
+        "default",
+        1150710537
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-17-6b26cc7b7a23a7": {
+    "title": "Ghost denim jacket — S",
+    "cents": 9800,
+    "group": "Outerwear",
+    "productId": 510666052,
+    "reference": "6b26cc7b7a23a7",
+    "variant": 55562,
+    "sync": 5727881070,
+    "panels": [
+      [
+        "back",
+        1150659086
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-17-6b26cc7b7a23c4": {
+    "title": "Ghost denim jacket — M",
+    "cents": 9800,
+    "group": "Outerwear",
+    "productId": 510666052,
+    "reference": "6b26cc7b7a23c4",
+    "variant": 55563,
+    "sync": 5727881072,
+    "panels": [
+      [
+        "back",
+        1150659086
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-17-6b26cc7b7a23e2": {
+    "title": "Ghost denim jacket — L",
+    "cents": 9800,
+    "group": "Outerwear",
+    "productId": 510666052,
+    "reference": "6b26cc7b7a23e2",
+    "variant": 55564,
+    "sync": 5727881073,
+    "panels": [
+      [
+        "back",
+        1150659086
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-17-6b26cc7b7a23f9": {
+    "title": "Ghost denim jacket — XL",
+    "cents": 9800,
+    "group": "Outerwear",
+    "productId": 510666052,
+    "reference": "6b26cc7b7a23f9",
+    "variant": 55565,
+    "sync": 5727881074,
+    "panels": [
+      [
+        "back",
+        1150659086
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-17-6b26cc7b7a2418": {
+    "title": "Ghost denim jacket — 2XL",
+    "cents": 9800,
+    "group": "Outerwear",
+    "productId": 510666052,
+    "reference": "6b26cc7b7a2418",
+    "variant": 55566,
+    "sync": 5727881076,
+    "panels": [
+      [
+        "back",
+        1150659086
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-18-6b26c2cc787693": {
+    "title": "Lucha hoodie — S",
+    "cents": 6400,
+    "group": "Layers",
+    "productId": 510641479,
+    "reference": "6b26c2cc787693",
+    "variant": 5530,
+    "sync": 5727791302,
+    "panels": [
+      [
+        "default",
+        1150659061
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-18-6b26c2ead4ea98": {
+    "title": "Lucha hoodie — M",
+    "cents": 6400,
+    "group": "Layers",
+    "productId": 510641593,
+    "reference": "6b26c2ead4ea98",
+    "variant": 5531,
+    "sync": 5727792310,
+    "panels": [
+      [
+        "default",
+        1150659102
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-18-6b26c2e9b93144": {
+    "title": "Lucha hoodie — L",
+    "cents": 6400,
+    "group": "Layers",
+    "productId": 510641589,
+    "reference": "6b26c2e9b93144",
+    "variant": 5532,
+    "sync": 5727792303,
+    "panels": [
+      [
+        "default",
+        1150659079
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-18-6b26c3804f1822": {
+    "title": "Lucha hoodie — XL",
+    "cents": 6400,
+    "group": "Layers",
+    "productId": 510642279,
+    "reference": "6b26c3804f1822",
+    "variant": 5533,
+    "sync": 5727796230,
+    "panels": [
+      [
+        "default",
+        1150659092
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-18-6b26c3aa89e4f4": {
+    "title": "Lucha hoodie — 2XL",
+    "cents": 6400,
+    "group": "Layers",
+    "productId": 510642518,
+    "reference": "6b26c3aa89e4f4",
+    "variant": 5534,
+    "sync": 5727797625,
+    "panels": [
+      [
+        "default",
+        1150659097
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-18-6b26c3aa89e521": {
+    "title": "Lucha hoodie — 3XL",
+    "cents": 6400,
+    "group": "Layers",
+    "productId": 510642518,
+    "reference": "6b26c3aa89e521",
+    "variant": 5535,
+    "sync": 5727797626,
+    "panels": [
+      [
+        "default",
+        1150659097
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-18-6b26c3aa89e545": {
+    "title": "Lucha hoodie — 4XL",
+    "cents": 6400,
+    "group": "Layers",
+    "productId": 510642518,
+    "reference": "6b26c3aa89e545",
+    "variant": 5536,
+    "sync": 5727797627,
+    "panels": [
+      [
+        "default",
+        1150659097
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-18-6b26c3aa89e554": {
+    "title": "Lucha hoodie — 5XL",
+    "cents": 6400,
+    "group": "Layers",
+    "productId": 510642518,
+    "reference": "6b26c3aa89e554",
+    "variant": 5537,
+    "sync": 5727797628,
+    "panels": [
+      [
+        "default",
+        1150659097
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-19-6b26c2cf186112": {
+    "title": "Sunset crewneck — S",
+    "cents": 5400,
+    "group": "Layers",
+    "productId": 510641480,
+    "reference": "6b26c2cf186112",
+    "variant": 16876,
+    "sync": 5727791303,
+    "panels": [
+      [
+        "default",
+        1150659081
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-19-6b26c1f2cf8538": {
+    "title": "Sunset crewneck — M",
+    "cents": 5400,
+    "group": "Layers",
+    "productId": 510640894,
+    "reference": "6b26c1f2cf8538",
+    "variant": 16877,
+    "sync": 5727788018,
+    "panels": [
+      [
+        "default",
+        1150659117
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-19-6b26c1f2cf8569": {
+    "title": "Sunset crewneck — L",
+    "cents": 5400,
+    "group": "Layers",
+    "productId": 510640894,
+    "reference": "6b26c1f2cf8569",
+    "variant": 16878,
+    "sync": 5727788019,
+    "panels": [
+      [
+        "default",
+        1150659117
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-19-6b26c1f2cf8593": {
+    "title": "Sunset crewneck — XL",
+    "cents": 5400,
+    "group": "Layers",
+    "productId": 510640894,
+    "reference": "6b26c1f2cf8593",
+    "variant": 16879,
+    "sync": 5727788020,
+    "panels": [
+      [
+        "default",
+        1150659117
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-19-6b26c1f2cf85b9": {
+    "title": "Sunset crewneck — 2XL",
+    "cents": 5400,
+    "group": "Layers",
+    "productId": 510640894,
+    "reference": "6b26c1f2cf85b9",
+    "variant": 16880,
+    "sync": 5727788021,
+    "panels": [
+      [
+        "default",
+        1150659117
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-19-6b26c1f2cf85c7": {
+    "title": "Sunset crewneck — 3XL",
+    "cents": 5400,
+    "group": "Layers",
+    "productId": 510640894,
+    "reference": "6b26c1f2cf85c7",
+    "variant": 16881,
+    "sync": 5727788022,
+    "panels": [
+      [
+        "default",
+        1150659117
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-20-6b26c37d38eea2": {
+    "title": "Ghost tank — S",
+    "cents": 3200,
+    "group": "Layers",
+    "productId": 510642265,
+    "reference": "6b26c37d38eea2",
+    "variant": 45905,
+    "sync": 5727796134,
+    "panels": [
+      [
+        "default",
+        1150659121
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-20-6b26c37d38eec3": {
+    "title": "Ghost tank — M",
+    "cents": 3200,
+    "group": "Layers",
+    "productId": 510642265,
+    "reference": "6b26c37d38eec3",
+    "variant": 45912,
+    "sync": 5727796135,
+    "panels": [
+      [
+        "default",
+        1150659121
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-20-6b26c37d38eee2": {
+    "title": "Ghost tank — L",
+    "cents": 3200,
+    "group": "Layers",
+    "productId": 510642265,
+    "reference": "6b26c37d38eee2",
+    "variant": 45919,
+    "sync": 5727796136,
+    "panels": [
+      [
+        "default",
+        1150659121
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-21-6b26c37e1c33f9": {
+    "title": "Marigold long sleeve — XS",
+    "cents": 4400,
+    "group": "Layers",
+    "productId": 510642271,
+    "reference": "6b26c37e1c33f9",
+    "variant": 10093,
+    "sync": 5727796207,
+    "panels": [
+      [
+        "default",
+        1150659123
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-21-6b26c37e1c3444": {
+    "title": "Marigold long sleeve — S",
+    "cents": 4400,
+    "group": "Layers",
+    "productId": 510642271,
+    "reference": "6b26c37e1c3444",
+    "variant": 10094,
+    "sync": 5727796208,
+    "panels": [
+      [
+        "default",
+        1150659123
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-21-6b26c37e1c3472": {
+    "title": "Marigold long sleeve — M",
+    "cents": 4400,
+    "group": "Layers",
+    "productId": 510642271,
+    "reference": "6b26c37e1c3472",
+    "variant": 10095,
+    "sync": 5727796209,
+    "panels": [
+      [
+        "default",
+        1150659123
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-21-6b26c37e1c3491": {
+    "title": "Marigold long sleeve — L",
+    "cents": 4400,
+    "group": "Layers",
+    "productId": 510642271,
+    "reference": "6b26c37e1c3491",
+    "variant": 10096,
+    "sync": 5727796210,
+    "panels": [
+      [
+        "default",
+        1150659123
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-21-6b26c37e1c34c7": {
+    "title": "Marigold long sleeve — XL",
+    "cents": 4400,
+    "group": "Layers",
+    "productId": 510642271,
+    "reference": "6b26c37e1c34c7",
+    "variant": 10097,
+    "sync": 5727796211,
+    "panels": [
+      [
+        "default",
+        1150659123
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-21-6b26c37e1c34e4": {
+    "title": "Marigold long sleeve — 2XL",
+    "cents": 4400,
+    "group": "Layers",
+    "productId": 510642271,
+    "reference": "6b26c37e1c34e4",
+    "variant": 10098,
+    "sync": 5727796212,
+    "panels": [
+      [
+        "default",
+        1150659123
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-22-6b26c636c66329": {
+    "title": "Machete joggers — XS",
+    "cents": 6200,
+    "group": "Layers",
+    "productId": 510651610,
+    "reference": "6b26c636c66329",
+    "variant": 11265,
+    "sync": 5727822208,
+    "panels": [
+      [
+        "front_left_leg",
+        1150659120
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-22-6b26c636c66354": {
+    "title": "Machete joggers — S",
+    "cents": 6200,
+    "group": "Layers",
+    "productId": 510651610,
+    "reference": "6b26c636c66354",
+    "variant": 11266,
+    "sync": 5727822209,
+    "panels": [
+      [
+        "front_left_leg",
+        1150659120
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-22-6b26c636c66362": {
+    "title": "Machete joggers — M",
+    "cents": 6200,
+    "group": "Layers",
+    "productId": 510651610,
+    "reference": "6b26c636c66362",
+    "variant": 11267,
+    "sync": 5727822210,
+    "panels": [
+      [
+        "front_left_leg",
+        1150659120
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-22-6b26c636c66382": {
+    "title": "Machete joggers — L",
+    "cents": 6200,
+    "group": "Layers",
+    "productId": 510651610,
+    "reference": "6b26c636c66382",
+    "variant": 11268,
+    "sync": 5727822211,
+    "panels": [
+      [
+        "front_left_leg",
+        1150659120
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-22-6b26c636c66395": {
+    "title": "Machete joggers — XL",
+    "cents": 6200,
+    "group": "Layers",
+    "productId": 510651610,
+    "reference": "6b26c636c66395",
+    "variant": 11269,
+    "sync": 5727822213,
+    "panels": [
+      [
+        "front_left_leg",
+        1150659120
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-22-6b26c636c663a8": {
+    "title": "Machete joggers — 2XL",
+    "cents": 6200,
+    "group": "Layers",
+    "productId": 510651610,
+    "reference": "6b26c636c663a8",
+    "variant": 11270,
+    "sync": 5727822214,
+    "panels": [
+      [
+        "front_left_leg",
+        1150659120
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-23-6b26c4f8e4fc78": {
+    "title": "Sunset shorts — S",
+    "cents": 4800,
+    "group": "Layers",
+    "productId": 510646317,
+    "reference": "6b26c4f8e4fc78",
+    "variant": 12454,
+    "sync": 5727807070,
+    "panels": [
+      [
+        "front_left_leg",
+        1150659142
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-23-6b26c4f8e4fc96": {
+    "title": "Sunset shorts — M",
+    "cents": 4800,
+    "group": "Layers",
+    "productId": 510646317,
+    "reference": "6b26c4f8e4fc96",
+    "variant": 12455,
+    "sync": 5727807071,
+    "panels": [
+      [
+        "front_left_leg",
+        1150659142
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-23-6b26c4f8e4fcb6": {
+    "title": "Sunset shorts — L",
+    "cents": 4800,
+    "group": "Layers",
+    "productId": 510646317,
+    "reference": "6b26c4f8e4fcb6",
+    "variant": 12456,
+    "sync": 5727807072,
+    "panels": [
+      [
+        "front_left_leg",
+        1150659142
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-23-6b26c4f8e4fcc3": {
+    "title": "Sunset shorts — XL",
+    "cents": 4800,
+    "group": "Layers",
+    "productId": 510646317,
+    "reference": "6b26c4f8e4fcc3",
+    "variant": 12457,
+    "sync": 5727807073,
+    "panels": [
+      [
+        "front_left_leg",
+        1150659142
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-23-6b26c4f8e4fce8": {
+    "title": "Sunset shorts — 2XL",
+    "cents": 5000,
+    "group": "Layers",
+    "productId": 510646317,
+    "reference": "6b26c4f8e4fce8",
+    "variant": 12458,
+    "sync": 5727807074,
+    "panels": [
+      [
+        "front_left_leg",
+        1150659142
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-24-6b26d05dc6a5d4": {
+    "title": "Ghost socks — S",
+    "cents": 2200,
+    "group": "Footwear",
+    "productId": 510669482,
+    "reference": "6b26d05dc6a5d4",
+    "variant": 22786,
+    "sync": 5727900492,
+    "panels": [
+      [
+        "front_left_leg",
+        1151025407
+      ],
+      [
+        "front_right_leg",
+        1151025407
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-24-6b26cf98713cd4": {
+    "title": "Ghost socks — M",
+    "cents": 2200,
+    "group": "Footwear",
+    "productId": 510668788,
+    "reference": "6b26cf98713cd4",
+    "variant": 22787,
+    "sync": 5727896498,
+    "panels": [
+      [
+        "front_left_leg",
+        1151025410
+      ],
+      [
+        "front_right_leg",
+        1151025410
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-24-6b26d05f04a465": {
+    "title": "Ghost socks — L",
+    "cents": 2200,
+    "group": "Footwear",
+    "productId": 510669491,
+    "reference": "6b26d05f04a465",
+    "variant": 22788,
+    "sync": 5727900546,
+    "panels": [
+      [
+        "front_left_leg",
+        1150659145
+      ],
+      [
+        "front_right_leg",
+        1150659145
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-25-6b26d22ccd1289": {
+    "title": "Lucha slides — 6.5",
+    "cents": 5400,
+    "group": "Footwear",
+    "productId": 510671998,
+    "reference": "6b26d22ccd1289",
+    "variant": 15236,
+    "sync": 5727913600,
+    "panels": [
+      [
+        "shoe_left",
+        1151024656
+      ],
+      [
+        "shoe_right",
+        1151024637
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-25-6b26d22ccd12a2": {
+    "title": "Lucha slides — 7",
+    "cents": 5400,
+    "group": "Footwear",
+    "productId": 510671998,
+    "reference": "6b26d22ccd12a2",
+    "variant": 15237,
+    "sync": 5727913601,
+    "panels": [
+      [
+        "shoe_left",
+        1151024656
+      ],
+      [
+        "shoe_right",
+        1151024637
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-25-6b26d22ccd12c9": {
+    "title": "Lucha slides — 8",
+    "cents": 5400,
+    "group": "Footwear",
+    "productId": 510671998,
+    "reference": "6b26d22ccd12c9",
+    "variant": 15238,
+    "sync": 5727913602,
+    "panels": [
+      [
+        "shoe_left",
+        1151024656
+      ],
+      [
+        "shoe_right",
+        1151024637
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-25-6b26d22ccd12d4": {
+    "title": "Lucha slides — 8.5",
+    "cents": 5400,
+    "group": "Footwear",
+    "productId": 510671998,
+    "reference": "6b26d22ccd12d4",
+    "variant": 15239,
+    "sync": 5727913603,
+    "panels": [
+      [
+        "shoe_left",
+        1151024656
+      ],
+      [
+        "shoe_right",
+        1151024637
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-25-6b26d22ccd12f9": {
+    "title": "Lucha slides — 9.5",
+    "cents": 5400,
+    "group": "Footwear",
+    "productId": 510671998,
+    "reference": "6b26d22ccd12f9",
+    "variant": 15240,
+    "sync": 5727913604,
+    "panels": [
+      [
+        "shoe_left",
+        1151024656
+      ],
+      [
+        "shoe_right",
+        1151024637
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-25-6b26d22ccd1306": {
+    "title": "Lucha slides — 10",
+    "cents": 5400,
+    "group": "Footwear",
+    "productId": 510671998,
+    "reference": "6b26d22ccd1306",
+    "variant": 15241,
+    "sync": 5727913605,
+    "panels": [
+      [
+        "shoe_left",
+        1151024656
+      ],
+      [
+        "shoe_right",
+        1151024637
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-25-6b26d22ccd1314": {
+    "title": "Lucha slides — 11",
+    "cents": 5400,
+    "group": "Footwear",
+    "productId": 510671998,
+    "reference": "6b26d22ccd1314",
+    "variant": 15242,
+    "sync": 5727913608,
+    "panels": [
+      [
+        "shoe_left",
+        1151024656
+      ],
+      [
+        "shoe_right",
+        1151024637
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-25-6b26d22ccd1328": {
+    "title": "Lucha slides — 11.5",
+    "cents": 5400,
+    "group": "Footwear",
+    "productId": 510671998,
+    "reference": "6b26d22ccd1328",
+    "variant": 15243,
+    "sync": 5727913609,
+    "panels": [
+      [
+        "shoe_left",
+        1151024656
+      ],
+      [
+        "shoe_right",
+        1151024637
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-25-6b26d22ccd1341": {
+    "title": "Lucha slides — 12.5",
+    "cents": 5400,
+    "group": "Footwear",
+    "productId": 510671998,
+    "reference": "6b26d22ccd1341",
+    "variant": 15244,
+    "sync": 5727913611,
+    "panels": [
+      [
+        "shoe_left",
+        1151024656
+      ],
+      [
+        "shoe_right",
+        1151024637
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-31-6b26c1ef2945d1": {
+    "title": "Vinyl tote — One size",
+    "cents": 3200,
+    "group": "Bags",
+    "productId": 510640888,
+    "reference": "6b26c1ef2945d1",
+    "variant": 10458,
+    "sync": 5727787969,
+    "panels": [
+      [
+        "default",
+        1150659133
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "bags",
+    "exceptionBps": 0
+  },
+  "str-32-6b26cd2b24b354": {
+    "title": "Xolo backpack — One size",
+    "cents": 6800,
+    "group": "Bags",
+    "productId": 510666658,
+    "reference": "6b26cd2b24b354",
+    "variant": 9063,
+    "sync": 5727884551,
+    "panels": [
+      [
+        "bottom",
+        1150659134
+      ],
+      [
+        "default",
+        1150659154
+      ],
+      [
+        "pocket",
+        1150659289
+      ],
+      [
+        "top",
+        1150659203
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "bags",
+    "exceptionBps": 0
+  },
+  "str-33-6b26cd2a7a14f1": {
+    "title": "Lucha waist bag — S/M",
+    "cents": 4200,
+    "group": "Bags",
+    "productId": 510666655,
+    "reference": "6b26cd2a7a14f1",
+    "variant": 9986,
+    "sync": 5727884541,
+    "panels": [
+      [
+        "back",
+        1150659198
+      ],
+      [
+        "default",
+        1150659139
+      ],
+      [
+        "pocket",
+        1150659132
+      ],
+      [
+        "top",
+        1150659198
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "bags",
+    "exceptionBps": 0
+  },
+  "str-33-6b26cd2a7a1518": {
+    "title": "Lucha waist bag — M/L",
+    "cents": 4200,
+    "group": "Bags",
+    "productId": 510666655,
+    "reference": "6b26cd2a7a1518",
+    "variant": 9987,
+    "sync": 5727884542,
+    "panels": [
+      [
+        "back",
+        1150659198
+      ],
+      [
+        "default",
+        1150659139
+      ],
+      [
+        "pocket",
+        1150659132
+      ],
+      [
+        "top",
+        1150659198
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "bags",
+    "exceptionBps": 0
+  },
+  "str-34-6b26cc7aef6562": {
+    "title": "Plane laptop sleeve — 13″",
+    "cents": 4000,
+    "group": "Bags",
+    "productId": 510666050,
+    "reference": "6b26cc7aef6562",
+    "variant": 10984,
+    "sync": 5727881062,
+    "panels": [
+      [
+        "default",
+        1150659273
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "bags",
+    "exceptionBps": 0
+  },
+  "str-34-6b26d22a981f71": {
+    "title": "Plane laptop sleeve — 15″",
+    "cents": 4300,
+    "group": "Bags",
+    "productId": 510671991,
+    "reference": "6b26d22a981f71",
+    "variant": 10985,
+    "sync": 5727913554,
+    "panels": [
+      [
+        "default",
+        1150659167
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "bags",
+    "exceptionBps": 0
+  },
+  "str-35-6b26cb3cd9a471": {
+    "title": "Ghost youth tee — XS",
+    "cents": 2600,
+    "group": "Kids",
+    "productId": 510664965,
+    "reference": "6b26cb3cd9a471",
+    "variant": 18695,
+    "sync": 5727874118,
+    "panels": [
+      [
+        "default",
+        1150659213
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-35-6b26cb3cd9a491": {
+    "title": "Ghost youth tee — S",
+    "cents": 2600,
+    "group": "Kids",
+    "productId": 510664965,
+    "reference": "6b26cb3cd9a491",
+    "variant": 18696,
+    "sync": 5727874119,
+    "panels": [
+      [
+        "default",
+        1150659213
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-35-6b26cb3cd9a4a7": {
+    "title": "Ghost youth tee — M",
+    "cents": 2600,
+    "group": "Kids",
+    "productId": 510664965,
+    "reference": "6b26cb3cd9a4a7",
+    "variant": 18697,
+    "sync": 5727874120,
+    "panels": [
+      [
+        "default",
+        1150659213
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-35-6b26cb9bdb9e27": {
+    "title": "Ghost youth tee — L",
+    "cents": 2600,
+    "group": "Kids",
+    "productId": 510665280,
+    "reference": "6b26cb9bdb9e27",
+    "variant": 18698,
+    "sync": 5727875826,
+    "panels": [
+      [
+        "default",
+        1150659179
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-35-6b26cb9bdb9e52": {
+    "title": "Ghost youth tee — XL",
+    "cents": 2600,
+    "group": "Kids",
+    "productId": 510665280,
+    "reference": "6b26cb9bdb9e52",
+    "variant": 18699,
+    "sync": 5727875827,
+    "panels": [
+      [
+        "default",
+        1150659179
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-36-6b26cb3c2f8812": {
+    "title": "Plane youth hoodie — XS",
+    "cents": 4800,
+    "group": "Kids",
+    "productId": 510664962,
+    "reference": "6b26cb3c2f8812",
+    "variant": 17266,
+    "sync": 5727874107,
+    "panels": [
+      [
+        "default",
+        1150659204
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-36-6b26cc1ee9e6a1": {
+    "title": "Plane youth hoodie — S",
+    "cents": 4800,
+    "group": "Kids",
+    "productId": 510665842,
+    "reference": "6b26cc1ee9e6a1",
+    "variant": 17265,
+    "sync": 5727879140,
+    "panels": [
+      [
+        "default",
+        1150659242
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-36-6b26cc1f99c356": {
+    "title": "Plane youth hoodie — M",
+    "cents": 4800,
+    "group": "Kids",
+    "productId": 510665843,
+    "reference": "6b26cc1f99c356",
+    "variant": 17267,
+    "sync": 5727879141,
+    "panels": [
+      [
+        "default",
+        1150659310
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-36-6b26cc2052cf88": {
+    "title": "Plane youth hoodie — L",
+    "cents": 4800,
+    "group": "Kids",
+    "productId": 510665848,
+    "reference": "6b26cc2052cf88",
+    "variant": 17268,
+    "sync": 5727879146,
+    "panels": [
+      [
+        "default",
+        1150659216
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-36-6b26cc211188b4": {
+    "title": "Plane youth hoodie — XL",
+    "cents": 4800,
+    "group": "Kids",
+    "productId": 510665853,
+    "reference": "6b26cc211188b4",
+    "variant": 17269,
+    "sync": 5727879151,
+    "panels": [
+      [
+        "default",
+        1150659226
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-37-6b26c5ba7f4b28": {
+    "title": "Sunset bodysuit — 12M",
+    "cents": 2600,
+    "group": "Kids",
+    "productId": 510649763,
+    "reference": "6b26c5ba7f4b28",
+    "variant": 22158,
+    "sync": 5727816742,
+    "panels": [
+      [
+        "default",
+        1150659231
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-37-6b26c5ba7f4b48": {
+    "title": "Sunset bodysuit — 18M",
+    "cents": 2600,
+    "group": "Kids",
+    "productId": 510649763,
+    "reference": "6b26c5ba7f4b48",
+    "variant": 22165,
+    "sync": 5727816743,
+    "panels": [
+      [
+        "default",
+        1150659231
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-37-6b26c5ba7f4b64": {
+    "title": "Sunset bodysuit — 24M",
+    "cents": 2600,
+    "group": "Kids",
+    "productId": 510649763,
+    "reference": "6b26c5ba7f4b64",
+    "variant": 22172,
+    "sync": 5727816744,
+    "panels": [
+      [
+        "default",
+        1150659231
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-38-6b26c6066ec9c6": {
+    "title": "Xolo toddler tee — 2",
+    "cents": 2600,
+    "group": "Kids",
+    "productId": 510651011,
+    "reference": "6b26c6066ec9c6",
+    "variant": 12610,
+    "sync": 5727820416,
+    "panels": [
+      [
+        "default",
+        1150659147
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-38-6b26c6066ec9e8": {
+    "title": "Xolo toddler tee — 3",
+    "cents": 2600,
+    "group": "Kids",
+    "productId": 510651011,
+    "reference": "6b26c6066ec9e8",
+    "variant": 12611,
+    "sync": 5727820417,
+    "panels": [
+      [
+        "default",
+        1150659147
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-38-6b26c6066ec9f6": {
+    "title": "Xolo toddler tee — 4",
+    "cents": 2600,
+    "group": "Kids",
+    "productId": 510651011,
+    "reference": "6b26c6066ec9f6",
+    "variant": 12612,
+    "sync": 5727820418,
+    "panels": [
+      [
+        "default",
+        1150659147
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-38-6b26c6066eca01": {
+    "title": "Xolo toddler tee — 5/6",
+    "cents": 2600,
+    "group": "Kids",
+    "productId": 510651011,
+    "reference": "6b26c6066eca01",
+    "variant": 12613,
+    "sync": 5727820419,
+    "panels": [
+      [
+        "default",
+        1150659147
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-40-6b26c8e263b0a3": {
+    "title": "Xolo collar — S",
+    "cents": 2900,
+    "group": "Pets",
+    "productId": 510662283,
+    "reference": "6b26c8e263b0a3",
+    "variant": 19186,
+    "sync": 5727855030,
+    "panels": [
+      [
+        "default",
+        1150659193
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "physicalGoods",
+    "exceptionBps": 0
+  },
+  "str-40-6b26c8e263b0c8": {
+    "title": "Xolo collar — M",
+    "cents": 2900,
+    "group": "Pets",
+    "productId": 510662283,
+    "reference": "6b26c8e263b0c8",
+    "variant": 19187,
+    "sync": 5727855031,
+    "panels": [
+      [
+        "default",
+        1150659193
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "physicalGoods",
+    "exceptionBps": 0
+  },
+  "str-40-6b26c8e263b0e6": {
+    "title": "Xolo collar — L",
+    "cents": 2900,
+    "group": "Pets",
+    "productId": 510662283,
+    "reference": "6b26c8e263b0e6",
+    "variant": 19188,
+    "sync": 5727855032,
+    "panels": [
+      [
+        "default",
+        1150659193
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "physicalGoods",
+    "exceptionBps": 0
+  },
+  "str-41-6b26c8095dba47": {
+    "title": "Xolo leash — 6 ft.",
+    "cents": 3400,
+    "group": "Pets",
+    "productId": 510658946,
+    "reference": "6b26c8095dba47",
+    "variant": 19126,
+    "sync": 5727845161,
+    "panels": [
+      [
+        "back",
+        1150659185
+      ],
+      [
+        "default",
+        1150659185
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "physicalGoods",
+    "exceptionBps": 0
+  },
+  "str-42-6b26c808dadab8": {
+    "title": "Xolo feeding mat — Bone shape 19″×14″",
+    "cents": 3600,
+    "group": "Pets",
+    "productId": 510658944,
+    "reference": "6b26c808dadab8",
+    "variant": 44161,
+    "sync": 5727845155,
+    "panels": [
+      [
+        "default",
+        1150659319
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "physicalGoods",
+    "exceptionBps": 0
+  },
+  "str-42-6b26c8e805d128": {
+    "title": "Xolo feeding mat — Bone shape 30″×18″",
+    "cents": 4900,
+    "group": "Pets",
+    "productId": 510662366,
+    "reference": "6b26c8e805d128",
+    "variant": 44162,
+    "sync": 5727855298,
+    "panels": [
+      [
+        "default",
+        1150659200
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "physicalGoods",
+    "exceptionBps": 0
+  },
+  "str-43-6b26c6e0a0da16": {
+    "title": "Ghost straw bottle — 32 oz",
+    "cents": 4100,
+    "group": "Drinkware",
+    "productId": 510654180,
+    "reference": "6b26c6e0a0da16",
+    "variant": 20175,
+    "sync": 5727830496,
+    "panels": [
+      [
+        "default",
+        1150659186
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "physicalGoods",
+    "exceptionBps": 0
+  },
+  "str-44-6b26c6e01249b7": {
+    "title": "Xolo tumbler — 20 oz",
+    "cents": 4200,
+    "group": "Drinkware",
+    "productId": 510654164,
+    "reference": "6b26c6e01249b7",
+    "variant": 15004,
+    "sync": 5727830366,
+    "panels": [
+      [
+        "default",
+        1150659191
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "physicalGoods",
+    "exceptionBps": 0
+  },
+  "str-45-6b26d05d117153": {
+    "title": "Sunset mug — 11 oz",
+    "cents": 1900,
+    "group": "Drinkware",
+    "productId": 510669479,
+    "reference": "6b26d05d117153",
+    "variant": 1320,
+    "sync": 5727900484,
+    "panels": [
+      [
+        "default",
+        1150659269
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "physicalGoods",
+    "exceptionBps": 0
+  },
+  "str-45-6b26cf97bc9601": {
+    "title": "Sunset mug — 15 oz",
+    "cents": 1900,
+    "group": "Drinkware",
+    "productId": 510668786,
+    "reference": "6b26cf97bc9601",
+    "variant": 4830,
+    "sync": 5727896496,
+    "panels": [
+      [
+        "default",
+        1150659208
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "physicalGoods",
+    "exceptionBps": 0
+  },
+  "str-45-6b26d05e740527": {
+    "title": "Sunset mug — 20 oz",
+    "cents": 2200,
+    "group": "Drinkware",
+    "productId": 510669488,
+    "reference": "6b26d05e740527",
+    "variant": 16586,
+    "sync": 5727900543,
+    "panels": [
+      [
+        "default",
+        1150659268
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "physicalGoods",
+    "exceptionBps": 0
+  },
+  "str-46-6b26c8e1009b35": {
+    "title": "Lucha coaster — 3.74″×3.74″",
+    "cents": 1200,
+    "group": "Drinkware",
+    "productId": 510662276,
+    "reference": "6b26c8e1009b35",
+    "variant": 15662,
+    "sync": 5727855014,
+    "panels": [
+      [
+        "default",
+        1150659206
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "physicalGoods",
+    "exceptionBps": 0
+  },
+  "str-47-6b26cd27dca469": {
+    "title": "Vinyl notebook — 5.5″×8.5″",
+    "cents": 2400,
+    "group": "Desk",
+    "productId": 510666649,
+    "reference": "6b26cd27dca469",
+    "variant": 12141,
+    "sync": 5727884488,
+    "panels": [
+      [
+        "back",
+        1150659211
+      ],
+      [
+        "default",
+        1150659331
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "physicalGoods",
+    "exceptionBps": 0
+  },
+  "str-48-6b26cec06f4021": {
+    "title": "Heart tough case — iPhone 17 Pro Max",
+    "cents": 3200,
+    "group": "Desk",
+    "productId": 510668053,
+    "reference": "6b26cec06f4021",
+    "variant": 33988,
+    "sync": 5727892503,
+    "panels": [
+      [
+        "default",
+        1150659328
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "physicalGoods",
+    "exceptionBps": 0
+  },
+  "str-49-6b26c67f1d95e7": {
+    "title": "Fishing mouse pad — 8.7\"x7.1\"",
+    "cents": 1800,
+    "group": "Desk",
+    "productId": 510652530,
+    "reference": "6b26c67f1d95e7",
+    "variant": 13097,
+    "sync": 5727825016,
+    "panels": [
+      [
+        "default",
+        1150659306
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "physicalGoods",
+    "exceptionBps": 0
+  },
+  "str-51-6b26cee1ea4b41": {
+    "title": "Xolo framed print — 12″×16″",
+    "cents": 5800,
+    "group": "Home",
+    "productId": 510668148,
+    "reference": "6b26cee1ea4b41",
+    "variant": 1350,
+    "sync": 5727893191,
+    "panels": [
+      [
+        "default",
+        1150659322
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "physicalGoods",
+    "exceptionBps": 0
+  },
+  "str-52-6b26c67e7c7c73": {
+    "title": "Ghost candle — Unscented",
+    "cents": 2800,
+    "group": "Home",
+    "productId": 510652528,
+    "reference": "6b26c67e7c7c73",
+    "variant": 16270,
+    "sync": 5727825014,
+    "panels": [
+      [
+        "default",
+        1150659219
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "physicalGoods",
+    "exceptionBps": 0
+  },
+  "str-53-6b26cd29b763d4": {
+    "title": "Sunset pillow — 18″×18″",
+    "cents": 3600,
+    "group": "Home",
+    "productId": 510666653,
+    "reference": "6b26cd29b763d4",
+    "variant": 4532,
+    "sync": 5727884500,
+    "panels": [
+      [
+        "back",
+        1150659258
+      ],
+      [
+        "default",
+        1150659229
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "physicalGoods",
+    "exceptionBps": 0
+  },
+  "str-54-6b26ccabcc3359": {
+    "title": "Marigold throw — 50″×60″",
+    "cents": 6800,
+    "group": "Home",
+    "productId": 510666259,
+    "reference": "6b26ccabcc3359",
+    "variant": 10986,
+    "sync": 5727882069,
+    "panels": [
+      [
+        "default",
+        1150715523
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "physicalGoods",
+    "exceptionBps": 0
+  }
+}

@@ -1,15 +1,12 @@
-// Merch shop client: product cards add to a bag; the bag sends the cart to the checkout Worker,
-// which owns prices and returns a Stripe Checkout URL. Renders only when the page is built with
-// PUBLIC_MERCH_LIVE=true (live Worker) or PUBLIC_MERCH_TEST_PREVIEW=true (test Worker).
 export {};
 
 const shop = document.querySelector<HTMLElement>('[data-shop]');
 const api = shop?.dataset.api ?? '';
 const pathPrefix = shop?.dataset.pathPrefix ?? '';
 const isLive = shop?.dataset.mode === 'live';
-const label = isLive ? '' : 'test ';
+
 const studio = shop?.dataset.mode === 'studio' && location.origin === 'http://127.0.0.1:4318';
-const STORAGE_KEY = studio ? 'sd-tanda-01' : isLive ? 'sd-bag' : 'sd-bag-test';
+const STORAGE_KEY = studio ? 'sd-str-stage' : isLive ? 'sd-bag' : 'sd-bag-test';
 const MAX_QTY = 5;
 const MAX_LINES = 10;
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
@@ -25,11 +22,11 @@ function loadBag(): BagLine[] {
     for (const row of raw) {
       const v = variants.get(row?.id);
       const card = v?.closest('[data-product]');
-      if (!v || !card || !Number.isInteger(row.quantity) || row.quantity < 1 || row.quantity > MAX_QTY) continue;
+      if (!v || v.disabled || !card || !Number.isInteger(row.quantity) || row.quantity < 1 || row.quantity > MAX_QTY) continue;
       restored.push({
         id: v.value, quantity: row.quantity, cents: Number(v.dataset.cents), size: v.dataset.label ?? '',
         name: card.querySelector('.product-name')?.textContent?.trim() ?? '',
-        image: card.querySelector('.product-media img')?.getAttribute('src') ?? '',
+        image: v.dataset.photo ?? card.querySelector('.product-media img')?.getAttribute('src') ?? '',
       });
       variants.delete(v.value);
       if (restored.length === MAX_LINES) break;
@@ -63,6 +60,7 @@ function showCheckoutOutcome(outcome: HTMLElement, clearBag: () => void) {
 
 async function errorMessage(response: Response): Promise<string> {
   if (response.status === 429) return 'Too many tries in a short time. Please wait a minute and try again.';
+  if (response.status === 409) return 'One or more items are on hold. Please review your bag.';
   if (response.status === 400) {
     try {
       const data = await response.json();
@@ -73,7 +71,8 @@ async function errorMessage(response: Response): Promise<string> {
   return `Checkout is temporarily unavailable. Please try again in a moment.`;
 }
 
-if (shop && (studio || /^https:\/\//.test(api))) {
+if (shop && ((studio && !api && pathPrefix === '/studio/') ||
+    (shop.dataset.mode !== 'studio' && api.startsWith('https://') && pathPrefix === (isLive ? '/api/' : '/api/test-')))) {
   const bagEl = shop.querySelector<HTMLElement>('[data-bag]');
   const itemsEl = shop.querySelector<HTMLElement>('[data-bag-items]');
   const countEl = shop.querySelector<HTMLElement>('[data-bag-count]');
@@ -92,6 +91,10 @@ if (shop && (studio || /^https:\/\//.test(api))) {
 
   const state = shop.querySelector<HTMLInputElement>('[data-state]')!;
   const zip = shop.querySelector<HTMLInputElement>('[data-zip]')!;
+  const address = shop.querySelector<HTMLElement>('[data-address]');
+  const street = shop.querySelector<HTMLInputElement>('[data-street]');
+  const city = shop.querySelector<HTMLInputElement>('[data-city]');
+  const wantsAddress = () => isLive && bag.some(({id}) => /^(?:sticker-)?str-/.test(id));
   const quote = shop.querySelector<HTMLButtonElement>('[data-quote]');
   const estimate = shop.querySelector<HTMLElement>('[data-estimate]');
   let revision = 0;
@@ -101,9 +104,9 @@ if (shop && (studio || /^https:\/\//.test(api))) {
     if (quote) quote.disabled = !bag.length || busy;
     if (statusEl && !busy) statusEl.textContent = '';
   };
-  for (const input of [state, zip]) input.addEventListener('input', invalidateQuote);
+  for (const input of [state, zip, street, city]) input?.addEventListener('input', invalidateQuote);
 
-  const payload = () => {
+  const payload = (checkout = false) => {
     const destination = { state: state.value.trim().toUpperCase(), zip: zip.value.trim() };
     if (!/^[A-Z]{2}$/.test(destination.state) || !/^\d{5}$/.test(destination.zip)) {
       if (toggle?.getAttribute('aria-expanded') === 'false') toggle.click();
@@ -111,7 +114,17 @@ if (shop && (studio || /^https:\/\//.test(api))) {
       (/^[A-Z]{2}$/.test(destination.state) ? zip : state).focus();
       return null;
     }
-    return JSON.stringify({ items: bag.map(({ id, quantity }) => ({ id, quantity })), destination });
+    const lines = bag.map(({id, quantity}) => ({id, quantity}));
+    if (checkout && wantsAddress()) {
+      const address1 = street?.value.trim(), town = city?.value.trim();
+      if (!address1 || address1.length < 3 || !town || town.length < 2) {
+        if (statusEl) statusEl.textContent = 'Enter a street address and city to check delivery costs.';
+        (!address1 || address1.length < 3 ? street : city)?.focus();
+        return null;
+      }
+      return JSON.stringify({items: lines, destination: {...destination, address1, city: town}});
+    }
+    return JSON.stringify({items: lines, destination});
   };
   quote?.addEventListener('click', async () => {
     if (!estimate || !statusEl || busy || !bag.length) return;
@@ -145,6 +158,10 @@ if (shop && (studio || /^https:\/\//.test(api))) {
     if (!bagEl || !itemsEl || !countEl || !subtotalEl || !checkoutBtn) return;
     const count = bag.reduce((n, l) => n + l.quantity, 0);
     const subtotal = bag.reduce((n, l) => n + l.cents * l.quantity, 0);
+    if (address) {
+      address.hidden = !wantsAddress();
+      if (address.hidden && street && city) street.value = city.value = '';
+    }
     bagEl.toggleAttribute('data-empty', count === 0);
     if (!busy) checkoutBtn.disabled = count === 0;
     countEl.textContent = `${count} item${count === 1 ? '' : 's'}`;
@@ -180,6 +197,8 @@ if (shop && (studio || /^https:\/\//.test(api))) {
 
     form.addEventListener('change', () => {
       const v = selected();
+      const picture = card?.querySelector<HTMLImageElement>('dialog img')
+      if (picture && v?.dataset.photo) picture.src=v.dataset.photo
       if (v && priceEl) priceEl.textContent = usd.format(Number(v.dataset.cents) / 100).replace('.00', '');
     });
 
@@ -187,13 +206,13 @@ if (shop && (studio || /^https:\/\//.test(api))) {
       event.preventDefault();
       const v = selected();
       const qty = Number((form.elements.namedItem('quantity') as HTMLSelectElement).value) || 1;
-      if (busy || !v || !statusEl) return;
+      if (busy || !v || v.disabled || !statusEl) return;
       const existing = bag.find((l) => l.id === v.value);
       if (existing) {
         existing.quantity = Math.min(MAX_QTY, existing.quantity + qty);
       } else {
         if (bag.length >= MAX_LINES) { statusEl.textContent = 'Your bag is full. Check out or remove an item first.'; return; }
-        bag.push({ id: v.value, name, size: v.dataset.label ?? '', cents: Number(v.dataset.cents), image, quantity: Math.min(MAX_QTY, qty) });
+        bag.push({ id: v.value, name, size: v.dataset.label ?? '', cents: Number(v.dataset.cents), image: v.dataset.photo || image, quantity: Math.min(MAX_QTY, qty) });
       }
       saveBag(bag);
       render();
@@ -209,14 +228,15 @@ if (shop && (studio || /^https:\/\//.test(api))) {
   let leaving = false;
   checkoutBtn?.addEventListener('click', async () => {
     if (!bag.length || !statusEl || busy) return;
-    const body = payload();
+    const body = payload(true);
     if (!body) return;
+    if (street && city) street.disabled = city.disabled = true;
     busy = true;
     invalidateQuote();
     state.disabled = zip.disabled = true;
     checkoutBtn.disabled = true;
     checkoutBtn.setAttribute('aria-busy', 'true');
-    statusEl.textContent = `Opening secure ${label}checkout…`;
+    statusEl.textContent = studio ? 'Checking estimate…' : 'Opening secure checkout…';
     try {
       const response = await fetch(`${api}${pathPrefix}checkout`, {
         method: 'POST',
@@ -226,13 +246,19 @@ if (shop && (studio || /^https:\/\//.test(api))) {
       });
       if (!response.ok) { statusEl.textContent = await errorMessage(response); return; }
       const data = await response.json();
-      const url = new URL(data.url);
-      if (url.protocol !== 'https:' || url.hostname !== 'checkout.stripe.com') throw new Error('Invalid checkout');
-      leaving = true;
-      window.location.assign(url.href);
+      if (studio) {
+        if (!data.test || data.release !== false || !Number.isFinite(data.margin)) throw Error('Invalid result');
+        statusEl.textContent = data.margin.toFixed(2) + '% projected margin. ' + data.message;
+      } else {
+        const url = new URL(data.url);
+        if (url.origin !== 'https://checkout.stripe.com' || url.username || url.password) throw Error('Invalid checkout');
+        leaving = true;
+        window.location.assign(url.href);
+      }
     } catch {
       statusEl.textContent = 'Checkout is temporarily unavailable. Please try again in a moment.';
     } finally {
+      if (!leaving && street && city) street.disabled = city.disabled = false;
       if (!leaving) { busy = state.disabled = zip.disabled = false; if (quote) quote.disabled = false; checkoutBtn.removeAttribute('aria-busy'); checkoutBtn.disabled = bag.length === 0; }
     }
   });
@@ -241,6 +267,7 @@ if (shop && (studio || /^https:\/\//.test(api))) {
   window.addEventListener('pageshow', (event) => {
     if (event.persisted && checkoutBtn) {
       busy = state.disabled = zip.disabled = false; leaving = false;
+      if (street && city) street.disabled = city.disabled = false;
       invalidateQuote();
       checkoutBtn.removeAttribute('aria-busy');
       checkoutBtn.disabled = bag.length === 0;

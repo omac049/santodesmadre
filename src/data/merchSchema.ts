@@ -1,10 +1,10 @@
 import { cards } from './studioMerch';
 import { merchLive } from './shopStatus';
 
-// schema.org Product data for /merch/. Offers are only emitted while the live shop is on,
+// schema.org Product data for the shop. Offers are only emitted while the live shop is on,
 // so search engines never show a price for something that cannot be bought.
 export function merchStructuredData(siteUrl: string): Record<string, unknown>[] {
-  const shopUrl = `${siteUrl}merch/`;
+  const shopUrl = siteUrl;
   const products = cards.map((product) => {
     const url = shopUrl + '#' + product.key;
     const cents = product.variants.map((v) => v.cents);
@@ -38,11 +38,12 @@ export function merchStructuredData(siteUrl: string): Record<string, unknown>[] 
     ...products,
     {
       '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
-        { '@type': 'ListItem', position: 2, name: 'Merch', item: shopUrl },
-      ],
+      '@type': 'CollectionPage',
+      url: shopUrl,
+      name: 'Santo Desmadre Shop',
+      mainEntity: { '@type': 'ItemList', itemListElement: products.map((p, i) => ({
+        '@type': 'ListItem', position: i + 1, url: p.url, name: p.name
+      })) },
     },
   ];
 }

@@ -1,3 +1,4 @@
+import {reviewRuidoCart} from './ruido-review.mjs';
 // LIVE PRODUCTION WORKER (separate from santo-desmadre-checkout-test).
 // Strictly enforces live Stripe keys/events only and refuses any test credentials or events.
 // Prices, catalog snapshots, and shipping quotes are controlled server-side.
@@ -570,14 +571,30 @@ export async function handleLive(request, env, stripeFetch = fetch) {
 
   const items = validateCart(payload?.items);
   if (!items) return reply({ error: 'Invalid cart' }, 400);
+  const hasRuido = items.some(({id})=>catalog[id].ruido);
+  if (hasRuido && (env.SD_RUIDO_RELEASE !== 'enabled' || items.some(({id})=>catalog[id].proofHold))) {
+    return reply({error:'Collection on hold'},409);
+  }
   const destination = validateDestination(payload?.destination);
   if (!destination) return reply({ error: 'Valid US state and five-digit ZIP required' }, 400);
 
+  const address1 = payload.destination.address1;
+  const city = payload.destination.city;
+  const validField = (s,min,max) => typeof s === 'string' && s.trim().length >= min && s.length <= max && !/[\x00-\x1f\x7f]/.test(s);
+  if (isCheckout && hasRuido && (!validField(address1,3,120) || !validField(city,2,80))) {
+    return reply({error:'Street and city required'},400);
+  }
   let quote;
   try { quote = await getCustomerShippingQuote(items, destination, env.PRINTFUL_API_KEY, stripeFetch); }
   catch { return reply({ error: 'Shipping quote unavailable' }, 502); }
   if (!isCheckout) return reply({ shipping_cents: quote.cents, currency: 'usd' });
 
+  if (hasRuido) {
+    try {
+      if (!await reviewRuidoCart(items, destination, quote.cents, env.PRINTFUL_API_KEY, stripeFetch, {address1:address1.trim(), city:city.trim()}))
+        return reply({error:'Item needs review'},409);
+    } catch { return reply({error:'Cost check unavailable'},502); }
+  }
   const expiresAt = Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS;
   const form = new URLSearchParams({
     mode: 'payment',

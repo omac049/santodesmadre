@@ -1,3 +1,5 @@
+import {matchesRuido} from './ruido-art.mjs';
+import {reviewRuidoCart} from './ruido-review.mjs';
 // Fulfillment helpers for creating unconfirmed Printful drafts and reconciling order state.
 import { catalog, catalogSnapshot, APPROVED_ARTWORK_FILE_ID } from './catalog.mjs';
 import { getCustomerShippingQuote, validateDestination, withTimeout } from './shipping.mjs';
@@ -182,6 +184,10 @@ export function draftReview(cart, items) {
   for (const { id, quantity } of cart) {
     const product = catalog[id];
     const item = items.find(i => i?.sync_variant_id === product.sync);
+    if (product.ruido) {
+      if (item?.quantity !== quantity || !matchesRuido(product, item)) return mismatch;
+      continue;
+    }
     const art = Array.isArray(item?.files) && item.files.filter(f => f?.type !== 'preview');
     if (item?.quantity !== quantity || item.variant_id !== product.variant ||
         art.length !== 1 || art[0]?.status !== 'ok' ||
@@ -198,7 +204,7 @@ export function draftReview(cart, items) {
           [...colors].sort().join() !== [...thread[1]].sort().join()) return mismatch;
     }
   }
-  return { review: 'tanda_manual_review' };
+  return { review: cart.some(line=>catalog[line.id].ruido) ? 'sin_tanto_ruido_manual_review' : 'tanda_manual_review' };
 }
 
 export async function createDraft(session, token, request = fetch, options = {}) {
@@ -271,6 +277,16 @@ export async function createDraft(session, token, request = fetch, options = {})
     });
   }
 
+  if (cartItems.some(({id})=>catalog[id].ruido)) {
+    // Reconcile existing drafts first. Recheck the final address before making a new draft.
+    try {
+      const ok = await reviewRuidoCart(cartItems, destination, quotedShipping, token, request,
+        {city:draft.recipient.city, address1:draft.recipient.address1, buyerTax:session.total_details?.amount_tax ?? 0});
+      if (!ok) throw new Error('Hold');
+    } catch {
+      throw new OrderReviewError('ruido_manual_check', 'Recheck stock, artwork and delivered costs');
+    }
+  }
   let response;
   try {
     response = await request('https://api.printful.com/orders?confirm=false', withTimeout({

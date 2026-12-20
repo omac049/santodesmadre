@@ -13,21 +13,21 @@ interface Props {
 }
 
 const { playlistTitle, source } = Astro.props;
-const shopHref = '/merch/';
+const shopHref = '/';
 const heading = playlistTitle ? 'Rep the sound you just found' : 'Wear the music';
 ---
 <section class="merch-callout wrap" aria-labelledby={`merch-callout-${source}`}>
   <div class="mc-inner">
     <div class="mc-copy">
-      <p class="eyebrow"><span>✦</span> {studio ? 'PRIVATE PREVIEW · TANDA 01' : merchLive ? 'TANDA 01 · NOW AVAILABLE' : 'THE FIRST DROP · COMING SOON'}</p>
+      <p class="eyebrow"><span>✦</span> {studio ? 'PRIVATE PREVIEW · SIN TANTO RUIDO' : merchLive ? 'TANDA 01 · NOW AVAILABLE' : 'THE FIRST DROP · COMING SOON'}</p>
       <h2 id={`merch-callout-${source}`}>{heading}<span class="period">.</span></h2>
       <p class="mc-text">
         {playlistTitle
           ? <>Like <em>{playlistTitle}</em>? Every Santo Desmadre order keeps these playlists coming and the project independent.</>
           : <>Every Santo Desmadre order keeps the playlists coming and the project independent.</>}
-        {' '}{expanded ? 'Explore six new collections and the original Sacred Heart drop.' : 'The Sacred Heart collection is printed to order and ships in the US.'}
+        {' '}{expanded ? 'Explore the collections and find your fit.' : 'The Sacred Heart collection is printed to order and ships in the US.'}
       </p>
-      <a class="button" href={shopHref}>
+      <a class="button" href='/#shop'>
         {merchLive ? 'Shop the drop' : 'Preview the drop'} <span aria-hidden="true">→</span>
       </a>
     </div>

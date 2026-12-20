@@ -5,6 +5,7 @@
   // Secrets and webhook setup: see "Live Worker and shop settings" in checkout-worker/README.md.
   "name": "santo-desmadre-checkout",
   "main": "src/live.mjs",
+  "vars": { "SD_RUIDO_RELEASE": "enabled" },
   "compatibility_date": "2026-12-03",
   "compatibility_flags": ["nodejs_compat"],
   "upload_source_maps": true,

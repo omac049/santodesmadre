@@ -4,6 +4,7 @@ import { playlists } from '../data/playlists';
 import { GENRE_FILTERS } from '../data/playlistMeta';
 
 interface Props {
+  bag?: boolean;
   title: string;
   description: string;
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
@@ -14,7 +15,7 @@ interface Props {
 }
 
 const { title, description, structuredData, robots, image, ogType = 'website' } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const canonical = new URL(Astro.url.pathname === '/merch/' ? '/' : Astro.url.pathname, Astro.site);
 const shareImage = image ?? { src: '/brand/logo-commercial-social.jpg', width: 1200, height: 630, alt: 'Santo Desmadre — In good music we trust' };
 const socialImage = new URL(shareImage.src, Astro.site);
 const siteUrl = Astro.site?.href ?? 'https://santodesmother.com/';
@@ -24,12 +25,7 @@ const websiteSchema: Record<string, unknown> = {
   '@type': 'WebSite',
   name: 'Santo Desmadre',
   url: siteUrl,
-  description: 'Independent bilingual music discovery brand spanning hip-hop, Latin, Mexican classics, and R&B.',
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: `${siteUrl}playlists/?q={search_term_string}`,
-    'query-input': 'required name=search_term_string',
-  },
+  description: 'Mexican-American streetwear, accessories and art by Santo Desmadre. Discover the playlists behind the collections.',
 };
 
 const organizationSchema: Record<string, unknown> = {
@@ -47,6 +43,7 @@ const schemas = structuredData
   : [websiteSchema];
 
 const pathname = Astro.url.pathname;
+const isStore = pathname === '/' || pathname === '/merch/';
 const isPlaylistsSection = pathname.startsWith('/playlists');
 ---
 <!doctype html>
@@ -79,18 +76,23 @@ const isPlaylistsSection = pathname.startsWith('/playlists');
     <script type="application/ld+json" set:html={JSON.stringify(item).replace(/</g, '\\u003c')} />
   ))}
 </head>
-<body>
+<body class:list={{store:isStore}}>
+
   <a class="skip" href="#content">Skip to content</a>
-  <header class="header wrap">
+  <div class="mast"><header class="header wrap">
     <a class="wordmark" href="/" aria-label="Santo Desmadre home" aria-current={pathname === '/' ? 'page' : undefined}>
       SANTO <span>✦</span> DESMADRE
     </a>
     <nav aria-label="Main navigation">
+      <a href={isStore ? '#shop' : '/#shop'} aria-current={isStore ? 'page' : undefined}>Shop</a>
+      <a href={isStore ? '#lookbook' : '/#lookbook'}>Lookbook</a>
       <a href="/playlists/" aria-current={isPlaylistsSection ? 'page' : undefined}>Playlists</a>
-      <a href="/merch/" aria-current={pathname.startsWith('/merch') ? 'page' : undefined}>Merch</a>
-      <a href="/#about">Our story</a>
     </nav>
-  </header>
+    {Astro.props.bag && <button type="button" class="open-bag" aria-haspopup="dialog">
+      <svg width="19" height="21" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" stroke-width="1.7"><path d="M4 7h16l1 15H3L4 7zm4 2V5a4 4 0 1 1 8 0v4"/></svg>
+      Bag <span data-header-count>0</span>
+    </button>}
+  </header></div>
   <main id="content"><slot /></main>
   <footer class="wrap footer">
     <div class="footer-brand">
@@ -99,9 +101,9 @@ const isPlaylistsSection = pathname.startsWith('/playlists');
       <p lang="es" class="footer-tagline">Bendito sea el desmadre.</p>
     </div>
     <nav class="footer-nav" aria-label="Footer navigation">
-      <a href="/">Home</a>
+      <a href="/#shop">Shop</a>
+      <a href="/#lookbook">Lookbook</a>
       <a href="/playlists/">All {playlists.length} playlists</a>
-      <a href="/merch/">Merch</a>
       {GENRE_FILTERS.map((genre) => (
         <a href={`/playlists/genre/${genre.key}/`}>{genre.shortLabel}</a>
       ))}
@@ -112,7 +114,7 @@ const isPlaylistsSection = pathname.startsWith('/playlists');
       <a href="/tos/">Terms</a>
     </nav>
     <div class="footer-meta">
-      <small>Independent music discovery · {new Date().getFullYear()}</small>
+      <small>Mexican-American streetwear · {new Date().getFullYear()}</small>
     </div>
   </footer>
 </body>

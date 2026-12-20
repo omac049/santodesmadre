@@ -56,7 +56,7 @@ export function validateCart(items) {
   if (!Array.isArray(items) || items.length < 1 || items.length > 10) return null;
   const seen = new Set();
   for (const item of items) {
-    if (!item || typeof item !== 'object' || typeof item.id !== 'string' || !Object.hasOwn(catalog, item.id) || seen.has(item.id) || !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 5) return null;
+    if (!item || typeof item !== 'object' || typeof item.id !== 'string' || !Object.hasOwn(catalog, item.id) || catalog[item.id].ruido || seen.has(item.id) || !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 5) return null;
     seen.add(item.id);
   }
   return items;

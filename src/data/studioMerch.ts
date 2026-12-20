@@ -1,3 +1,4 @@
+import collection from './sinTantoRuido.json';
 import tanda from '../../checkout-worker/src/tanda.json';
 import { merchLive } from './shopStatus';
 import { merchProducts, type MerchProduct } from './merch';
@@ -16,15 +17,20 @@ if (studio && (import.meta.env.PUBLIC_MERCH_LIVE === 'true' || import.meta.env.P
   throw new Error('Private proofs require an isolated build.');
 }
 
+export const showRuido = studio || (merchLive && (process.env.SD_RUIDO_RELEASE ?? 'enabled') === 'enabled');
 export const expanded = studio || merchLive;
 const released: StoreCard[] = tanda.map(({ variants, ...card }) => ({
   ...card,
   variants: variants.map(({ id, label, cents }) => ({ id, label, cents })),
 }));
 const originalGroups: Record<string, string> = { tee: 'T-shirt', hoodie: 'Hoodie', sticker: 'Satin sticker' };
-export const cards: StoreCard[] = expanded
+const previous: StoreCard[] = expanded
   ? [...released, ...merchProducts.map(p => ({ ...p, chapter: 'Sacred Heart', group: originalGroups[p.key] }))]
   : merchProducts;
-export const featured = expanded
+// Proof holds are visible in the isolated studio only.
+const cleared = collection.filter(p => !['26','27','28','29','30','50'].includes(p.number))
+  .map(p => ({...p, variants:p.variants.filter(v=>v.available)}));
+export const cards: StoreCard[] = studio ? collection : showRuido ? [...cleared, ...previous] : previous;
+export const featured = showRuido ? cards.slice(0,3) : expanded
   ? released.filter(p => ['surco', 'lunes', 'abarrotes'].includes(p.key))
   : merchProducts;

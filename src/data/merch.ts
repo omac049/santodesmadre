@@ -1,7 +1,7 @@
 // Display catalog for /merch/. Prices here are for display only: the checkout Worker
 // (checkout-worker/src/catalog.mjs) owns the real prices and rejects anything else.
 // Keep sizes, ids and cents in step with that file.
-export interface MerchVariant { id: string; label: string; cents: number }
+export interface MerchVariant { id: string; label: string; cents: number; available?: boolean; img?: string }
 export interface MerchProduct {
   key: string;
   name: string;
