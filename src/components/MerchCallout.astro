@@ -1,6 +1,7 @@
 ---
 // Cross-sell from playlist pages to the merch shop. Styles are scoped here so the
 // shared stylesheet (and the merch page layout) stay untouched.
+import { gridPhoto } from '../data/productPhotos';
 import { featured, expanded, studio } from '../data/studioMerch';
 import { usd, fromPrice } from '../data/merch';
 import { merchLive } from '../data/shopStatus';
@@ -35,7 +36,7 @@ const heading = playlistTitle ? 'Rep the sound you just found' : 'Wear the music
       {featured.map((product) => (
         <li>
           <a href={expanded ? shopHref + "#" + product.key : shopHref} class="mc-product">
-            <img src={product.image} alt={product.imageAlt} width="1000" height="1000" loading="lazy" decoding="async" />
+            <img {...gridPhoto(product.image)} alt={product.imageAlt} width="1000" height="1000" loading="lazy" decoding="async" />
             <span class="mc-name">{product.name}</span>
             <span class="mc-price">{merchLive || studio ? `From ${usd(fromPrice(product))}` : 'Coming soon'}</span>
           </a>

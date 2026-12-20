@@ -6,7 +6,7 @@
     "name": "En Camino al Baile tee",
     "group": "Tees",
     "detail": "Tees · DTG",
-    "image": "/proofs/73.png",
+    "image": "/ruido/en-camino-al-baile-tee-2000.webp",
     "imageAlt": "En Camino al Baile tee · Printful",
     "variants": [
       {
@@ -14,49 +14,49 @@
         "label": "S",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/73.png"
+        "img": "/ruido/en-camino-al-baile-tee-2000.webp"
       },
       {
         "id": "str-01-6b26be03245792",
         "label": "M",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/73.png"
+        "img": "/ruido/en-camino-al-baile-tee-2000.webp"
       },
       {
         "id": "str-01-6b26be032457b8",
         "label": "L",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/73.png"
+        "img": "/ruido/en-camino-al-baile-tee-2000.webp"
       },
       {
         "id": "str-01-6b26be032457c2",
         "label": "XL",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/73.png"
+        "img": "/ruido/en-camino-al-baile-tee-2000.webp"
       },
       {
         "id": "str-01-6b26be032457d7",
         "label": "2XL",
         "cents": 3600,
         "available": true,
-        "img": "/proofs/73.png"
+        "img": "/ruido/en-camino-al-baile-tee-2000.webp"
       },
       {
         "id": "str-01-6b26be032457e4",
         "label": "3XL",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/73.png"
+        "img": "/ruido/en-camino-al-baile-tee-2000.webp"
       },
       {
         "id": "str-01-6b26be032457f1",
         "label": "4XL",
         "cents": 3800,
         "available": true,
-        "img": "/proofs/73.png"
+        "img": "/ruido/en-camino-al-baile-tee-2000.webp"
       }
     ],
     "defaultVariant": "str-01-6b26be03245771"
@@ -68,7 +68,7 @@
     "name": "El Enmascarado tee",
     "group": "Tees",
     "detail": "Tees · DTG",
-    "image": "/proofs/72.png",
+    "image": "/ruido/el-enmascarado-tee-2000.webp",
     "imageAlt": "El Enmascarado tee · Printful",
     "variants": [
       {
@@ -76,49 +76,49 @@
         "label": "S",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/72.png"
+        "img": "/ruido/el-enmascarado-tee-2000.webp"
       },
       {
         "id": "str-02-6b26be94713099",
         "label": "M",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/72.png"
+        "img": "/ruido/el-enmascarado-tee-2000.webp"
       },
       {
         "id": "str-02-6b26be947130b5",
         "label": "L",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/72.png"
+        "img": "/ruido/el-enmascarado-tee-2000.webp"
       },
       {
         "id": "str-02-6b26be947130c7",
         "label": "XL",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/72.png"
+        "img": "/ruido/el-enmascarado-tee-2000.webp"
       },
       {
         "id": "str-02-6b26be947130d4",
         "label": "2XL",
         "cents": 3600,
         "available": true,
-        "img": "/proofs/72.png"
+        "img": "/ruido/el-enmascarado-tee-2000.webp"
       },
       {
         "id": "str-02-6b26be947130f7",
         "label": "3XL",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/72.png"
+        "img": "/ruido/el-enmascarado-tee-2000.webp"
       },
       {
         "id": "str-02-6b26be94713107",
         "label": "4XL",
         "cents": 3800,
         "available": true,
-        "img": "/proofs/72.png"
+        "img": "/ruido/el-enmascarado-tee-2000.webp"
       }
     ],
     "defaultVariant": "str-02-6b26be94713078"
@@ -130,7 +130,7 @@
     "name": "Te Mandé una Canción tee",
     "group": "Tees",
     "detail": "Tees · DTG",
-    "image": "/proofs/70.png",
+    "image": "/ruido/te-mande-una-cancion-tee-2000.webp",
     "imageAlt": "Te Mandé una Canción tee · Printful",
     "variants": [
       {
@@ -138,49 +138,49 @@
         "label": "S",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/70.png"
+        "img": "/ruido/te-mande-una-cancion-tee-2000.webp"
       },
       {
         "id": "str-03-6b26bf6c1f24e8",
         "label": "M",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/70.png"
+        "img": "/ruido/te-mande-una-cancion-tee-2000.webp"
       },
       {
         "id": "str-03-6b26bf6c1f2518",
         "label": "L",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/70.png"
+        "img": "/ruido/te-mande-una-cancion-tee-2000.webp"
       },
       {
         "id": "str-03-6b26bf6c1f2522",
         "label": "XL",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/70.png"
+        "img": "/ruido/te-mande-una-cancion-tee-2000.webp"
       },
       {
         "id": "str-03-6b26bf6c1f2546",
         "label": "2XL",
         "cents": 3600,
         "available": true,
-        "img": "/proofs/70.png"
+        "img": "/ruido/te-mande-una-cancion-tee-2000.webp"
       },
       {
         "id": "str-03-6b26bf6c1f2596",
         "label": "3XL",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/70.png"
+        "img": "/ruido/te-mande-una-cancion-tee-2000.webp"
       },
       {
         "id": "str-03-6b26bf6c1f25b9",
         "label": "4XL",
         "cents": 3800,
         "available": true,
-        "img": "/proofs/70.png"
+        "img": "/ruido/te-mande-una-cancion-tee-2000.webp"
       }
     ],
     "defaultVariant": "str-03-6b26bf6c1f24b3"
@@ -192,7 +192,7 @@
     "name": "Hasta Florecer tee",
     "group": "Tees",
     "detail": "Tees · DTG",
-    "image": "/proofs/69.png",
+    "image": "/ruido/hasta-florecer-tee-2000.webp",
     "imageAlt": "Hasta Florecer tee · Printful",
     "variants": [
       {
@@ -200,49 +200,49 @@
         "label": "S",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/69.png"
+        "img": "/ruido/hasta-florecer-tee-2000.webp"
       },
       {
         "id": "str-04-6b26bf6d579cc3",
         "label": "M",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/69.png"
+        "img": "/ruido/hasta-florecer-tee-2000.webp"
       },
       {
         "id": "str-04-6b26bf6d579ce4",
         "label": "L",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/69.png"
+        "img": "/ruido/hasta-florecer-tee-2000.webp"
       },
       {
         "id": "str-04-6b26bf6d579cf9",
         "label": "XL",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/69.png"
+        "img": "/ruido/hasta-florecer-tee-2000.webp"
       },
       {
         "id": "str-04-6b26bf6d579d06",
         "label": "2XL",
         "cents": 3600,
         "available": true,
-        "img": "/proofs/69.png"
+        "img": "/ruido/hasta-florecer-tee-2000.webp"
       },
       {
         "id": "str-04-6b26bf6d579d29",
         "label": "3XL",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/69.png"
+        "img": "/ruido/hasta-florecer-tee-2000.webp"
       },
       {
         "id": "str-04-6b26bf6d579d39",
         "label": "4XL",
         "cents": 3800,
         "available": true,
-        "img": "/proofs/69.png"
+        "img": "/ruido/hasta-florecer-tee-2000.webp"
       }
     ],
     "defaultVariant": "str-04-6b26bf6d579ca9"
@@ -254,7 +254,7 @@
     "name": "Atardecer Sonoro tee",
     "group": "Tees",
     "detail": "Tees · DTG",
-    "image": "/proofs/71.png",
+    "image": "/ruido/atardecer-sonoro-tee-2000.webp",
     "imageAlt": "Atardecer Sonoro tee · Printful",
     "variants": [
       {
@@ -262,49 +262,49 @@
         "label": "S",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/71.png"
+        "img": "/ruido/atardecer-sonoro-tee-2000.webp"
       },
       {
         "id": "str-05-6b26bf6ac6da98",
         "label": "M",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/71.png"
+        "img": "/ruido/atardecer-sonoro-tee-2000.webp"
       },
       {
         "id": "str-05-6b26bf6ac6daa4",
         "label": "L",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/71.png"
+        "img": "/ruido/atardecer-sonoro-tee-2000.webp"
       },
       {
         "id": "str-05-6b26bf6ac6dab9",
         "label": "XL",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/71.png"
+        "img": "/ruido/atardecer-sonoro-tee-2000.webp"
       },
       {
         "id": "str-05-6b26bf6ac6dad7",
         "label": "2XL",
         "cents": 3600,
         "available": true,
-        "img": "/proofs/71.png"
+        "img": "/ruido/atardecer-sonoro-tee-2000.webp"
       },
       {
         "id": "str-05-6b26bf6ac6dae3",
         "label": "3XL",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/71.png"
+        "img": "/ruido/atardecer-sonoro-tee-2000.webp"
       },
       {
         "id": "str-05-6b26bf6ac6daf6",
         "label": "4XL",
         "cents": 3800,
         "available": true,
-        "img": "/proofs/71.png"
+        "img": "/ruido/atardecer-sonoro-tee-2000.webp"
       }
     ],
     "defaultVariant": "str-05-6b26bf6ac6da66"
@@ -316,7 +316,7 @@
     "name": "Puro Sentimiento tee",
     "group": "Tees",
     "detail": "Tees · DTG",
-    "image": "/proofs/68.png",
+    "image": "/ruido/puro-sentimiento-tee-2000.webp",
     "imageAlt": "Puro Sentimiento tee · Printful",
     "variants": [
       {
@@ -324,49 +324,49 @@
         "label": "S",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/68.png"
+        "img": "/ruido/puro-sentimiento-tee-2000.webp"
       },
       {
         "id": "str-06-6b26c05065b521",
         "label": "M",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/68.png"
+        "img": "/ruido/puro-sentimiento-tee-2000.webp"
       },
       {
         "id": "str-06-6b26c05065b537",
         "label": "L",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/68.png"
+        "img": "/ruido/puro-sentimiento-tee-2000.webp"
       },
       {
         "id": "str-06-6b26c05065b547",
         "label": "XL",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/68.png"
+        "img": "/ruido/puro-sentimiento-tee-2000.webp"
       },
       {
         "id": "str-06-6b26c05065b561",
         "label": "2XL",
         "cents": 3600,
         "available": true,
-        "img": "/proofs/68.png"
+        "img": "/ruido/puro-sentimiento-tee-2000.webp"
       },
       {
         "id": "str-06-6b26c05065b571",
         "label": "3XL",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/68.png"
+        "img": "/ruido/puro-sentimiento-tee-2000.webp"
       },
       {
         "id": "str-06-6b26c05065b582",
         "label": "4XL",
         "cents": 3800,
         "available": true,
-        "img": "/proofs/68.png"
+        "img": "/ruido/puro-sentimiento-tee-2000.webp"
       }
     ],
     "defaultVariant": "str-06-6b26c05065b4f4"
@@ -378,7 +378,7 @@
     "name": "Siempre Conmigo tee",
     "group": "Tees",
     "detail": "Tees · DTG",
-    "image": "/proofs/67.png",
+    "image": "/ruido/siempre-conmigo-tee-2000.webp",
     "imageAlt": "Siempre Conmigo tee · Printful",
     "variants": [
       {
@@ -386,49 +386,49 @@
         "label": "S",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/67.png"
+        "img": "/ruido/siempre-conmigo-tee-2000.webp"
       },
       {
         "id": "str-07-6b26c0527c61e6",
         "label": "M",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/67.png"
+        "img": "/ruido/siempre-conmigo-tee-2000.webp"
       },
       {
         "id": "str-07-6b26c0527c61f8",
         "label": "L",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/67.png"
+        "img": "/ruido/siempre-conmigo-tee-2000.webp"
       },
       {
         "id": "str-07-6b26c0527c6208",
         "label": "XL",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/67.png"
+        "img": "/ruido/siempre-conmigo-tee-2000.webp"
       },
       {
         "id": "str-07-6b26c0527c6223",
         "label": "2XL",
         "cents": 3600,
         "available": true,
-        "img": "/proofs/67.png"
+        "img": "/ruido/siempre-conmigo-tee-2000.webp"
       },
       {
         "id": "str-07-6b26c0527c6231",
         "label": "3XL",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/67.png"
+        "img": "/ruido/siempre-conmigo-tee-2000.webp"
       },
       {
         "id": "str-07-6b26c0527c6242",
         "label": "4XL",
         "cents": 3800,
         "available": true,
-        "img": "/proofs/67.png"
+        "img": "/ruido/siempre-conmigo-tee-2000.webp"
       }
     ],
     "defaultVariant": "str-07-6b26c0527c61b2"
@@ -440,7 +440,7 @@
     "name": "Pescando Melodías tee",
     "group": "Tees",
     "detail": "Tees · DTG",
-    "image": "/proofs/65.png",
+    "image": "/ruido/pescando-melodias-tee-2000.webp",
     "imageAlt": "Pescando Melodías tee · Printful",
     "variants": [
       {
@@ -448,49 +448,49 @@
         "label": "S",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/65.png"
+        "img": "/ruido/pescando-melodias-tee-2000.webp"
       },
       {
         "id": "str-08-6b26c054f3b5b6",
         "label": "M",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/65.png"
+        "img": "/ruido/pescando-melodias-tee-2000.webp"
       },
       {
         "id": "str-08-6b26c054f3b5d5",
         "label": "L",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/65.png"
+        "img": "/ruido/pescando-melodias-tee-2000.webp"
       },
       {
         "id": "str-08-6b26c054f3b5f1",
         "label": "XL",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/65.png"
+        "img": "/ruido/pescando-melodias-tee-2000.webp"
       },
       {
         "id": "str-08-6b26c054f3b605",
         "label": "2XL",
         "cents": 3600,
         "available": true,
-        "img": "/proofs/65.png"
+        "img": "/ruido/pescando-melodias-tee-2000.webp"
       },
       {
         "id": "str-08-6b26c054f3b624",
         "label": "3XL",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/65.png"
+        "img": "/ruido/pescando-melodias-tee-2000.webp"
       },
       {
         "id": "str-08-6b26c054f3b637",
         "label": "4XL",
         "cents": 3800,
         "available": true,
-        "img": "/proofs/65.png"
+        "img": "/ruido/pescando-melodias-tee-2000.webp"
       }
     ],
     "defaultVariant": "str-08-6b26c054f3b587"
@@ -502,7 +502,7 @@
     "name": "El Filo del Ritmo tee",
     "group": "Tees",
     "detail": "Tees · DTG",
-    "image": "/proofs/64.png",
+    "image": "/ruido/el-filo-del-ritmo-tee-2000.webp",
     "imageAlt": "El Filo del Ritmo tee · Printful",
     "variants": [
       {
@@ -510,49 +510,49 @@
         "label": "S",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/64.png"
+        "img": "/ruido/el-filo-del-ritmo-tee-2000.webp"
       },
       {
         "id": "str-09-6b26c0bcc84321",
         "label": "M",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/64.png"
+        "img": "/ruido/el-filo-del-ritmo-tee-2000.webp"
       },
       {
         "id": "str-09-6b26c0bcc84333",
         "label": "L",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/64.png"
+        "img": "/ruido/el-filo-del-ritmo-tee-2000.webp"
       },
       {
         "id": "str-09-6b26c0bcc84348",
         "label": "XL",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/64.png"
+        "img": "/ruido/el-filo-del-ritmo-tee-2000.webp"
       },
       {
         "id": "str-09-6b26c0bcc84355",
         "label": "2XL",
         "cents": 3600,
         "available": true,
-        "img": "/proofs/64.png"
+        "img": "/ruido/el-filo-del-ritmo-tee-2000.webp"
       },
       {
         "id": "str-09-6b26c0bcc84369",
         "label": "3XL",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/64.png"
+        "img": "/ruido/el-filo-del-ritmo-tee-2000.webp"
       },
       {
         "id": "str-09-6b26c0bcc84374",
         "label": "4XL",
         "cents": 3800,
         "available": true,
-        "img": "/proofs/64.png"
+        "img": "/ruido/el-filo-del-ritmo-tee-2000.webp"
       }
     ],
     "defaultVariant": "str-09-6b26c0bcc84309"
@@ -564,7 +564,7 @@
     "name": "Espíritu Musical tee",
     "group": "Tees",
     "detail": "Tees · DTG",
-    "image": "/proofs/66.png",
+    "image": "/ruido/espiritu-musical-tee-2000.webp",
     "imageAlt": "Espíritu Musical tee · Printful",
     "variants": [
       {
@@ -572,49 +572,49 @@
         "label": "S",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/66.png"
+        "img": "/ruido/espiritu-musical-tee-2000.webp"
       },
       {
         "id": "str-10-6b26c053a9e249",
         "label": "M",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/66.png"
+        "img": "/ruido/espiritu-musical-tee-2000.webp"
       },
       {
         "id": "str-10-6b26c053a9e279",
         "label": "L",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/66.png"
+        "img": "/ruido/espiritu-musical-tee-2000.webp"
       },
       {
         "id": "str-10-6b26c053a9e284",
         "label": "XL",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/66.png"
+        "img": "/ruido/espiritu-musical-tee-2000.webp"
       },
       {
         "id": "str-10-6b26c053a9e2a3",
         "label": "2XL",
         "cents": 3600,
         "available": true,
-        "img": "/proofs/66.png"
+        "img": "/ruido/espiritu-musical-tee-2000.webp"
       },
       {
         "id": "str-10-6b26c053a9e2c8",
         "label": "3XL",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/66.png"
+        "img": "/ruido/espiritu-musical-tee-2000.webp"
       },
       {
         "id": "str-10-6b26c053a9e2e6",
         "label": "4XL",
         "cents": 3800,
         "available": true,
-        "img": "/proofs/66.png"
+        "img": "/ruido/espiritu-musical-tee-2000.webp"
       }
     ],
     "defaultVariant": "str-10-6b26c053a9e219"
@@ -626,7 +626,7 @@
     "name": "Nopal sports jersey",
     "group": "Sport",
     "detail": "Sport · All-over",
-    "image": "/proofs/5.png",
+    "image": "/ruido/nopal-sports-jersey-2xs-2000.webp",
     "imageAlt": "Nopal sports jersey · Printful",
     "variants": [
       {
@@ -634,77 +634,77 @@
         "label": "2XS",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/5.png"
+        "img": "/ruido/nopal-sports-jersey-2xs-2000.webp"
       },
       {
         "id": "str-11-6b26d0e45b3d85",
         "label": "XS",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/5.png"
+        "img": "/ruido/nopal-sports-jersey-2xs-2000.webp"
       },
       {
         "id": "str-11-6b26d0e45b3da4",
         "label": "S",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/5.png"
+        "img": "/ruido/nopal-sports-jersey-2xs-2000.webp"
       },
       {
         "id": "str-11-6b26d0e45b3db5",
         "label": "M",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/5.png"
+        "img": "/ruido/nopal-sports-jersey-2xs-2000.webp"
       },
       {
         "id": "str-11-6b26d0e45b3dd3",
         "label": "L",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/5.png"
+        "img": "/ruido/nopal-sports-jersey-2xs-2000.webp"
       },
       {
         "id": "str-11-6b26d0e45b3de2",
         "label": "XL",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/5.png"
+        "img": "/ruido/nopal-sports-jersey-2xs-2000.webp"
       },
       {
         "id": "str-11-6b26d0e45b3df8",
         "label": "2XL",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/5.png"
+        "img": "/ruido/nopal-sports-jersey-2xs-2000.webp"
       },
       {
         "id": "str-11-6b26d0e45b3e16",
         "label": "3XL",
         "cents": 5900,
         "available": true,
-        "img": "/proofs/5.png"
+        "img": "/ruido/nopal-sports-jersey-2xs-2000.webp"
       },
       {
         "id": "str-11-6b26d2a54b7ca4",
         "label": "4XL",
         "cents": 6200,
         "available": true,
-        "img": "/proofs/0.png"
+        "img": "/ruido/nopal-sports-jersey-4xl-2000.webp"
       },
       {
         "id": "str-11-6b26d2a54b7cc4",
         "label": "5XL",
         "cents": 6500,
         "available": true,
-        "img": "/proofs/0.png"
+        "img": "/ruido/nopal-sports-jersey-4xl-2000.webp"
       },
       {
         "id": "str-11-6b26d2a54b7ce1",
         "label": "6XL",
         "cents": 6800,
         "available": true,
-        "img": "/proofs/0.png"
+        "img": "/ruido/nopal-sports-jersey-4xl-2000.webp"
       }
     ],
     "defaultVariant": "str-11-6b26d0e45b3d54"
@@ -716,7 +716,7 @@
     "name": "Chile basketball jersey",
     "group": "Sport",
     "detail": "Sport · All-over",
-    "image": "/proofs/6.png",
+    "image": "/ruido/chile-basketball-jersey-2xs-2000.webp",
     "imageAlt": "Chile basketball jersey · Printful",
     "variants": [
       {
@@ -724,77 +724,77 @@
         "label": "2XS",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/6.png"
+        "img": "/ruido/chile-basketball-jersey-2xs-2000.webp"
       },
       {
         "id": "str-12-6b26d0e3a67108",
         "label": "XS",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/6.png"
+        "img": "/ruido/chile-basketball-jersey-2xs-2000.webp"
       },
       {
         "id": "str-12-6b26d0e3a67115",
         "label": "S",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/6.png"
+        "img": "/ruido/chile-basketball-jersey-2xs-2000.webp"
       },
       {
         "id": "str-12-6b26d0e3a67139",
         "label": "M",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/6.png"
+        "img": "/ruido/chile-basketball-jersey-2xs-2000.webp"
       },
       {
         "id": "str-12-6b26d0e3a67146",
         "label": "L",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/6.png"
+        "img": "/ruido/chile-basketball-jersey-2xs-2000.webp"
       },
       {
         "id": "str-12-6b26d0e3a67169",
         "label": "XL",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/6.png"
+        "img": "/ruido/chile-basketball-jersey-2xs-2000.webp"
       },
       {
         "id": "str-12-6b26d0e3a67174",
         "label": "2XL",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/6.png"
+        "img": "/ruido/chile-basketball-jersey-2xs-2000.webp"
       },
       {
         "id": "str-12-6b26d0e3a67189",
         "label": "3XL",
         "cents": 5900,
         "available": true,
-        "img": "/proofs/6.png"
+        "img": "/ruido/chile-basketball-jersey-2xs-2000.webp"
       },
       {
         "id": "str-12-6b26d2a4453158",
         "label": "4XL",
         "cents": 6200,
         "available": true,
-        "img": "/proofs/1.png"
+        "img": "/ruido/chile-basketball-jersey-4xl-2000.webp"
       },
       {
         "id": "str-12-6b26d2a4453172",
         "label": "5XL",
         "cents": 6400,
         "available": true,
-        "img": "/proofs/1.png"
+        "img": "/ruido/chile-basketball-jersey-4xl-2000.webp"
       },
       {
         "id": "str-12-6b26d2a4453196",
         "label": "6XL",
         "cents": 6700,
         "available": true,
-        "img": "/proofs/1.png"
+        "img": "/ruido/chile-basketball-jersey-4xl-2000.webp"
       }
     ],
     "defaultVariant": "str-12-6b26d0e3a670e7"
@@ -806,7 +806,7 @@
     "name": "Cobalto mesh shorts",
     "group": "Sport",
     "detail": "Sport · All-over",
-    "image": "/proofs/7.png",
+    "image": "/ruido/cobalto-mesh-shorts-2xs-2000.webp",
     "imageAlt": "Cobalto mesh shorts · Printful",
     "variants": [
       {
@@ -814,77 +814,77 @@
         "label": "2XS",
         "cents": 4400,
         "available": true,
-        "img": "/proofs/7.png"
+        "img": "/ruido/cobalto-mesh-shorts-2xs-2000.webp"
       },
       {
         "id": "str-13-6b26d0e308aca2",
         "label": "XS",
         "cents": 4400,
         "available": true,
-        "img": "/proofs/7.png"
+        "img": "/ruido/cobalto-mesh-shorts-2xs-2000.webp"
       },
       {
         "id": "str-13-6b26d0e308acc3",
         "label": "S",
         "cents": 4400,
         "available": true,
-        "img": "/proofs/7.png"
+        "img": "/ruido/cobalto-mesh-shorts-2xs-2000.webp"
       },
       {
         "id": "str-13-6b26d0e308acd7",
         "label": "M",
         "cents": 4400,
         "available": true,
-        "img": "/proofs/7.png"
+        "img": "/ruido/cobalto-mesh-shorts-2xs-2000.webp"
       },
       {
         "id": "str-13-6b26d0e308acf6",
         "label": "L",
         "cents": 4400,
         "available": true,
-        "img": "/proofs/7.png"
+        "img": "/ruido/cobalto-mesh-shorts-2xs-2000.webp"
       },
       {
         "id": "str-13-6b26d0e308ad08",
         "label": "XL",
         "cents": 4400,
         "available": true,
-        "img": "/proofs/7.png"
+        "img": "/ruido/cobalto-mesh-shorts-2xs-2000.webp"
       },
       {
         "id": "str-13-6b26d0e308ad19",
         "label": "2XL",
         "cents": 4600,
         "available": true,
-        "img": "/proofs/7.png"
+        "img": "/ruido/cobalto-mesh-shorts-2xs-2000.webp"
       },
       {
         "id": "str-13-6b26d0e308ad22",
         "label": "3XL",
         "cents": 4800,
         "available": true,
-        "img": "/proofs/7.png"
+        "img": "/ruido/cobalto-mesh-shorts-2xs-2000.webp"
       },
       {
         "id": "str-13-6b26d2a369dfe9",
         "label": "4XL",
         "cents": 5100,
         "available": true,
-        "img": "/proofs/2.png"
+        "img": "/ruido/cobalto-mesh-shorts-4xl-2000.webp"
       },
       {
         "id": "str-13-6b26d2a369e015",
         "label": "5XL",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/2.png"
+        "img": "/ruido/cobalto-mesh-shorts-4xl-2000.webp"
       },
       {
         "id": "str-13-6b26d2a369e026",
         "label": "6XL",
         "cents": 5800,
         "available": true,
-        "img": "/proofs/2.png"
+        "img": "/ruido/cobalto-mesh-shorts-4xl-2000.webp"
       }
     ],
     "defaultVariant": "str-13-6b26d0e308ac89"
@@ -896,7 +896,7 @@
     "name": "Vinyl bomber",
     "group": "Outerwear",
     "detail": "Outerwear · All-over",
-    "image": "/proofs/18b.png",
+    "image": "/ruido/vinyl-bomber-2000.webp",
     "imageAlt": "Vinyl bomber · Printful",
     "variants": [
       {
@@ -904,49 +904,49 @@
         "label": "XS",
         "cents": 9800,
         "available": true,
-        "img": "/proofs/18b.png"
+        "img": "/ruido/vinyl-bomber-2000.webp"
       },
       {
         "id": "str-14-6b26cdfb98c572",
         "label": "S",
         "cents": 9800,
         "available": true,
-        "img": "/proofs/18b.png"
+        "img": "/ruido/vinyl-bomber-2000.webp"
       },
       {
         "id": "str-14-6b26cdfb98c594",
         "label": "M",
         "cents": 9800,
         "available": true,
-        "img": "/proofs/18b.png"
+        "img": "/ruido/vinyl-bomber-2000.webp"
       },
       {
         "id": "str-14-6b26cdfb98c698",
         "label": "L",
         "cents": 9800,
         "available": true,
-        "img": "/proofs/18b.png"
+        "img": "/ruido/vinyl-bomber-2000.webp"
       },
       {
         "id": "str-14-6b26cdfb98c6a3",
         "label": "XL",
         "cents": 9800,
         "available": true,
-        "img": "/proofs/18b.png"
+        "img": "/ruido/vinyl-bomber-2000.webp"
       },
       {
         "id": "str-14-6b26cdfb98c6c4",
         "label": "2XL",
         "cents": 9800,
         "available": true,
-        "img": "/proofs/18b.png"
+        "img": "/ruido/vinyl-bomber-2000.webp"
       },
       {
         "id": "str-14-6b26cdfb98c6d2",
         "label": "3XL",
         "cents": 9800,
         "available": true,
-        "img": "/proofs/18b.png"
+        "img": "/ruido/vinyl-bomber-2000.webp"
       }
     ],
     "defaultVariant": "str-14-6b26cdfb98c551"
@@ -958,7 +958,7 @@
     "name": "Plane windbreaker",
     "group": "Outerwear",
     "detail": "Outerwear · All-over",
-    "image": "/proofs/17.png",
+    "image": "/ruido/plane-windbreaker-2000.webp",
     "imageAlt": "Plane windbreaker · Printful",
     "variants": [
       {
@@ -966,49 +966,49 @@
         "label": "XS",
         "cents": 8400,
         "available": true,
-        "img": "/proofs/17.png"
+        "img": "/ruido/plane-windbreaker-2000.webp"
       },
       {
         "id": "str-15-6b26ce303d25f5",
         "label": "S",
         "cents": 8400,
         "available": true,
-        "img": "/proofs/17.png"
+        "img": "/ruido/plane-windbreaker-2000.webp"
       },
       {
         "id": "str-15-6b26ce303d2616",
         "label": "M",
         "cents": 8400,
         "available": true,
-        "img": "/proofs/17.png"
+        "img": "/ruido/plane-windbreaker-2000.webp"
       },
       {
         "id": "str-15-6b26ce303d2634",
         "label": "L",
         "cents": 8400,
         "available": true,
-        "img": "/proofs/17.png"
+        "img": "/ruido/plane-windbreaker-2000.webp"
       },
       {
         "id": "str-15-6b26ce303d2646",
         "label": "XL",
         "cents": 8400,
         "available": true,
-        "img": "/proofs/17.png"
+        "img": "/ruido/plane-windbreaker-2000.webp"
       },
       {
         "id": "str-15-6b26ce303d2651",
         "label": "2XL",
         "cents": 8400,
         "available": true,
-        "img": "/proofs/17.png"
+        "img": "/ruido/plane-windbreaker-2000.webp"
       },
       {
         "id": "str-15-6b26ce303d2663",
         "label": "3XL",
         "cents": 8400,
         "available": true,
-        "img": "/proofs/17.png"
+        "img": "/ruido/plane-windbreaker-2000.webp"
       }
     ],
     "defaultVariant": "str-15-6b26ce303d25d1"
@@ -1020,7 +1020,7 @@
     "name": "Chile zip hoodie",
     "group": "Outerwear",
     "detail": "Outerwear · DTG",
-    "image": "/proofs/32.png",
+    "image": "/ruido/chile-zip-hoodie-s-2000.webp",
     "imageAlt": "Chile zip hoodie · Printful",
     "variants": [
       {
@@ -1028,56 +1028,56 @@
         "label": "S",
         "cents": 7200,
         "available": true,
-        "img": "/proofs/32.png"
+        "img": "/ruido/chile-zip-hoodie-s-2000.webp"
       },
       {
         "id": "str-16-6b26cb9ad1ffa6",
         "label": "M",
         "cents": 7200,
         "available": true,
-        "img": "/proofs/31.png"
+        "img": "/ruido/chile-zip-hoodie-m-2000.webp"
       },
       {
         "id": "str-16-6b26cb9ad1ffc2",
         "label": "L",
         "cents": 7200,
         "available": true,
-        "img": "/proofs/31.png"
+        "img": "/ruido/chile-zip-hoodie-m-2000.webp"
       },
       {
         "id": "str-16-6b26cb3da132f7",
         "label": "XL",
         "cents": 7200,
         "available": true,
-        "img": "/proofs/33.png"
+        "img": "/ruido/chile-zip-hoodie-xl-2000.webp"
       },
       {
         "id": "str-16-6b26cb3da13312",
         "label": "2XL",
         "cents": 7200,
         "available": true,
-        "img": "/proofs/33.png"
+        "img": "/ruido/chile-zip-hoodie-xl-2000.webp"
       },
       {
         "id": "str-16-6b26cb3da13329",
         "label": "3XL",
         "cents": 7200,
         "available": true,
-        "img": "/proofs/33.png"
+        "img": "/ruido/chile-zip-hoodie-xl-2000.webp"
       },
       {
         "id": "str-16-6b26cb3da13341",
         "label": "4XL",
         "cents": 7200,
         "available": true,
-        "img": "/proofs/33.png"
+        "img": "/ruido/chile-zip-hoodie-xl-2000.webp"
       },
       {
         "id": "str-16-6b26cb3da13351",
         "label": "5XL",
         "cents": 7200,
         "available": true,
-        "img": "/proofs/33.png"
+        "img": "/ruido/chile-zip-hoodie-xl-2000.webp"
       }
     ],
     "defaultVariant": "str-16-6b26cb99b957c8"
@@ -1089,7 +1089,7 @@
     "name": "Ghost denim jacket",
     "group": "Outerwear",
     "detail": "Outerwear · DTG",
-    "image": "/proofs/24b.png",
+    "image": "/ruido/ghost-denim-jacket-2000.webp",
     "imageAlt": "Ghost denim jacket · Printful",
     "variants": [
       {
@@ -1097,35 +1097,35 @@
         "label": "S",
         "cents": 9800,
         "available": true,
-        "img": "/proofs/24b.png"
+        "img": "/ruido/ghost-denim-jacket-2000.webp"
       },
       {
         "id": "str-17-6b26cc7b7a23c4",
         "label": "M",
         "cents": 9800,
         "available": true,
-        "img": "/proofs/24b.png"
+        "img": "/ruido/ghost-denim-jacket-2000.webp"
       },
       {
         "id": "str-17-6b26cc7b7a23e2",
         "label": "L",
         "cents": 9800,
         "available": true,
-        "img": "/proofs/24b.png"
+        "img": "/ruido/ghost-denim-jacket-2000.webp"
       },
       {
         "id": "str-17-6b26cc7b7a23f9",
         "label": "XL",
         "cents": 9800,
         "available": true,
-        "img": "/proofs/24b.png"
+        "img": "/ruido/ghost-denim-jacket-2000.webp"
       },
       {
         "id": "str-17-6b26cc7b7a2418",
         "label": "2XL",
         "cents": 9800,
         "available": true,
-        "img": "/proofs/24b.png"
+        "img": "/ruido/ghost-denim-jacket-2000.webp"
       }
     ],
     "defaultVariant": "str-17-6b26cc7b7a23a7"
@@ -1137,7 +1137,7 @@
     "name": "Lucha hoodie",
     "group": "Layers",
     "detail": "Layers · DTG",
-    "image": "/proofs/59.png",
+    "image": "/ruido/lucha-hoodie-s-2000.webp",
     "imageAlt": "Lucha hoodie · Printful",
     "variants": [
       {
@@ -1145,56 +1145,56 @@
         "label": "S",
         "cents": 6400,
         "available": true,
-        "img": "/proofs/59.png"
+        "img": "/ruido/lucha-hoodie-s-2000.webp"
       },
       {
         "id": "str-18-6b26c2ead4ea98",
         "label": "M",
         "cents": 6400,
         "available": true,
-        "img": "/proofs/56.png"
+        "img": "/ruido/lucha-hoodie-m-2000.webp"
       },
       {
         "id": "str-18-6b26c2e9b93144",
         "label": "L",
         "cents": 6400,
         "available": true,
-        "img": "/proofs/57.png"
+        "img": "/ruido/lucha-hoodie-l-2000.webp"
       },
       {
         "id": "str-18-6b26c3804f1822",
         "label": "XL",
         "cents": 6400,
         "available": true,
-        "img": "/proofs/53.png"
+        "img": "/ruido/lucha-hoodie-xl-2000.webp"
       },
       {
         "id": "str-18-6b26c3aa89e4f4",
         "label": "2XL",
         "cents": 6400,
         "available": true,
-        "img": "/proofs/52.png"
+        "img": "/ruido/lucha-hoodie-2xl-2000.webp"
       },
       {
         "id": "str-18-6b26c3aa89e521",
         "label": "3XL",
         "cents": 6400,
         "available": true,
-        "img": "/proofs/52.png"
+        "img": "/ruido/lucha-hoodie-2xl-2000.webp"
       },
       {
         "id": "str-18-6b26c3aa89e545",
         "label": "4XL",
         "cents": 6400,
         "available": true,
-        "img": "/proofs/52.png"
+        "img": "/ruido/lucha-hoodie-2xl-2000.webp"
       },
       {
         "id": "str-18-6b26c3aa89e554",
         "label": "5XL",
         "cents": 6400,
         "available": true,
-        "img": "/proofs/52.png"
+        "img": "/ruido/lucha-hoodie-2xl-2000.webp"
       }
     ],
     "defaultVariant": "str-18-6b26c2cc787693"
@@ -1206,7 +1206,7 @@
     "name": "Sunset crewneck",
     "group": "Layers",
     "detail": "Layers · DTG",
-    "image": "/proofs/58.png",
+    "image": "/ruido/sunset-crewneck-s-2000.webp",
     "imageAlt": "Sunset crewneck · Printful",
     "variants": [
       {
@@ -1214,42 +1214,42 @@
         "label": "S",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/58.png"
+        "img": "/ruido/sunset-crewneck-s-2000.webp"
       },
       {
         "id": "str-19-6b26c1f2cf8538",
         "label": "M",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/61.png"
+        "img": "/ruido/sunset-crewneck-m-2000.webp"
       },
       {
         "id": "str-19-6b26c1f2cf8569",
         "label": "L",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/61.png"
+        "img": "/ruido/sunset-crewneck-m-2000.webp"
       },
       {
         "id": "str-19-6b26c1f2cf8593",
         "label": "XL",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/61.png"
+        "img": "/ruido/sunset-crewneck-m-2000.webp"
       },
       {
         "id": "str-19-6b26c1f2cf85b9",
         "label": "2XL",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/61.png"
+        "img": "/ruido/sunset-crewneck-m-2000.webp"
       },
       {
         "id": "str-19-6b26c1f2cf85c7",
         "label": "3XL",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/61.png"
+        "img": "/ruido/sunset-crewneck-m-2000.webp"
       }
     ],
     "defaultVariant": "str-19-6b26c2cf186112"
@@ -1261,7 +1261,7 @@
     "name": "Ghost tank",
     "group": "Layers",
     "detail": "Layers · DTG",
-    "image": "/proofs/55.png",
+    "image": "/ruido/ghost-tank-2000.webp",
     "imageAlt": "Ghost tank · Printful",
     "variants": [
       {
@@ -1269,21 +1269,21 @@
         "label": "S",
         "cents": 3200,
         "available": true,
-        "img": "/proofs/55.png"
+        "img": "/ruido/ghost-tank-2000.webp"
       },
       {
         "id": "str-20-6b26c37d38eec3",
         "label": "M",
         "cents": 3200,
         "available": true,
-        "img": "/proofs/55.png"
+        "img": "/ruido/ghost-tank-2000.webp"
       },
       {
         "id": "str-20-6b26c37d38eee2",
         "label": "L",
         "cents": 3200,
         "available": true,
-        "img": "/proofs/55.png"
+        "img": "/ruido/ghost-tank-2000.webp"
       }
     ],
     "defaultVariant": "str-20-6b26c37d38eea2"
@@ -1295,7 +1295,7 @@
     "name": "Marigold long sleeve",
     "group": "Layers",
     "detail": "Layers · DTG",
-    "image": "/proofs/54.png",
+    "image": "/ruido/marigold-long-sleeve-2000.webp",
     "imageAlt": "Marigold long sleeve · Printful",
     "variants": [
       {
@@ -1303,42 +1303,42 @@
         "label": "XS",
         "cents": 4400,
         "available": true,
-        "img": "/proofs/54.png"
+        "img": "/ruido/marigold-long-sleeve-2000.webp"
       },
       {
         "id": "str-21-6b26c37e1c3444",
         "label": "S",
         "cents": 4400,
         "available": true,
-        "img": "/proofs/54.png"
+        "img": "/ruido/marigold-long-sleeve-2000.webp"
       },
       {
         "id": "str-21-6b26c37e1c3472",
         "label": "M",
         "cents": 4400,
         "available": true,
-        "img": "/proofs/54.png"
+        "img": "/ruido/marigold-long-sleeve-2000.webp"
       },
       {
         "id": "str-21-6b26c37e1c3491",
         "label": "L",
         "cents": 4400,
         "available": true,
-        "img": "/proofs/54.png"
+        "img": "/ruido/marigold-long-sleeve-2000.webp"
       },
       {
         "id": "str-21-6b26c37e1c34c7",
         "label": "XL",
         "cents": 4400,
         "available": true,
-        "img": "/proofs/54.png"
+        "img": "/ruido/marigold-long-sleeve-2000.webp"
       },
       {
         "id": "str-21-6b26c37e1c34e4",
         "label": "2XL",
         "cents": 4400,
         "available": true,
-        "img": "/proofs/54.png"
+        "img": "/ruido/marigold-long-sleeve-2000.webp"
       }
     ],
     "defaultVariant": "str-21-6b26c37e1c33f9"
@@ -1350,7 +1350,7 @@
     "name": "Machete joggers",
     "group": "Layers",
     "detail": "Layers · DTG",
-    "image": "/proofs/48.png",
+    "image": "/ruido/machete-joggers-2000.webp",
     "imageAlt": "Machete joggers · Printful",
     "variants": [
       {
@@ -1358,42 +1358,42 @@
         "label": "XS",
         "cents": 6200,
         "available": true,
-        "img": "/proofs/48.png"
+        "img": "/ruido/machete-joggers-2000.webp"
       },
       {
         "id": "str-22-6b26c636c66354",
         "label": "S",
         "cents": 6200,
         "available": true,
-        "img": "/proofs/48.png"
+        "img": "/ruido/machete-joggers-2000.webp"
       },
       {
         "id": "str-22-6b26c636c66362",
         "label": "M",
         "cents": 6200,
         "available": true,
-        "img": "/proofs/48.png"
+        "img": "/ruido/machete-joggers-2000.webp"
       },
       {
         "id": "str-22-6b26c636c66382",
         "label": "L",
         "cents": 6200,
         "available": true,
-        "img": "/proofs/48.png"
+        "img": "/ruido/machete-joggers-2000.webp"
       },
       {
         "id": "str-22-6b26c636c66395",
         "label": "XL",
         "cents": 6200,
         "available": true,
-        "img": "/proofs/48.png"
+        "img": "/ruido/machete-joggers-2000.webp"
       },
       {
         "id": "str-22-6b26c636c663a8",
         "label": "2XL",
         "cents": 6200,
         "available": true,
-        "img": "/proofs/48.png"
+        "img": "/ruido/machete-joggers-2000.webp"
       }
     ],
     "defaultVariant": "str-22-6b26c636c66329"
@@ -1405,7 +1405,7 @@
     "name": "Sunset shorts",
     "group": "Layers",
     "detail": "Layers · DTG",
-    "image": "/proofs/51.png",
+    "image": "/ruido/sunset-shorts-2000.webp",
     "imageAlt": "Sunset shorts · Printful",
     "variants": [
       {
@@ -1413,35 +1413,35 @@
         "label": "S",
         "cents": 4800,
         "available": true,
-        "img": "/proofs/51.png"
+        "img": "/ruido/sunset-shorts-2000.webp"
       },
       {
         "id": "str-23-6b26c4f8e4fc96",
         "label": "M",
         "cents": 4800,
         "available": true,
-        "img": "/proofs/51.png"
+        "img": "/ruido/sunset-shorts-2000.webp"
       },
       {
         "id": "str-23-6b26c4f8e4fcb6",
         "label": "L",
         "cents": 4800,
         "available": true,
-        "img": "/proofs/51.png"
+        "img": "/ruido/sunset-shorts-2000.webp"
       },
       {
         "id": "str-23-6b26c4f8e4fcc3",
         "label": "XL",
         "cents": 4800,
         "available": true,
-        "img": "/proofs/51.png"
+        "img": "/ruido/sunset-shorts-2000.webp"
       },
       {
         "id": "str-23-6b26c4f8e4fce8",
         "label": "2XL",
         "cents": 5000,
         "available": true,
-        "img": "/proofs/51.png"
+        "img": "/ruido/sunset-shorts-2000.webp"
       }
     ],
     "defaultVariant": "str-23-6b26c4f8e4fc78"
@@ -1453,7 +1453,7 @@
     "name": "Ghost socks",
     "group": "Footwear",
     "detail": "Footwear · Sublimation",
-    "image": "/proofs/10.png",
+    "image": "/ruido/ghost-socks-s-2000.webp",
     "imageAlt": "Ghost socks · Printful",
     "variants": [
       {
@@ -1461,21 +1461,21 @@
         "label": "S",
         "cents": 2200,
         "available": true,
-        "img": "/proofs/10.png"
+        "img": "/ruido/ghost-socks-s-2000.webp"
       },
       {
         "id": "str-24-6b26cf98713cd4",
         "label": "M",
         "cents": 2200,
         "available": true,
-        "img": "/proofs/12.png"
+        "img": "/ruido/ghost-socks-m-2000.webp"
       },
       {
         "id": "str-24-6b26d05f04a465",
         "label": "L",
         "cents": 2200,
         "available": true,
-        "img": "/proofs/8.png"
+        "img": "/ruido/ghost-socks-l-2000.webp"
       }
     ],
     "defaultVariant": "str-24-6b26d05dc6a5d4"
@@ -1487,7 +1487,7 @@
     "name": "Lucha slides",
     "group": "Footwear",
     "detail": "Footwear · Sublimation",
-    "image": "/proofs/3.png",
+    "image": "/ruido/lucha-slides-2000.webp",
     "imageAlt": "Lucha slides · Printful",
     "variants": [
       {
@@ -1495,63 +1495,63 @@
         "label": "6.5",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/3.png"
+        "img": "/ruido/lucha-slides-2000.webp"
       },
       {
         "id": "str-25-6b26d22ccd12a2",
         "label": "7",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/3.png"
+        "img": "/ruido/lucha-slides-2000.webp"
       },
       {
         "id": "str-25-6b26d22ccd12c9",
         "label": "8",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/3.png"
+        "img": "/ruido/lucha-slides-2000.webp"
       },
       {
         "id": "str-25-6b26d22ccd12d4",
         "label": "8.5",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/3.png"
+        "img": "/ruido/lucha-slides-2000.webp"
       },
       {
         "id": "str-25-6b26d22ccd12f9",
         "label": "9.5",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/3.png"
+        "img": "/ruido/lucha-slides-2000.webp"
       },
       {
         "id": "str-25-6b26d22ccd1306",
         "label": "10",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/3.png"
+        "img": "/ruido/lucha-slides-2000.webp"
       },
       {
         "id": "str-25-6b26d22ccd1314",
         "label": "11",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/3.png"
+        "img": "/ruido/lucha-slides-2000.webp"
       },
       {
         "id": "str-25-6b26d22ccd1328",
         "label": "11.5",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/3.png"
+        "img": "/ruido/lucha-slides-2000.webp"
       },
       {
         "id": "str-25-6b26d22ccd1341",
         "label": "12.5",
         "cents": 5400,
         "available": true,
-        "img": "/proofs/3.png"
+        "img": "/ruido/lucha-slides-2000.webp"
       }
     ],
     "defaultVariant": "str-25-6b26d22ccd1289"
@@ -1563,7 +1563,7 @@
     "name": "Vinyl tote",
     "group": "Bags",
     "detail": "Bags · DTG",
-    "image": "/proofs/63.png",
+    "image": "/ruido/vinyl-tote-2000.webp",
     "imageAlt": "Vinyl tote · Printful",
     "variants": [
       {
@@ -1571,7 +1571,7 @@
         "label": "One size",
         "cents": 3200,
         "available": true,
-        "img": "/proofs/63.png"
+        "img": "/ruido/vinyl-tote-2000.webp"
       }
     ],
     "defaultVariant": "str-31-6b26c1ef2945d1"
@@ -1583,7 +1583,7 @@
     "name": "Xolo backpack",
     "group": "Bags",
     "detail": "Bags · All-over",
-    "image": "/proofs/19.png",
+    "image": "/ruido/xolo-backpack-2000.webp",
     "imageAlt": "Xolo backpack · Printful",
     "variants": [
       {
@@ -1591,7 +1591,7 @@
         "label": "One size",
         "cents": 6800,
         "available": true,
-        "img": "/proofs/19.png"
+        "img": "/ruido/xolo-backpack-2000.webp"
       }
     ],
     "defaultVariant": "str-32-6b26cd2b24b354"
@@ -1603,7 +1603,7 @@
     "name": "Lucha waist bag",
     "group": "Bags",
     "detail": "Bags · All-over",
-    "image": "/proofs/20.png",
+    "image": "/ruido/lucha-waist-bag-2000.webp",
     "imageAlt": "Lucha waist bag · Printful",
     "variants": [
       {
@@ -1611,14 +1611,14 @@
         "label": "S/M",
         "cents": 4200,
         "available": true,
-        "img": "/proofs/20.png"
+        "img": "/ruido/lucha-waist-bag-2000.webp"
       },
       {
         "id": "str-33-6b26cd2a7a1518",
         "label": "M/L",
         "cents": 4200,
         "available": true,
-        "img": "/proofs/20.png"
+        "img": "/ruido/lucha-waist-bag-2000.webp"
       }
     ],
     "defaultVariant": "str-33-6b26cd2a7a14f1"
@@ -1630,7 +1630,7 @@
     "name": "Plane laptop sleeve",
     "group": "Bags",
     "detail": "Bags · All-over",
-    "image": "/proofs/25.png",
+    "image": "/ruido/plane-laptop-sleeve-13-2000.webp",
     "imageAlt": "Plane laptop sleeve · Printful",
     "variants": [
       {
@@ -1638,14 +1638,14 @@
         "label": "13″",
         "cents": 4000,
         "available": true,
-        "img": "/proofs/25.png"
+        "img": "/ruido/plane-laptop-sleeve-13-2000.webp"
       },
       {
         "id": "str-34-6b26d22a981f71",
         "label": "15″",
         "cents": 4300,
         "available": true,
-        "img": "/proofs/4.png"
+        "img": "/ruido/plane-laptop-sleeve-15-2000.webp"
       }
     ],
     "defaultVariant": "str-34-6b26cc7aef6562"
@@ -1657,7 +1657,7 @@
     "name": "Ghost youth tee",
     "group": "Kids",
     "detail": "Kids · DTG",
-    "image": "/proofs/34.png",
+    "image": "/ruido/ghost-youth-tee-xs-2000.webp",
     "imageAlt": "Ghost youth tee · Printful",
     "variants": [
       {
@@ -1665,35 +1665,35 @@
         "label": "XS",
         "cents": 2600,
         "available": true,
-        "img": "/proofs/34.png"
+        "img": "/ruido/ghost-youth-tee-xs-2000.webp"
       },
       {
         "id": "str-35-6b26cb3cd9a491",
         "label": "S",
         "cents": 2600,
         "available": true,
-        "img": "/proofs/34.png"
+        "img": "/ruido/ghost-youth-tee-xs-2000.webp"
       },
       {
         "id": "str-35-6b26cb3cd9a4a7",
         "label": "M",
         "cents": 2600,
         "available": true,
-        "img": "/proofs/34.png"
+        "img": "/ruido/ghost-youth-tee-xs-2000.webp"
       },
       {
         "id": "str-35-6b26cb9bdb9e27",
         "label": "L",
         "cents": 2600,
         "available": true,
-        "img": "/proofs/30.png"
+        "img": "/ruido/ghost-youth-tee-l-2000.webp"
       },
       {
         "id": "str-35-6b26cb9bdb9e52",
         "label": "XL",
         "cents": 2600,
         "available": true,
-        "img": "/proofs/30.png"
+        "img": "/ruido/ghost-youth-tee-l-2000.webp"
       }
     ],
     "defaultVariant": "str-35-6b26cb3cd9a471"
@@ -1705,7 +1705,7 @@
     "name": "Plane youth hoodie",
     "group": "Kids",
     "detail": "Kids · DTG",
-    "image": "/proofs/35.png",
+    "image": "/ruido/plane-youth-hoodie-xs-2000.webp",
     "imageAlt": "Plane youth hoodie · Printful",
     "variants": [
       {
@@ -1713,35 +1713,35 @@
         "label": "XS",
         "cents": 4800,
         "available": true,
-        "img": "/proofs/35.png"
+        "img": "/ruido/plane-youth-hoodie-xs-2000.webp"
       },
       {
         "id": "str-36-6b26cc1ee9e6a1",
         "label": "S",
         "cents": 4800,
         "available": true,
-        "img": "/proofs/29.png"
+        "img": "/ruido/plane-youth-hoodie-s-2000.webp"
       },
       {
         "id": "str-36-6b26cc1f99c356",
         "label": "M",
         "cents": 4800,
         "available": true,
-        "img": "/proofs/28.png"
+        "img": "/ruido/plane-youth-hoodie-m-2000.webp"
       },
       {
         "id": "str-36-6b26cc2052cf88",
         "label": "L",
         "cents": 4800,
         "available": true,
-        "img": "/proofs/27.png"
+        "img": "/ruido/plane-youth-hoodie-l-2000.webp"
       },
       {
         "id": "str-36-6b26cc211188b4",
         "label": "XL",
         "cents": 4800,
         "available": true,
-        "img": "/proofs/26.png"
+        "img": "/ruido/plane-youth-hoodie-xl-2000.webp"
       }
     ],
     "defaultVariant": "str-36-6b26cb3c2f8812"
@@ -1753,7 +1753,7 @@
     "name": "Sunset bodysuit",
     "group": "Kids",
     "detail": "Kids · DTG",
-    "image": "/proofs/50.png",
+    "image": "/ruido/sunset-bodysuit-2000.webp",
     "imageAlt": "Sunset bodysuit · Printful",
     "variants": [
       {
@@ -1761,21 +1761,21 @@
         "label": "12M",
         "cents": 2600,
         "available": true,
-        "img": "/proofs/50.png"
+        "img": "/ruido/sunset-bodysuit-2000.webp"
       },
       {
         "id": "str-37-6b26c5ba7f4b48",
         "label": "18M",
         "cents": 2600,
         "available": true,
-        "img": "/proofs/50.png"
+        "img": "/ruido/sunset-bodysuit-2000.webp"
       },
       {
         "id": "str-37-6b26c5ba7f4b64",
         "label": "24M",
         "cents": 2600,
         "available": true,
-        "img": "/proofs/50.png"
+        "img": "/ruido/sunset-bodysuit-2000.webp"
       }
     ],
     "defaultVariant": "str-37-6b26c5ba7f4b28"
@@ -1787,7 +1787,7 @@
     "name": "Xolo toddler tee",
     "group": "Kids",
     "detail": "Kids · Garment print",
-    "image": "/proofs/49.png",
+    "image": "/ruido/xolo-toddler-tee-2000.webp",
     "imageAlt": "Xolo toddler tee · Printful",
     "variants": [
       {
@@ -1795,28 +1795,28 @@
         "label": "2",
         "cents": 2600,
         "available": true,
-        "img": "/proofs/49.png"
+        "img": "/ruido/xolo-toddler-tee-2000.webp"
       },
       {
         "id": "str-38-6b26c6066ec9e8",
         "label": "3",
         "cents": 2600,
         "available": true,
-        "img": "/proofs/49.png"
+        "img": "/ruido/xolo-toddler-tee-2000.webp"
       },
       {
         "id": "str-38-6b26c6066ec9f6",
         "label": "4",
         "cents": 2600,
         "available": true,
-        "img": "/proofs/49.png"
+        "img": "/ruido/xolo-toddler-tee-2000.webp"
       },
       {
         "id": "str-38-6b26c6066eca01",
         "label": "5/6",
         "cents": 2600,
         "available": true,
-        "img": "/proofs/49.png"
+        "img": "/ruido/xolo-toddler-tee-2000.webp"
       }
     ],
     "defaultVariant": "str-38-6b26c6066ec9c6"
@@ -1828,7 +1828,7 @@
     "name": "Xolo collar",
     "group": "Pets",
     "detail": "Pets · All-over",
-    "image": "/proofs/40.png",
+    "image": "/ruido/xolo-collar-2000.webp",
     "imageAlt": "Xolo collar · Printful",
     "variants": [
       {
@@ -1836,21 +1836,21 @@
         "label": "S",
         "cents": 2900,
         "available": true,
-        "img": "/proofs/40.png"
+        "img": "/ruido/xolo-collar-2000.webp"
       },
       {
         "id": "str-40-6b26c8e263b0c8",
         "label": "M",
         "cents": 2900,
         "available": true,
-        "img": "/proofs/40.png"
+        "img": "/ruido/xolo-collar-2000.webp"
       },
       {
         "id": "str-40-6b26c8e263b0e6",
         "label": "L",
         "cents": 2900,
         "available": true,
-        "img": "/proofs/40.png"
+        "img": "/ruido/xolo-collar-2000.webp"
       }
     ],
     "defaultVariant": "str-40-6b26c8e263b0a3"
@@ -1862,7 +1862,7 @@
     "name": "Xolo leash",
     "group": "Pets",
     "detail": "Pets · All-over",
-    "image": "/proofs/42.png",
+    "image": "/ruido/xolo-leash-2000.webp",
     "imageAlt": "Xolo leash · Printful",
     "variants": [
       {
@@ -1870,7 +1870,7 @@
         "label": "6 ft.",
         "cents": 3400,
         "available": true,
-        "img": "/proofs/42.png"
+        "img": "/ruido/xolo-leash-2000.webp"
       }
     ],
     "defaultVariant": "str-41-6b26c8095dba47"
@@ -1882,7 +1882,7 @@
     "name": "Xolo feeding mat",
     "group": "Pets",
     "detail": "Pets · All-over",
-    "image": "/proofs/43.png",
+    "image": "/ruido/xolo-feeding-mat-bone-shape-19-14-2000.webp",
     "imageAlt": "Xolo feeding mat · Printful",
     "variants": [
       {
@@ -1890,14 +1890,14 @@
         "label": "Bone shape 19″×14″",
         "cents": 3600,
         "available": true,
-        "img": "/proofs/43.png"
+        "img": "/ruido/xolo-feeding-mat-bone-shape-19-14-2000.webp"
       },
       {
         "id": "str-42-6b26c8e805d128",
         "label": "Bone shape 30″×18″",
         "cents": 4900,
         "available": true,
-        "img": "/proofs/39.png"
+        "img": "/ruido/xolo-feeding-mat-bone-shape-30-18-2000.webp"
       }
     ],
     "defaultVariant": "str-42-6b26c808dadab8"
@@ -1909,7 +1909,7 @@
     "name": "Ghost straw bottle",
     "group": "Drinkware",
     "detail": "Drinkware · Wrap",
-    "image": "/proofs/44.png",
+    "image": "/ruido/ghost-straw-bottle-2000.webp",
     "imageAlt": "Ghost straw bottle · Printful",
     "variants": [
       {
@@ -1917,7 +1917,7 @@
         "label": "32 oz",
         "cents": 4100,
         "available": true,
-        "img": "/proofs/44.png"
+        "img": "/ruido/ghost-straw-bottle-2000.webp"
       }
     ],
     "defaultVariant": "str-43-6b26c6e0a0da16"
@@ -1929,7 +1929,7 @@
     "name": "Xolo tumbler",
     "group": "Drinkware",
     "detail": "Drinkware · Wrap",
-    "image": "/proofs/45.png",
+    "image": "/ruido/xolo-tumbler-2000.webp",
     "imageAlt": "Xolo tumbler · Printful",
     "variants": [
       {
@@ -1937,7 +1937,7 @@
         "label": "20 oz",
         "cents": 4200,
         "available": true,
-        "img": "/proofs/45.png"
+        "img": "/ruido/xolo-tumbler-2000.webp"
       }
     ],
     "defaultVariant": "str-44-6b26c6e01249b7"
@@ -1949,7 +1949,7 @@
     "name": "Sunset mug",
     "group": "Drinkware",
     "detail": "Drinkware · Wrap",
-    "image": "/proofs/11.png",
+    "image": "/ruido/sunset-mug-11-oz-2000.webp",
     "imageAlt": "Sunset mug · Printful",
     "variants": [
       {
@@ -1957,21 +1957,21 @@
         "label": "11 oz",
         "cents": 1900,
         "available": true,
-        "img": "/proofs/11.png"
+        "img": "/ruido/sunset-mug-11-oz-2000.webp"
       },
       {
         "id": "str-45-6b26cf97bc9601",
         "label": "15 oz",
         "cents": 1900,
         "available": true,
-        "img": "/proofs/13.png"
+        "img": "/ruido/sunset-mug-15-oz-2000.webp"
       },
       {
         "id": "str-45-6b26d05e740527",
         "label": "20 oz",
         "cents": 2200,
         "available": true,
-        "img": "/proofs/9.png"
+        "img": "/ruido/sunset-mug-20-oz-2000.webp"
       }
     ],
     "defaultVariant": "str-45-6b26d05d117153"
@@ -1983,7 +1983,7 @@
     "name": "Lucha coaster",
     "group": "Drinkware",
     "detail": "Drinkware · Full bleed",
-    "image": "/proofs/41.png",
+    "image": "/ruido/lucha-coaster-2000.webp",
     "imageAlt": "Lucha coaster · Printful",
     "variants": [
       {
@@ -1991,7 +1991,7 @@
         "label": "3.74″×3.74″",
         "cents": 1200,
         "available": true,
-        "img": "/proofs/41.png"
+        "img": "/ruido/lucha-coaster-2000.webp"
       }
     ],
     "defaultVariant": "str-46-6b26c8e1009b35"
@@ -2003,7 +2003,7 @@
     "name": "Vinyl notebook",
     "group": "Desk",
     "detail": "Desk · Full bleed",
-    "image": "/proofs/22.png",
+    "image": "/ruido/vinyl-notebook-2000.webp",
     "imageAlt": "Vinyl notebook · Printful",
     "variants": [
       {
@@ -2011,7 +2011,7 @@
         "label": "5.5″×8.5″",
         "cents": 2400,
         "available": true,
-        "img": "/proofs/22.png"
+        "img": "/ruido/vinyl-notebook-2000.webp"
       }
     ],
     "defaultVariant": "str-47-6b26cd27dca469"
@@ -2023,7 +2023,7 @@
     "name": "Heart tough case",
     "group": "Desk",
     "detail": "Desk · Full bleed",
-    "image": "/proofs/15.png",
+    "image": "/ruido/heart-tough-case-2000.webp",
     "imageAlt": "Heart tough case · Printful",
     "variants": [
       {
@@ -2031,7 +2031,7 @@
         "label": "iPhone 17 Pro Max",
         "cents": 3200,
         "available": true,
-        "img": "/proofs/15.png"
+        "img": "/ruido/heart-tough-case-2000.webp"
       }
     ],
     "defaultVariant": "str-48-6b26cec06f4021"
@@ -2043,7 +2043,7 @@
     "name": "Fishing mouse pad",
     "group": "Desk",
     "detail": "Desk · Full bleed",
-    "image": "/proofs/46.png",
+    "image": "/ruido/fishing-mouse-pad-2000.webp",
     "imageAlt": "Fishing mouse pad · Printful",
     "variants": [
       {
@@ -2051,7 +2051,7 @@
         "label": "8.7\"x7.1\"",
         "cents": 1800,
         "available": true,
-        "img": "/proofs/46.png"
+        "img": "/ruido/fishing-mouse-pad-2000.webp"
       }
     ],
     "defaultVariant": "str-49-6b26c67f1d95e7"
@@ -2063,7 +2063,7 @@
     "name": "Xolo framed print",
     "group": "Home",
     "detail": "Home · Poster",
-    "image": "/proofs/14.png",
+    "image": "/ruido/xolo-framed-print-2000.webp",
     "imageAlt": "Xolo framed print · Printful",
     "variants": [
       {
@@ -2071,7 +2071,7 @@
         "label": "12″×16″",
         "cents": 5800,
         "available": true,
-        "img": "/proofs/14.png"
+        "img": "/ruido/xolo-framed-print-2000.webp"
       }
     ],
     "defaultVariant": "str-51-6b26cee1ea4b41"
@@ -2083,7 +2083,7 @@
     "name": "Ghost candle",
     "group": "Home",
     "detail": "Home · Candle label",
-    "image": "/proofs/47.png",
+    "image": "/ruido/ghost-candle-2000.webp",
     "imageAlt": "Ghost candle · Printful",
     "variants": [
       {
@@ -2091,7 +2091,7 @@
         "label": "Unscented",
         "cents": 2800,
         "available": true,
-        "img": "/proofs/47.png"
+        "img": "/ruido/ghost-candle-2000.webp"
       }
     ],
     "defaultVariant": "str-52-6b26c67e7c7c73"
@@ -2103,7 +2103,7 @@
     "name": "Sunset pillow",
     "group": "Home",
     "detail": "Home · All-over",
-    "image": "/proofs/21.png",
+    "image": "/ruido/sunset-pillow-2000.webp",
     "imageAlt": "Sunset pillow · Printful",
     "variants": [
       {
@@ -2111,7 +2111,7 @@
         "label": "18″×18″",
         "cents": 3600,
         "available": true,
-        "img": "/proofs/21.png"
+        "img": "/ruido/sunset-pillow-2000.webp"
       }
     ],
     "defaultVariant": "str-53-6b26cd29b763d4"
@@ -2123,7 +2123,7 @@
     "name": "Marigold throw",
     "group": "Home",
     "detail": "Home · Full bleed",
-    "image": "/proofs/23.png",
+    "image": "/ruido/marigold-throw-2000.webp",
     "imageAlt": "Marigold throw · Printful",
     "variants": [
       {
@@ -2131,7 +2131,7 @@
         "label": "50″×60″",
         "cents": 6800,
         "available": true,
-        "img": "/proofs/23.png"
+        "img": "/ruido/marigold-throw-2000.webp"
       }
     ],
     "defaultVariant": "str-54-6b26ccabcc3359"

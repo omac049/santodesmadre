@@ -8,6 +8,12 @@ const listedImages = {
   hooks: {
     'astro:build:done': async ({dir}) => {
       const page = await readFile(new URL('index.html',dir), 'utf8');
+      // Only ship responsive sizes for views that belong to a listed product or variant.
+      const photos = new URL('ruido/', dir);
+      for (const name of await readdir(photos)) {
+        const detail = name.replace(/-(540|1080)\.webp$/, '-2000.webp');
+        if (!page.includes('/ruido/' + detail + '"')) await unlink(new URL(name, photos));
+      }
       const folder = new URL('proofs/',dir);
       for (const name of await readdir(folder)) {
         if (/^\d+[a-z]*\.png$/.test(name) && !page.includes('/proofs/' + name + '"')) {

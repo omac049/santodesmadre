@@ -110,3 +110,34 @@ function deepLink(){
 }
 window.addEventListener('hashchange',deepLink);
 if(!new URLSearchParams(location.search).has('checkout')) deepLink();
+
+// Magnify the original mockup at the point tapped. Keyboard activation uses the default artwork position.
+for (const photo of all<HTMLButtonElement>('.detail-photo')) {
+  const dialog = photo.closest('dialog')!;
+  const label = photo.querySelector('span')!;
+  const zoomed = () => photo.getAttribute('aria-pressed') === 'true';
+  const setZoom = (on: boolean) => {
+    photo.setAttribute('aria-pressed', String(on));
+    label.textContent = on ? 'Zoom out' : 'Zoom';
+  };
+  const focusAt = (event: MouseEvent) => {
+    const rect = photo.getBoundingClientRect();
+    photo.style.setProperty('--x', (event.clientX - rect.left) / rect.width * 100 + '%');
+    photo.style.setProperty('--y', (event.clientY - rect.top) / rect.height * 100 + '%');
+  };
+  photo.addEventListener('click', event => {
+    const rect = photo.getBoundingClientRect();
+    const centerTap = Math.abs((event.clientY - rect.top) / rect.height - 0.5) < 0.06;
+    if (event.detail && event.target !== label && !centerTap) focusAt(event);
+    else {
+      photo.style.removeProperty('--x');
+      photo.style.removeProperty('--y');
+    }
+    setZoom(!zoomed());
+  });
+  photo.addEventListener('pointermove', event => {
+    if (zoomed()) focusAt(event);
+  });
+  dialog.addEventListener('change', () => setZoom(false));
+  dialog.addEventListener('close', () => setZoom(false));
+}
