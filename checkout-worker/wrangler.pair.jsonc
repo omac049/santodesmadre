@@ -1,0 +1,40 @@
+{
+  "name": "santo-desmadre-admin",
+  "main": "ops/gateway.mjs",
+  "compatibility_date": "2026-12-03",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "OPS_ORIGIN": "https://santo-desmadre-admin.omar-seogears.workers.dev"
+  },
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "d1_databases": [
+    {
+      "binding": "AUTH",
+      "database_name": "santo-desmadre-admin-auth",
+      "database_id": "76b5b0f2-1f48-403c-940d-7b84b490c99c",
+      "migrations_dir": "ops/auth-migrations"
+    }
+  ],
+  "rules": [
+    {
+      "type": "Text",
+      "globs": [
+        "**/ops/*.html",
+        "**/ops/**/*.txt",
+        "**/ops/*.txt"
+      ],
+      "fallthrough": true
+    }
+  ],
+  "build": {
+    "command": "./ops/node_modules/.bin/esbuild ops/login.js --bundle --minify --outfile=ops/generated/login.txt"
+  },
+  "triggers": {
+    "crons": [
+      "35 * * * *"
+    ]
+  }
+}

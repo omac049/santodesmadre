@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Order desk · Santo Desmadre</title>
+    <link rel="stylesheet" href="/ops/desk.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap mast">
+        <strong
+          ><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+            <circle cx="18" cy="18" r="17" fill="#e8b96d" />
+            <path d="M18 3 Q18 18 33 18 Q18 18 18 33 Q18 18 3 18 Q18 18 18 3" fill="#21241d" /></svg
+          >SANTO DESMADRE</strong
+        ><span id="mode">PRIVATE · READ ONLY</span
+        ><a href="/login/" id="exit">Sign out ↗</a>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <div class="top">
+        <div>
+          <p class="cap">Merch operations</p>
+          <h1>Order desk<span>.</span></h1>
+          <div id="asof" role="status">Loading recent orders…</div>
+        </div>
+        <div class="buttons">
+          <button id="refresh">↻ &nbsp; Refresh</button
+          ><button id="export" class="dark" disabled>Export CSV ↓</button>
+        </div>
+      </div>
+      <div id="notice" role="alert" hidden></div>
+      <section class="stats" aria-label="Totals for orders in view" id="stats"></section>
+      <div class="tabs" aria-label="Dashboard views">
+        <button data-panel="orders" aria-pressed="true">Orders</button
+        ><button data-panel="margins">Profitability</button
+        ><button data-panel="activity">Analytics</button>
+      </div>
+      <section id="orders">
+        <div class="toolbar">
+          <label class="search"
+            ><span>Search</span
+            ><input
+              type="search"
+              id="query"
+              placeholder="Product, reference or draft"
+              autocomplete="off"
+          /></label>
+          <label
+            >Status<select id="filter">
+              <option value="">All orders</option>
+              <option>Needs review</option>
+              <option>Manual approval</option>
+              <option>Exception</option>
+              <option>Below 25%</option>
+              <option>Shipped</option>
+            </select></label
+          >
+          <b id="counter"></b>
+        </div>
+        <div id="rows"></div>
+      </section>
+      <section id="margins" hidden>
+        <div id="split"></div>
+        <p class="fine">
+          Contribution = paid amount excluding buyer tax, including shipping, less Printful’s total and
+          the Stripe fee. Excludes overhead, ads and later adjustments. Provisional supplier totals or
+          estimated card fees stay separate. A flag highlights every margin below 25%, including approved
+          exceptions.
+        </p>
+        <div id="ledger"></div>
+      </section>
+      <section id="activity" hidden>
+        <div class="toolbar">
+          <h2>Store activity</h2>
+          <label
+            >Window<select id="range">
+              <option value="7">7 days</option>
+              <option value="30">30 days</option>
+            </select></label
+          >
+        </div>
+        <div id="chart"></div>
+        <p class="fine">
+          Daily opt-in events in UTC, including repeat actions. These counts can include automated
+          traffic. Paid orders and contribution come only from verified payment and supplier records.
+        </p>
+      </section>
+      <footer>
+        <strong>Coverage</strong> · Up to 50 recent events, 50 review events and 50 confirmation claims.
+        A reference can appear in more than one list. Older exceptions may have been resolved outside
+        this window. Verify the current status before you act. Totals cover the current feed only.
+      </footer>
+    </main>
+    <dialog id="drawer" aria-labelledby="heading">
+      <div class="drawerhead">
+        <p class="cap">Reconciliation</p>
+        <button id="close" aria-label="Close order">×</button>
+      </div>
+      <div id="detail"></div>
+    </dialog>
+    <script src="/ops/desk.js" defer></script>
+  </body>
+</html>

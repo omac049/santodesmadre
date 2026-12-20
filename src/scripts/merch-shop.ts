@@ -1,4 +1,4 @@
-export {};
+import { track } from './analytics';
 
 const shop = document.querySelector<HTMLElement>('[data-shop]');
 const api = shop?.dataset.api ?? '';
@@ -195,6 +195,10 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
     const addBtn = form.querySelector<HTMLButtonElement>('.add-button');
     const selected = () => form.querySelector<HTMLInputElement>('input[name="variant"]:checked, input[type="hidden"][name="variant"]');
 
+    card?.querySelector('.view')?.addEventListener('click', () => {
+      const v = selected();
+      if (v) track('view_item', [{ id: v.value, quantity: 1, cents: Number(v.dataset.cents), name }]);
+    });
     form.addEventListener('change', () => {
       const v = selected();
       const picture = card?.querySelector<HTMLImageElement>('dialog img')
@@ -208,12 +212,15 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
       const qty = Number((form.elements.namedItem('quantity') as HTMLSelectElement).value) || 1;
       if (busy || !v || v.disabled || !statusEl) return;
       const existing = bag.find((l) => l.id === v.value);
+      const previousQuantity = existing?.quantity ?? 0;
       if (existing) {
         existing.quantity = Math.min(MAX_QTY, existing.quantity + qty);
       } else {
         if (bag.length >= MAX_LINES) { statusEl.textContent = 'Your bag is full. Check out or remove an item first.'; return; }
         bag.push({ id: v.value, name, size: v.dataset.label ?? '', cents: Number(v.dataset.cents), image: v.dataset.photo || image, quantity: Math.min(MAX_QTY, qty) });
       }
+      const added = Math.min(MAX_QTY - previousQuantity, qty);
+      if (added > 0) track('add_to_cart', [{ id: v.value, quantity: added, cents: Number(v.dataset.cents), name }]);
       saveBag(bag);
       render();
       statusEl.textContent = existing && existing.quantity === MAX_QTY ? `Added. ${MAX_QTY} is the most per size.` : `Added ${name} to your bag.`;
@@ -252,6 +259,7 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
       } else {
         const url = new URL(data.url);
         if (url.origin !== 'https://checkout.stripe.com' || url.username || url.password) throw Error('Invalid checkout');
+        track('begin_checkout', bag);
         leaving = true;
         window.location.assign(url.href);
       }

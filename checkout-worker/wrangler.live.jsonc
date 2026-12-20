@@ -1,16 +1,19 @@
 {
   // Dedicated LIVE checkout Worker configuration (kept separate from santo-desmadre-checkout-test).
   // Before deploying live: create a production D1 database (`wrangler d1 create santo-desmadre-orders`),
-  // replace database_id below, apply migrations 0001-0003, and set live secrets via `wrangler secret put`.
+  // replace database_id below, apply migrations 0001-0004, and set live secrets via `wrangler secret put`.
   // Secrets and webhook setup: see "Live Worker and shop settings" in checkout-worker/README.md.
   "name": "santo-desmadre-checkout",
-  "main": "src/live.mjs",
-  "vars": { "SD_RUIDO_RELEASE": "enabled" },
+  "main": "ops/entry.mjs",
+  "rules": [{"type":"Text","globs":["**/ops/*.html","**/ops/*.css","**/ops/*.txt"],"fallthrough":true}],
+  "triggers": {"crons":["17 8 * * *"]},
+  "vars": { "SD_RUIDO_RELEASE": "enabled", "SHOP_METRICS": "enabled", "OPS_ORIGIN":"https://santo-desmadre-admin.omar-seogears.workers.dev" },
   "compatibility_date": "2026-12-03",
   "compatibility_flags": ["nodejs_compat"],
   "upload_source_maps": true,
   "observability": { "enabled": true },
   "d1_databases": [
+    {"binding": "AUTH", "database_name": "santo-desmadre-admin-auth", "database_id": "76b5b0f2-1f48-403c-940d-7b84b490c99c", "migrations_dir": "ops/auth-migrations"},
     {
       "binding": "ORDER_EVENTS",
       "database_name": "santo-desmadre-orders",

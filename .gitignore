@@ -13,3 +13,9 @@ checkout-worker/.wrangler/
 /studio/
 /docs/plans/2026-12-11-santo-merch.md
 /docs/plans/2026-12-11-tanda-storefront.md
+
+# Private Worker configuration
+.dev.vars
+.dev.vars.*
+
+/checkout-worker/ops/generated/

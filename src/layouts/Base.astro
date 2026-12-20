@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Analytics from '../components/Analytics.astro';
 import { playlists } from '../data/playlists';
 import { GENRE_FILTERS } from '../data/playlistMeta';
 
@@ -114,6 +115,7 @@ const isPlaylistsSection = pathname.startsWith('/playlists');
       <a href="/tos/">Terms</a>
     </nav>
     <div class="footer-meta">
+      <Analytics />
       <small>Mexican-American streetwear · {new Date().getFullYear()}</small>
     </div>
   </footer>

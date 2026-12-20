@@ -1,0 +1,392 @@
+'use strict';
+const el = (id) => document.getElementById(id);
+const demo = null;
+const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+const usd = (v) => (Number.isFinite(v) ? currency.format(v / 100) : '—');
+const percent = (v) => (Number.isFinite(v) ? (v * 100).toFixed(2) + '%' : '—');
+const stamp = (v) =>
+  new Date(v).toLocaleString('en-US', {
+    timeZone: 'America/Phoenix',
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+const escapeHtml = (s) =>
+  String(s ?? '').replace(
+    /[&<>"']/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+  );
+const sum = (a, k) => a.reduce((n, r) => n + r[k], 0);
+const readable = (s) => s.replaceAll('_', ' ');
+const title = (r) => r.lines?.join(' + ') || 'Order ' + r.key.slice(-8);
+const attention = (r) =>
+  !['Confirmed', 'Shipped'].includes(r.status) || r.basis === 'Unverified' || r.below;
+const pair = (a, b) => `<div class="pair"><span>${escapeHtml(a)}</span><b>${escapeHtml(b)}</b></div>`;
+const metric = (a, b, c) =>
+  `<div class="metric"><small>${a}</small><b>${b}</b><div class="note">${c}</div></div>`;
+const empty = (s) => `<div class="empty">${s}</div>`;
+const pill = (r) =>
+  `<span class="pill ${r.status === 'Exception' ? 'bad' : attention(r) ? 'warn' : 'good'}">${escapeHtml(r.status)}</span>`;
+let rows = [],
+  activity = null,
+  now,
+  tab = 'orders',
+  gen = 0;
+const checks = new Map();
+const steps = [
+  'Match the paid Stripe session and amount',
+  'Check Printful ID, artwork, size and quantity',
+  'Verify shipping, tax, fees and margin',
+  'Resolve holds or exceptions before manual approval',
+  'Confirm shipment and tracking separately',
+];
+function filtered() {
+  const f = el('filter').value,
+    q = el('query').value.trim().toLowerCase();
+  return rows.filter(
+    (r) =>
+      (!f || (f === 'Needs review' ? attention(r) : f === 'Below 25%' ? r.below : r.status === f)) &&
+      [r.key, title(r), ...r.drafts, ...r.risks].join(' ').toLowerCase().includes(q),
+  );
+}
+function table(items, finance = false) {
+  if (!items.length)
+    return empty(rows.length ? 'No matching orders.' : 'No orders in the current feed.');
+  return (
+    `<div class="sheet"><div class="grid columns"><span>Order / Arizona time</span><span>${finance ? 'Basis' : 'Fulfillment'}</span><span class="num">Revenue</span><span class="num">${finance ? 'Costs + fee' : 'Contribution'}</span><span class="num">Margin</span><span></span></div>` +
+    items
+      .map(
+        (
+          r,
+        ) => `<button class="grid" data-key="${escapeHtml(r.key)}"><span><strong>${escapeHtml(title(r))}</strong><span class="note">${stamp(r.at)} · ${r.drafts.length ? '#' + escapeHtml(r.drafts.join(', #')) : r.key.slice(-8)}${r.retries ? ' · ' + r.retries + (r.retries === 1 ? ' retry' : ' retries') : ''}</span><span class="mobile">${finance ? escapeHtml(r.basis) : pill(r)}</span></span>
+   <span>${finance ? escapeHtml(r.basis) : pill(r)}</span><span class="num">${usd(r.revenue)}</span>
+   <span class="num">${usd(finance ? r.cost + r.fee : r.profit)}</span>
+   <span class="num ${r.below ? 'loss' : ''}">${percent(r.margin)}<span class="note">${r.below ? 'Below 25%' : escapeHtml(r.basis)}</span></span><span class="chev">›</span></button>`,
+      )
+      .join('') +
+    '</div>'
+  );
+}
+function render() {
+  const reported = rows.filter((r) => r.basis === 'Reported'),
+    estimated = rows.filter((r) => r.basis === 'Estimate');
+  const n = reported.length,
+    e = estimated.length;
+  el('stats').innerHTML =
+    metric('Contribution', n ? usd(sum(reported, 'profit')) : '—', n + ' reported orders') +
+    metric(
+      'Reported margin',
+      n ? percent(sum(reported, 'profit') / sum(reported, 'revenue')) : '—',
+      'Weighted by revenue',
+    ) +
+    metric(
+      'Needs review',
+      rows.filter(attention).length,
+      rows.filter((r) => r.approval).length + ' manual approvals',
+    ) +
+    metric(
+      'Below 25%',
+      n + e ? rows.filter((r) => r.below).length : '—',
+      n + e + ' priced · ' + (rows.length - n - e) + ' pending',
+    );
+  const view = filtered();
+  el('counter').textContent = view.length + ' of ' + rows.length + ' references';
+  el('rows').innerHTML = table(view);
+  el('ledger').innerHTML = table(
+    [...rows].sort((a, b) => (a.margin ?? Infinity) - (b.margin ?? Infinity)),
+    true,
+  );
+  el('split').innerHTML = [reported, estimated]
+    .map((set, i) => {
+      const amount = (k) => (set.length ? usd(sum(set, k)) : '—');
+      return (
+        `<div class="panel"><h2>${i ? 'Estimated' : 'Reported'} · ${set.length}</h2>` +
+        pair('Merchandise + shipping', amount('revenue')) +
+        pair('Printful total', amount('cost')) +
+        pair('Card fees', amount('fee')) +
+        pair('Contribution', amount('profit')) +
+        pair('Margin', percent(sum(set, 'profit') / sum(set, 'revenue'))) +
+        '</div>'
+      );
+    })
+    .join('');
+  el('export').disabled =
+    tab === 'activity' ? !activity?.length : !(tab === 'orders' ? view.length : rows.length);
+  el('export').textContent =
+    tab === 'activity' ? 'Event CSV ↓' : tab === 'orders' ? 'Orders CSV ↓' : 'Margin CSV ↓';
+}
+function recent() {
+  const cutoff = new Date(Date.parse(now) - (Number(el('range').value) - 1) * 86400000)
+    .toISOString()
+    .slice(0, 10);
+  return (activity || []).filter((a) => a.day >= cutoff);
+}
+function chart() {
+  if (!activity) {
+    el('chart').innerHTML = empty('Activity is disabled or unavailable.');
+    return;
+  }
+  const actions = { page_view: 0, view_item: 0, add_to_cart: 0, begin_checkout: 0, spotify_click: 0 },
+    tops = new Map();
+  for (const a of recent()) {
+    actions[a.action] += a.hits;
+    if (a.action === 'add_to_cart') tops.set(a.title, (tops.get(a.title) || 0) + a.hits);
+  }
+  const plot = (title, entries) => {
+    const peak = Math.max(1, ...entries.map((e) => e[1]));
+    return (
+      `<div class="panel"><h2>${title}</h2>` +
+      (entries.length
+        ? entries
+            .map(
+              ([k, v]) =>
+                pair(readable(k), v) +
+                `<progress aria-label="${escapeHtml(k)}" value="${v}" max="${peak}"></progress>`,
+            )
+            .join('')
+        : empty('No bag additions in this period.')) +
+      '</div>'
+    );
+  };
+  el('chart').innerHTML =
+    plot('Shopping events', Object.entries(actions)) +
+    plot(
+      'Most added',
+      Array.from(tops)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 5),
+    );
+}
+function openDetail(key) {
+  const r = rows.find((x) => x.key === key);
+  if (!r) return;
+  const done = checks.get(key) || new Set();
+  checks.set(key, done);
+  el('detail').innerHTML =
+    `<h2 id="heading">${escapeHtml(title(r))}</h2>${pill(r)}<code>${escapeHtml(key)}</code>` +
+    pair('Printful draft', r.drafts.join(', ') || 'Unknown') +
+    pair('Repeated events', r.retries) +
+    (r.claimed ? pair('Confirmation claim', stamp(r.claimed)) : '') +
+    (r.risks.length ? `<p class="loss">${escapeHtml(r.risks.map(readable).join(' · '))}</p>` : '') +
+    '<h3>Order contribution</h3>' +
+    pair('Stripe payment', usd(r.gross)) +
+    pair('Buyer tax', usd(r.tax)) +
+    pair('Refunded', usd(r.refunded)) +
+    pair('Shipping collected', usd(r.shipping)) +
+    pair('Revenue excluding tax', usd(r.revenue)) +
+    pair('Printful total', usd(r.cost)) +
+    pair(r.feeEstimate ? 'Estimated card fee' : 'Stripe fee', usd(r.fee)) +
+    pair('Contribution · ' + r.basis, usd(r.profit)) +
+    pair('Margin', percent(r.margin)) +
+    `<p class="fine">${escapeHtml([r.note, r.supplier].filter(Boolean).join(' · '))}</p>` +
+    '<h3>Checklist</h3><p class="note">Ticks clear on refresh or lock. Export Orders CSV to keep a record. These checks never approve an order.</p>' +
+    steps
+      .map(
+        (s, i) =>
+          `<label><input type="checkbox" value="${i}" ${done.has(i) ? 'checked' : ''}>${s}</label>`,
+      )
+      .join('') +
+    '<h3>Event history · Arizona time</h3>' +
+    [...r.events]
+      .reverse()
+      .map(
+        (e) =>
+          `<div class="event">${escapeHtml(readable(e.type))} ${escapeHtml(readable(e.reason))}<div class="note">${stamp(e.at)}${e.draft ? ' · #' + escapeHtml(e.draft) : ''}</div></div>`,
+      )
+      .join('');
+  el('detail').onchange = (e) => {
+    const i = Number(e.target.value);
+    if (e.target.checked) done.add(i);
+    else done.delete(i);
+  };
+  if (!el('drawer').open) el('drawer').showModal();
+}
+function csvCell(v) {
+  let s = String(v ?? '');
+  if (typeof v === 'string' && /^[\s\u0000-\u001f]*[=+@-]/.test(s)) s = "'" + s;
+  return '"' + s.replaceAll('"', '""') + '"';
+}
+function download() {
+  const fields = [
+    'key',
+    'at',
+    'status',
+    'drafts',
+    'lines',
+    'retries',
+    'risks',
+    'gross',
+    'tax',
+    'shipping',
+    'refunded',
+    'revenue',
+    'cost',
+    'fee',
+    'feeEstimate',
+    'profit',
+    'margin',
+    'below',
+    'basis',
+    'note',
+    'checklist',
+  ];
+  const keys = tab === 'activity' ? ['day', 'action', 'title', 'hits'] : fields;
+  const source = tab === 'orders' ? filtered() : tab === 'activity' ? recent() : rows;
+  const money = ['gross', 'tax', 'shipping', 'refunded', 'revenue', 'cost', 'fee', 'profit'];
+  const body = [
+    keys.map((k) => (money.includes(k) ? k + '_usd' : k === 'margin' ? 'margin_percent' : k)),
+    ...source.map((r) =>
+      keys.map((k) => {
+        if (k === 'checklist') return [...(checks.get(r.key) || [])].map((i) => steps[i]).join(' | ');
+        if (k === 'margin' && Number.isFinite(r[k])) return +(r[k] * 100).toFixed(4);
+        if (money.includes(k) && Number.isFinite(r[k])) return r[k] / 100;
+        return Array.isArray(r[k]) ? r[k].join(' | ') : r[k];
+      }),
+    ),
+  ]
+    .map((a) => a.map(csvCell).join(','))
+    .join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\uFEFF' + body], { type: 'text/csv;charset=utf-8' }));
+  a.download = (demo ? 'demo-' : '') + 'santo-' + tab + '-' + now.slice(0, 10) + '.csv';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function banner(s) {
+  el('notice').textContent = s;
+  el('notice').hidden = !s;
+}
+async function read(path) {
+  const r = await fetch('/ops/' + path, {
+    cache: 'no-store',
+    credentials: 'same-origin',
+    redirect: 'error',
+  });
+  if (r.status===403 || r.status===401) { location.replace('/login/'); throw Error('Locked'); }
+  if (!r.ok || !r.headers.get('Content-Type')?.includes('application/json')) throw Error('Unavailable');
+  return r.json();
+}
+function clear() {
+  gen++;
+  rows = [];
+  checks.clear();
+  activity = null;
+  el('drawer').close();
+  el('detail').replaceChildren();
+  el('query').value = '';
+  el('filter').value = '';
+  render();
+  chart();
+  banner('');
+}
+async function load() {
+  clear();
+  const generation = gen;
+  el('refresh').disabled = true;
+  el('asof').textContent = 'Checking recent orders…';
+  try {
+    const data = demo || (await read('snapshot'));
+    if (gen !== generation) return;
+    now = data.now;
+    activity = data.activity;
+    rows = data.rows.map((r) => ({ ...r, basis: r.hasPaymentRef ? 'Checking' : 'Unverified' }));
+    const warnings = [];
+    if (data.caps.length)
+      warnings.push(
+        'Partial feed · ' +
+          data.caps.map(readable).join(', ') +
+          ' reached 50. Check provider history for earlier activity.',
+      );
+    if (data.ignored) warnings.push(data.ignored + ' unmatched records excluded.');
+    banner(warnings.join(' '));
+    chart();
+    render();
+    const pending = rows.filter((r) => r.hasPaymentRef);
+    for (let i = 0; i < pending.length; i += 4) {
+      const batch = pending.slice(i, i + 4);
+      el('asof').textContent = 'Checking payment and cost records · ' + i + ' of ' + pending.length;
+      const out = demo
+        ? demo.costs
+        : await read('finance?' + batch.map((r) => 'key=' + encodeURIComponent(r.key)).join('&')).catch(
+            () => [],
+          );
+      if (gen !== generation) return;
+      for (const row of batch)
+        Object.assign(
+          row,
+          out.find((r) => r.key === row.key) || { basis: 'Unverified', note: 'Refresh to retry' },
+        );
+      render();
+      if (el('drawer').open) openDetail(el('detail').querySelector('code').textContent);
+    }
+    el('asof').textContent =
+      (demo ? 'Synthetic data' : 'Updated ' + stamp(now) + ' AZ') +
+      ' · ' +
+      rows.length +
+      ' references in feed';
+  } catch {
+    if (gen === generation) {
+      clear();
+      banner('Could not verify the feed. Sign in again or retry.');
+      el('asof').textContent = 'Data unavailable';
+    }
+  } finally {
+    el('refresh').disabled = false;
+  }
+}
+document.querySelectorAll('[data-panel]').forEach(
+  (b) =>
+    (b.onclick = () => {
+      tab = b.dataset.panel;
+      for (const button of document.querySelectorAll('[data-panel]')) {
+        const active = button.dataset.panel === tab;
+        button.setAttribute('aria-pressed', String(active));
+        el(button.dataset.panel).hidden = !active;
+      }
+      render();
+    }),
+);
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-key]');
+  if (b) openDetail(b.dataset.key);
+});
+el('close').onclick = () => el('drawer').close();
+el('query').oninput = render;
+el('filter').onchange = render;
+el('export').onclick = download;
+el('range').onchange = chart;
+el('refresh').onclick = load;
+if (demo) {
+  el('mode').textContent = 'DEMO · SYNTHETIC';
+  el('exit').hidden = true;
+} else {
+  let timer;
+  const lock = () => {
+    clear();
+    el('asof').textContent = 'Locked · Refresh to recheck access';
+    el('refresh').disabled = false;
+  };
+  const reset = () => {
+    clearTimeout(timer);
+    timer = setTimeout(lock, 15 * 60 * 1000);
+  };
+  addEventListener('pagehide', lock);
+  addEventListener('pageshow', (e) => {
+    if (e.persisted) lock();
+  });
+  addEventListener('pointerdown', reset);
+  addEventListener('keydown', reset);
+  reset();
+  setTimeout(() => {lock();location.replace('/login/')}, 15 * 60 * 1000);
+  el('exit').onclick = async event => {
+    event.preventDefault();
+    lock();
+    try {
+      const r = await fetch('/auth/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}',credentials:'same-origin',redirect:'error'});
+      if(!r.ok) throw Error();
+      location.replace('/login/');
+    } catch { el('asof').textContent='Locked. Sign-out could not be confirmed. Retry or close this tab.' }
+  };
+}
+load();

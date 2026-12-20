@@ -1,0 +1,18 @@
+---
+const google = import.meta.env.PUBLIC_GOOGLE_METRICS !== 'off' ? 'GTM-P6M3LX33' : '';
+const active = import.meta.env.PUBLIC_MERCH_LIVE === 'true' && import.meta.env.PUBLIC_SHOP_METRICS !== 'off';
+---
+{active && <div id="sd-privacy" data-ga={google}>
+  <button id="sd-options" type="button">Analytics choices</button>
+  <section id="sd-choices" aria-label="Analytics choices" hidden>
+    <p id="sd-explain">May we count shop activity and playlist clicks?{google && ' Google Analytics will also use cookies.'} <a href="/private-policy/">Privacy</a></p>
+    <div><button id="sd-no" type="button">Decline</button><button id="sd-yes" type="button">Allow analytics</button></div>
+  </section>
+</div>}
+<script>import '../scripts/analytics';</script>
+<style>
+#sd-options{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;padding:0;cursor:pointer}
+#sd-choices:not([hidden]){position:fixed;z-index:90;left:50%;bottom:14px;transform:translateX(-50%);width:min(94vw,770px);display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between;padding:16px;background:#fcf7e8;color:#19261e;box-shadow:0 4px 24px #1113;border:1px solid #a39778;border-radius:10px;text-align:left;text-transform:none;letter-spacing:normal;font:14px/1.5 system-ui}
+#sd-choices p{margin:0;flex:1 1 280px;color:inherit}#sd-choices div{display:flex;gap:8px;flex-wrap:wrap}
+#sd-choices button{padding:10px 12px;border:1px solid #253229;color:#253229;background:#fffdf9;border-radius:6px;font:600 14px system-ui;cursor:pointer}#sd-choices a{color:inherit;text-decoration:underline}
+</style>

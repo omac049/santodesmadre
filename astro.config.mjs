@@ -20,5 +20,5 @@ const listedImages = {
 
 export default defineConfig({
   site: 'https://santodesmother.com',
-  integrations: [listedImages, sitemap({filter: page => new URL(page).pathname !== '/merch/'})],
+  integrations: [listedImages, sitemap({filter: page => !['/merch/', '/admin/'].includes(new URL(page).pathname)})],
 });
