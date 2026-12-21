@@ -1,3 +1,4 @@
+import { clearsFloor } from './offer-policy.mjs';
 import {catalog} from './catalog.mjs';
 import {getCustomerShippingQuote, withTimeout, MAX_STICKER_SHIPPING_SUBSIDY_CENTS} from './shipping.mjs';
 import {matchesRuido} from './ruido-art.mjs';
@@ -41,9 +42,11 @@ export async function reviewRuidoCart(items, destination, paidShipping, token, r
   }
   const recipient = {country_code:'US', state_code:destination.state, zip:destination.zip};
   if (final.address1 && final.city) Object.assign(recipient,{address1:final.address1,city:final.city,name:'Cost check'});
-  async function check(lines, shipping, buyerTax=0) {
+  async function check(lines, shipping, buyerTax=0, offer=null) {
     const subtotal = lines.reduce((n,l)=>n+catalog[l.id].cents*l.quantity,0);
-    const revenue = subtotal + shipping;
+    const promoted=offer && (offer.free || offer.discount>0);
+    const revenue = subtotal + shipping - (offer?.discount || 0);
+    if(offer && (offer.subtotal!==subtotal || offer.revenue!==revenue || offer.shipping!==shipping)) return false;
     const {costs} = await call('orders/estimate-costs',{
       shipping:'STANDARD', recipient,
       items:lines.map(({id,quantity})=>({sync_variant_id:catalog[id].sync,quantity,retail_price:(catalog[id].cents/100).toFixed(2)})),
@@ -53,9 +56,10 @@ export async function reviewRuidoCart(items, destination, paidShipping, token, r
     const total=money(costs.total), postage=money(costs.shipping), tax=money(costs.tax);
     const production=money(costs.subtotal), digitization=money(costs.digitization??0);
     const fees=money(costs.additional_fee??0)+money(costs.fulfillment_fee??0)+money(costs.vat??0);
-    if (!total || !production || !postage || postage-shipping>MAX_STICKER_SHIPPING_SUBSIDY_CENTS ||
+    if (!total || !production || !postage || postage-(offer?.free ? offer.standard : shipping)>MAX_STICKER_SHIPPING_SUBSIDY_CENTS ||
         total<postage+tax || total<production+postage+tax+fees+digitization-money(costs.discount??0)-1) return false;
     const setup=Math.max(0,lines.reduce((n,l)=>n+(catalog[l.id].setup||0),0)-digitization);
+    if(promoted) return clearsFloor(revenue,total+setup,buyerTax);
     const contribution=revenue-total-setup-30-Math.round((revenue+buyerTax)*29/1000);
     if (contribution*4>=revenue) return true;
     // Only the specific single-unit tee sizes and hats with approved exceptions.
@@ -63,8 +67,8 @@ export async function reviewRuidoCart(items, destination, paidShipping, token, r
     const floor=lines.length===1 && lines[0].quantity===1 && catalog[lines[0].id].exceptionBps;
     return Boolean(floor && Math.round(contribution*10000/revenue)>=floor);
   }
-  if (!await check(items,paidShipping,final.buyerTax)) return false;
-  if (items.length===1 && items[0].quantity===1) return true;
+  if (!await check(items,paidShipping,final.buyerTax,final.offer)) return false;
+  if (final.offer?.free || final.offer?.discount || (items.length===1 && items[0].quantity===1)) return true;
   for (const {id} of items) {
     const line=[{id,quantity:1}];
     const ship=await getCustomerShippingQuote(line,destination,token,request);

@@ -1,0 +1,609 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createHmac } from 'node:crypto';
+import { DatabaseSync } from 'node:sqlite';
+import { readFileSync } from 'node:fs';
+import { handleLive } from '../src/live.mjs';
+import { catalog } from '../src/catalog.mjs';
+
+function createTestD1() {
+  const db = new DatabaseSync(':memory:');
+  for (const file of [
+    '../migrations/0001_order_events.sql',
+    '../migrations/0002_confirmation_claims.sql',
+    '../migrations/0003_live_fulfillment_and_rate_limits.sql',
+    '../migrations/0005_first_orders.sql',
+  ]) {
+    db.exec(readFileSync(new URL(file, import.meta.url), 'utf8'));
+  }
+  return {
+    raw: db,
+    prepare(sql) {
+      return {
+        bind(...args) {
+          return {
+            async run() {
+              const res = db.prepare(sql).run(...args);
+              return { success: true, meta: { changes: Number(res.changes) } };
+            },
+            async first() {
+              return db.prepare(sql).get(...args) ?? null;
+            },
+            async all() {
+              return { results: db.prepare(sql).all(...args) };
+            },
+          };
+        },
+        async all() {
+          return { results: db.prepare(sql).all() };
+        },
+      };
+    },
+  };
+}
+
+const sign = (raw, secret, stamp = Math.floor(Date.now() / 1000)) => {
+  const sig = createHmac('sha256', secret).update(`${stamp}.${raw}`).digest('hex');
+  return `t=${stamp},v1=${sig}`;
+};
+
+const liveSession = (id = 'cs_live_order123456') => ({
+  id,
+  livemode: true,
+  status: 'complete',
+  payment_status: 'paid',
+  currency: 'usd',
+  amount_subtotal: 2900,
+  amount_total: 3655,
+  automatic_tax: { enabled: true, status: 'complete' },
+  payment_intent: {
+    id: 'pi_live_12345',
+    status: 'succeeded',
+    latest_charge: {
+      paid: true,
+      captured: true,
+      disputed: false,
+      amount_refunded: 0,
+      amount: 3655,
+      amount_captured: 3655,
+      currency: 'usd',
+    },
+  },
+  total_details: { amount_shipping: 495, amount_tax: 260, amount_discount: 0 },
+  metadata: {
+    item_0: 'tee-m:1',
+    catalog_snapshot_0: '2900:4017:5687061277',
+    quoted_state: 'AZ',
+    quoted_zip: '85001',
+    quoted_shipping_cents: '495',
+    shipping_method: 'STANDARD',
+  },
+  collected_information: {
+    shipping_details: {
+      name: 'Live Test Buyer',
+      address: { line1: '100 Central Ave', city: 'Phoenix', state: 'AZ', postal_code: '85001', country: 'US' },
+    },
+  },
+  customer_details: { email: 'buyer@example.com' },
+});
+
+const baseEnv = (db) => ({
+  STRIPE_LIVE_SECRET_KEY: 'sk_live_fixture',
+  STRIPE_LIVE_WEBHOOK_SECRET: 'whsec_live_fixture',
+  PRINTFUL_API_KEY: 'printful_fixture',
+  PRINTFUL_WEBHOOK_SECRET: 'pf_hook_secret',
+  ADMIN_API_TOKEN: 'admin_token_fixture',
+  LIVE_AUTOMATIC_FULFILLMENT: 'true',
+  ORDER_EVENTS: db,
+});
+
+const nuevo = Object.entries(catalog).filter(([, v]) => v.ruido);
+const artOf = (p) => ({
+  id: p.sync,
+  sync_variant_id: p.sync,
+  variant_id: p.variant,
+  external_id: p.reference,
+  currency: 'USD',
+  retail_price: (p.cents / 100).toFixed(2),
+  synced: true,
+  availability_status: 'active',
+  files: p.panels.map(([type, id]) => ({ type, id, status: 'ok' })),
+  options: p.threads.map(([id, value]) => ({ id, value: Array.isArray(value) ? [...value] : value })),
+});
+const [id, p] = nuevo.find(([k, item]) => k.startsWith('str-01-') && item.title.endsWith('— S'));
+const destination = { state: 'AZ', zip: '85003', city: 'Phoenix', address1: '200 W Washington St' };
+const items = [{ id, quantity: 2 }];
+const requestCart = (payload, path = '/api/checkout') =>
+  new Request('https://live.example' + path, {
+    method: 'POST',
+    headers: {
+      origin: 'https://santodesmother.com',
+      'content-type': 'application/json',
+      'CF-Connecting-IP': '203.0.113.10',
+    },
+    body: JSON.stringify({ items, destination, ...payload }),
+  });
+import { handle } from '../src/index.mjs';
+import { totals, clearsFloor, RULE } from '../src/offer-policy.mjs';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+const email = 'shopper@example.com';
+const couponId = 'sd_primera10_v1_test';
+const basket = { items, destination, email, coupon: ' primera10 ', ruleset: RULE };
+const expected = { expected_shipping: 0, expected_discount: 680, expected_cents: 6120 };
+function rig(live = false) {
+  const db = createTestD1();
+  const env = {
+    ...baseEnv(db),
+    SD_RUIDO_RELEASE: 'enabled',
+    SD_OFFERS: RULE,
+    SD_HISTORY_READY: 'yes',
+    SD_IDENTITY_KEY: 'x'.repeat(36),
+    SD_COUPON_ID: couponId,
+    STRIPE_TEST_SECRET_KEY: 'sk_test_fixture',
+    STRIPE_TEST_WEBHOOK_SECRET: 'whsec_fixture',
+  };
+  const log = { draft: undefined, calls: [], drafts: 0, status: 200, total: 4702 };
+  const send = async (url, opt) => {
+    if (typeof opt.body === 'string' && url.startsWith('https://api.stripe.com/'))
+      opt = { ...opt, body: new URLSearchParams(opt.body) };
+    log.calls.push(url);
+    if (url.endsWith('/coupons/' + couponId))
+      return Response.json({
+        id: couponId,
+        valid: true,
+        duration: 'once',
+        percent_off: 10,
+        livemode: live,
+        ...log.coupon,
+      });
+    if (url.endsWith('/customers'))
+      return Response.json({ id: 'cus_QA', livemode: live, email: opt.body.get('email') });
+    if (url.endsWith('/checkout/sessions')) {
+      if (log.status !== 200) return new Response('', { status: log.status });
+      const b = (log.form = opt.body);
+      const amount =
+        Number(b.get('line_items[0][price_data][unit_amount]')) * Number(b.get('line_items[0][quantity]'));
+      const shipping = Number(b.get('shipping_options[0][shipping_rate_data][fixed_amount][amount]'));
+      const code = b.get('discounts[0][coupon]');
+      const discount = code ? Math.round(amount / 10) : 0;
+      const sid = 'cs_' + (live ? 'live' : 'test') + '_sample12345';
+      const metadata = Object.fromEntries(
+        [...b.entries()].filter(([k]) => k.startsWith('metadata[')).map(([k, v]) => [k.slice(9, -1), v]),
+      );
+      log.session = {
+        id: sid,
+        livemode: live,
+        status: 'open',
+        payment_status: 'unpaid',
+        customer: 'cus_QA',
+        currency: 'usd',
+        url: 'https://checkout.stripe.com/g/pay/' + sid,
+        automatic_tax: { enabled: true },
+        amount_subtotal: amount,
+        total_details: { amount_discount: discount, amount_shipping: shipping, amount_tax: 0 },
+        shipping_options: [{ shipping_amount: shipping }],
+        discounts: code ? [{ coupon: code, promotion_code: null }] : [],
+        metadata,
+        ...log.override,
+      };
+      return Response.json(log.session);
+    }
+    if (url.includes('/checkout/sessions/')) return Response.json(log.session);
+    if (url.endsWith('/shipping/rates')) {
+      const body = JSON.parse(opt.body);
+      return Response.json({
+        result: [{ id: 'STANDARD', rate: body.items[0].quantity === 2 ? '7.15' : '4.95', currency: 'USD' }],
+      });
+    }
+    if (url.includes('/store/products/')) {
+      const productId = Number(url.split('/').at(-1));
+      const variants = nuevo.filter(([, v]) => v.productId === productId).map(([, v]) => artOf(v));
+      return Response.json({ code: 200, result: { sync_product: { id: productId }, sync_variants: variants } });
+    }
+    if (url.endsWith('/orders/estimate-costs')) {
+      log.recipient = JSON.parse(opt.body).recipient;
+      const costs = {
+        currency: 'USD',
+        subtotal: '36.18',
+        shipping: '7.55',
+        tax: '3.29',
+        total: (log.total / 100).toFixed(2),
+        ...log.costs,
+      };
+      return Response.json({ code: 200, result: { costs } });
+    }
+    if (url.includes('/orders/@'))
+      return log.draft ? Response.json({ result: log.draft }) : new Response(null, { status: 404 });
+    if (url.endsWith('/orders?confirm=false')) {
+      log.drafts++;
+      log.draft = { ...JSON.parse(opt.body), items: [{ ...artOf(p), quantity: 2 }], status: 'draft', id: 4567 };
+      return Response.json({ result: log.draft });
+    }
+    throw Error('Unexpected request ' + url);
+  };
+  const run = async (checkout, opts = {}) => {
+    const req = requestCart(
+      { ...basket, ...(checkout ? expected : {}), ...opts },
+      '/api/' + (live ? '' : 'test-') + (checkout ? 'checkout' : 'shipping'),
+    );
+    const res = await (live ? handleLive : handle)(req, env, send);
+    return { status: res.status, ...(await res.json()) };
+  };
+  const paid = (tax = 557) => {
+    const s = log.session;
+    const total = s.amount_subtotal + s.total_details.amount_shipping - s.total_details.amount_discount + tax;
+    const details = liveSession(s.id);
+    Object.assign(details.payment_intent.latest_charge, { amount: total, amount_captured: total });
+    log.session = {
+      ...s,
+      customer_details: { email },
+      payment_intent: details.payment_intent,
+      status: 'complete',
+      payment_status: 'paid',
+      amount_total: total,
+      total_details: { ...s.total_details, amount_tax: tax },
+      automatic_tax: details.automatic_tax,
+      collected_information: {
+        shipping_details: {
+          name: 'QA',
+          address: {
+            line1: destination.address1,
+            city: 'Phoenix',
+            state: 'AZ',
+            country: 'US',
+            postal_code: '85003',
+          },
+        },
+      },
+    };
+    return log.session;
+  };
+  const webhook = async (event, invalid = false) => {
+    const body = JSON.stringify(
+      event ?? {
+        id: 'evt_fixture',
+        type: 'checkout.session.completed',
+        livemode: live,
+        data: { object: { id: log.session.id } },
+      },
+    );
+    const sig = sign(
+      body,
+      invalid ? 'wrong' : live ? env.STRIPE_LIVE_WEBHOOK_SECRET : env.STRIPE_TEST_WEBHOOK_SECRET,
+    );
+    const req = new Request('https://qa.example/api/' + (live ? '' : 'test-') + 'stripe-webhook', {
+      method: 'POST',
+      headers: { 'Stripe-Signature': sig },
+      body,
+    });
+    const res = await (live ? handleLive : handle)(req, env, send);
+    return { status: res.status, ...(await res.json()) };
+  };
+  return { env, db, log, run, paid, webhook, send };
+}
+test('pre-discount shipping threshold, tax excluded, percentage and exact floor', () => {
+  assert.equal(totals([{ id: 'tee-m', quantity: 2 }], 495, false).shipping, 495);
+  const jersey = nuevo.find(([, v]) => v.cents === 6500)[0];
+  assert.deepEqual(totals([{ id: jersey, quantity: 1 }], 469, true), {
+    subtotal: 6500,
+    standard: 469,
+    discount: 650,
+    shipping: 0,
+    free: true,
+    revenue: 5850,
+  });
+  assert.equal(clearsFloor(10000, 8025, 0), true);
+  assert.equal(clearsFloor(10000, 8026, 0), false);
+  assert.equal(clearsFloor(10000, 8025, 500), false);
+  assert.equal(clearsFloor(10000, 0, 0), false);
+});
+test('signed sandbox checkout is read-only, replay-safe and consumes first order', async () => {
+  const { run, webhook, db, log, paid } = rig();
+  const quote = await run(false);
+  assert.deepEqual(quote, {
+    status: 200,
+    shipping_cents: 0,
+    discount_cents: 680,
+    subtotal_cents: 6800,
+    due_cents: 6120,
+    currency: 'usd',
+    ruleset: RULE,
+  });
+  assert.equal(log.session, undefined);
+  assert.equal((await run(true)).status, 200);
+  const b = log.form;
+  assert.equal(b.get('discounts[0][coupon]'), couponId);
+  assert.equal(b.get('allowed_payment_method_types[0]'), 'card');
+  assert.equal(b.get('customer_update[shipping]'), 'auto');
+  assert.equal(b.has('allow_promotion_codes'), false);
+  assert.equal(b.has('metadata[item_0]'), false);
+  assert.equal(b.has('metadata[sandbox_item_0]'), true);
+  assert.equal((await webhook()).payment, 'pending');
+  assert.equal((await run(true)).error, 'session_open');
+  paid();
+  assert.equal((await webhook(undefined, true)).status, 400);
+  for (let i = 0; i < 2; i++) assert.equal((await webhook()).fulfillment, 'validated');
+  assert.equal(log.drafts, 0);
+  assert.equal(
+    log.calls.some((x) => x.includes('/orders/@') || x.includes('confirm=')),
+    false,
+  );
+  assert.equal((await run(false, { email: ' SHOPPER@EXAMPLE.COM ' })).error, 'coupon_unavailable');
+  assert.equal((await run(false, { coupon: '' })).due_cents, 6800);
+  const entries = db.raw.prepare('SELECT * FROM sd_first_orders').all();
+  assert.equal(entries.length, 1);
+  assert.equal(entries[0].state, 'paid');
+  assert(!JSON.stringify(entries).includes(email));
+});
+test('a full-price first order consumes the code, below threshold paid shipping remains', async () => {
+  const { run, webhook, log, paid } = rig();
+  log.costs = { subtotal: '18.09', shipping: '5.35', tax: '1.65', total: '25.09' };
+  const single = { items: [{ id, quantity: 1 }] };
+  assert.equal((await run(false, single)).due_cents, 3555);
+  assert.equal(
+    (
+      await run(true, {
+        ...single,
+        coupon: '',
+        expected_cents: 3895,
+        expected_discount: 0,
+        expected_shipping: 495,
+      })
+    ).status,
+    200,
+  );
+  paid(0);
+  assert.equal((await webhook()).fulfillment, 'validated');
+  assert.equal((await run(false, single)).error, 'coupon_unavailable');
+});
+test('live-mode fixtures recheck capture and final address, reconcile one draft without confirmation', async () => {
+  const { run, webhook, log, paid } = rig(true);
+  assert.equal((await run(true)).status, 200);
+  const s = paid();
+  s.collected_information.shipping_details.address.city = 'Tempe';
+  assert.equal((await webhook()).code, 'sin_tanto_ruido_manual_review');
+  assert.equal(log.recipient.city, 'Tempe');
+  assert.equal((await webhook()).status, 202);
+  assert.equal(log.drafts, 1);
+  assert.equal(
+    log.calls.some((u) => u.endsWith('/confirm') || u.includes('confirm=true')),
+    false,
+  );
+});
+test('a refunded payment, changed cost or invalid coupon identity cannot create a draft', async () => {
+  for (const issue of [
+    'refund',
+    'cost',
+    'discount',
+    'buyer',
+    'tax',
+    'coupon',
+    'shipping',
+    'total',
+    'catalog',
+  ]) {
+    const { run, webhook, log, paid } = rig(true);
+    await run(true);
+    const s = paid();
+    switch (issue) {
+      case 'refund':
+        s.payment_intent.latest_charge.amount_refunded = 1;
+        break;
+      case 'cost':
+        log.total = 5000;
+        break;
+      case 'discount':
+        s.total_details.amount_discount--;
+        break;
+      case 'buyer':
+        s.customer_details.email = 'someone@example.com';
+        break;
+      case 'tax':
+        s.automatic_tax.status = 'failed';
+        break;
+      case 'coupon':
+        s.discounts[0].coupon = 'other';
+        break;
+      case 'shipping':
+        s.total_details.amount_shipping = 1;
+        break;
+      case 'total':
+        s.amount_total++;
+        break;
+      case 'catalog':
+        s.metadata.catalog_snapshot_0 = 'outdated';
+        break;
+    }
+    assert.equal((await webhook()).fulfillment, 'review_required', issue);
+    assert.equal(log.drafts, 0);
+  }
+});
+test('combined floor miss blocks code, requires explicit approval of safe free-shipping total', async () => {
+  const { log, run } = rig();
+  log.total = 5000;
+  assert.equal((await run(true)).error, 'coupon_unavailable');
+  assert.equal((await run(true, { coupon: '' })).error, 'requote');
+  assert.equal(log.session, undefined);
+  assert.equal((await run(false, { coupon: '' })).shipping_cents, 0);
+  assert.equal((await run(true, { coupon: '', expected_discount: 0, expected_cents: 6800 })).status, 200);
+  const other = rig();
+  other.log.total = 6000;
+  assert.equal((await other.run(true, { coupon: '' })).error, 'offer_hold');
+  assert.equal(other.log.session, undefined);
+});
+test('reject invalid code, sticker bags, stale quotes, missing history, unsupported destination and client prices', async () => {
+  for (const [patch, error] of [
+    [{ coupon: 'OTHER' }, 'invalid_coupon'],
+    [{ coupon: ['PRIMERA10'] }, 'invalid_coupon'],
+    [{ items: [...items, { id: 'sticker-3', quantity: 1 }] }, 'coupon_excluded'],
+    [{ ruleset: 'old' }, 'refresh_shop'],
+    [{ email: 'bad' }, 'email_required'],
+    [{ destination: { ...destination, address1: '' } }, 'address_required'],
+    [{ destination: { ...destination, state: 'XX' } }, 'Valid US state and five-digit ZIP required'],
+    [{ expected_discount: 0 }, 'requote'],
+    [{ expected_shipping: 1 }, 'requote'],
+    [{ expected_cents: 1, subtotal: 1 }, 'requote'],
+  ]) {
+    const { run, log } = rig();
+    assert.equal((await run(true, patch)).error, error);
+    assert.equal(log.session, undefined);
+  }
+  for (const k of ['SD_OFFERS', 'SD_HISTORY_READY', 'SD_IDENTITY_KEY', 'SD_COUPON_ID']) {
+    const { env, run } = rig();
+    delete env[k];
+    assert.equal((await run(true)).status, 503);
+  }
+});
+test('only the configured valid one-time 10% coupon is allowed and session mismatch fails closed', async () => {
+  for (const coupon of [
+    { valid: false },
+    { percent_off: 50 },
+    { duration: 'forever' },
+    { applies_to: { products: ['foo'] } },
+    { livemode: true },
+  ]) {
+    const { log, run } = rig();
+    log.coupon = coupon;
+    assert.ok((await run(true)).status >= 400);
+    assert.equal(log.session, undefined);
+  }
+  for (const override of [
+    { livemode: true },
+    { url: 'https://example.com/' },
+    { amount_subtotal: 1 },
+    { discounts: [] },
+    { allow_promotion_codes: true },
+  ]) {
+    const { log, run } = rig();
+    log.override = override;
+    assert.equal((await run(true)).status, 503);
+  }
+});
+test('concurrent checkouts have one winner, only verified expired unpaid sessions unlock', async () => {
+  const { run, log } = rig();
+  const res = await Promise.all([run(true), run(true)]);
+  assert.deepEqual(res.map((x) => x.status).sort(), [200, 409]);
+  log.session.status = 'expired';
+  log.session.payment_status = 'paid';
+  assert.equal((await run(false)).error, 'coupon_unavailable');
+  log.session.payment_status = 'unpaid';
+  assert.equal((await run(false)).status, 200);
+});
+test('definite Stripe failure allows retry, ambiguous creation holds for reconciliation', async () => {
+  for (const failure of [400, 500]) {
+    const { log, run } = rig();
+    log.status = failure;
+    assert.equal((await run(true)).status, 503);
+    log.status = 200;
+    assert.equal((await run(true)).status, failure === 400 ? 200 : 409);
+  }
+});
+test('backfill validates scope, deduplicates and omits buyer details', async () => {
+  const { env, db, run } = rig(true);
+  const session = liveSession();
+  session.customer_details.email = email;
+  const input = JSON.stringify(session) + '\n' + JSON.stringify({ ...session, id: session.id + '2' });
+  const seed = (mode, count) =>
+    execFileSync(
+      process.execPath,
+      [fileURLToPath(new URL('../scripts/seed-first-orders.mjs', import.meta.url)), mode, count],
+      { input, env: { SD_IDENTITY_KEY: env.SD_IDENTITY_KEY }, encoding: 'utf8', stdio: 'pipe' },
+    );
+  assert.throws(() => seed('test', '2'));
+  assert.throws(() => seed('live', '1'));
+  const sql = seed('live', '2');
+  assert(!sql.includes(email));
+  db.raw.exec(sql);
+  db.raw.exec(sql);
+  assert.equal(db.raw.prepare('SELECT count(*) AS n FROM sd_first_orders').get().n, 1);
+  assert.equal((await run(false)).error, 'coupon_unavailable');
+});
+test('exact $65 Phoenix quote accepts free shipping but refuses the stacked code', async () => {
+  const { run, log } = rig();
+  const jersey = nuevo.find(([, v]) => v.cents === 6500)[0];
+  log.total = 4781;
+  const input = { items: [{ id: jersey, quantity: 1 }] };
+  assert.equal((await run(false, input)).error, 'coupon_unavailable');
+  assert.equal((await run(false, { ...input, coupon: '' })).due_cents, 6500);
+  assert.equal(
+    (await run(true, { ...input, coupon: '', expected_discount: 0, expected_cents: 6500 })).status,
+    200,
+  );
+  assert.equal(log.form.get('shipping_options[0][shipping_rate_data][fixed_amount][amount]'), '0');
+});
+test('sticker bags can reach free shipping, and the supplier total must still pass', async () => {
+  const { run, log } = rig();
+  const input = { items: [...items, { id: 'sticker-3', quantity: 1 }], coupon: '' };
+  assert.equal((await run(false, input)).shipping_cents, 0);
+  log.costs = { shipping: '12.15', subtotal: '49.00', tax: '5.00', total: '66.15' };
+  assert.equal((await run(false, input)).error, 'offer_hold');
+});
+test('new sandbox sessions are never eligible for legacy fulfillment', async () => {
+  const { run, log, paid, webhook, env } = rig();
+  await run(true);
+  paid();
+  env.PRINTFUL_DRAFTS_ENABLED = 'true';
+  delete env.SD_OFFERS;
+  assert.equal((await webhook()).fulfillment, 'validated');
+  assert.equal(log.drafts, 0);
+});
+test('the pre-offer shop cannot be used to skip current checkout validation', async () => {
+  for (const live of [true, false]) {
+    const { run, log } = rig(live);
+    assert.equal((await run(true, { ruleset: undefined, coupon: undefined })).error, 'refresh_shop');
+    assert.equal(log.calls.length, 0);
+  }
+});
+
+test('Stripe form transport works with Workers and never follows a redirect', async () => {
+  const { stripeCall } = await import('../src/first-orders.mjs');
+  const calls = [];
+  const send = async (url, init) => {
+    calls.push([url, init]);
+    return Response.json({ livemode: false });
+  };
+  await stripeCall('sk_test_fixture', send, 'coupons/test_coupon');
+  await stripeCall('sk_test_fixture', send, 'customers', { email: 'first+order@example.com' }, 'sd-retry-1');
+  for (const [, opt] of calls) assert.equal(opt.redirect, 'manual');
+  const init = calls[1][1];
+  assert.equal(init.headers['Content-Type'], 'application/x-www-form-urlencoded');
+  assert.equal(init.headers['Idempotency-Key'], 'sd-retry-1');
+  assert.equal(init.body, 'email=first%2Border%40example.com');
+  await assert.rejects(
+    stripeCall('sk_test_fixture', async () => new Response(null, { status: 302 }), 'customers'),
+  );
+});
+test('post-payment validation is recorded only after the actual supplier check passes', async () => {
+  for (const total of [4702, 5500]) {
+    const { run, webhook, db, paid, log } = rig();
+    await run(true);
+    paid();
+    log.total = total;
+    const r = await webhook();
+    assert.equal(r.status, total === 4702 ? 200 : 202);
+    const count = db.raw
+      .prepare("SELECT COUNT(*) AS n FROM order_events WHERE reason='sd65_validated'")
+      .get().n;
+    assert.equal(count, total === 4702 ? 1 : 0);
+    assert.equal(log.drafts, 0);
+  }
+});
+test('supplier rate limits stop the quote and do not reserve first-order status or increase the price', async () => {
+  const { env, db, log, send } = rig();
+  const blocked = async (url, opt) =>
+    url.includes('api.printful.com/') ? new Response(null, { status: 429 }) : send(url, opt);
+  const req = requestCart({ ...basket, ...expected }, '/api/test-checkout');
+  const response = await handle(req, env, blocked);
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), { error: 'offers_unavailable' });
+  assert.equal(log.session, undefined);
+  assert.equal(db.raw.prepare('SELECT COUNT(*) AS n FROM sd_first_orders').get().n, 0);
+});
+
+test('Radar and Stripe Tax reserves keep a borderline coupon below the cutoff', () => {
+  // $61.20 net sales, $5.57 buyer tax, $3.30 total reserved fees.
+  assert.equal(clearsFloor(6120, 4872, 557), true);
+  assert.equal(clearsFloor(6120, 4873, 557), false);
+  assert.equal(clearsFloor(6120, 4702, 557), true);
+});

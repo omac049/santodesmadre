@@ -1,4 +1,5 @@
 ---
+import { offersEnabled as offers } from '../data/shopStatus';
 import { gridPhoto, hasDetail } from '../data/productPhotos';
 import Base from '../layouts/Base.astro';
 import { contactEmailReady } from '../data/store';
@@ -34,12 +35,13 @@ const testBanner = testPreview;
     <div class="merch-intro">
       <p class="kicker">{studio ? 'Private preview' : liveShop ? (showRuido ? 'Sin Tanto Ruido + Tanda 01 + Sacred Heart' : 'Tanda 01 + Sacred Heart') : testBanner ? 'Test mode' : 'Coming soon'}</p>
       <h2 class="display">The shop<span>.</span></h2>
+      {offers && <p class="offer-intro">Free standard US shipping on $65+ before discounts. Try <strong>PRIMERA10</strong> for 10% off your first eligible order. <a href="/tos/#offers">Offer details</a></p>}
       {studio && <p class="shop-test-note">Private preview · 47 products · US estimates only. No charges or orders.</p>}
       {testBanner && <p class="shop-test-note">Test shop: no real payment is taken. Use Stripe test card details only.</p>}
     </div>
 
     <StudioFilters />
-    <div class="shop" data-shop={shopEnabled ? '' : undefined} data-api={shopEnabled ? shopApi : undefined} data-path-prefix={shopEnabled ? shopPathPrefix : undefined} data-mode={studio ? 'studio' : liveShop ? 'live' : 'test'}>
+    <div class="shop" data-offers={offers ? "sd65-v1" : undefined} data-shop={shopEnabled ? '' : undefined} data-api={shopEnabled ? shopApi : undefined} data-path-prefix={shopEnabled ? shopPathPrefix : undefined} data-mode={studio ? 'studio' : liveShop ? 'live' : 'test'}>
       <p class="shop-outcome" data-shop-outcome role="status" tabindex="-1" hidden></p>
       <div class="product-grid">
         {cards.map((product) => {
@@ -114,8 +116,16 @@ const testBanner = testPreview;
             <ul class="bag-items" data-bag-items></ul>
             <p class="bag-empty" data-bag-empty>Your bag is empty. Pick a size and add something.</p>
             <div class="bag-total"><span>Subtotal</span><strong data-bag-subtotal>$0.00</strong></div>
-            {liveShop && showRuido && <div data-address hidden>
-              <p class="bag-note">For Sin Tanto Ruido, we send this address to Printful to check delivery costs before payment. Enter the same address at Stripe.</p>
+            {offers && <div class="bag-offers">
+              <strong data-progress aria-live="polite">Free US shipping at $65</strong>
+              <progress value="0" max="6500" aria-label="Merchandise toward free shipping"></progress>
+              <p class="bag-note">First order? Try PRIMERA10 for 10% off. Eligibility depends on your bag and destination. Bags with stickers are excluded from the code.</p>
+              <div class="destination"><label>Email for checkout<input type="email" required data-email maxlength="254" autocomplete="email" /></label></div>
+              <div class="destination"><label>Promo code (optional)<input data-coupon maxlength="40" autocapitalize="characters" spellcheck="false" placeholder="PRIMERA10" /></label>
+              <button type="button" data-clear-code hidden>Remove</button></div>
+            </div>}
+            {((liveShop && showRuido) || offers) && <div data-address hidden>
+              <p class="bag-note">{offers ? 'We check shipping with Printful and use your email to verify first orders. Use the same address at Stripe.' : 'For Sin Tanto Ruido, we send this address to Printful to check delivery costs before payment. Enter the same address at Stripe.'}</p>
               <div class="destination street">
                 <label>Street address<input data-street autocomplete="shipping address-line1" maxlength="120" /></label>
                 <label>City<input data-city autocomplete="shipping address-level2" maxlength="80" /></label>
@@ -125,7 +135,7 @@ const testBanner = testPreview;
               <label>US state<input data-state aria-label="US state" maxlength="2" placeholder="AZ" autocomplete="shipping address-level1" value={studio ? "AZ" : undefined} /></label>
               <label>ZIP code<input data-zip aria-label="ZIP code" maxlength="5" inputmode="numeric" placeholder="85701" autocomplete="shipping postal-code" value={studio ? "85003" : undefined} /></label>
             </div>
-            {(studio || liveShop) && <div class="shipping"><button data-quote type="button" disabled>Estimate US shipping</button> <output data-estimate aria-live="polite"></output></div>}
+            {(studio || liveShop || offers) && <div class="shipping"><button data-quote type="button" disabled>{offers ? 'Check offers & shipping' : 'Estimate US shipping'}</button> <output data-estimate aria-live="polite"></output></div>}
             <p class="bag-note">{studio ? 'Private pricing projection. No payment or order.' : 'Final US shipping and sales tax appear before you pay.'}</p>
             <button type="button" class="button checkout-button" data-checkout disabled>Checkout <span aria-hidden="true">→</span></button>
             <p class="bag-status" data-shop-status role="status" aria-live="polite"></p>
@@ -156,6 +166,18 @@ const testBanner = testPreview;
   .destination { display:flex; gap:.75rem; font-size:.82rem; }
   .destination.street { grid-template-columns:1fr; }
   .destination input { display:block; width:100%; padding:.55rem; color:var(--cream); border:1px solid #756543; background:#171714; font:inherit; }
+  .offer-intro, .bag-offers strong { color:var(--gold); }
+  .offer-intro a { color:inherit; text-decoration:underline; }
+  .bag-offers { display:grid; gap:.45rem; min-width:0; }
+  .bag[data-empty] .bag-offers { display:none; }
+  .bag-offers progress { width:100%; height:.4rem; accent-color:var(--gold); }
+  .bag-offers .destination { display:flex; align-items:end; }
+  .bag-offers label { flex:1; min-width:0; }
+  .bag-offers button { background:none; color:var(--gold); text-decoration:underline; border:0; cursor:pointer; min-height:44px; }
+  [data-offers] .destination input { font-size:1rem; box-sizing:border-box; }
+  [data-offers] .shipping { flex-direction:column; align-items:start; gap:.5rem; }
+  [data-offers] .shipping button { min-height:44px; font-weight:bold; }
+  [data-offers] .shipping output { white-space:pre-line; line-height:1.5; }
   .shipping { display:flex; justify-content:space-between; font-size:.9rem; }
   .shipping button { padding:0; color:var(--gold); background:none; border:none; text-decoration:underline; cursor:pointer; }
   .shipping button:disabled { opacity:.6; cursor:default; }

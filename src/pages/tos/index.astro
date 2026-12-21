@@ -1,4 +1,5 @@
 ---
+import { offersEnabled } from '../../data/shopStatus';
 import PolicyPage from '../../components/PolicyPage.astro';
 ---
 <PolicyPage
@@ -14,6 +15,11 @@ import PolicyPage from '../../components/PolicyPage.astro';
   <h2>Payment and tax</h2>
   <p>Payment is taken by Stripe when you complete checkout. Sales tax is calculated at checkout where it applies. Your order is accepted once payment succeeds and you receive a receipt.</p>
 
+  {offersEnabled && <section id="offers">
+    <h2>Shipping and first orders</h2>
+    <p>Standard US shipping is free on $65 or more in merchandise before discounts and tax. Enter PRIMERA10 in your bag for 10% off eligible merchandise on your first paid order per email address. Eligibility depends on your items and delivery costs. Bags containing stickers are excluded from the code. A refund does not reset eligibility.</p>
+    <p>You can combine the code with free shipping when both appear in your quote. Check the total before opening Stripe. If a code is unavailable, remove it and check again. Changing your shipping address at checkout may delay your order for review.</p>
+  </section>}
   <h2>Printing and shipping</h2>
   <p>Every item is made to order by our fulfillment partner, Printful. We ship to US addresses only. See our <a href="/shipping/">shipping policy</a> for details and estimates.</p>
 

@@ -1,6 +1,6 @@
 import collection from './sinTantoRuido.json';
 import tanda from '../../checkout-worker/src/tanda.json';
-import { merchLive } from './shopStatus';
+import { merchLive, offersEnabled } from './shopStatus';
 import { merchProducts, type MerchProduct } from './merch';
 
 export interface StoreCard extends MerchProduct {
@@ -17,8 +17,8 @@ if (studio && (import.meta.env.PUBLIC_MERCH_LIVE === 'true' || import.meta.env.P
   throw new Error('Private proofs require an isolated build.');
 }
 
-export const showRuido = studio || (merchLive && (process.env.SD_RUIDO_RELEASE ?? 'enabled') === 'enabled');
-export const expanded = studio || merchLive;
+export const showRuido = studio || ((merchLive || offersEnabled) && (process.env.SD_RUIDO_RELEASE ?? 'enabled') === 'enabled');
+export const expanded = studio || merchLive || offersEnabled;
 const released: StoreCard[] = tanda.map(({ variants, ...card }) => ({
   ...card,
   variants: variants.map(({ id, label, cents }) => ({ id, label, cents })),

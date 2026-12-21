@@ -1,3 +1,6 @@
+import {offerCheckout} from './offers.mjs';
+import {RULE} from './offer-policy.mjs';
+import {recordPaidBuyer} from './first-orders.mjs';
 import {reviewRuidoCart} from './ruido-review.mjs';
 // LIVE PRODUCTION WORKER (separate from santo-desmadre-checkout-test).
 // Strictly enforces live Stripe keys/events only and refuses any test credentials or events.
@@ -272,7 +275,7 @@ async function handleStripeWebhook(request, env, stripeFetch) {
     return reply({ error: 'Unable to verify payment' }, 502, false);
   }
 
-  if (session.livemode !== true) return reply({ error: 'Non-live session rejected' }, 400, false);
+  if (session.id !== id || session.livemode !== true) return reply({ error: 'Non-live session rejected' }, 400, false);
   if (session.payment_status !== 'paid') return reply({ received: true, payment: 'pending' }, 200, false);
 
   try {
@@ -285,9 +288,19 @@ async function handleStripeWebhook(request, env, stripeFetch) {
   const autoConfirm = env.LIVE_AUTOMATIC_FULFILLMENT === 'true';
 
   try {
+    if ((session.metadata?.sd_rule || (env.SD_OFFERS === RULE && session.metadata?.item_0)) &&
+        !await recordPaidBuyer(env, session)) throw new OrderReviewError('buyer_mismatch','Check buyer history');
+    if (session.metadata?.sd_rule) {
+      const pi = session.payment_intent, charge = pi?.latest_charge;
+      if (pi?.status !== 'succeeded' || charge?.captured !== true || charge.paid !== true ||
+          charge.disputed !== false || charge.amount_refunded !== 0 || charge.amount_captured !== session.amount_total ||
+          charge.amount !== session.amount_total || charge.currency !== 'usd') {
+        throw new OrderReviewError('payment_needs_review','Check capture, refund or dispute');
+      }
+    }
     const draftResult = await createDraft(session, env.PRINTFUL_API_KEY, stripeFetch, {
       expectedMode: 'live',
-      allowSubmitted: autoConfirm,
+      allowSubmitted: autoConfirm, couponId: env.SD_COUPON_ID,
     });
 
     if (!draftResult.alreadySubmitted) {
@@ -300,6 +313,10 @@ async function handleStripeWebhook(request, env, stripeFetch) {
     }
 
     // One unconfirmed draft for the whole cart, including any Sacred Heart lines.
+    if (session.metadata?.sd_rule === RULE &&
+        (session.metadata.sd_coupon || session.total_details?.amount_shipping === 0)) {
+      draftResult.review ||= 'promotion_manual_review';
+    }
     if (draftResult.review) {
       if (draftResult.alreadySubmitted) {
         return reply({ received: true, fulfillment: 'submitted', reconciled: true }, 200, false);
@@ -578,6 +595,10 @@ export async function handleLive(request, env, stripeFetch = fetch) {
   const destination = validateDestination(payload?.destination);
   if (!destination) return reply({ error: 'Valid US state and five-digit ZIP required' }, 400);
 
+  if (env.SD_OFFERS === RULE || payload.ruleset !== undefined || payload.coupon !== undefined) {
+    return offerCheckout({items, destination, payload, env, request: stripeFetch, reply,
+      live: true, checkout: isCheckout});
+  }
   const address1 = payload.destination.address1;
   const city = payload.destination.city;
   const validField = (s,min,max) => typeof s === 'string' && s.trim().length >= min && s.length <= max && !/[\x00-\x1f\x7f]/.test(s);

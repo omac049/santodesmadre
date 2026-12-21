@@ -1,3 +1,6 @@
+import {offerCheckout} from './offers.mjs';
+import {RULE} from './offer-policy.mjs';
+import {recordPaidBuyer} from './first-orders.mjs';
 // TEST ONLY: this Worker creates Stripe test sessions and Printful drafts; it never confirms orders.
 // Prices are controlled here, never accepted from the browser.
 import { catalog, catalogSnapshot, getTaxCode } from './catalog.mjs';
@@ -52,11 +55,11 @@ async function readBodyLimited(request, maxBytes) {
   }
 }
 
-export function validateCart(items) {
+export function validateCart(items, allowCollection = false) {
   if (!Array.isArray(items) || items.length < 1 || items.length > 10) return null;
   const seen = new Set();
   for (const item of items) {
-    if (!item || typeof item !== 'object' || typeof item.id !== 'string' || !Object.hasOwn(catalog, item.id) || catalog[item.id].ruido || seen.has(item.id) || !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 5) return null;
+    if (!item || typeof item !== 'object' || typeof item.id !== 'string' || !Object.hasOwn(catalog, item.id) || catalog[item.id].proofHold || (catalog[item.id].ruido && !allowCollection) || seen.has(item.id) || !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 5) return null;
     seen.add(item.id);
   }
   return items;
@@ -66,7 +69,7 @@ export async function handle(request, env, stripeFetch = fetch) {
   const url = new URL(request.url);
   if (url.pathname === '/api/test-stripe-webhook') {
     if (request.method !== 'POST') return reply({ error: 'Method not allowed' }, 405, false);
-    if (!env.STRIPE_TEST_WEBHOOK_SECRET || !env.PRINTFUL_API_KEY || env.PRINTFUL_DRAFTS_ENABLED !== 'true' || !/^(sk|rk)_test_/.test(env.STRIPE_TEST_SECRET_KEY || '')) {
+    if (!env.STRIPE_TEST_WEBHOOK_SECRET || !env.PRINTFUL_API_KEY || (env.PRINTFUL_DRAFTS_ENABLED !== 'true' && env.SD_OFFERS !== RULE) || !/^(sk|rk)_test_/.test(env.STRIPE_TEST_SECRET_KEY || '')) {
       return reply({ error: 'Test fulfillment is not configured' }, 503, false);
     }
     const bodyResult = await readBodyLimited(request, 65536);
@@ -104,6 +107,7 @@ export async function handle(request, env, stripeFetch = fetch) {
       return reply({ error: 'Unable to verify payment' }, 502, false);
     }
 
+    if (session.id !== id || session.livemode !== false) return reply({error:'Session mismatch'},400,false);
     if (session.payment_status !== 'paid') {
       return reply({ received: true, payment: 'pending' }, 200, false);
     }
@@ -118,6 +122,13 @@ export async function handle(request, env, stripeFetch = fetch) {
     }
 
     try {
+      if (session.metadata?.sd_rule || env.SD_OFFERS === RULE) {
+        if (session.metadata?.sd_rule !== RULE) return reply({received:true, ignored:true},200,false);
+        if (!await recordPaidBuyer(env,session)) throw new OrderReviewError('buyer_mismatch','Check buyer history');
+        await createDraft(session,env.PRINTFUL_API_KEY,stripeFetch,{couponId:env.SD_COUPON_ID});
+        await recordOrderEvent(env.ORDER_EVENTS, {sessionId:id,eventId,outcome:'received',reason:'sd65_validated'});
+        return reply({received:true,fulfillment:'validated'},200,false);
+      }
       const result = await createDraft(session, env.PRINTFUL_API_KEY, stripeFetch);
       await recordOrderEvent(env.ORDER_EVENTS, { sessionId: id, eventId, outcome: 'draft', draftId: result.id });
       console.log(JSON.stringify({
@@ -166,11 +177,16 @@ export async function handle(request, env, stripeFetch = fetch) {
   let payload;
   try { payload = JSON.parse(bodyResult.text); } catch { return reply({ error: 'Invalid request' }, 400); }
 
-  const items = validateCart(payload?.items);
+  if (payload?.ruleset === RULE && env.SD_OFFERS !== RULE) return reply({error:'offers_unavailable'},503);
+  const items = validateCart(payload?.items, env.SD_OFFERS === RULE && env.SD_RUIDO_RELEASE === 'enabled');
   if (!items) return reply({ error: 'Invalid cart' }, 400);
   const destination = validateDestination(payload?.destination);
   if (!destination) return reply({ error: 'Valid US state and five-digit ZIP required' }, 400);
 
+  if (env.SD_OFFERS === RULE || payload.ruleset !== undefined || payload.coupon !== undefined) {
+    return offerCheckout({items, destination, payload, env, request: stripeFetch, reply,
+      live: false, checkout: url.pathname === '/api/test-checkout'});
+  }
   let quote;
   try { quote = await getCustomerShippingQuote(items, destination, env.PRINTFUL_API_KEY, stripeFetch); }
   catch { return reply({ error: 'Shipping quote unavailable' }, 502); }

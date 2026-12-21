@@ -1,0 +1,187 @@
+import { catalog, catalogSnapshot, getTaxCode } from './catalog.mjs';
+import { CODE, RULE, totals, couponAllowed } from './offer-policy.mjs';
+import { getCustomerShippingQuote } from './shipping.mjs';
+import { reviewRuidoCart } from './ruido-review.mjs';
+import { emailOf, identity, buyerState, reserve, release, bindSession, stripeCall } from './first-orders.mjs';
+
+const validAddress = (s, min, max) =>
+  typeof s === 'string' && s.trim().length >= min && s.length <= max && !/[\x00-\x1f\x7f]/.test(s);
+const meta = (name) => 'metadata[' + name + ']';
+export function checkoutForm(items, destination, offer, options) {
+  const { live, customer, claim, couponId, now } = options;
+  const base = 'https://santodesmother.com/merch/?checkout=';
+  const form = {
+    mode: 'payment',
+    expires_at: String(now + 2100),
+    success_url: base + (live ? 'success' : 'test-success'),
+    cancel_url: base + (live ? 'cancelled' : 'test-cancelled'),
+    customer,
+    'customer_update[shipping]': 'auto',
+    'automatic_tax[enabled]': 'true',
+    'allowed_payment_method_types[0]': 'card',
+    'shipping_address_collection[allowed_countries][0]': 'US',
+    'shipping_options[0][shipping_rate_data][type]': 'fixed_amount',
+    'shipping_options[0][shipping_rate_data][display_name]': offer.free
+      ? 'Free standard US shipping'
+      : 'Standard shipping',
+    'shipping_options[0][shipping_rate_data][fixed_amount][amount]': String(offer.shipping),
+    'shipping_options[0][shipping_rate_data][fixed_amount][currency]': 'usd',
+    [meta('sd_rule')]: RULE,
+    [meta('sd_standard')]: String(offer.standard),
+    [meta('quoted_state')]: destination.state,
+    [meta('quoted_zip')]: destination.zip,
+    [meta('quoted_shipping_cents')]: String(offer.shipping),
+    [meta('shipping_method')]: 'STANDARD',
+  };
+  if (claim) form[meta('sd_claim')] = claim;
+  if (offer.discount) {
+    form['discounts[0][coupon]'] = couponId;
+    form[meta('sd_coupon')] = couponId;
+  }
+  items.forEach(({ id, quantity }, i) => {
+    const k = 'line_items[' + i + ']';
+    form[k + '[price_data][currency]'] = 'usd';
+    form[k + '[price_data][unit_amount]'] = String(catalog[id].cents);
+    form[k + '[price_data][product_data][name]'] = catalog[id].title;
+    form[k + '[price_data][product_data][tax_code]'] = getTaxCode(id);
+    form[k + '[quantity]'] = String(quantity);
+    // Legacy test webhooks cannot fulfill these sessions.
+    form[meta((live ? 'item_' : 'sandbox_item_') + i)] = id + ':' + quantity;
+    form[meta('catalog_snapshot_' + i)] = catalogSnapshot(id);
+  });
+  return form;
+}
+
+export async function offerCheckout({ items, destination, payload, env, request, live, checkout, reply }) {
+  const key = live ? env.STRIPE_LIVE_SECRET_KEY : env.STRIPE_TEST_SECRET_KEY;
+  const reject = (reason, status = 409) => reply({ error: reason }, status);
+  if (payload.ruleset !== RULE) return reject('refresh_shop');
+  if (
+    env.SD_HISTORY_READY !== 'yes' ||
+    !env.ORDER_EVENTS ||
+    env.SD_OFFERS !== RULE ||
+    !env.SD_IDENTITY_KEY ||
+    env.SD_IDENTITY_KEY.length < 32
+  )
+    return reject('offers_unavailable', 503);
+  const raw = payload.coupon ?? '';
+  if (typeof raw !== 'string' || raw.length > 40) return reject('invalid_coupon', 400);
+  const coupon = raw.trim().toUpperCase();
+  if (coupon && coupon !== CODE) return reject('invalid_coupon', 400);
+  if (coupon && !couponAllowed(items)) return reject('coupon_excluded');
+  const { address1, city } = payload.destination;
+  if (!validAddress(address1, 3, 120) || !validAddress(city, 2, 80)) return reject('address_required', 400);
+  const email = emailOf(payload.email);
+  if (!email) return reject('email_required', 400);
+  try {
+    const buyer = identity(email, env.SD_IDENTITY_KEY);
+    const state = await buyerState(env, buyer, key, request);
+    if (state === 'pending') return reject('session_open');
+    if (coupon && state === 'paid') return reject('coupon_unavailable');
+    const couponId = env.SD_COUPON_ID;
+    if (coupon) {
+      if (!/^[a-zA-Z0-9_-]{1,100}$/.test(couponId ?? '')) return reject('offers_unavailable', 503);
+      const c = await stripeCall(key, request, 'coupons/' + couponId);
+      if (
+        c.id !== couponId ||
+        c.valid !== true ||
+        c.percent_off !== 10 ||
+        c.duration !== 'once' ||
+        c.applies_to?.products?.length ||
+        c.applies_to?.billable_items?.length
+      )
+        return reject('coupon_unavailable');
+    }
+    const standard = (await getCustomerShippingQuote(items, destination, env.PRINTFUL_API_KEY, request)).cents;
+    const offer = totals(items, standard, !!coupon);
+    const promo = offer.free || offer.discount > 0;
+    const valid =
+      (!promo && !items.some(({ id }) => catalog[id].ruido)) ||
+      (await reviewRuidoCart(items, destination, offer.shipping, env.PRINTFUL_API_KEY, request, {
+        city: city.trim(),
+        address1: address1.trim(),
+        offer,
+        buyerTax: promo ? Math.ceil(offer.revenue / 10) : 0,
+      }));
+    if (!valid) return reject(coupon ? 'coupon_unavailable' : 'offer_hold');
+    const amounts = {
+      shipping_cents: offer.shipping,
+      discount_cents: offer.discount,
+      subtotal_cents: offer.subtotal,
+      due_cents: offer.revenue,
+      currency: 'usd',
+      ruleset: RULE,
+    };
+    if (!checkout) return reply(amounts);
+    if (
+      payload.expected_cents !== offer.revenue ||
+      payload.expected_discount !== offer.discount ||
+      payload.expected_shipping !== offer.shipping
+    )
+      return reject('requote');
+    const claim = state === 'paid' ? null : await reserve(env.ORDER_EVENTS, buyer);
+    if (state !== 'paid' && !claim) return reject('session_open');
+    // Never attach an existing customer's payment methods based on an unverified email.
+    let customer;
+    try {
+      customer = await stripeCall(
+        key,
+        request,
+        'customers',
+        { email },
+        'sd-email-' + (claim || crypto.randomUUID()),
+      );
+      if (!/^cus_[a-zA-Z0-9]+$/.test(customer.id) || emailOf(customer.email) !== email)
+        throw Error('Customer mismatch');
+    } catch (err) {
+      if (claim) await release(env.ORDER_EVENTS, claim);
+      throw err;
+    }
+    const form = checkoutForm(items, destination, offer, {
+      live,
+      customer: customer.id,
+      claim,
+      couponId,
+      now: Math.floor(Date.now() / 1000),
+    });
+    let session;
+    try {
+      session = await stripeCall(
+        key,
+        request,
+        'checkout/sessions',
+        form,
+        'sd-checkout-' + (claim || crypto.randomUUID()),
+      );
+    } catch (error) {
+      if (claim && error.rejected) await release(env.ORDER_EVENTS, claim);
+      throw error;
+    }
+    if (!new RegExp('^cs_' + (live ? 'live' : 'test') + '_[a-zA-Z0-9_-]+$').test(session.id))
+      throw Error('Session mismatch');
+    if (claim) await bindSession(env.ORDER_EVENTS, claim, session.id);
+    const url = new URL(session.url);
+    if (
+      url.origin !== 'https://checkout.stripe.com' ||
+      url.username ||
+      url.password ||
+      session.status !== 'open' ||
+      session.currency !== 'usd' ||
+      session.automatic_tax?.enabled !== true ||
+      session.allow_promotion_codes === true ||
+      session.metadata?.sd_rule !== RULE ||
+      (session.metadata.sd_claim || null) !== (claim || null) ||
+      (session.discounts?.length || 0) !== Number(!!coupon) ||
+      (coupon && session.discounts[0].coupon !== couponId) ||
+      session.customer !== customer.id ||
+      session.amount_subtotal !== offer.subtotal ||
+      session.total_details?.amount_discount !== offer.discount ||
+      session.shipping_options?.length !== 1 ||
+      session.shipping_options[0].shipping_amount !== offer.shipping
+    )
+      throw Error('Session quote mismatch');
+    return reply({ url: url.href, ...amounts });
+  } catch {
+    return reject('offers_unavailable', 503);
+  }
+}

@@ -20,6 +20,9 @@ export async function confirmPaidLiveDraft({ sessionId, env, request = fetch, ex
   if (!stripeResponse.ok) throw new TransientFulfillmentError('stripe_unavailable', 'Unable to verify live payment');
   const session = await stripeResponse.json();
   if (session.id !== sessionId) throw new OrderReviewError('invalid_session', 'Unexpected Stripe session');
+  if (session.metadata?.sd_rule && (session.metadata.sd_coupon || session.total_details?.amount_shipping === 0)) {
+    throw new OrderReviewError('promotion_manual_review', 'Verify the final supplier quote before confirming');
+  }
   const intent = session.payment_intent;
   const charge = intent?.latest_charge;
   if (!Number.isSafeInteger(session.amount_total) || session.amount_total <= 0 || intent?.status !== 'succeeded' || charge?.paid !== true || charge?.captured !== true || charge?.disputed !== false ||

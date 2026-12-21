@@ -40,7 +40,8 @@ function saveBag(bag: BagLine[]) {
 
 function showCheckoutOutcome(outcome: HTMLElement, clearBag: () => void) {
   const params = new URLSearchParams(window.location.search);
-  const result = params.get('checkout');
+  const raw = params.get('checkout');
+  const result = !isLive && raw?.startsWith('test-') ? raw.slice(5) : raw;
   const messages: Record<string, string> = {
     success: isLive
       ? 'Thanks for visiting checkout. Check your email for a Stripe receipt to confirm payment.'
@@ -60,10 +61,23 @@ function showCheckoutOutcome(outcome: HTMLElement, clearBag: () => void) {
 
 async function errorMessage(response: Response): Promise<string> {
   if (response.status === 429) return 'Too many tries in a short time. Please wait a minute and try again.';
-  if (response.status === 409) return 'One or more items are on hold. Please review your bag.';
-  if (response.status === 400) {
+  if ([409,400,503].includes(response.status)) {
     try {
       const data = await response.json();
+      const reasons: Record<string,string> = {
+        invalid_coupon: 'Check the code or remove it and check your total again.',
+        coupon_excluded: 'PRIMERA10 excludes bags with stickers. Remove the code or the stickers and check again.',
+        coupon_unavailable: 'PRIMERA10 isn’t available for this order. Remove the code and check your total again.',
+        session_open: 'A checkout is already open. Return to Stripe or retry in 35 minutes. Contact us if it persists.',
+        offer_hold: 'We can’t verify this offer for your bag. Check your address or try a different combination.',
+        email_required: 'Enter a valid email for checkout.',
+        address_required: 'Check your street address and city.',
+        requote: 'The total changed. Please check offers and shipping again.',
+        refresh_shop: 'Refresh the shop to check the latest offers.',
+        offers_unavailable: 'We couldn’t verify this total. Please try again shortly.',
+      };
+      if (Object.hasOwn(reasons,data?.error)) return reasons[data.error];
+      if (response.status === 409) return 'One or more items are on hold. Please review your bag.';
       if (data?.error === 'Valid US state and five-digit ZIP required') return 'Check your US state and ZIP code.';
       if (data?.error === 'Invalid cart') return 'Please check your bag: up to 5 of each item.';
     } catch { /* fall through */ }
@@ -94,17 +108,34 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
   const address = shop.querySelector<HTMLElement>('[data-address]');
   const street = shop.querySelector<HTMLInputElement>('[data-street]');
   const city = shop.querySelector<HTMLInputElement>('[data-city]');
-  const wantsAddress = () => isLive && bag.some(({id}) => /^(?:sticker-)?str-/.test(id));
+  const offers = shop.dataset.offers === 'sd65-v1';
+  const email = shop.querySelector<HTMLInputElement>('[data-email]');
+  const code = shop.querySelector<HTMLInputElement>('[data-coupon]');
+  const clear = shop.querySelector<HTMLButtonElement>('[data-clear-code]');
+  const progress = shop.querySelector<HTMLElement>('[data-progress]');
+  const meter = shop.querySelector<HTMLProgressElement>('.bag-offers progress');
+  let confirmed: {expected_cents:number,expected_shipping:number,expected_discount:number} | null = null;
+  const wantsAddress = () => offers || (isLive && bag.some(({id}) => /^(?:sticker-)?str-/.test(id)));
   const quote = shop.querySelector<HTMLButtonElement>('[data-quote]');
   const estimate = shop.querySelector<HTMLElement>('[data-estimate]');
   let revision = 0;
   const invalidateQuote = () => {
     revision++;
+    confirmed = null;
+    if (offers && checkoutBtn) checkoutBtn.disabled = true;
+    if (clear) clear.hidden = !code?.value;
+
     if (estimate) estimate.textContent = '';
     if (quote) quote.disabled = !bag.length || busy;
     if (statusEl && !busy) statusEl.textContent = '';
   };
-  for (const input of [state, zip, street, city]) input?.addEventListener('input', invalidateQuote);
+  clear?.addEventListener('click', () => {
+    if (busy || !code) return;
+    code.value = '';
+    invalidateQuote();
+    quote?.focus();
+  });
+  for (const input of [state, zip, street, city, email, code]) input?.addEventListener('input', invalidateQuote);
 
   const payload = (checkout = false) => {
     const destination = { state: state.value.trim().toUpperCase(), zip: zip.value.trim() };
@@ -115,19 +146,23 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
       return null;
     }
     const lines = bag.map(({id, quantity}) => ({id, quantity}));
-    if (checkout && wantsAddress()) {
+    if ((offers || checkout) && wantsAddress()) {
       const address1 = street?.value.trim(), town = city?.value.trim();
       if (!address1 || address1.length < 3 || !town || town.length < 2) {
         if (statusEl) statusEl.textContent = 'Enter a street address and city to check delivery costs.';
         (!address1 || address1.length < 3 ? street : city)?.focus();
         return null;
       }
-      return JSON.stringify({items: lines, destination: {...destination, address1, city: town}});
+      if (offers && (!email?.reportValidity() || (checkout && !confirmed))) return null;
+      const fields = offers ? {email:email?.value.trim(),coupon:code?.value.trim(),ruleset:shop.dataset.offers,
+        ...(checkout ? confirmed : {})} : {};
+      return JSON.stringify({items: lines, destination: {...destination, address1, city: town}, ...fields});
     }
     return JSON.stringify({items: lines, destination});
   };
   quote?.addEventListener('click', async () => {
     if (!estimate || !statusEl || busy || !bag.length) return;
+    invalidateQuote();
     const body = payload();
     if (!body) return;
     const current = ++revision;
@@ -136,16 +171,29 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
     statusEl.textContent = '';
     try {
       const response = await fetch(api + pathPrefix + 'shipping', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body, signal: AbortSignal.timeout(15000),
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body, signal: AbortSignal.timeout(offers ? 45000 : 15000),
       });
       if (!response.ok) {
         const message = await errorMessage(response);
         if (revision === current) { estimate.textContent = ''; statusEl.textContent = message; }
         return;
       }
-      const { shipping_cents: cents, currency } = await response.json();
+      const { shipping_cents: cents, currency, discount_cents: discount, subtotal_cents: subtotal, due_cents: due, ruleset } = await response.json();
       if (currency !== 'usd' || !Number.isSafeInteger(cents) || cents < 0) throw Error('Invalid rate');
-      if (revision === current) estimate.textContent = usd.format(cents / 100);
+      if (revision !== current) return;
+      if (offers && checkoutBtn) {
+        const expectedSubtotal = bag.reduce((n,l) => n+l.cents*l.quantity,0);
+        if (ruleset !== shop.dataset.offers || subtotal !== expectedSubtotal ||
+            discount !== (code?.value.trim() ? Math.round(subtotal/10) : 0) ||
+            (subtotal >= 6500 && cents !== 0) || due !== subtotal-discount+cents) throw Error('Check quote');
+        confirmed = {expected_cents:due,expected_shipping:cents,expected_discount:discount};
+        estimate.textContent = [
+          discount ? 'PRIMERA10  −'+usd.format(discount/100) : '',
+          'Standard shipping  '+(cents ? usd.format(cents/100) : 'Free'),
+          'Total before tax  '+usd.format(due/100)
+        ].filter(Boolean).join('\n');
+        checkoutBtn.disabled = false;
+      } else estimate.textContent = usd.format(cents / 100);
     } catch {
       if (revision === current) estimate.textContent = 'Try again';
     } finally {
@@ -158,12 +206,17 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
     if (!bagEl || !itemsEl || !countEl || !subtotalEl || !checkoutBtn) return;
     const count = bag.reduce((n, l) => n + l.quantity, 0);
     const subtotal = bag.reduce((n, l) => n + l.cents * l.quantity, 0);
+    if (progress && meter) {
+      meter.value = Math.min(subtotal,6500);
+      progress.textContent = subtotal >= 6500 ? 'You’ve reached free US shipping' :
+        usd.format((6500-subtotal)/100)+' away from free US shipping';
+    }
     if (address) {
       address.hidden = !wantsAddress();
       if (address.hidden && street && city) street.value = city.value = '';
     }
     bagEl.toggleAttribute('data-empty', count === 0);
-    if (!busy) checkoutBtn.disabled = count === 0;
+    if (!busy) checkoutBtn.disabled = offers || count === 0;
     countEl.textContent = `${count} item${count === 1 ? '' : 's'}`;
     subtotalEl.textContent = usd.format(subtotal / 100);
     checkoutBtn.innerHTML = `Checkout (${count}) <span aria-hidden="true">→</span>`;
@@ -238,6 +291,7 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
     const body = payload(true);
     if (!body) return;
     if (street && city) street.disabled = city.disabled = true;
+    for (const field of [email, code, clear]) if (field) field.disabled = true;
     busy = true;
     invalidateQuote();
     state.disabled = zip.disabled = true;
@@ -249,7 +303,7 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body,
-        signal: AbortSignal.timeout(20000),
+        signal: AbortSignal.timeout(offers ? 55000 : 20000),
       });
       if (!response.ok) { statusEl.textContent = await errorMessage(response); return; }
       const data = await response.json();
@@ -266,8 +320,9 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
     } catch {
       statusEl.textContent = 'Checkout is temporarily unavailable. Please try again in a moment.';
     } finally {
+      if (!leaving) for (const field of [email, code, clear]) if (field) field.disabled = false;
       if (!leaving && street && city) street.disabled = city.disabled = false;
-      if (!leaving) { busy = state.disabled = zip.disabled = false; if (quote) quote.disabled = false; checkoutBtn.removeAttribute('aria-busy'); checkoutBtn.disabled = bag.length === 0; }
+      if (!leaving) { busy = state.disabled = zip.disabled = false; if (quote) quote.disabled = false; checkoutBtn.removeAttribute('aria-busy'); checkoutBtn.disabled = offers || bag.length === 0; }
     }
   });
 
@@ -275,10 +330,11 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
   window.addEventListener('pageshow', (event) => {
     if (event.persisted && checkoutBtn) {
       busy = state.disabled = zip.disabled = false; leaving = false;
+      for (const field of [email, code, clear]) if (field) field.disabled = false;
       if (street && city) street.disabled = city.disabled = false;
       invalidateQuote();
       checkoutBtn.removeAttribute('aria-busy');
-      checkoutBtn.disabled = bag.length === 0;
+      checkoutBtn.disabled = offers || bag.length === 0;
       if (statusEl) statusEl.textContent = '';
     }
   });

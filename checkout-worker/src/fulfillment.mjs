@@ -1,3 +1,4 @@
+import {RULE, totals, couponAllowed} from './offer-policy.mjs';
 import {matchesRuido} from './ruido-art.mjs';
 import {reviewRuidoCart} from './ruido-review.mjs';
 // Fulfillment helpers for creating unconfirmed Printful drafts and reconciling order state.
@@ -103,7 +104,14 @@ export async function makeDraft(session, options = {}) {
     throw new OrderReviewError('invalid_session', 'Session is not a paid order in the expected mode');
   }
 
-  const meta = session.metadata || {};
+  const meta = {...session.metadata};
+  const sandboxKeys = Object.keys(meta).filter(k => k.startsWith('sandbox_item_'));
+  if ((meta.sd_rule !== undefined && meta.sd_rule !== RULE) ||
+      (sandboxKeys.length && (live || meta.sd_rule !== RULE)) ||
+      (!live && meta.sd_rule && Object.keys(meta).some(k => k.startsWith('item_')))) {
+    throw new OrderReviewError('invalid_offer', 'Invalid shop or mode');
+  }
+  for (const k of sandboxKeys) meta[k.slice(8)] = meta[k];
   if (session.automatic_tax?.enabled !== true || session.automatic_tax?.status !== 'complete') {
     throw new OrderReviewError('tax_incomplete', 'Stripe Tax calculation is not complete', {
       tax_status: session.automatic_tax?.status ?? null,
@@ -119,7 +127,7 @@ export async function makeDraft(session, options = {}) {
       paid_shipping_cents: session.total_details?.amount_shipping ?? null,
     });
   }
-  if ((session.total_details?.amount_discount ?? 0) !== 0) {
+  if (!meta.sd_rule && (session.total_details?.amount_discount ?? 0) !== 0) {
     throw new OrderReviewError('unexpected_discount', 'Unexpected discount on test checkout');
   }
 
@@ -141,11 +149,25 @@ export async function makeDraft(session, options = {}) {
   }
 
   const { cartItems, printfulItems, subtotal } = parseOrderItems(meta);
+  let offer;
+  if (meta.sd_rule === RULE) {
+    const coupon = Boolean(meta.sd_coupon);
+    const discounts = session.discounts ?? [];
+    offer = totals(cartItems, Number(meta.sd_standard), coupon);
+    if (!/^[1-9]\d{0,5}$/.test(meta.sd_standard) ||
+        !Number.isSafeInteger(session.amount_total) || !Number.isSafeInteger(session.total_details?.amount_tax) ||
+        session.total_details.amount_tax < 0 || session.total_details.amount_discount !== offer.discount ||
+        quotedShipping !== offer.shipping || !Array.isArray(discounts) || discounts.length !== Number(coupon) ||
+        (coupon && (!couponAllowed(cartItems) || !meta.sd_claim || meta.sd_coupon !== options.couponId ||
+          discounts[0]?.coupon !== meta.sd_coupon || discounts[0]?.promotion_code))) {
+      throw new OrderReviewError('invalid_offer','Offer does not match the paid order');
+    }
+  }
   if (session.amount_subtotal !== subtotal) {
     throw new OrderReviewError('amount_mismatch', 'Order subtotal mismatch');
   }
   if (typeof session.amount_total === 'number') {
-    const expectedTotal = subtotal + quotedShipping + (session.total_details?.amount_tax ?? 0);
+    const expectedTotal = subtotal - (offer?.discount || 0) + quotedShipping + (session.total_details?.amount_tax ?? 0);
     if (session.amount_total !== expectedTotal) {
       throw new OrderReviewError('total_mismatch', 'Order total mismatch');
     }
@@ -170,7 +192,7 @@ export async function makeDraft(session, options = {}) {
   };
 
   if (allowAddressChange) {
-    return { draft, cartItems, destination, destinationChanged, quotedShipping };
+    return { draft, cartItems, destination, destinationChanged, quotedShipping, offer };
   }
   return draft;
 }
@@ -211,8 +233,8 @@ export async function createDraft(session, token, request = fetch, options = {})
   const { expectedMode = 'test', allowSubmitted = false } = options;
   if (!token) throw new TransientFulfillmentError('printful_not_configured', 'Printful not configured');
 
-  const { draft, cartItems, destination, destinationChanged, quotedShipping } = await makeDraft(session, {
-    allowAddressChange: true,
+  const { draft, cartItems, destination, destinationChanged, quotedShipping, offer } = await makeDraft(session, {
+    allowAddressChange: true, couponId: options.couponId,
     expectedMode,
   });
 
@@ -244,7 +266,8 @@ export async function createDraft(session, token, request = fetch, options = {})
     return data.result;
   };
 
-  const existing = await lookup();
+  const validateOnly = expectedMode === 'test' && Boolean(offer);
+  const existing = validateOnly ? null : await lookup();
   if (existing) {
     return {
       created: false,
@@ -270,23 +293,24 @@ export async function createDraft(session, token, request = fetch, options = {})
     throw new OrderReviewError('shipping_requote_failed', 'Shipping address could not be quoted');
   }
   requotedShippingCents = liveQuote.cents;
-  if (liveQuote.cents > quotedShipping) {
+  if (!offer?.free && liveQuote.cents > quotedShipping) {
     throw new OrderReviewError('shipping_undercharged', 'Current shipping costs more than paid shipping', {
       quoted_shipping_cents: quotedShipping,
       live_shipping_cents: liveQuote.cents,
     });
   }
 
-  if (cartItems.some(({id})=>catalog[id].ruido)) {
+  if (offer?.free || offer?.discount || cartItems.some(({id})=>catalog[id].ruido)) {
     // Reconcile existing drafts first. Recheck the final address before making a new draft.
     try {
       const ok = await reviewRuidoCart(cartItems, destination, quotedShipping, token, request,
-        {city:draft.recipient.city, address1:draft.recipient.address1, buyerTax:session.total_details?.amount_tax ?? 0});
+        {offer:offer?.free ? {...offer,standard:liveQuote.cents} : offer, city:draft.recipient.city, address1:draft.recipient.address1, buyerTax:session.total_details?.amount_tax ?? 0});
       if (!ok) throw new Error('Hold');
     } catch {
       throw new OrderReviewError('ruido_manual_check', 'Recheck stock, artwork and delivered costs');
     }
   }
+  if (validateOnly) return {validated:true,created:false};
   let response;
   try {
     response = await request('https://api.printful.com/orders?confirm=false', withTimeout({
