@@ -7250,5 +7250,313 @@
     "setup": 0,
     "taxGroup": "apparel",
     "exceptionBps": 2272
+  },
+  "str-67-sd-tl-tu-lugar-s": {
+    "title": "Tu Lugar tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511388784,
+    "reference": "sd-tl-tu-lugar-s",
+    "variant": 15114,
+    "sync": 5732629817,
+    "panels": [
+      [
+        "back",
+        1153065475
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-67-sd-tl-tu-lugar-m": {
+    "title": "Tu Lugar tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511388784,
+    "reference": "sd-tl-tu-lugar-m",
+    "variant": 15115,
+    "sync": 5732629818,
+    "panels": [
+      [
+        "back",
+        1153065475
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-67-sd-tl-tu-lugar-l": {
+    "title": "Tu Lugar tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511388784,
+    "reference": "sd-tl-tu-lugar-l",
+    "variant": 15116,
+    "sync": 5732629819,
+    "panels": [
+      [
+        "back",
+        1153065475
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-67-sd-tl-tu-lugar-xl": {
+    "title": "Tu Lugar tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511388784,
+    "reference": "sd-tl-tu-lugar-xl",
+    "variant": 15117,
+    "sync": 5732629820,
+    "panels": [
+      [
+        "back",
+        1153065475
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-67-sd-tl-tu-lugar-2xl": {
+    "title": "Tu Lugar tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 511388784,
+    "reference": "sd-tl-tu-lugar-2xl",
+    "variant": 15118,
+    "sync": 5732629821,
+    "panels": [
+      [
+        "back",
+        1153065475
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-67-sd-tl-tu-lugar-3xl": {
+    "title": "Tu Lugar tee — 3XL",
+    "cents": 3900,
+    "group": "Tees",
+    "productId": 511388784,
+    "reference": "sd-tl-tu-lugar-3xl",
+    "variant": 16326,
+    "sync": 5732629822,
+    "panels": [
+      [
+        "back",
+        1153065475
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-67-sd-tl-tu-lugar-4xl": {
+    "title": "Tu Lugar tee — 4XL",
+    "cents": 4200,
+    "group": "Tees",
+    "productId": 511388784,
+    "reference": "sd-tl-tu-lugar-4xl",
+    "variant": 17500,
+    "sync": 5732629823,
+    "panels": [
+      [
+        "back",
+        1153065475
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-68-sd-tl-siempre-conmigo-s": {
+    "title": "Siempre Conmigo crewneck — S",
+    "cents": 5400,
+    "group": "Crewneck",
+    "productId": 511388830,
+    "reference": "sd-tl-siempre-conmigo-s",
+    "variant": 16876,
+    "sync": 5732630097,
+    "panels": [
+      [
+        "default",
+        1153065461
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-68-sd-tl-siempre-conmigo-m": {
+    "title": "Siempre Conmigo crewneck — M",
+    "cents": 5400,
+    "group": "Crewneck",
+    "productId": 511388830,
+    "reference": "sd-tl-siempre-conmigo-m",
+    "variant": 16877,
+    "sync": 5732630098,
+    "panels": [
+      [
+        "default",
+        1153065451
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-68-sd-tl-siempre-conmigo-l": {
+    "title": "Siempre Conmigo crewneck — L",
+    "cents": 5400,
+    "group": "Crewneck",
+    "productId": 511388830,
+    "reference": "sd-tl-siempre-conmigo-l",
+    "variant": 16878,
+    "sync": 5732630099,
+    "panels": [
+      [
+        "default",
+        1153065451
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-68-sd-tl-siempre-conmigo-xl": {
+    "title": "Siempre Conmigo crewneck — XL",
+    "cents": 5400,
+    "group": "Crewneck",
+    "productId": 511388830,
+    "reference": "sd-tl-siempre-conmigo-xl",
+    "variant": 16879,
+    "sync": 5732630100,
+    "panels": [
+      [
+        "default",
+        1153065451
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-68-sd-tl-siempre-conmigo-2xl": {
+    "title": "Siempre Conmigo crewneck — 2XL",
+    "cents": 5400,
+    "group": "Crewneck",
+    "productId": 511388830,
+    "reference": "sd-tl-siempre-conmigo-2xl",
+    "variant": 16880,
+    "sync": 5732630101,
+    "panels": [
+      [
+        "default",
+        1153065451
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-68-sd-tl-siempre-conmigo-3xl": {
+    "title": "Siempre Conmigo crewneck — 3XL",
+    "cents": 5400,
+    "group": "Crewneck",
+    "productId": 511388830,
+    "reference": "sd-tl-siempre-conmigo-3xl",
+    "variant": 16881,
+    "sync": 5732630102,
+    "panels": [
+      [
+        "default",
+        1153065451
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-69-sd-tl-corazon-os": {
+    "title": "Corazón cap — One size",
+    "cents": 3900,
+    "group": "Dad hat",
+    "productId": 511388838,
+    "reference": "sd-tl-corazon-os",
+    "variant": 52960,
+    "sync": 5732630112,
+    "panels": [
+      [
+        "default",
+        1153065437
+      ]
+    ],
+    "threads": [
+      [
+        "embroidery_type",
+        "flat"
+      ],
+      [
+        "thread_colors",
+        [
+          "#FFCC00",
+          "#FFFFFF"
+        ]
+      ],
+      [
+        "thread_colors_3d",
+        []
+      ],
+      [
+        "thread_colors_back",
+        []
+      ],
+      [
+        "thread_colors_left",
+        []
+      ],
+      [
+        "thread_colors_right",
+        []
+      ]
+    ],
+    "proofHold": false,
+    "setup": 650,
+    "taxGroup": "hats",
+    "exceptionBps": 0
   }
 }

@@ -66,7 +66,7 @@ async function errorMessage(response: Response): Promise<string> {
       const data = await response.json();
       const reasons: Record<string,string> = {
         invalid_coupon: 'Check the code or remove it and check your total again.',
-        coupon_excluded: 'PRIMERA10 excludes bags with stickers. Remove the code or the stickers and check again.',
+        coupon_excluded: 'PRIMERA10 excludes bags with stickers or the Tu Lugar tee. Remove the code and check again.',
         coupon_unavailable: 'PRIMERA10 isn’t available for this order. Remove the code and check your total again.',
         session_open: 'Stripe checkout is already open. Check your browser tabs or history for checkout.stripe.com. If you paid, check for a receipt before trying again. Unpaid checkouts expire about 35 minutes after opening.',
         offer_hold: 'We can’t verify this offer for your bag. Check your address or try a different combination.',

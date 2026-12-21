@@ -382,9 +382,9 @@ test('all released variants bind prices, artwork and placement to one unique ful
   assert.equal(new Set(products.map(p => p.chapter)).size, 6);
   assert.equal(new Set(products.map(p => p.group)).size, 9);
   assert.equal(new Set(products.map(p => p.variants[0].file)).size, 21);
-  assert.equal(new Set(Object.values(catalog).map(v => v.sync)).size, 396);
+  assert.equal(new Set(Object.values(catalog).map(v => v.sync)).size, 410);
   assert.equal(Object.values(catalog).filter(v => !v.ruido).length, 94);
-  assert.equal(Object.values(catalog).filter(v => v.ruido).length, 302);
+  assert.equal(Object.values(catalog).filter(v => v.ruido).length, 316);
   for (const p of products) {
     assert.ok(p.variants.some(v => v.id === p.defaultVariant));
     assert.ok(readFileSync(new URL('../../public' + p.image, import.meta.url)).length > 1000);
@@ -459,8 +459,8 @@ const artOf = p => ({
 
 test('private variant parity, proof exclusions, two-sided art, thread colors and manual review', () => {
   const cards=JSON.parse(readFileSync(new URL('../../src/data/sinTantoRuido.json',import.meta.url)));
-  assert.equal(cards.length,59);
-  assert.equal(nuevo.length,302);
+  assert.equal(cards.length,62);
+  assert.equal(nuevo.length,316);
   assert.equal(nuevo.filter(([,p])=>p.proofHold).length,0);
   assert.equal(nuevo.filter(([,p])=>p.exceptionBps).length,44);
   for(const card of cards) for(const {id,cents,available} of card.variants) {
@@ -665,4 +665,31 @@ test('2XL tee replay uses the revised amount, queues manual review and never con
   assert.equal(confirmations,0);
   assert.equal(db.raw.prepare("SELECT COUNT(DISTINCT draft_id) n FROM order_events WHERE outcome='review_required' AND reason='sin_tanto_ruido_manual_review'").get().n,1);
   db.raw.close();
+});
+
+test('Tu Lugar Sigue Aquí keeps prices, sizes, artwork and manual review aligned', async () => {
+  const { couponAllowed } = await import('../src/offer-policy.mjs');
+  const pieces = nuevo.filter(([,p]) => p.reference.startsWith('sd-tl-'));
+  assert.equal(pieces.length,14);
+  const seen = new Set();
+  for (const [id,p] of pieces) {
+    const tee = p.productId === 511388784;
+    const cap = p.productId === 511388838;
+    const size = p.reference.split('-').at(-1);
+    seen.add(p.sync);
+    assert.equal(p.cents, tee ? ({'2xl':3600,'3xl':3900,'4xl':4200}[size] ?? 3400) : cap ? 3900 : 5400);
+    assert.deepEqual(p.panels, tee ? [['back',1153065475]] : [['default',cap ? 1153065437 : size==='s' ? 1153065461 : 1153065451]]);
+    assert.equal(couponAllowed([{id,quantity:1}]), !tee);
+    assert.equal(getTaxCode(id), cap ? 'txcd_30060006' : 'txcd_30011000');
+    assert.equal(p.manualReview, true);
+    assert.equal(p.exceptionBps, 0);
+    const env={...baseEnv(createTestD1()),SD_RUIDO_RELEASE:'enabled'};
+    let form;
+    const res=await handleLive(reqFor(id),env,fixtureFor(p,{onForm:f=>form=f}));
+    assert.equal(res.status,200,id);
+    assert.equal(form.get('line_items[0][price_data][unit_amount]'),String(p.cents));
+    assert.equal(form.get('metadata[catalog_snapshot_0]'),catalogSnapshot(id));
+    env.ORDER_EVENTS.raw.close();
+  }
+  assert.equal(seen.size,14);
 });

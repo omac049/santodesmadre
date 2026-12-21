@@ -11,7 +11,7 @@ export function totals(items, standard, coupon) {
   return { subtotal, standard, discount, shipping, free, revenue: subtotal - discount + shipping };
 }
 export function couponAllowed(items) {
-  return !items.some(({ id }) => isSticker(id));
+  return !items.some(({ id }) => isSticker(id) || id.startsWith('str-67-sd-tl-tu-lugar-'));
 }
 // All amounts are integer USD cents. Compare directly, never against a rounded display percentage.
 export function clearsFloor(revenue, supplier, buyerTax, bps = 1500) {

@@ -1,5 +1,148 @@
 [
   {
+    "key": "str-67",
+    "number": "67",
+    "chapter": "Tu Lugar Sigue Aquí",
+    "name": "Tu Lugar tee",
+    "group": "Tees",
+    "detail": "Black · Comfort Colors 1717 · Heavyweight cotton · Back print",
+    "image": "/tu-lugar/tee-0.webp",
+    "imageAlt": "A sleeping Boxer calavera beside a red marigold on the back of a black tee",
+    "copy": "You still step around that spot on the floor. A sleeping Boxer, one marigold and the words “Tu lugar sigue aquí.”",
+    "es": "Todavía le sacas la vuelta a ese rinconcito del piso. Ahí sigue su lugar, junto a una flor de cempasúchil.",
+    "variants": [
+      {
+        "id": "str-67-sd-tl-tu-lugar-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/tu-lugar/tee-0.webp"
+      },
+      {
+        "id": "str-67-sd-tl-tu-lugar-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/tu-lugar/tee-0.webp"
+      },
+      {
+        "id": "str-67-sd-tl-tu-lugar-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/tu-lugar/tee-0.webp"
+      },
+      {
+        "id": "str-67-sd-tl-tu-lugar-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/tu-lugar/tee-0.webp"
+      },
+      {
+        "id": "str-67-sd-tl-tu-lugar-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/tu-lugar/tee-0.webp"
+      },
+      {
+        "id": "str-67-sd-tl-tu-lugar-3xl",
+        "label": "3XL",
+        "cents": 3900,
+        "available": true,
+        "img": "/tu-lugar/tee-0.webp"
+      },
+      {
+        "id": "str-67-sd-tl-tu-lugar-4xl",
+        "label": "4XL",
+        "cents": 4200,
+        "available": true,
+        "img": "/tu-lugar/tee-0.webp"
+      }
+    ],
+    "defaultVariant": "str-67-sd-tl-tu-lugar-m"
+  },
+  {
+    "key": "str-68",
+    "number": "68",
+    "chapter": "Tu Lugar Sigue Aquí",
+    "name": "Siempre Conmigo crewneck",
+    "group": "Crewneck",
+    "detail": "Sand · Gildan 18000 · Left chest print",
+    "image": "/tu-lugar/crew-0.webp",
+    "imageAlt": "Brindle Boxer with a white blaze and a gold marigold on a sand crewneck",
+    "copy": "One ear folded over, a white stripe down her nose. The look you knew before you even reached for the leash.",
+    "es": "Una orejita doblada, una raya blanca en la nariz. Esa mirada de cuando apenas ibas a agarrar la correa.",
+    "variants": [
+      {
+        "id": "str-68-sd-tl-siempre-conmigo-s",
+        "label": "S",
+        "cents": 5400,
+        "available": true,
+        "img": "/tu-lugar/crew-2.webp"
+      },
+      {
+        "id": "str-68-sd-tl-siempre-conmigo-m",
+        "label": "M",
+        "cents": 5400,
+        "available": true,
+        "img": "/tu-lugar/crew-0.webp"
+      },
+      {
+        "id": "str-68-sd-tl-siempre-conmigo-l",
+        "label": "L",
+        "cents": 5400,
+        "available": true,
+        "img": "/tu-lugar/crew-0.webp"
+      },
+      {
+        "id": "str-68-sd-tl-siempre-conmigo-xl",
+        "label": "XL",
+        "cents": 5400,
+        "available": true,
+        "img": "/tu-lugar/crew-0.webp"
+      },
+      {
+        "id": "str-68-sd-tl-siempre-conmigo-2xl",
+        "label": "2XL",
+        "cents": 5400,
+        "available": true,
+        "img": "/tu-lugar/crew-0.webp"
+      },
+      {
+        "id": "str-68-sd-tl-siempre-conmigo-3xl",
+        "label": "3XL",
+        "cents": 5400,
+        "available": true,
+        "img": "/tu-lugar/crew-0.webp"
+      }
+    ],
+    "defaultVariant": "str-68-sd-tl-siempre-conmigo-m"
+  },
+  {
+    "key": "str-69",
+    "number": "69",
+    "chapter": "Tu Lugar Sigue Aquí",
+    "name": "Corazón cap",
+    "group": "Dad hat",
+    "detail": "Maroon · Yupoong 6245PT · Flat embroidery · Adjustable",
+    "image": "/tu-lugar/cap-0.webp",
+    "imageAlt": "White heart tag with a gold marigold and a small F on a maroon cap",
+    "copy": "A heart-shaped collar tag, stitched in white and gold. Follow the marigold stem down to a little F.",
+    "es": "Una plaquita de corazón bordada en blanco y dorado. En el tallo del cempasúchil se esconde una F.",
+    "variants": [
+      {
+        "id": "str-69-sd-tl-corazon-os",
+        "label": "One size",
+        "cents": 3900,
+        "available": true,
+        "img": "/tu-lugar/cap-0.webp"
+      }
+    ],
+    "defaultVariant": "str-69-sd-tl-corazon-os"
+  },
+  {
     "key": "str-55",
     "number": "55",
     "chapter": "Sin Tanto Ruido",

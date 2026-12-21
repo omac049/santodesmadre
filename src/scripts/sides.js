@@ -508,9 +508,18 @@ export function initSides(root, cards, saved, persistSaved, resetShop) {
         $$('.item').forEach(
           (t) => (t.hidden = kind !== 'all' && !t.dataset.kind.split(' ').includes(kind)),
         );
+        $('.tribute-note').hidden = kind !== 'tu-lugar';
         $('.rest').hidden = kind !== 'all';
       }),
   );
+  function openTribute() {
+    if (location.hash === '#tu-lugar-sigue-aqui') {
+      $('[data-filter="tu-lugar"]').click();
+      $('#tu-lugar-sigue-aqui').scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', openTribute);
+  openTribute();
   refresh();
   const mast = document.querySelector('.mast');
   const observer = new IntersectionObserver(([entry]) => {

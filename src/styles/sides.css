@@ -1122,20 +1122,42 @@ body:has(dialog[open]) {
 }
 
 /* Keep prices and bag controls aligned across rows with longer tee names. */
-#sides .item[data-kind~="new"]:not([hidden]) {
+#sides .item:is([data-kind~="new"], [data-kind~="tu-lugar"]):not([hidden]) {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
-#sides .item[data-kind~="new"] > a {
+#sides .item:is([data-kind~="new"], [data-kind~="tu-lugar"]) > a {
   width: 100%;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
-#sides .item[data-kind~="new"] .info {
+#sides .item:is([data-kind~="new"], [data-kind~="tu-lugar"]) .info {
   display: flex;
   flex: 1;
   flex-direction: column;
   justify-content: space-between;
+}
+
+#sides .tribute-note {
+  aspect-ratio: 1;
+  align-self: start;
+  background: #661127;
+  color: var(--paper);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  padding: 7%;
+  gap: .5em;
+  container-type: inline-size;
+}
+#sides .tribute-note span { color: var(--gold); font-size: 10cqw; }
+#sides .tribute-note p { margin: 0; font: 700 13cqw/1.08 Caveat, cursive; }
+#sides .tribute-note small { font: 5.3cqw/1.2 var(--mono); text-transform: uppercase; }
+@media (min-width: 761px) and (max-width: 1040px) {
+  #sides .tribute-note { grid-column: 1/-1; aspect-ratio: auto; padding: 1rem; }
+  #sides .tribute-note p { font-size: 2rem; }
+  #sides .tribute-note span, #sides .tribute-note small { font-size: 1rem; }
 }

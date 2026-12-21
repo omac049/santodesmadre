@@ -152,7 +152,8 @@ for (const photo of all<HTMLButtonElement>('.detail-photo')) {
   const selectView = (choice: HTMLButtonElement) => {
     const img = photo.querySelector('img')!;
     setZoom(false);
-    img.src = choice.dataset.view!;
+    const sizeImage = dialog.querySelector<HTMLInputElement>('input[name="variant"]:checked')?.dataset.photo;
+    img.src = choice === views[0] && sizeImage ? sizeImage : choice.dataset.view!;
     img.alt = choice.dataset.alt!;
     for (const el of views) el.setAttribute('aria-pressed', String(choice === el));
   };

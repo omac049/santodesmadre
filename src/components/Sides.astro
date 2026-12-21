@@ -7,7 +7,8 @@ import artwork from '../art/turntable.svg?raw';
 import '../styles/sides.css';
 
 const newTees = [55, 58, 56, 57, 60, 59, 61, 62, 63, 64, 65, 66];
-const features = [...newTees, 1, 2, 14, 18, 11, 16, 25, 31, 33, 46, 47];
+const tribute = [67, 68, 69];
+const features = [...tribute, ...newTees, 1, 2, 14, 18, 11, 16, 25, 31, 33, 46, 47];
 const getCard = (id: number) => {
   const key = 'str-' + String(id).padStart(2, '0');
   const card = cards.find(p => p.key === key);
@@ -17,7 +18,7 @@ const getCard = (id: number) => {
 const vinyl = [1, 14, 31, 47];
 const featured = features.map(n => {
   const p = getCard(n);
-  const tags = newTees.includes(n) ? ['new'] : [vinyl.includes(n) ? 'vinyl' : 'lucha'];
+  const tags = tribute.includes(n) ? ['tu-lugar'] : newTees.includes(n) ? ['new'] : [vinyl.includes(n) ? 'vinyl' : 'lucha'];
   if ([60,63,64].includes(n)) tags.push('vinyl');
   if (p.group === 'Tees') tags.push('tees');
   if (fromPrice(p) < 4000) tags.push('under');
@@ -51,10 +52,10 @@ if (/@(cover|url|prices)\d+@/.test(hero)) throw new Error('Unresolved sleeve art
   </section>
   <div class="band"><div>Made to order<b>✦</b><a href="/shipping/">US shipping only</a><b>✦</b>Secure checkout</div></div>
   <section id="collection" class="wrap">
-    <div class="sectionhead"><div><p class="eyebrow">Side A &nbsp;/&nbsp; Sin Tanto Ruido</p><h2>Shop the collection<span>.</span></h2></div><a class="more" href="#shop">All {cards.length} pieces ↗</a></div>
+    <div class="sectionhead"><div><p class="eyebrow">Side A &nbsp;/&nbsp; Santo Desmadre</p><h2>Shop the collection<span>.</span></h2></div><a class="more" href="#shop">All {cards.length} pieces ↗</a></div>
     <div class="promo"><div><p class="eyebrow">Your Mix</p><h3 id="hook">Which pieces fit your style?</h3></div><button id="personal">Find my fit ↗</button><button id="favorites">♡ Saved (0)</button></div>
-    <div class="filters" role="group" aria-label="Browse the designs">
-      {['All','New tees','Vinyl','Lucha','Tees','Under $40'].map((label,i)=><button data-filter={['all','new','vinyl','lucha','tees','under'][i]} aria-pressed={i===0?'true':'false'}>{label}</button>)}
+    <div id="tu-lugar-sigue-aqui" style="scroll-margin-top: 7rem" class="filters" role="group" aria-label="Browse the designs">
+      {['All','Tu Lugar Sigue Aquí','New tees','Vinyl','Lucha','Tees','Under $40'].map((label,i)=><button data-filter={['all','tu-lugar','new','vinyl','lucha','tees','under'][i]} aria-pressed={i===0?'true':'false'}>{label}</button>)}
     </div>
     <div class="grid">
       {featured.map(({p,tags},i)=><article class="item" data-kind={tags}>
@@ -65,6 +66,11 @@ if (/@(cover|url|prices)\d+@/.test(hero)) throw new Error('Unresolved sleeve art
         <button class="heart" data-heart={p.key} aria-label={'Save '+p.name} aria-pressed="false">♡</button>
         <button class="choose" data-piece={p.key} aria-label={'Choose options for '+p.name} aria-haspopup="dialog">+ Bag</button>
       </article>)}
+      <aside class="tribute-note" hidden lang="es" aria-label="Tu Lugar Sigue Aquí">
+        <span aria-hidden="true">✦</span>
+        <p>Por todas las veces que nos miraste así.</p>
+        <small>Tu lugar sigue aquí</small>
+      </aside>
       <a class="rest" href="#shop"><div class="pic"><img alt="" src="/side-a/baile.svg" loading="lazy" width="360" height="485" /></div><div class="info"><h3>Dig through the full shop ↗</h3></div></a>
     </div>
   </section>
