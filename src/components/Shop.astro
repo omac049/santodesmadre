@@ -147,8 +147,10 @@ const testBanner = testPreview;
               <label>ZIP code<input data-zip aria-label="ZIP code" maxlength="5" inputmode="numeric" placeholder="85701" autocomplete="shipping postal-code" value={studio ? "85003" : undefined} /></label>
             </div>
             {(studio || liveShop || offers) && <div class="shipping"><button data-quote type="button" disabled>{offers ? 'Check offers & shipping' : 'Estimate US shipping'}</button> <output data-estimate aria-live="polite"></output></div>}
+            {offers && <p class="bag-note" data-quote-hint>Check shipping to unlock Stripe checkout.</p>}
             <p class="bag-note">{studio ? 'Private pricing projection. No payment or order.' : 'Final US shipping and sales tax appear before you pay.'}</p>
             <button type="button" class="button checkout-button" data-checkout disabled>Checkout <span aria-hidden="true">→</span></button>
+            {!studio && <a hidden data-stripe-link class="button checkout-button" referrerpolicy="no-referrer" rel="noreferrer">Continue to Stripe</a>}
             <p class="bag-status" data-shop-status role="status" aria-live="polite"></p>
           </div>
         </dialog>
@@ -225,6 +227,14 @@ const testBanner = testPreview;
   .checkout-button { width: 100%; justify-content: center; min-height: 3.25rem; font-size: 1rem; }
   .checkout-button[disabled] { opacity: .5; cursor: not-allowed; }
   .checkout-button[aria-busy="true"] { opacity: .7; cursor: progress; }
+  .bag [hidden] { display:none !important; }
+  .bag[data-empty] .shipping { display:none; }
+  .bag[data-resume] .shipping, .bag[data-resume] [data-checkout] { display:none; }
+  .bag [data-stripe-link] { padding-inline:.5rem; text-align:center; }
+  [data-offers] .bag .shipping button { min-height:46px; width:100%; border:1px solid var(--gold); text-decoration:none; font-weight:750; }
+  [data-offers] .bag .shipping output:empty { display:none; }
+  [data-offers] .bag [data-quote-hint] { color:var(--gold); }
+  [data-offers] .bag-status { line-height:1.45; font-size:.95rem; }
   .bag-status { min-height: 1.2em; margin: 0; font-size: .85rem; color: var(--cream); }
   .merch-footnote { color: var(--muted); line-height: 1.6; max-width: 48rem; font-size: .875rem; margin-top: 2rem; }
 </style>

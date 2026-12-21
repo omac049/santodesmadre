@@ -68,7 +68,7 @@ async function errorMessage(response: Response): Promise<string> {
         invalid_coupon: 'Check the code or remove it and check your total again.',
         coupon_excluded: 'PRIMERA10 excludes bags with stickers. Remove the code or the stickers and check again.',
         coupon_unavailable: 'PRIMERA10 isn’t available for this order. Remove the code and check your total again.',
-        session_open: 'A checkout is already open. Return to Stripe or retry in 35 minutes. Contact us if it persists.',
+        session_open: 'Stripe checkout is already open. Check your browser tabs or history for checkout.stripe.com. If you paid, check for a receipt before trying again. Unpaid checkouts expire about 35 minutes after opening.',
         offer_hold: 'We can’t verify this offer for your bag. Check your address or try a different combination.',
         email_required: 'Enter a valid email for checkout.',
         address_required: 'Check your street address and city.',
@@ -117,9 +117,26 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
   let confirmed: {expected_cents:number,expected_shipping:number,expected_discount:number} | null = null;
   const wantsAddress = () => offers || (isLive && bag.some(({id}) => /^(?:sticker-)?str-/.test(id)));
   const quote = shop.querySelector<HTMLButtonElement>('[data-quote]');
+  const hint = shop.querySelector<HTMLElement>('[data-quote-hint]');
+  const resume = shop.querySelector<HTMLAnchorElement>('[data-stripe-link]');
+  // This link belongs only to the current page and cart. Never store or log the session URL.
+  let expiresAt = 0;
+  let expiryTimer: number | undefined;
+  const forgetLink = () => {
+    window.clearTimeout(expiryTimer);
+    expiresAt = 0;
+    resume?.removeAttribute('href');
+    if (resume) resume.hidden = true;
+    bagEl?.removeAttribute('data-resume');
+  };
+  const showStatus = () => {
+    if (bagEl?.hasAttribute('open')) statusEl?.scrollIntoView({ block: 'nearest' });
+  };
   const estimate = shop.querySelector<HTMLElement>('[data-estimate]');
   let revision = 0;
   const invalidateQuote = () => {
+    forgetLink();
+    if (hint) hint.hidden = busy;
     revision++;
     confirmed = null;
     if (offers && checkoutBtn) checkoutBtn.disabled = true;
@@ -175,7 +192,7 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
       });
       if (!response.ok) {
         const message = await errorMessage(response);
-        if (revision === current) { estimate.textContent = ''; statusEl.textContent = message; }
+        if (revision === current) { estimate.textContent = ''; statusEl.textContent = message; showStatus(); }
         return;
       }
       const { shipping_cents: cents, currency, discount_cents: discount, subtotal_cents: subtotal, due_cents: due, ruleset } = await response.json();
@@ -193,6 +210,8 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
           'Total before tax  '+usd.format(due/100)
         ].filter(Boolean).join('\n');
         checkoutBtn.disabled = false;
+        if (hint) hint.hidden = true;
+        checkoutBtn.scrollIntoView({ block: 'nearest' });
       } else estimate.textContent = usd.format(cents / 100);
     } catch {
       if (revision === current) estimate.textContent = 'Try again';
@@ -285,9 +304,26 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
     });
   });
 
-  let leaving = false;
+  const unlock = () => {
+    busy = false;
+    for (const field of [email, code, clear, street, city, state, zip]) if (field) field.disabled = false;
+    if (quote) quote.disabled = !bag.length;
+    checkoutBtn?.removeAttribute('aria-busy');
+    if (checkoutBtn) checkoutBtn.disabled = offers || !bag.length || !!expiresAt;
+    if (hint) hint.hidden = !!expiresAt;
+  };
+  const expireLink = () => {
+    if (!expiresAt || Date.now() < expiresAt) return;
+    invalidateQuote();
+    if (statusEl) statusEl.textContent = 'Check your email for a receipt. If you haven’t paid, check shipping again.';
+  };
+  resume?.addEventListener('click', event => {
+    expireLink();
+    if (!expiresAt) event.preventDefault();
+  });
+  document.addEventListener('visibilitychange', expireLink);
   checkoutBtn?.addEventListener('click', async () => {
-    if (!bag.length || !statusEl || busy) return;
+    if (!bag.length || !statusEl || busy || expiresAt) return;
     const body = payload(true);
     if (!body) return;
     if (street && city) street.disabled = city.disabled = true;
@@ -313,29 +349,33 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
       } else {
         const url = new URL(data.url);
         if (url.origin !== 'https://checkout.stripe.com' || url.username || url.password) throw Error('Invalid checkout');
+        // Offer a normal user-initiated navigation if the automatic one stalls.
+        if (resume) {
+          expiresAt = Date.now() + 35 * 60_000;
+          expiryTimer = window.setTimeout(expireLink, 35 * 60_000);
+          resume.href = url.href;
+          resume.hidden = false;
+          bagEl?.setAttribute('data-resume', '');
+          statusEl.textContent = 'If Stripe didn’t open, tap Continue to Stripe to resume this checkout.';
+          showStatus();
+        }
         track('begin_checkout', bag);
-        leaving = true;
         window.location.assign(url.href);
       }
     } catch {
-      statusEl.textContent = 'Checkout is temporarily unavailable. Please try again in a moment.';
+      if (!expiresAt) statusEl.textContent = 'Checkout is temporarily unavailable. Please try again in a moment.';
     } finally {
-      if (!leaving) for (const field of [email, code, clear]) if (field) field.disabled = false;
-      if (!leaving && street && city) street.disabled = city.disabled = false;
-      if (!leaving) { busy = state.disabled = zip.disabled = false; if (quote) quote.disabled = false; checkoutBtn.removeAttribute('aria-busy'); checkoutBtn.disabled = offers || bag.length === 0; }
+      unlock();
+      showStatus();
     }
   });
 
   // Coming back from Stripe with the Back button restores the page from cache: re-enable checkout.
   window.addEventListener('pageshow', (event) => {
     if (event.persisted && checkoutBtn) {
-      busy = state.disabled = zip.disabled = false; leaving = false;
-      for (const field of [email, code, clear]) if (field) field.disabled = false;
-      if (street && city) street.disabled = city.disabled = false;
-      invalidateQuote();
-      checkoutBtn.removeAttribute('aria-busy');
-      checkoutBtn.disabled = offers || bag.length === 0;
-      if (statusEl) statusEl.textContent = '';
+      unlock();
+      if (expiresAt) expireLink();
+      else invalidateQuote();
     }
   });
 
