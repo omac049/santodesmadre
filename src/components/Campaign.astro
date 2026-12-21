@@ -26,6 +26,7 @@ const chapters = ['Graphic tees','Jerseys & mesh shorts','Jackets','Layers','Off
     <div class="wrap">
       <p class="kicker">Sin Tanto Ruido · Preview</p><h2 class="display">The lookbook<span>.</span></h2>
       <p>Explore the style concepts. See each item in the shop for its color and print placement.</p>
+      <button type="button" class="street-photos" data-street-photos data-labels={JSON.stringify(scenes)} data-start="0" aria-haspopup="dialog">Street style · All {scenes.length} looks ↗</button>
       <div class="spreads">{chapters.map((name,i) => <button type="button" data-slide={i} aria-haspopup="dialog">
         <img src={'/drop/'+(10+i)+'-sm.webp'} alt="" loading="lazy" width="540" height="540" />
         <span>{name} <b aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2"><path d="M2 14 13 3M3 3h10v10"/></svg></b></span>

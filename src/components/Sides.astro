@@ -1,0 +1,102 @@
+---
+import { cards, type StoreCard } from '../data/studioMerch';
+import { fromPrice, usd } from '../data/merch';
+import { gridPhoto } from '../data/productPhotos';
+import { playlists } from '../data/playlists';
+import artwork from '../art/turntable.svg?raw';
+import '../styles/sides.css';
+
+const features = [1, 2, 14, 18, 11, 16, 25, 31, 33, 46, 47];
+const getCard = (id: number) => {
+  const key = 'str-' + String(id).padStart(2, '0');
+  const card = cards.find(p => p.key === key);
+  if (!card?.variants.length) throw new Error('Missing featured piece ' + key);
+  return card;
+};
+const vinyl = [1, 14, 31, 47];
+const featured = features.map(n => {
+  const p = getCard(n);
+  const tags = [vinyl.includes(n) ? 'vinyl' : 'lucha'];
+  if (p.group === 'Tees') tags.push('tees');
+  if (fromPrice(p) < 4000) tags.push('under');
+  return { p, tags: tags.join(' ') };
+});
+const price = (p:StoreCard) => (p.variants.some(v => v.cents > fromPrice(p)) ? 'From ' : '') + usd(fromPrice(p));
+const low = (...ids: number[]) => usd(Math.min(...ids.map(n => fromPrice(getCard(n)))));
+const looks = [
+  { name:'Record shop', ids:[1,2], slug:'crate-digger-s-gold', prices:'Heavyweight tees from '+low(1,2)+'.' },
+  { name:'After hours', ids:[14,15], slug:'midnight-in-the-602', prices:'Jackets from '+low(14,15)+'.' },
+  { name:'En la cancha', ids:[11,12], slug:'barras-bass', prices:'Jerseys from '+low(11,12)+'.' },
+  { name:'Off duty', ids:[18,33,23], slug:'asada-after-hours', prices:'Shorts '+low(23)+' · Hoodie '+low(18)+'.' },
+].map(({name,ids,slug,prices}) => {
+  const song = playlists.find(p => p.slug === slug);
+  if (!song || !/^https:\/\/open\.spotify\.com\/playlist\/[a-zA-Z0-9]+$/.test(song.spotifyUrl)) throw new Error('Check the approved playlist for '+slug);
+  const items = ids.map(getCard);
+  return {name, keys:items.map(p => p.key), alt:items.map(p => p.name).join(', '), prices,
+    sound:song.title, link:song.spotifyUrl, cover:'/brand/covers/'+song.slug+'.webp'};
+});
+// Only trusted build-time artwork, validated playlist links and formatted prices go into the SVG.
+const hero = looks.reduce((svg, l, i) => svg.replaceAll('@cover'+i+'@',l.cover)
+  .replaceAll('@url'+i+'@',l.link).replaceAll('@prices'+i+'@',l.prices), artwork);
+if (/@(cover|url|prices)\d+@/.test(hero)) throw new Error('Unresolved sleeve artwork');
+---
+<div id="sides" data-looks={JSON.stringify(looks)}>
+  <a class="shipping-band" href="/tos/#offers"><b>Free US shipping on $65+</b><span>First order? PRIMERA10 ↗</span></a>
+  <section id="top" aria-label="Four looks and four playlists" aria-roledescription="carousel">
+    <h1 class="sr-only">Santo Desmadre · Mexican-American streetwear with a soundtrack</h1>
+    <div class="sr-only" id="announce" aria-live="polite">Record shop, look 1 of 4. Shop the tees or flip to Side B for the music.</div>
+    <Fragment set:html={hero} />
+  </section>
+  <div class="band"><div>Made to order<b>✦</b><a href="/shipping/">US shipping only</a><b>✦</b>Secure checkout</div></div>
+  <section id="collection" class="wrap">
+    <div class="sectionhead"><div><p class="eyebrow">Side A &nbsp;/&nbsp; Sin Tanto Ruido</p><h2>Shop the OGs<span>.</span></h2></div><a class="more" href="#shop">All {cards.length} pieces ↗</a></div>
+    <div class="promo"><div><p class="eyebrow">Your Mix</p><h3 id="hook">Which pieces fit your style?</h3></div><button id="personal">Find my fit ↗</button><button id="favorites">♡ Saved (0)</button></div>
+    <div class="filters" role="group" aria-label="Browse the designs">
+      {['All','Vinyl','Lucha','Tees','Under $40'].map((label,i)=><button data-filter={['all','vinyl','lucha','tees','under'][i]} aria-pressed={i===0?'true':'false'}>{label}</button>)}
+    </div>
+    <div class="grid">
+      {featured.map(({p,tags},i)=><article class="item" data-kind={tags}>
+        <a href={'#'+p.key} data-piece={p.key} aria-haspopup="dialog">
+          <div class="pic"><span>SD / {String(i+1).padStart(2,'0')}</span><img {...gridPhoto(p.image)} alt="" width="540" height="540" loading="lazy" /><i>↗</i></div>
+          <div class="info"><h3>{p.name}</h3><span>{price(p)}</span></div>
+        </a>
+        <button class="heart" data-heart={p.key} aria-label={'Save '+p.name} aria-pressed="false">♡</button>
+        <button class="choose" data-piece={p.key} aria-label={'Choose options for '+p.name} aria-haspopup="dialog">+ Bag</button>
+      </article>)}
+      <a class="rest" href="#shop"><div class="pic"><img alt="" src="/side-a/baile.svg" loading="lazy" width="360" height="485" /></div><div class="info"><h3>Dig through the full shop ↗</h3></div></a>
+    </div>
+  </section>
+  <section id="music" class="wrap">
+    <div class="intro"><p class="eyebrow">Side B &nbsp;/&nbsp; Santo Desmadre</p><h2>From the <br/>crates<span>.</span></h2>
+      <p class="hand" lang="es">¿Qué suena hoy?</p>
+      <p class="explainer">Pick a look for the night. Take its playlist with you.</p><a class="more" href="/playlists/">All {playlists.length} playlists ↗</a>
+    </div>
+    <div class="tracklist"><div class="key"><span>Tracklist</span><span>Open on Spotify ↗</span></div>
+      {looks.map((l,i)=><div class="track"><span class="number">0{i+1}</span>
+        <a class="play" href={l.link} target="_blank" rel="noopener" aria-label={'Play '+l.sound+' on Spotify'}>
+          <img alt="" src={l.cover} loading="lazy" width="90" height="90"/><div><span>{l.name}</span><h3>{l.sound}</h3></div><svg class="i" aria-hidden="true"><use href="#play"/></svg>
+        </a><button data-pair={i} aria-label={'Shop look · '+l.name}>Shop look ↗</button></div>)}
+    </div>
+  </section>
+<dialog aria-labelledby="paneltitle" id="drawer">
+<div class="dhead"><h2 id="paneltitle">Shop the look</h2><button aria-label="Close" id="close"><svg class="i"><use href="#plus"/></svg></button></div>
+<p id="note" aria-live="polite"></p>
+<form id="fit" hidden>
+<fieldset><legend>01 &nbsp; Pick a graphic</legend>
+<div class="radios"><label><input type="radio" value="" name="design" checked><span>All designs</span></label><label><input type="radio" value="vinyl" name="design"><span>Vinyl</span></label><label><input type="radio" value="lucha" name="design"><span>Lucha</span></label></div></fieldset>
+<label class="field">02 &nbsp; What are you after?
+<select name="type"><option value="">All pieces in the mix</option><option value="tees">Graphic tees</option><option value="jerseys">Jerseys</option><option value="hoodies">Hoodies &amp; crewnecks</option><option value="jackets">Jackets</option><option value="tops">Tanks &amp; long sleeves</option><option value="bottoms">Shorts &amp; joggers</option><option value="extras">Accessories &amp; extras</option></select></label>
+<div class="fields"><label class="field">03 &nbsp; Clothing size<select name="size"><option value="">Any size</option><option>2XS</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option><option>4XL</option><option>5XL</option><option>6XL</option></select></label>
+<label class="field">04 &nbsp; Per piece<select name="cap"><option value="">Any price</option><option value="35">$35 or less</option><option value="40">$40 or less</option><option value="55">$55 or less</option><option value="70">$70 or less</option><option value="90">$90 or less</option><option value="100">$100 or less</option></select></label></div>
+<p id="help">Choosing a clothing size excludes accessories. Prices exclude tax and shipping.</p>
+<label class="remember"><input type="checkbox" id="remember">Remember my fit on this device</label>
+<p id="hint" aria-live="polite"></p>
+<button class="primary" id="show-matches" aria-live="polite" type="submit">Show my mix</button>
+<button class="textlink" id="reset-fit" type="button">Reset my fit</button>
+</form>
+<div id="toolbar" hidden><button id="edit">Change my fit</button><button id="clear">Reset my fit</button></div>
+<input id="find" type="search" autocomplete="off" placeholder="Try “Lucha” or “Vinyl”" aria-label="Search the catalog" hidden>
+<div id="results"></div><a id="soundtrack" target="_blank" rel="noopener" hidden><img alt="" id="art" width="48" height="48"><span>Paired playlist on Spotify<b id="song"></b></span><svg class="i" aria-hidden="true"><use href="#play"/></svg></a><p id="status" role="status"></p><button id="unsave" class="textlink" hidden>Clear saved pieces</button>
+<a class="primary" href="#shop">Shop all {cards.length} pieces <svg class="i"><use href="#up"/></svg></a>
+</dialog>
+</div>

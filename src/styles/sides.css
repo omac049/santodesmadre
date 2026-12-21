@@ -1,0 +1,1122 @@
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/side-a/DMSans_400Regular.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/side-a/DMSans_700Bold.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 700;
+}
+@font-face {
+  font-family: 'DM Mono';
+  src: url('/side-a/DMMono_400Regular.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Caveat';
+  src: url('/side-a/Caveat_700Bold.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 700;
+}
+#sides .index {
+  color: #171610;
+}
+#sides .index[aria-pressed='true'] {
+  color: #ffbf35;
+}
+#sides .index[aria-pressed='false'] .active-dot {
+  opacity: 0;
+}
+#sides .hit {
+  fill-opacity: 0;
+}
+#sides .disc {
+  transform-origin: 240px 240px;
+}
+#sides {
+  --gold: #ffbf35;
+  --ink: #171610;
+  --red: #a82418;
+  --paper: #fff3d9;
+  --pad: 4.1vw;
+  --mono: 'DM Mono', monospace;
+  scroll-behavior: smooth;
+}
+#sides * {
+  box-sizing: border-box;
+}
+#sides {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px 'DM Sans',
+    sans-serif;
+}
+#sides [hidden] {
+  display: none !important;
+}
+#sides p,
+#sides h1,
+#sides h2,
+#sides h3 {
+  margin: 0;
+}
+#sides a {
+  text-decoration: none;
+  color: inherit;
+}
+#sides button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+}
+#sides button,
+#sides a,
+#sides [data-do] {
+  touch-action: manipulation;
+}
+#sides :focus-visible {
+  outline: 3px solid #1884ca;
+  outline-offset: 2px;
+}
+#sides #top {
+  background: var(--gold);
+  position: relative;
+  isolation: isolate;
+}
+#sides .defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+#sides .turntable {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 1780px;
+  margin: auto;
+}
+#sides .turntable.mobile {
+  display: none;
+}
+#sides .turntable [data-do],
+#sides .turntable a {
+  cursor: pointer;
+  outline: none;
+}
+#sides .turntable :focus-visible > .hit {
+  stroke: #0452af;
+  stroke-width: 3px;
+}
+#sides .turntable .flip-badge {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: scale 0.22s;
+}
+@media (hover: hover) {
+  #sides .turntable .turn:hover .flip-badge {
+    scale: 1.08;
+  }
+  #sides .turntable :is(a, [data-do]):hover > .hit {
+    fill: #fff;
+    fill-opacity: 0.09;
+  }
+}
+@keyframes spin {
+  from {
+    rotate: -100deg;
+  }
+  to {
+    rotate: 0deg;
+  }
+}
+@keyframes reveal {
+  from {
+    scale: 0.78 1;
+    opacity: 0.3;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+#sides .scene .disc {
+  animation: spin 0.85s ease-out;
+}
+#sides .scene > :last-child {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: reveal 0.32s ease-out;
+}
+#sides .band {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 18px 8px;
+}
+#sides .band div,
+#sides .filters,
+#sides .more,
+#sides .sectionhead,
+#sides .info,
+#sides .track,
+#sides .play,
+#sides .track button,
+#sides .key,
+#sides .dhead,
+#sides .result,
+#sides .primary {
+  display: flex;
+  align-items: center;
+}
+#sides .band div,
+#sides .eyebrow,
+#sides .key,
+#sides .number,
+#sides .play span,
+#sides .pic span {
+  font: 14px var(--mono);
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+#sides .band div {
+  justify-content: center;
+  gap: 4vw;
+}
+#sides .band b,
+#sides #music h2 span,
+#sides .hand,
+#sides .number {
+  color: var(--gold);
+}
+#sides .band a:hover,
+#sides .play:hover h3,
+#sides .track button:hover,
+#sides .result:hover b,
+#sides .item:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#sides .wrap {
+  padding: clamp(48px, 6vw, 108px) var(--pad);
+}
+#sides .sectionhead,
+#sides .info,
+#sides .key,
+#sides .dhead {
+  justify-content: space-between;
+}
+#sides .sectionhead {
+  align-items: flex-end;
+  gap: 10px;
+}
+#sides .eyebrow {
+  margin-bottom: 15px;
+}
+#sides h2 {
+  font:
+    700 clamp(68px, 8.9vw, 164px)/0.9 'Barlow',
+    Impact,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.042em;
+}
+#sides h2 span {
+  color: var(--red);
+}
+#sides .i {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+#sides .more {
+  gap: 12px;
+  font-weight: bold;
+  padding: 8px 0;
+  border-bottom: 2px solid;
+  width: fit-content;
+}
+#sides .filters {
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 36px 0 24px;
+}
+#sides .filters button {
+  border: 1.5px solid;
+  border-radius: 40px;
+  padding: 10px 22px;
+  font-weight: bold;
+}
+#sides .filters button:hover,
+#sides .track button:hover {
+  background: var(--gold);
+  color: var(--ink);
+}
+#sides .filters button[aria-pressed='true'],
+#sides .primary {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+#sides .grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 38px 1.65vw;
+}
+#sides .pic {
+  position: relative;
+  aspect-ratio: 1;
+  background: #f5efdf;
+  overflow: hidden;
+}
+#sides .pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+#sides .pic span,
+#sides .pic i {
+  position: absolute;
+  z-index: 1;
+}
+#sides .pic span {
+  top: 10px;
+  left: 10px;
+  font-size: 11px;
+  background: var(--paper);
+  padding: 3px 6px;
+}
+#sides .pic i {
+  bottom: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  display: grid;
+  place-items: center;
+}
+#sides .item:hover img {
+  transform: scale(1.04);
+}
+#sides .item:hover .pic i,
+#sides .rest .pic {
+  background: var(--gold);
+  color: var(--ink);
+}
+#sides .rest .pic {
+  display: grid;
+  place-items: center;
+}
+#sides .rest .pic > svg {
+  width: 80%;
+  height: 90%;
+  transition: transform 0.25s;
+}
+#sides .rest:hover svg {
+  transform: rotate(5deg);
+}
+#sides .info {
+  margin-top: 14px;
+  align-items: flex-start;
+  gap: 8px;
+}
+#sides .info h3 {
+  font-size: clamp(16px, 1.3vw, 24px);
+  letter-spacing: -0.04em;
+}
+#sides .info span {
+  font: 15px var(--mono);
+  white-space: nowrap;
+}
+#sides #music {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  gap: 5vw;
+  background: var(--ink);
+  color: var(--paper);
+  align-items: center;
+}
+#sides .hand {
+  font:
+    700 clamp(32px, 3.6vw, 75px)/1 Caveat,
+    cursive;
+  transform: rotate(-5deg);
+  width: fit-content;
+  margin: 15px 0 24px;
+}
+#sides .explainer {
+  max-width: 270px;
+  line-height: 1.45;
+  margin: 26px 0 15px;
+}
+#sides .track {
+  border-top: 1px solid #fff3d954;
+  gap: 1.6vw;
+  padding: 17px 0;
+}
+#sides .track:last-child {
+  border-bottom: 1px solid #fff3d954;
+}
+#sides .key {
+  padding-bottom: 16px;
+}
+#sides .play {
+  flex: 1;
+  gap: 1.5vw;
+}
+#sides .play img {
+  width: clamp(65px, 6vw, 130px);
+  aspect-ratio: 1;
+}
+#sides .play .i {
+  margin-left: auto;
+}
+#sides .play h3 {
+  font-size: clamp(19px, 2vw, 40px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  margin-top: 5px;
+}
+#sides .play span {
+  font-size: 12px;
+}
+#sides .track button {
+  gap: 5px;
+  font-size: 14px;
+  border: 1px solid #fff3d975;
+  padding: 10px 14px;
+  border-radius: 40px;
+}
+#sides dialog {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 28px;
+  border: 0;
+  width: min(94%, 510px);
+  max-height: 90vh;
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+}
+#sides dialog::backdrop {
+  background: #0d0b09b8;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+#sides .dhead h2 {
+  font-size: 46px;
+}
+#sides .dhead button {
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+#sides .dhead .i {
+  transform: rotate(45deg);
+  width: 28px;
+  height: 28px;
+}
+#sides #note {
+  margin: 15px 0;
+  color: #5a5348;
+  line-height: 1.45;
+}
+#sides #find {
+  background: transparent;
+  border: 1px solid;
+  padding: 14px;
+  font-size: 16px;
+  width: 100%;
+  margin-bottom: 18px;
+  border-radius: 0;
+  color: inherit;
+}
+#sides .result {
+  width: 100%;
+  gap: 14px;
+  text-align: left;
+  padding: 12px 0;
+  border-top: 1px solid #17161040;
+}
+#sides .result img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+}
+#sides .result b {
+  display: block;
+  letter-spacing: -0.025em;
+  font-size: 18px;
+}
+#sides .result .i {
+  margin-left: auto;
+}
+#sides .primary {
+  justify-content: center;
+  gap: 15px;
+  font-weight: bold;
+  padding: 16px;
+  border-radius: 30px;
+  margin-top: 20px;
+}
+@media (max-width: 1040px) {
+  #sides .info {
+    display: block;
+  }
+  #sides .info span {
+    display: block;
+    margin-top: 4px;
+  }
+  #sides .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #sides .play .i {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  #sides .turntable.desktop {
+    display: none;
+  }
+  #sides .turntable.mobile {
+    display: block;
+    max-width: 540px;
+  }
+  #sides .band div {
+    font-size: clamp(8px, 2.4vw, 12px);
+    gap: 2vw;
+    letter-spacing: 0;
+  }
+  #sides .wrap {
+    padding: 42px var(--pad);
+  }
+  #sides .eyebrow,
+  #sides .key {
+    font-size: 11px;
+    margin-bottom: 10px;
+  }
+  #sides h2 {
+    font-size: clamp(43px, 12.3vw, 80px);
+  }
+  #sides .more {
+    font-size: 13px;
+    gap: 5px;
+    padding: 6px 0;
+  }
+  #sides .more .i,
+  #sides .track .i {
+    width: 15px;
+    height: 15px;
+  }
+  #sides .filters {
+    gap: 5px;
+    margin: 25px 0 16px;
+    justify-content: space-between;
+  }
+  #sides .filters button {
+    font-size: clamp(11px, 3.3vw, 15px);
+    padding: 10px 2.5vw;
+  }
+  #sides .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 12px;
+  }
+  #sides .pic i {
+    width: 27px;
+    height: 27px;
+    bottom: 5px;
+    right: 5px;
+  }
+  #sides .pic .i {
+    width: 16px;
+  }
+  #sides .pic span {
+    font-size: 9px;
+    top: 4px;
+    left: 4px;
+  }
+  #sides .info {
+    margin-top: 9px;
+  }
+  #sides .info h3 {
+    font-size: 15px;
+  }
+  #sides .info span {
+    font-size: 13px;
+  }
+  #sides #music {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  #sides .intro h2 br,
+  #sides .number {
+    display: none;
+  }
+  #sides .hand {
+    transform: rotate(-3deg);
+    margin: 8px 0;
+  }
+  #sides .explainer {
+    margin: 15px 0 10px;
+  }
+  #sides .track,
+  #sides .play {
+    gap: 10px;
+  }
+  #sides .track button {
+    padding: 12px 8px;
+    font-size: 12px;
+    gap: 2px;
+  }
+  #sides .play h3 {
+    font-size: 17px;
+  }
+  #sides .play img {
+    width: 56px;
+  }
+  #sides .play span {
+    font-size: 10px;
+  }
+  #sides dialog {
+    padding: 18px;
+  }
+  #sides .result img {
+    width: 75px;
+    height: 75px;
+  }
+  #sides .dhead h2 {
+    font-size: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #sides {
+    scroll-behavior: auto;
+  }
+  #sides * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+#sides .item {
+  position: relative;
+}
+#sides .item > a {
+  display: block;
+}
+#sides .heart {
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  color: var(--ink);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  flex: none;
+}
+#sides .item > .heart {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+#sides .heart svg {
+  width: 23px;
+  height: 23px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+}
+#sides .heart[aria-pressed='true'] svg,
+#sides .has-saved .navheart {
+  fill: var(--red);
+  color: var(--red);
+  stroke: var(--red);
+}
+#sides .promo,
+#sides #toolbar,
+#sides .choice,
+#sides .fields,
+#sides .remember,
+#sides .radios {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#sides .promo {
+  margin-top: 28px;
+  border-block: 1.5px dashed;
+  padding: 20px 0;
+  flex-wrap: wrap;
+}
+#sides .promo .eyebrow {
+  color: var(--red);
+  margin-bottom: 2px;
+  font-size: 12px;
+}
+#sides .promo h3 {
+  font-size: clamp(19px, 1.6vw, 30px);
+  letter-spacing: -0.04em;
+}
+#sides .promo div {
+  margin-right: auto;
+}
+#sides .promo button,
+#sides #toolbar button {
+  border: 1px solid var(--ink);
+  border-radius: 35px;
+  font-weight: bold;
+  padding: 12px 18px;
+}
+#sides #personal,
+#sides #edit {
+  background: var(--gold);
+}
+#sides #fit fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+#sides #fit legend,
+#sides .field {
+  font-weight: bold;
+  padding: 0;
+  display: block;
+}
+#sides .radios {
+  margin: 9px 0 18px;
+  gap: 6px;
+}
+#sides .radios label {
+  flex: 1;
+  position: relative;
+}
+#sides .radios input {
+  position: absolute;
+  opacity: 0;
+}
+#sides .radios span {
+  display: block;
+  text-align: center;
+  border: 1px solid;
+  padding: 12px 0;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+}
+#sides .radios input:checked + span {
+  background: var(--gold);
+}
+#sides .radios input:focus-visible + span {
+  outline: 3px solid #1884ca;
+}
+#sides .fields {
+  margin-top: 18px;
+}
+#sides .field {
+  flex: 1;
+  font-size: 15px;
+}
+#sides .field select {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  font:
+    16px 'DM Sans',
+    sans-serif;
+  background: transparent;
+  color: inherit;
+  border: 1px solid;
+  padding: 11px 7px;
+  border-radius: 4px;
+}
+#sides #help,
+#sides #hint,
+#sides #status {
+  font-size: 14px;
+  line-height: 1.35;
+  margin-top: 14px;
+}
+#sides #hint,
+#sides #status {
+  color: var(--red);
+  font-weight: bold;
+}
+#sides #status:empty,
+#sides #hint:empty {
+  display: none;
+}
+#sides .remember {
+  font-size: 14px;
+  gap: 8px;
+  margin: 16px 0;
+}
+#sides #remember {
+  accent-color: var(--red);
+  width: 19px;
+  height: 19px;
+  margin: 0;
+}
+#sides #show-matches {
+  width: 100%;
+}
+#sides #show-matches:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#sides .textlink {
+  font-size: 15px;
+  display: block;
+  margin: 15px auto 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 8px;
+}
+#sides #toolbar {
+  margin: 10px 0 18px;
+}
+#sides #toolbar button {
+  font-size: 14px;
+}
+#sides .choice {
+  border-top: 1px solid #17161040;
+}
+#sides .choice .result {
+  border: 0;
+  flex: 1;
+}
+#sides .choice .heart {
+  border: 1px solid #17161040;
+}
+#sides #results:not(:empty) {
+  max-height: 45dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#sides .result b {
+  line-height: 1.12;
+  margin-bottom: 5px;
+}
+#sides #results button.result {
+  font-weight: bold;
+  padding: 14px 0;
+}
+@media (max-width: 760px) {
+  #sides .promo {
+    gap: 9px;
+    padding: 15px 0;
+  }
+  #sides .promo div {
+    width: 100%;
+  }
+  #sides .promo button {
+    font-size: 14px;
+    padding: 12px 16px;
+  }
+  #sides .item > .heart {
+    width: 36px;
+    height: 36px;
+    top: 4px;
+    right: 4px;
+  }
+  #sides .item > .heart svg {
+    width: 20px;
+    height: 20px;
+  }
+  #sides .choice .result {
+    gap: 9px;
+  }
+  #sides .choice .i {
+    display: none;
+  }
+  #sides .choice {
+    gap: 5px;
+  }
+  #sides .result b {
+    font-size: 16px;
+  }
+  #sides .choice img {
+    width: 63px;
+    height: 63px;
+  }
+  #sides #toolbar button {
+    padding: 11px 12px;
+  }
+  #sides .field {
+    font-size: 14px;
+  }
+  #sides .radios span {
+    font-size: 13px;
+  }
+}
+#sides #soundtrack {
+  display: flex;
+  align-items: center;
+  background: var(--gold);
+  padding: 10px;
+  gap: 12px;
+  font-size: 13px;
+  margin-top: 12px;
+}
+#sides #soundtrack img {
+  width: 48px;
+  height: 48px;
+}
+#sides #soundtrack b {
+  display: block;
+  font-size: 17px;
+  line-height: 1.2;
+}
+#sides #soundtrack .i {
+  margin-left: auto;
+  margin-right: 6px;
+}
+/* Keep the regular shop navigation accessible below the record sleeve. */
+.store:has(#sides) .mast {
+  position: fixed;
+  inset: 0 0 auto;
+  visibility: hidden;
+  transform: translateY(-102%);
+  background: #171610;
+}
+.store:has(#sides) .mast.below-sleeve,
+.store:has(#sides) .mast:focus-within {
+  visibility: visible;
+  transform: none;
+}
+.store .street-photos {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 2rem;
+  padding: 0.8rem 1.1rem;
+  font-weight: 700;
+  margin: 0.5rem 0;
+}
+#sides {
+  color-scheme: light;
+}
+#sides .shipping-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 20px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: clamp(12px, 1.1vw, 16px);
+  min-height: 38px;
+  padding: 6px;
+}
+#sides .shipping-band span {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#sides .wrap {
+  width: 100%;
+  max-width: 1800px;
+}
+#sides #music {
+  max-width: none;
+}
+#sides .play img {
+  height: auto;
+}
+#sides .rest img {
+  height: 90%;
+  width: 80%;
+}
+#sides #drawer {
+  margin: auto;
+  border-radius: 4px;
+}
+#sides .choose {
+  margin: 12px 0 0;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 30px;
+  padding: 10px 20px;
+  font-weight: bold;
+}
+#sides .choose:hover {
+  background: var(--red);
+}
+#sides .choice .result,
+#sides .choice .result span,
+#sides .field {
+  min-width: 0;
+}
+#sides .choice .result span {
+  overflow-wrap: anywhere;
+}
+#sides .choice .result img {
+  flex-shrink: 0;
+}
+#sides .choice .result[data-key='str-24'] img {
+  rotate: 180deg;
+}
+#sides .choice .result[data-key='str-54'] img {
+  rotate: -90deg;
+}
+#sides .field select {
+  min-width: 0;
+  max-width: 100%;
+  background: var(--paper);
+}
+#sides .radios input {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+#sides #drawer .primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+#sides #drawer .primary:hover {
+  background: var(--red);
+}
+#sides .item .info {
+  flex-wrap: wrap;
+}
+#sides .turntable .hit {
+  pointer-events: all;
+}
+#sides .turntable .scene[hidden] {
+  display: none;
+}
+#sides .key {
+  opacity: 0.9;
+}
+#sides .number {
+  font-variant-numeric: tabular-nums;
+}
+#sides .tracklist {
+  min-width: 0;
+}
+#sides .more {
+  flex-shrink: 0;
+}
+#sides .track button {
+  flex-shrink: 0;
+}
+#sides .play {
+  min-width: 0;
+}
+#sides .play h3 {
+  overflow-wrap: anywhere;
+}
+#sides .filters button {
+  min-height: 42px;
+}
+#sides .band div {
+  white-space: nowrap;
+}
+#sides .band b {
+  margin-inline: 0.25rem;
+}
+#sides .poster-count {
+  fill: #a82418;
+}
+#sides .turntable [data-do]:focus-visible .hit {
+  stroke: #0047ac;
+}
+@media (max-width: 760px) {
+  #sides .more {
+    font-size: clamp(11px, 3vw, 14px);
+  }
+  #sides .sectionhead h2 {
+    font-size: clamp(32px, 9.25vw, 68px);
+  }
+  #sides .filters button {
+    padding-inline: 2.2vw;
+  }
+  #sides .dhead h2 {
+    font-size: clamp(30px, 9.4vw, 42px);
+  }
+  #sides .band div {
+    font-size: clamp(8px, 2.65vw, 13px);
+    gap: 1.7vw;
+  }
+  #sides .shipping-band {
+    gap: 4px 12px;
+    font-size: clamp(10px, 3.05vw, 14px);
+  }
+  #sides .play h3 {
+    font-size: clamp(14px, 4.2vw, 20px);
+  }
+  #sides .item .info h3 {
+    line-height: 1.16;
+  }
+  #sides .item .choose {
+    font-size: 14px;
+  }
+  #sides .field select {
+    padding-inline: 4px;
+  }
+  #sides .field {
+    font-size: 13px;
+  }
+  #sides .radios span {
+    font-size: clamp(11px, 3.15vw, 14px);
+  }
+  #sides .radios {
+    gap: 4px;
+  }
+  #sides .choice .result img {
+    width: 54px;
+    height: 54px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1040px) {
+  #sides #music {
+    grid-template-columns: 30% 1fr;
+    gap: 3vw;
+  }
+  #sides .track button {
+    font-size: 12px;
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 375px) {
+  #sides .track button {
+    padding: 10px 5px;
+  }
+  #sides .choice .result b {
+    font-size: 14px;
+  }
+  #sides .track,
+  #sides .play {
+    gap: 6px;
+  }
+  #sides .promo button {
+    padding-inline: 10px;
+  }
+  #sides .more {
+    font-size: 11px;
+  }
+}
+#sides .mobile [data-do='bag'].has-items path {
+  fill: #a82418;
+}
+#sides .turntable a {
+  color: inherit;
+}

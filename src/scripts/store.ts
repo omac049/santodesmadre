@@ -1,4 +1,4 @@
-export {};
+import { initSides } from './sides.js';
 const all = <T extends HTMLElement = HTMLElement>(q:string) => Array.from(document.querySelectorAll<T>(q));
 const one = <T extends HTMLElement = HTMLElement>(q:string) => document.querySelector<T>(q)!;
 const light = one<HTMLDialogElement>('.lightbox');
@@ -16,6 +16,7 @@ function show(node:HTMLElement,n:number) {
   node.querySelector('[data-position]')!.textContent=(node===light ? labels[i]+' · ' : '')+String(i+1).padStart(2,'0')+' / '+labels.length;
 }
 for (const node of [light,reel]) {
+  if (!node) continue;
   const step=(delta:number)=>show(node,Number(node.dataset.index||0)+delta);
   node.querySelector('button[data-prev]')!.addEventListener('click',()=>step(-1));
   node.querySelector('button[data-next]')!.addEventListener('click',()=>step(1));
@@ -36,7 +37,9 @@ function expand(source:HTMLElement,index:number) {
   light.showModal();
 }
 const gallery=light.cloneNode(false) as HTMLElement;
-one('.enlarge').onclick=()=>expand(reel,Number(reel.dataset.index||0));
+const street=one('[data-street-photos]');
+if(street) street.onclick=()=>expand(street,0);
+if(reel) one('.enlarge').onclick=()=>expand(reel,Number(reel.dataset.index||0));
 all('[data-slide]').forEach(b=>b.onclick=()=>expand(gallery,Number(b.dataset.slide)));
 for(const dialog of all<HTMLDialogElement>('dialog')) {
   const close = dialog.querySelector<HTMLButtonElement>('[data-close]');
@@ -69,7 +72,7 @@ const tags=[/.*/,/t-shirt|tee/i,/sport|outerwear|layers|kids|hoodie|crewneck/i,/
 const saved=new Set<string>();
 try {
   const keys=JSON.parse(localStorage.getItem('sd-favorites')||'[]');
-  if(Array.isArray(keys)) keys.forEach(k=>saved.add(k));
+  if(Array.isArray(keys)) keys.filter(k=>list.some(c=>c.id===k)).forEach(k=>saved.add(k));
 } catch {}
 let tab=0;
 function filter() {
@@ -93,13 +96,20 @@ function reset(){tab=0;search.value=chapter.value='';sort.value='0';filter()}
 tabs.forEach((b,i)=>b.onclick=()=>{tab=i;filter()});
 one('[data-filters]').oninput=filter;
 one('[data-clear]').onclick=reset;
+function persistSaved(){
+  let persisted=true;
+  try {localStorage.setItem('sd-favorites',JSON.stringify([...saved]))} catch {persisted=false}
+  filter();
+  return persisted;
+}
+let refreshSaved=()=>{};
 for(const card of list) {
   card.querySelector<HTMLButtonElement>('.view')!.onclick=()=>card.querySelector('dialog')!.showModal();
   const save=card.querySelector<HTMLButtonElement>('[data-save]')!;
   save.onclick=()=>{
     if(saved.has(card.id)) saved.delete(card.id); else saved.add(card.id);
-    try {localStorage.setItem('sd-favorites',JSON.stringify([...saved]))} catch {}
-    filter();
+    persistSaved();
+    refreshSaved();
     (card.hidden ? tabs[tab] : save).focus({preventScroll:true});
   };
 }
@@ -141,3 +151,7 @@ for (const photo of all<HTMLButtonElement>('.detail-photo')) {
   dialog.addEventListener('change', () => setZoom(false));
   dialog.addEventListener('close', () => setZoom(false));
 }
+
+// Featured pieces and the full catalog use the same product dialogs, bag and favorites.
+const sides=one('#sides');
+if(sides) refreshSaved=initSides(sides,list,saved,persistSaved,reset);

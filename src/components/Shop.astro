@@ -3,6 +3,7 @@ import { offersEnabled as offers } from '../data/shopStatus';
 import { gridPhoto, hasDetail } from '../data/productPhotos';
 import Base from '../layouts/Base.astro';
 import { contactEmailReady } from '../data/store';
+import Sides from './Sides.astro';
 import Campaign from './Campaign.astro';
 import '../styles/store.css';
 import StudioFilters from '../components/StudioFilters.astro';
@@ -30,7 +31,7 @@ const shopPathPrefix = studio ? '/studio/' : liveShop ? '/api/' : '/api/test-';
 const testBanner = testPreview;
 ---
 <Base bag={shopEnabled} title="Santo Desmadre | Mexican-American Streetwear & Accessories" description={studio ? 'Sin Tanto Ruido · Private review' : 'Explore Santo Desmadre streetwear, graphic tees and accessories. Shop Sin Tanto Ruido and listen to the playlists behind the designs.'} image={{src:'/drop/0.webp',width:1080,height:1350,alt:'Sin Tanto Ruido graphic tees at the record shop'}} robots={studio || testPreview ? 'noindex, nofollow' : undefined} structuredData={studio ? undefined : merchStructuredData(Astro.site?.href ?? 'https://santodesmother.com/')}>
-  <Campaign expanded={showRuido} />
+  {showRuido && offers && shopEnabled && !studio ? <Sides /> : <Campaign expanded={showRuido} />}
   <section class="wrap merch" id="shop">
     <div class="merch-intro">
       <p class="kicker">{studio ? 'Private preview' : liveShop ? (showRuido ? 'Sin Tanto Ruido + Tanda 01 + Sacred Heart' : 'Tanda 01 + Sacred Heart') : testBanner ? 'Test mode' : 'Coming soon'}</p>
