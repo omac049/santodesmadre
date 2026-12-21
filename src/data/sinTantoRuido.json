@@ -1,5 +1,773 @@
 [
   {
+    "key": "str-55",
+    "number": "55",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Norteño Hasta los Huesos tee",
+    "group": "Tees",
+    "detail": "Ivory · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/sd12-01-2000.webp",
+    "imageAlt": "Dancing skeleton playing a red accordion on an ivory tee",
+    "copy": "A calavera squeezes one more norteño out of the accordion. His feet have other plans.",
+    "es": "La calavera toca otro norteño en el acordeón y los pies se le van solos.",
+    "variants": [
+      {
+        "id": "str-55-sd12-tee-01-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-01-2000.webp"
+      },
+      {
+        "id": "str-55-sd12-tee-01-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-01-2000.webp"
+      },
+      {
+        "id": "str-55-sd12-tee-01-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-01-2000.webp"
+      },
+      {
+        "id": "str-55-sd12-tee-01-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-01-2000.webp"
+      },
+      {
+        "id": "str-55-sd12-tee-01-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/sd12-01-2000.webp"
+      },
+      {
+        "id": "str-55-sd12-tee-01-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/sd12-01-2000.webp"
+      },
+      {
+        "id": "str-55-sd12-tee-01-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/sd12-01-2000.webp"
+      }
+    ],
+    "defaultVariant": "str-55-sd12-tee-01-s"
+  },
+  {
+    "key": "str-56",
+    "number": "56",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Segunda Voz tee",
+    "group": "Tees",
+    "detail": "Ivory · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/sd12-02-2000.webp",
+    "imageAlt": "A Xolo singing along to a guitar serenade on an ivory tee",
+    "copy": "He brought the guitar. The Xolo on the balcony came in on the chorus.",
+    "es": "Él puso la guitarra. El xolo del balcón le hizo segunda voz.",
+    "variants": [
+      {
+        "id": "str-56-sd12-tee-02-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-02-2000.webp"
+      },
+      {
+        "id": "str-56-sd12-tee-02-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-02-2000.webp"
+      },
+      {
+        "id": "str-56-sd12-tee-02-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-02-2000.webp"
+      },
+      {
+        "id": "str-56-sd12-tee-02-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-02-2000.webp"
+      },
+      {
+        "id": "str-56-sd12-tee-02-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/sd12-02-2000.webp"
+      },
+      {
+        "id": "str-56-sd12-tee-02-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/sd12-02-2000.webp"
+      },
+      {
+        "id": "str-56-sd12-tee-02-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/sd12-02-2000.webp"
+      }
+    ],
+    "defaultVariant": "str-56-sd12-tee-02-s"
+  },
+  {
+    "key": "str-57",
+    "number": "57",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Corazón de Mariachi tee",
+    "group": "Tees",
+    "detail": "White · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/sd12-03-2000.webp",
+    "imageAlt": "A guitar shaped like a heart with a red sound hole on a white tee",
+    "copy": "Six strings, one heartbeat. A serenade for whoever still knows your song.",
+    "es": "Seis cuerdas, un latido. Una serenata para quien todavía se sabe tu canción.",
+    "variants": [
+      {
+        "id": "str-57-sd12-tee-03-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-03-2000.webp"
+      },
+      {
+        "id": "str-57-sd12-tee-03-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-03-2000.webp"
+      },
+      {
+        "id": "str-57-sd12-tee-03-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-03-2000.webp"
+      },
+      {
+        "id": "str-57-sd12-tee-03-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-03-2000.webp"
+      },
+      {
+        "id": "str-57-sd12-tee-03-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/sd12-03-2000.webp"
+      },
+      {
+        "id": "str-57-sd12-tee-03-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/sd12-03-2000.webp"
+      },
+      {
+        "id": "str-57-sd12-tee-03-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/sd12-03-2000.webp"
+      }
+    ],
+    "defaultVariant": "str-57-sd12-tee-03-s"
+  },
+  {
+    "key": "str-58",
+    "number": "58",
+    "chapter": "Sin Tanto Ruido",
+    "name": "El Último Jarabe tee",
+    "group": "Tees",
+    "detail": "Black · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/sd12-04-2000.webp",
+    "imageAlt": "Two dancing calaveras with a red flower on a black tee",
+    "copy": "The band is packing up. These two are still on the dance floor.",
+    "es": "Ya están guardando los instrumentos y esos dos siguen bailando el jarabe.",
+    "variants": [
+      {
+        "id": "str-58-sd12-tee-04-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-04-2000.webp"
+      },
+      {
+        "id": "str-58-sd12-tee-04-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-04-2000.webp"
+      },
+      {
+        "id": "str-58-sd12-tee-04-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-04-2000.webp"
+      },
+      {
+        "id": "str-58-sd12-tee-04-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-04-2000.webp"
+      },
+      {
+        "id": "str-58-sd12-tee-04-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/sd12-04-2000.webp"
+      },
+      {
+        "id": "str-58-sd12-tee-04-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/sd12-04-2000.webp"
+      },
+      {
+        "id": "str-58-sd12-tee-04-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/sd12-04-2000.webp"
+      }
+    ],
+    "defaultVariant": "str-58-sd12-tee-04-s"
+  },
+  {
+    "key": "str-59",
+    "number": "59",
+    "chapter": "Sin Tanto Ruido",
+    "name": "El Mariachi tee",
+    "group": "Tees",
+    "detail": "Black · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/sd12-05-2000.webp",
+    "imageAlt": "A mariachi skeleton with a trumpet and red bow tie on a black tee",
+    "copy": "One trumpet cuts across the plaza before the rest of the mariachi comes in.",
+    "es": "Primero se oye una trompeta en la plaza. Luego entra todo el mariachi.",
+    "variants": [
+      {
+        "id": "str-59-sd12-tee-05-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-05-2000.webp"
+      },
+      {
+        "id": "str-59-sd12-tee-05-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-05-2000.webp"
+      },
+      {
+        "id": "str-59-sd12-tee-05-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-05-2000.webp"
+      },
+      {
+        "id": "str-59-sd12-tee-05-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-05-2000.webp"
+      },
+      {
+        "id": "str-59-sd12-tee-05-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/sd12-05-2000.webp"
+      },
+      {
+        "id": "str-59-sd12-tee-05-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/sd12-05-2000.webp"
+      },
+      {
+        "id": "str-59-sd12-tee-05-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/sd12-05-2000.webp"
+      }
+    ],
+    "defaultVariant": "str-59-sd12-tee-05-s"
+  },
+  {
+    "key": "str-60",
+    "number": "60",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Cumbia Rebajada tee",
+    "group": "Tees",
+    "detail": "Ivory · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/sd12-06-2000.webp",
+    "imageAlt": "A skeleton in red headphones resting on a vinyl record on an ivory tee",
+    "copy": "A worn record, red headphones and nowhere to be. A nod to Monterrey’s slow cumbias.",
+    "es": "Un disco gastado, audífonos rojos y toda la tarde para escuchar cumbias rebajadas de Monterrey.",
+    "variants": [
+      {
+        "id": "str-60-sd12-tee-06-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-06-2000.webp"
+      },
+      {
+        "id": "str-60-sd12-tee-06-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-06-2000.webp"
+      },
+      {
+        "id": "str-60-sd12-tee-06-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-06-2000.webp"
+      },
+      {
+        "id": "str-60-sd12-tee-06-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-06-2000.webp"
+      },
+      {
+        "id": "str-60-sd12-tee-06-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/sd12-06-2000.webp"
+      },
+      {
+        "id": "str-60-sd12-tee-06-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/sd12-06-2000.webp"
+      },
+      {
+        "id": "str-60-sd12-tee-06-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/sd12-06-2000.webp"
+      }
+    ],
+    "defaultVariant": "str-60-sd12-tee-06-s"
+  },
+  {
+    "key": "str-61",
+    "number": "61",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Alma de Banda tee",
+    "group": "Tees",
+    "detail": "Ivory · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/sd12-07-2000.webp",
+    "imageAlt": "A Xolo in a tuba wearing a red bandana on an ivory tee",
+    "copy": "Every banda needs a tuba. This one comes with a Xolo on vocals.",
+    "es": "En la banda no puede faltar la tuba. Y aquí el xolo pone la voz.",
+    "variants": [
+      {
+        "id": "str-61-sd12-tee-07-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-07-2000.webp"
+      },
+      {
+        "id": "str-61-sd12-tee-07-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-07-2000.webp"
+      },
+      {
+        "id": "str-61-sd12-tee-07-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-07-2000.webp"
+      },
+      {
+        "id": "str-61-sd12-tee-07-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-07-2000.webp"
+      },
+      {
+        "id": "str-61-sd12-tee-07-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/sd12-07-2000.webp"
+      },
+      {
+        "id": "str-61-sd12-tee-07-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/sd12-07-2000.webp"
+      },
+      {
+        "id": "str-61-sd12-tee-07-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/sd12-07-2000.webp"
+      }
+    ],
+    "defaultVariant": "str-61-sd12-tee-07-s"
+  },
+  {
+    "key": "str-62",
+    "number": "62",
+    "chapter": "Sin Tanto Ruido",
+    "name": "El Elotero tee",
+    "group": "Tees",
+    "detail": "Ivory · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/sd12-08-2000.webp",
+    "imageAlt": "A skeleton singing into an ear of corn with a red microphone cord on an ivory tee",
+    "copy": "The elotero takes the mic. You know the tune before he turns the corner.",
+    "es": "El elotero toma el micrófono. Desde la esquina ya se oye su pregón.",
+    "variants": [
+      {
+        "id": "str-62-sd12-tee-08-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-08-2000.webp"
+      },
+      {
+        "id": "str-62-sd12-tee-08-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-08-2000.webp"
+      },
+      {
+        "id": "str-62-sd12-tee-08-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-08-2000.webp"
+      },
+      {
+        "id": "str-62-sd12-tee-08-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-08-2000.webp"
+      },
+      {
+        "id": "str-62-sd12-tee-08-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/sd12-08-2000.webp"
+      },
+      {
+        "id": "str-62-sd12-tee-08-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/sd12-08-2000.webp"
+      },
+      {
+        "id": "str-62-sd12-tee-08-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/sd12-08-2000.webp"
+      }
+    ],
+    "defaultVariant": "str-62-sd12-tee-08-s"
+  },
+  {
+    "key": "str-63",
+    "number": "63",
+    "chapter": "Sin Tanto Ruido",
+    "name": "El Disco del Abuelo tee",
+    "group": "Tees",
+    "detail": "Ivory · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/sd12-09-2000.webp",
+    "imageAlt": "A grandfather passing down a record from an ofrenda on an ivory tee",
+    "copy": "A hand reaches out of the ofrenda with the record Grandpa always played.",
+    "es": "Desde la ofrenda, el abuelo te pasa el disco que siempre ponía.",
+    "variants": [
+      {
+        "id": "str-63-sd12-tee-09-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-09-2000.webp"
+      },
+      {
+        "id": "str-63-sd12-tee-09-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-09-2000.webp"
+      },
+      {
+        "id": "str-63-sd12-tee-09-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-09-2000.webp"
+      },
+      {
+        "id": "str-63-sd12-tee-09-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-09-2000.webp"
+      },
+      {
+        "id": "str-63-sd12-tee-09-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/sd12-09-2000.webp"
+      },
+      {
+        "id": "str-63-sd12-tee-09-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/sd12-09-2000.webp"
+      },
+      {
+        "id": "str-63-sd12-tee-09-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/sd12-09-2000.webp"
+      }
+    ],
+    "defaultVariant": "str-63-sd12-tee-09-s"
+  },
+  {
+    "key": "str-64",
+    "number": "64",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Al Pastor a 33 RPM tee",
+    "group": "Tees",
+    "detail": "Black · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/sd12-10-2000.webp",
+    "imageAlt": "A taquero spinning vinyl on a trompo topped with pineapple on a black tee",
+    "copy": "The taquero spins a stack of records on the trompo. The pineapple stays on top.",
+    "es": "El taquero pone a girar los discos en el trompo. La piña va arriba, como debe ser.",
+    "variants": [
+      {
+        "id": "str-64-sd12-tee-10-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-10-2000.webp"
+      },
+      {
+        "id": "str-64-sd12-tee-10-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-10-2000.webp"
+      },
+      {
+        "id": "str-64-sd12-tee-10-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-10-2000.webp"
+      },
+      {
+        "id": "str-64-sd12-tee-10-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-10-2000.webp"
+      },
+      {
+        "id": "str-64-sd12-tee-10-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/sd12-10-2000.webp"
+      },
+      {
+        "id": "str-64-sd12-tee-10-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/sd12-10-2000.webp"
+      },
+      {
+        "id": "str-64-sd12-tee-10-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/sd12-10-2000.webp"
+      }
+    ],
+    "defaultVariant": "str-64-sd12-tee-10-s"
+  },
+  {
+    "key": "str-65",
+    "number": "65",
+    "chapter": "Sin Tanto Ruido",
+    "name": "Ella Manda tee",
+    "group": "Tees",
+    "detail": "Black · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/sd12-11-2000.webp",
+    "imageAlt": "A Puerto Rican bomba dancer and drummer on a black tee",
+    "copy": "In Puerto Rican bomba, the dancer leads. The primo drum answers her steps.",
+    "es": "En la bomba puertorriqueña, la bailadora marca el paso y el barril primo le contesta.",
+    "variants": [
+      {
+        "id": "str-65-sd12-tee-11-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-11-2000.webp"
+      },
+      {
+        "id": "str-65-sd12-tee-11-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-11-2000.webp"
+      },
+      {
+        "id": "str-65-sd12-tee-11-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-11-2000.webp"
+      },
+      {
+        "id": "str-65-sd12-tee-11-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-11-2000.webp"
+      },
+      {
+        "id": "str-65-sd12-tee-11-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/sd12-11-2000.webp"
+      },
+      {
+        "id": "str-65-sd12-tee-11-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/sd12-11-2000.webp"
+      },
+      {
+        "id": "str-65-sd12-tee-11-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/sd12-11-2000.webp"
+      }
+    ],
+    "defaultVariant": "str-65-sd12-tee-11-s"
+  },
+  {
+    "key": "str-66",
+    "number": "66",
+    "chapter": "Sin Tanto Ruido",
+    "name": "El Coquí Güirero tee",
+    "group": "Tees",
+    "detail": "White · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/sd12-12-2000.webp",
+    "imageAlt": "A coquí in a straw hat playing a güiro on a leaf on a white tee",
+    "copy": "A coquí in a pava takes a break from singing to play the güiro.",
+    "es": "Con la pava bien puesta, el coquí deja de cantar un ratito para tocar el güiro.",
+    "variants": [
+      {
+        "id": "str-66-sd12-tee-12-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-12-2000.webp"
+      },
+      {
+        "id": "str-66-sd12-tee-12-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-12-2000.webp"
+      },
+      {
+        "id": "str-66-sd12-tee-12-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-12-2000.webp"
+      },
+      {
+        "id": "str-66-sd12-tee-12-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/sd12-12-2000.webp"
+      },
+      {
+        "id": "str-66-sd12-tee-12-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/sd12-12-2000.webp"
+      },
+      {
+        "id": "str-66-sd12-tee-12-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/sd12-12-2000.webp"
+      },
+      {
+        "id": "str-66-sd12-tee-12-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/sd12-12-2000.webp"
+      }
+    ],
+    "defaultVariant": "str-66-sd12-tee-12-s"
+  },
+  {
     "key": "str-01",
     "number": "01",
     "chapter": "Sin Tanto Ruido",

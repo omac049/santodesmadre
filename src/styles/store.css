@@ -127,3 +127,8 @@ html:has(dialog[open]){overflow:hidden}
 
 .calls svg,.spreads svg,.story svg{vertical-align:middle}
 .store .bag [data-close]{background:var(--paper);color:var(--ink)}
+
+.product-views{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.product-views button{font:600 13px/1.2 system-ui;min-height:38px;padding:6px 11px;color:inherit;background:none;border:1px solid #ffffff60;border-radius:40px;cursor:pointer}
+.product-views button[aria-pressed=true]{background:#fac54d;border-color:#fac54d;color:#161511}
+@media(max-width:420px){.product-views button{padding:6px 8px;font-size:12px}}

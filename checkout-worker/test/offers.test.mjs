@@ -4,7 +4,7 @@ import { createHmac } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import { handleLive } from '../src/live.mjs';
-import { catalog } from '../src/catalog.mjs';
+import { catalog, catalogSnapshot } from '../src/catalog.mjs';
 
 function createTestD1() {
   const db = new DatabaseSync(':memory:');
@@ -110,7 +110,7 @@ const artOf = (p) => ({
   files: p.panels.map(([type, id]) => ({ type, id, status: 'ok' })),
   options: p.threads.map(([id, value]) => ({ id, value: Array.isArray(value) ? [...value] : value })),
 });
-const [id, p] = nuevo.find(([k, item]) => k.startsWith('str-01-') && item.title.endsWith('— S'));
+const [id] = nuevo.find(([k, item]) => k.startsWith('str-01-') && item.title.endsWith('— S'));
 const destination = { state: 'AZ', zip: '85003', city: 'Phoenix', address1: '200 W Washington St' };
 const items = [{ id, quantity: 2 }];
 const requestCart = (payload, path = '/api/checkout') =>
@@ -217,7 +217,12 @@ function rig(live = false) {
       return log.draft ? Response.json({ result: log.draft }) : new Response(null, { status: 404 });
     if (url.endsWith('/orders?confirm=false')) {
       log.drafts++;
-      log.draft = { ...JSON.parse(opt.body), items: [{ ...artOf(p), quantity: 2 }], status: 'draft', id: 4567 };
+      const order = JSON.parse(opt.body);
+      const items = order.items.map(line => ({
+        ...artOf(nuevo.find(([, v]) => v.sync === line.sync_variant_id)[1]),
+        quantity: line.quantity,
+      }));
+      log.draft = { ...order, items, status: 'draft', id: 4567 };
       return Response.json({ result: log.draft });
     }
     throw Error('Unexpected request ' + url);
@@ -606,4 +611,87 @@ test('Radar and Stripe Tax reserves keep a borderline coupon below the cutoff', 
   assert.equal(clearsFloor(6120, 4872, 557), true);
   assert.equal(clearsFloor(6120, 4873, 557), false);
   assert.equal(clearsFloor(6120, 4702, 557), true);
+});
+
+// Per-size Phoenix single-item quotes for the new private run. Avoid any live network calls.
+const newTees = nuevo.filter(([, v]) => v.reference.startsWith('sd12-tee-'));
+test('SD12 all 84 SKUs, label contrast, size ladder and synchronized checkout forms', async () => {
+  assert.equal(newTees.length, 84);
+  assert.equal(new Set(newTees.map(([, v]) => v.productId)).size, 12);
+  assert.equal(new Set(newTees.map(([, v]) => v.panels[0][1])).size, 12);
+  for (const [key, item] of newTees) {
+    const [, number, size] = item.reference.match(/^sd12-tee-(\d{2})-(s|m|l|xl|2xl|3xl|4xl)$/);
+    const ix = ['s', 'm', 'l', 'xl', '2xl', '3xl', '4xl'].indexOf(size);
+    const black = [4, 5, 10, 11].includes(+number);
+    const white = [3, 12].includes(+number);
+    const variants = black
+      ? [15114, 15115, 15116, 15117, 15118, 16326, 17500]
+      : white
+        ? [15124, 15125, 15126, 15127, 15128, 16335, 17508]
+        : [16523, 16524, 16525, 16526, 16527, 16528, 17507];
+    assert.equal(item.variant, variants[ix]);
+    assert.deepEqual(item.panels[1], ['label_outside', black ? 1150658277 : 1150658274]);
+    assert.equal(item.panels[0][0], 'default');
+    assert.equal(item.cents, [3400, 3400, 3400, 3400, 3600, 3800, 4100][ix]);
+    assert.equal(item.exceptionBps, [0, 0, 0, 0, 0, 2072, 2272][ix]);
+    const costs = {
+      subtotal: [18.09, 18.09, 18.09, 18.09, 20.09, 22.09, 24.09][ix],
+      shipping: 5.35,
+      tax: [1.65, 1.65, 1.65, 1.65, 1.83, 2.01, 2.2][ix],
+      total: [25.09, 25.09, 25.09, 25.09, 27.27, 29.45, 31.64][ix],
+    };
+    for (const live of [false, true])
+      for (const promo of [false, true]) {
+        const { log, run, db, paid, webhook } = rig(live);
+        try {
+          log.costs = costs;
+          const params = { items: [{ id: key, quantity: 1 }], coupon: promo ? 'PRIMERA10' : '' };
+          const result = await run(false, params);
+          const discount = promo ? item.cents / 10 : 0;
+          const expected_cents = item.cents + 495 - discount;
+          assert.equal(result.status, 200, key);
+          assert.equal(result.due_cents, expected_cents);
+          const reply = await run(true, {
+            ...params,
+            expected_cents,
+            expected_shipping: 495,
+            expected_discount: discount,
+          });
+          assert.equal(reply.status, 200, JSON.stringify([key, reply]));
+          assert.equal(log.form.get(live ? 'metadata[item_0]' : 'metadata[sandbox_item_0]'), key + ':1');
+          assert.equal(log.form.get('line_items[0][price_data][unit_amount]'), String(item.cents));
+          assert.equal(log.form.get('metadata[catalog_snapshot_0]'), catalogSnapshot(key));
+          assert.equal(log.drafts, 0);
+          paid(Math.ceil(expected_cents / 10));
+          const after = await webhook();
+          if (live) {
+            assert.equal(after.code, 'sin_tanto_ruido_manual_review');
+            assert.equal(log.drafts, 1);
+          } else {
+            assert.equal(after.fulfillment, 'validated');
+            assert.equal(log.drafts, 0);
+          }
+          assert.ok(!log.calls.some((url) => url.endsWith('/confirm') || url.includes('confirm=true')));
+        } finally {
+          db.raw.close();
+        }
+      }
+  }
+});
+test('SD12 the free shipping threshold applies before PRIMERA10, and a bad quote stays blocked', async () => {
+  for (const good of [true, false]) {
+    const { db, run, log } = rig();
+    try {
+      if (!good) log.total = 5400;
+      const cart = { items: [{ id: newTees[0][0], quantity: 2 }] };
+      const result = await run(false, cart);
+      assert.equal(result.status, good ? 200 : 409);
+      if (good) {
+        assert.equal(result.shipping_cents, 0);
+        assert.equal(result.due_cents, 6120);
+      }
+    } finally {
+      db.raw.close();
+    }
+  }
 });

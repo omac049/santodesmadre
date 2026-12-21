@@ -1120,3 +1120,22 @@ body:has(dialog[open]) {
 #sides .turntable a {
   color: inherit;
 }
+
+/* Keep prices and bag controls aligned across rows with longer tee names. */
+#sides .item[data-kind~="new"]:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+#sides .item[data-kind~="new"] > a {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+#sides .item[data-kind~="new"] .info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+}

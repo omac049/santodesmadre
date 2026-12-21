@@ -148,6 +148,19 @@ for (const photo of all<HTMLButtonElement>('.detail-photo')) {
   photo.addEventListener('pointermove', event => {
     if (zoomed()) focusAt(event);
   });
+  const views = Array.from(dialog.querySelectorAll<HTMLButtonElement>('[data-view]'));
+  const selectView = (choice: HTMLButtonElement) => {
+    const img = photo.querySelector('img')!;
+    setZoom(false);
+    img.src = choice.dataset.view!;
+    img.alt = choice.dataset.alt!;
+    for (const el of views) el.setAttribute('aria-pressed', String(choice === el));
+  };
+  for (const el of views) el.addEventListener('click', () => selectView(el));
+  if (views.length) {
+    dialog.addEventListener('close', () => selectView(views[0]));
+    dialog.addEventListener('change', () => selectView(views[0]));
+  }
   dialog.addEventListener('change', () => setZoom(false));
   dialog.addEventListener('close', () => setZoom(false));
 }

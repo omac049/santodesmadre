@@ -5234,5 +5234,2021 @@
     "setup": 0,
     "taxGroup": "physicalGoods",
     "exceptionBps": 0
+  },
+  "str-55-sd12-tee-01-s": {
+    "title": "Norteño Hasta los Huesos tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302657,
+    "reference": "sd12-tee-01-s",
+    "variant": 16523,
+    "sync": 5731601608,
+    "panels": [
+      [
+        "default",
+        1152793008
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-55-sd12-tee-01-m": {
+    "title": "Norteño Hasta los Huesos tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302657,
+    "reference": "sd12-tee-01-m",
+    "variant": 16524,
+    "sync": 5731601609,
+    "panels": [
+      [
+        "default",
+        1152793008
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-55-sd12-tee-01-l": {
+    "title": "Norteño Hasta los Huesos tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302657,
+    "reference": "sd12-tee-01-l",
+    "variant": 16525,
+    "sync": 5731601610,
+    "panels": [
+      [
+        "default",
+        1152793008
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-55-sd12-tee-01-xl": {
+    "title": "Norteño Hasta los Huesos tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302657,
+    "reference": "sd12-tee-01-xl",
+    "variant": 16526,
+    "sync": 5731601611,
+    "panels": [
+      [
+        "default",
+        1152793008
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-55-sd12-tee-01-2xl": {
+    "title": "Norteño Hasta los Huesos tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 511302657,
+    "reference": "sd12-tee-01-2xl",
+    "variant": 16527,
+    "sync": 5731601612,
+    "panels": [
+      [
+        "default",
+        1152793008
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-55-sd12-tee-01-3xl": {
+    "title": "Norteño Hasta los Huesos tee — 3XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 511302657,
+    "reference": "sd12-tee-01-3xl",
+    "variant": 16528,
+    "sync": 5731601613,
+    "panels": [
+      [
+        "default",
+        1152793008
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-55-sd12-tee-01-4xl": {
+    "title": "Norteño Hasta los Huesos tee — 4XL",
+    "cents": 4100,
+    "group": "Tees",
+    "productId": 511302657,
+    "reference": "sd12-tee-01-4xl",
+    "variant": 17507,
+    "sync": 5731601614,
+    "panels": [
+      [
+        "default",
+        1152793008
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-56-sd12-tee-02-s": {
+    "title": "Segunda Voz tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302742,
+    "reference": "sd12-tee-02-s",
+    "variant": 16523,
+    "sync": 5731602335,
+    "panels": [
+      [
+        "default",
+        1152793014
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-56-sd12-tee-02-m": {
+    "title": "Segunda Voz tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302742,
+    "reference": "sd12-tee-02-m",
+    "variant": 16524,
+    "sync": 5731602336,
+    "panels": [
+      [
+        "default",
+        1152793014
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-56-sd12-tee-02-l": {
+    "title": "Segunda Voz tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302742,
+    "reference": "sd12-tee-02-l",
+    "variant": 16525,
+    "sync": 5731602337,
+    "panels": [
+      [
+        "default",
+        1152793014
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-56-sd12-tee-02-xl": {
+    "title": "Segunda Voz tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302742,
+    "reference": "sd12-tee-02-xl",
+    "variant": 16526,
+    "sync": 5731602338,
+    "panels": [
+      [
+        "default",
+        1152793014
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-56-sd12-tee-02-2xl": {
+    "title": "Segunda Voz tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 511302742,
+    "reference": "sd12-tee-02-2xl",
+    "variant": 16527,
+    "sync": 5731602339,
+    "panels": [
+      [
+        "default",
+        1152793014
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-56-sd12-tee-02-3xl": {
+    "title": "Segunda Voz tee — 3XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 511302742,
+    "reference": "sd12-tee-02-3xl",
+    "variant": 16528,
+    "sync": 5731602340,
+    "panels": [
+      [
+        "default",
+        1152793014
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-56-sd12-tee-02-4xl": {
+    "title": "Segunda Voz tee — 4XL",
+    "cents": 4100,
+    "group": "Tees",
+    "productId": 511302742,
+    "reference": "sd12-tee-02-4xl",
+    "variant": 17507,
+    "sync": 5731602341,
+    "panels": [
+      [
+        "default",
+        1152793014
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-57-sd12-tee-03-s": {
+    "title": "Corazón de Mariachi tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302745,
+    "reference": "sd12-tee-03-s",
+    "variant": 15124,
+    "sync": 5731602346,
+    "panels": [
+      [
+        "default",
+        1152793006
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-57-sd12-tee-03-m": {
+    "title": "Corazón de Mariachi tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302745,
+    "reference": "sd12-tee-03-m",
+    "variant": 15125,
+    "sync": 5731602347,
+    "panels": [
+      [
+        "default",
+        1152793006
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-57-sd12-tee-03-l": {
+    "title": "Corazón de Mariachi tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302745,
+    "reference": "sd12-tee-03-l",
+    "variant": 15126,
+    "sync": 5731602348,
+    "panels": [
+      [
+        "default",
+        1152793006
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-57-sd12-tee-03-xl": {
+    "title": "Corazón de Mariachi tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302745,
+    "reference": "sd12-tee-03-xl",
+    "variant": 15127,
+    "sync": 5731602349,
+    "panels": [
+      [
+        "default",
+        1152793006
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-57-sd12-tee-03-2xl": {
+    "title": "Corazón de Mariachi tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 511302745,
+    "reference": "sd12-tee-03-2xl",
+    "variant": 15128,
+    "sync": 5731602350,
+    "panels": [
+      [
+        "default",
+        1152793006
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-57-sd12-tee-03-3xl": {
+    "title": "Corazón de Mariachi tee — 3XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 511302745,
+    "reference": "sd12-tee-03-3xl",
+    "variant": 16335,
+    "sync": 5731602351,
+    "panels": [
+      [
+        "default",
+        1152793006
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-57-sd12-tee-03-4xl": {
+    "title": "Corazón de Mariachi tee — 4XL",
+    "cents": 4100,
+    "group": "Tees",
+    "productId": 511302745,
+    "reference": "sd12-tee-03-4xl",
+    "variant": 17508,
+    "sync": 5731602352,
+    "panels": [
+      [
+        "default",
+        1152793006
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-58-sd12-tee-04-s": {
+    "title": "El Último Jarabe tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302749,
+    "reference": "sd12-tee-04-s",
+    "variant": 15114,
+    "sync": 5731602361,
+    "panels": [
+      [
+        "default",
+        1152793023
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-58-sd12-tee-04-m": {
+    "title": "El Último Jarabe tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302749,
+    "reference": "sd12-tee-04-m",
+    "variant": 15115,
+    "sync": 5731602363,
+    "panels": [
+      [
+        "default",
+        1152793023
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-58-sd12-tee-04-l": {
+    "title": "El Último Jarabe tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302749,
+    "reference": "sd12-tee-04-l",
+    "variant": 15116,
+    "sync": 5731602366,
+    "panels": [
+      [
+        "default",
+        1152793023
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-58-sd12-tee-04-xl": {
+    "title": "El Último Jarabe tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302749,
+    "reference": "sd12-tee-04-xl",
+    "variant": 15117,
+    "sync": 5731602368,
+    "panels": [
+      [
+        "default",
+        1152793023
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-58-sd12-tee-04-2xl": {
+    "title": "El Último Jarabe tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 511302749,
+    "reference": "sd12-tee-04-2xl",
+    "variant": 15118,
+    "sync": 5731602369,
+    "panels": [
+      [
+        "default",
+        1152793023
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-58-sd12-tee-04-3xl": {
+    "title": "El Último Jarabe tee — 3XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 511302749,
+    "reference": "sd12-tee-04-3xl",
+    "variant": 16326,
+    "sync": 5731602371,
+    "panels": [
+      [
+        "default",
+        1152793023
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-58-sd12-tee-04-4xl": {
+    "title": "El Último Jarabe tee — 4XL",
+    "cents": 4100,
+    "group": "Tees",
+    "productId": 511302749,
+    "reference": "sd12-tee-04-4xl",
+    "variant": 17500,
+    "sync": 5731602372,
+    "panels": [
+      [
+        "default",
+        1152793023
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-59-sd12-tee-05-s": {
+    "title": "El Mariachi tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302753,
+    "reference": "sd12-tee-05-s",
+    "variant": 15114,
+    "sync": 5731602406,
+    "panels": [
+      [
+        "default",
+        1152793030
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-59-sd12-tee-05-m": {
+    "title": "El Mariachi tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302753,
+    "reference": "sd12-tee-05-m",
+    "variant": 15115,
+    "sync": 5731602407,
+    "panels": [
+      [
+        "default",
+        1152793030
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-59-sd12-tee-05-l": {
+    "title": "El Mariachi tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302753,
+    "reference": "sd12-tee-05-l",
+    "variant": 15116,
+    "sync": 5731602408,
+    "panels": [
+      [
+        "default",
+        1152793030
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-59-sd12-tee-05-xl": {
+    "title": "El Mariachi tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302753,
+    "reference": "sd12-tee-05-xl",
+    "variant": 15117,
+    "sync": 5731602409,
+    "panels": [
+      [
+        "default",
+        1152793030
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-59-sd12-tee-05-2xl": {
+    "title": "El Mariachi tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 511302753,
+    "reference": "sd12-tee-05-2xl",
+    "variant": 15118,
+    "sync": 5731602410,
+    "panels": [
+      [
+        "default",
+        1152793030
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-59-sd12-tee-05-3xl": {
+    "title": "El Mariachi tee — 3XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 511302753,
+    "reference": "sd12-tee-05-3xl",
+    "variant": 16326,
+    "sync": 5731602411,
+    "panels": [
+      [
+        "default",
+        1152793030
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-59-sd12-tee-05-4xl": {
+    "title": "El Mariachi tee — 4XL",
+    "cents": 4100,
+    "group": "Tees",
+    "productId": 511302753,
+    "reference": "sd12-tee-05-4xl",
+    "variant": 17500,
+    "sync": 5731602412,
+    "panels": [
+      [
+        "default",
+        1152793030
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-60-sd12-tee-06-s": {
+    "title": "Cumbia Rebajada tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302757,
+    "reference": "sd12-tee-06-s",
+    "variant": 16523,
+    "sync": 5731602416,
+    "panels": [
+      [
+        "default",
+        1152793035
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-60-sd12-tee-06-m": {
+    "title": "Cumbia Rebajada tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302757,
+    "reference": "sd12-tee-06-m",
+    "variant": 16524,
+    "sync": 5731602417,
+    "panels": [
+      [
+        "default",
+        1152793035
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-60-sd12-tee-06-l": {
+    "title": "Cumbia Rebajada tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302757,
+    "reference": "sd12-tee-06-l",
+    "variant": 16525,
+    "sync": 5731602418,
+    "panels": [
+      [
+        "default",
+        1152793035
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-60-sd12-tee-06-xl": {
+    "title": "Cumbia Rebajada tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302757,
+    "reference": "sd12-tee-06-xl",
+    "variant": 16526,
+    "sync": 5731602419,
+    "panels": [
+      [
+        "default",
+        1152793035
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-60-sd12-tee-06-2xl": {
+    "title": "Cumbia Rebajada tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 511302757,
+    "reference": "sd12-tee-06-2xl",
+    "variant": 16527,
+    "sync": 5731602420,
+    "panels": [
+      [
+        "default",
+        1152793035
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-60-sd12-tee-06-3xl": {
+    "title": "Cumbia Rebajada tee — 3XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 511302757,
+    "reference": "sd12-tee-06-3xl",
+    "variant": 16528,
+    "sync": 5731602421,
+    "panels": [
+      [
+        "default",
+        1152793035
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-60-sd12-tee-06-4xl": {
+    "title": "Cumbia Rebajada tee — 4XL",
+    "cents": 4100,
+    "group": "Tees",
+    "productId": 511302757,
+    "reference": "sd12-tee-06-4xl",
+    "variant": 17507,
+    "sync": 5731602422,
+    "panels": [
+      [
+        "default",
+        1152793035
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-61-sd12-tee-07-s": {
+    "title": "Alma de Banda tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302762,
+    "reference": "sd12-tee-07-s",
+    "variant": 16523,
+    "sync": 5731602438,
+    "panels": [
+      [
+        "default",
+        1152793028
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-61-sd12-tee-07-m": {
+    "title": "Alma de Banda tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302762,
+    "reference": "sd12-tee-07-m",
+    "variant": 16524,
+    "sync": 5731602439,
+    "panels": [
+      [
+        "default",
+        1152793028
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-61-sd12-tee-07-l": {
+    "title": "Alma de Banda tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302762,
+    "reference": "sd12-tee-07-l",
+    "variant": 16525,
+    "sync": 5731602440,
+    "panels": [
+      [
+        "default",
+        1152793028
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-61-sd12-tee-07-xl": {
+    "title": "Alma de Banda tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302762,
+    "reference": "sd12-tee-07-xl",
+    "variant": 16526,
+    "sync": 5731602441,
+    "panels": [
+      [
+        "default",
+        1152793028
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-61-sd12-tee-07-2xl": {
+    "title": "Alma de Banda tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 511302762,
+    "reference": "sd12-tee-07-2xl",
+    "variant": 16527,
+    "sync": 5731602442,
+    "panels": [
+      [
+        "default",
+        1152793028
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-61-sd12-tee-07-3xl": {
+    "title": "Alma de Banda tee — 3XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 511302762,
+    "reference": "sd12-tee-07-3xl",
+    "variant": 16528,
+    "sync": 5731602443,
+    "panels": [
+      [
+        "default",
+        1152793028
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-61-sd12-tee-07-4xl": {
+    "title": "Alma de Banda tee — 4XL",
+    "cents": 4100,
+    "group": "Tees",
+    "productId": 511302762,
+    "reference": "sd12-tee-07-4xl",
+    "variant": 17507,
+    "sync": 5731602444,
+    "panels": [
+      [
+        "default",
+        1152793028
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-62-sd12-tee-08-s": {
+    "title": "El Elotero tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302765,
+    "reference": "sd12-tee-08-s",
+    "variant": 16523,
+    "sync": 5731602459,
+    "panels": [
+      [
+        "default",
+        1152793020
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-62-sd12-tee-08-m": {
+    "title": "El Elotero tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302765,
+    "reference": "sd12-tee-08-m",
+    "variant": 16524,
+    "sync": 5731602465,
+    "panels": [
+      [
+        "default",
+        1152793020
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-62-sd12-tee-08-l": {
+    "title": "El Elotero tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302765,
+    "reference": "sd12-tee-08-l",
+    "variant": 16525,
+    "sync": 5731602470,
+    "panels": [
+      [
+        "default",
+        1152793020
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-62-sd12-tee-08-xl": {
+    "title": "El Elotero tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302765,
+    "reference": "sd12-tee-08-xl",
+    "variant": 16526,
+    "sync": 5731602475,
+    "panels": [
+      [
+        "default",
+        1152793020
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-62-sd12-tee-08-2xl": {
+    "title": "El Elotero tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 511302765,
+    "reference": "sd12-tee-08-2xl",
+    "variant": 16527,
+    "sync": 5731602480,
+    "panels": [
+      [
+        "default",
+        1152793020
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-62-sd12-tee-08-3xl": {
+    "title": "El Elotero tee — 3XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 511302765,
+    "reference": "sd12-tee-08-3xl",
+    "variant": 16528,
+    "sync": 5731602485,
+    "panels": [
+      [
+        "default",
+        1152793020
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-62-sd12-tee-08-4xl": {
+    "title": "El Elotero tee — 4XL",
+    "cents": 4100,
+    "group": "Tees",
+    "productId": 511302765,
+    "reference": "sd12-tee-08-4xl",
+    "variant": 17507,
+    "sync": 5731602489,
+    "panels": [
+      [
+        "default",
+        1152793020
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-63-sd12-tee-09-s": {
+    "title": "El Disco del Abuelo tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302775,
+    "reference": "sd12-tee-09-s",
+    "variant": 16523,
+    "sync": 5731602610,
+    "panels": [
+      [
+        "default",
+        1152793041
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-63-sd12-tee-09-m": {
+    "title": "El Disco del Abuelo tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302775,
+    "reference": "sd12-tee-09-m",
+    "variant": 16524,
+    "sync": 5731602611,
+    "panels": [
+      [
+        "default",
+        1152793041
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-63-sd12-tee-09-l": {
+    "title": "El Disco del Abuelo tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302775,
+    "reference": "sd12-tee-09-l",
+    "variant": 16525,
+    "sync": 5731602612,
+    "panels": [
+      [
+        "default",
+        1152793041
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-63-sd12-tee-09-xl": {
+    "title": "El Disco del Abuelo tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302775,
+    "reference": "sd12-tee-09-xl",
+    "variant": 16526,
+    "sync": 5731602613,
+    "panels": [
+      [
+        "default",
+        1152793041
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-63-sd12-tee-09-2xl": {
+    "title": "El Disco del Abuelo tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 511302775,
+    "reference": "sd12-tee-09-2xl",
+    "variant": 16527,
+    "sync": 5731602614,
+    "panels": [
+      [
+        "default",
+        1152793041
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-63-sd12-tee-09-3xl": {
+    "title": "El Disco del Abuelo tee — 3XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 511302775,
+    "reference": "sd12-tee-09-3xl",
+    "variant": 16528,
+    "sync": 5731602615,
+    "panels": [
+      [
+        "default",
+        1152793041
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-63-sd12-tee-09-4xl": {
+    "title": "El Disco del Abuelo tee — 4XL",
+    "cents": 4100,
+    "group": "Tees",
+    "productId": 511302775,
+    "reference": "sd12-tee-09-4xl",
+    "variant": 17507,
+    "sync": 5731602616,
+    "panels": [
+      [
+        "default",
+        1152793041
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-64-sd12-tee-10-s": {
+    "title": "Al Pastor a 33 RPM tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302783,
+    "reference": "sd12-tee-10-s",
+    "variant": 15114,
+    "sync": 5731602624,
+    "panels": [
+      [
+        "default",
+        1152793037
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-64-sd12-tee-10-m": {
+    "title": "Al Pastor a 33 RPM tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302783,
+    "reference": "sd12-tee-10-m",
+    "variant": 15115,
+    "sync": 5731602625,
+    "panels": [
+      [
+        "default",
+        1152793037
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-64-sd12-tee-10-l": {
+    "title": "Al Pastor a 33 RPM tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302783,
+    "reference": "sd12-tee-10-l",
+    "variant": 15116,
+    "sync": 5731602626,
+    "panels": [
+      [
+        "default",
+        1152793037
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-64-sd12-tee-10-xl": {
+    "title": "Al Pastor a 33 RPM tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511302783,
+    "reference": "sd12-tee-10-xl",
+    "variant": 15117,
+    "sync": 5731602627,
+    "panels": [
+      [
+        "default",
+        1152793037
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-64-sd12-tee-10-2xl": {
+    "title": "Al Pastor a 33 RPM tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 511302783,
+    "reference": "sd12-tee-10-2xl",
+    "variant": 15118,
+    "sync": 5731602628,
+    "panels": [
+      [
+        "default",
+        1152793037
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-64-sd12-tee-10-3xl": {
+    "title": "Al Pastor a 33 RPM tee — 3XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 511302783,
+    "reference": "sd12-tee-10-3xl",
+    "variant": 16326,
+    "sync": 5731602629,
+    "panels": [
+      [
+        "default",
+        1152793037
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-64-sd12-tee-10-4xl": {
+    "title": "Al Pastor a 33 RPM tee — 4XL",
+    "cents": 4100,
+    "group": "Tees",
+    "productId": 511302783,
+    "reference": "sd12-tee-10-4xl",
+    "variant": 17500,
+    "sync": 5731602630,
+    "panels": [
+      [
+        "default",
+        1152793037
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-65-sd12-tee-11-s": {
+    "title": "Ella Manda tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511303217,
+    "reference": "sd12-tee-11-s",
+    "variant": 15114,
+    "sync": 5731605632,
+    "panels": [
+      [
+        "default",
+        1152793033
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-65-sd12-tee-11-m": {
+    "title": "Ella Manda tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511303217,
+    "reference": "sd12-tee-11-m",
+    "variant": 15115,
+    "sync": 5731605633,
+    "panels": [
+      [
+        "default",
+        1152793033
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-65-sd12-tee-11-l": {
+    "title": "Ella Manda tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511303217,
+    "reference": "sd12-tee-11-l",
+    "variant": 15116,
+    "sync": 5731605634,
+    "panels": [
+      [
+        "default",
+        1152793033
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-65-sd12-tee-11-xl": {
+    "title": "Ella Manda tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511303217,
+    "reference": "sd12-tee-11-xl",
+    "variant": 15117,
+    "sync": 5731605635,
+    "panels": [
+      [
+        "default",
+        1152793033
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-65-sd12-tee-11-2xl": {
+    "title": "Ella Manda tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 511303217,
+    "reference": "sd12-tee-11-2xl",
+    "variant": 15118,
+    "sync": 5731605636,
+    "panels": [
+      [
+        "default",
+        1152793033
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-65-sd12-tee-11-3xl": {
+    "title": "Ella Manda tee — 3XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 511303217,
+    "reference": "sd12-tee-11-3xl",
+    "variant": 16326,
+    "sync": 5731605638,
+    "panels": [
+      [
+        "default",
+        1152793033
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-65-sd12-tee-11-4xl": {
+    "title": "Ella Manda tee — 4XL",
+    "cents": 4100,
+    "group": "Tees",
+    "productId": 511303217,
+    "reference": "sd12-tee-11-4xl",
+    "variant": 17500,
+    "sync": 5731605639,
+    "panels": [
+      [
+        "default",
+        1152793033
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-66-sd12-tee-12-s": {
+    "title": "El Coquí Güirero tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511303226,
+    "reference": "sd12-tee-12-s",
+    "variant": 15124,
+    "sync": 5731605647,
+    "panels": [
+      [
+        "default",
+        1152793044
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-66-sd12-tee-12-m": {
+    "title": "El Coquí Güirero tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511303226,
+    "reference": "sd12-tee-12-m",
+    "variant": 15125,
+    "sync": 5731605648,
+    "panels": [
+      [
+        "default",
+        1152793044
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-66-sd12-tee-12-l": {
+    "title": "El Coquí Güirero tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511303226,
+    "reference": "sd12-tee-12-l",
+    "variant": 15126,
+    "sync": 5731605649,
+    "panels": [
+      [
+        "default",
+        1152793044
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-66-sd12-tee-12-xl": {
+    "title": "El Coquí Güirero tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 511303226,
+    "reference": "sd12-tee-12-xl",
+    "variant": 15127,
+    "sync": 5731605650,
+    "panels": [
+      [
+        "default",
+        1152793044
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-66-sd12-tee-12-2xl": {
+    "title": "El Coquí Güirero tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 511303226,
+    "reference": "sd12-tee-12-2xl",
+    "variant": 15128,
+    "sync": 5731605651,
+    "panels": [
+      [
+        "default",
+        1152793044
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-66-sd12-tee-12-3xl": {
+    "title": "El Coquí Güirero tee — 3XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 511303226,
+    "reference": "sd12-tee-12-3xl",
+    "variant": 16335,
+    "sync": 5731605652,
+    "panels": [
+      [
+        "default",
+        1152793044
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-66-sd12-tee-12-4xl": {
+    "title": "El Coquí Güirero tee — 4XL",
+    "cents": 4100,
+    "group": "Tees",
+    "productId": 511303226,
+    "reference": "sd12-tee-12-4xl",
+    "variant": 17508,
+    "sync": 5731605653,
+    "panels": [
+      [
+        "default",
+        1152793044
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
   }
 }

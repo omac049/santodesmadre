@@ -30,7 +30,7 @@ export function initSides(root, cards, saved, persistSaved, resetShop) {
       key: card.id,
       name,
       type,
-      design: tags?.split(' ')[0] || '',
+      design: tags?.split(' ').filter((tag) => ['vinyl', 'lucha', 'new'].includes(tag)).join(' ') || '',
       options,
       photo: card.querySelector('.product-media img').getAttribute('src'),
       terms: [group, card.dataset.collection, card.querySelector('.product-detail').textContent].join(
@@ -108,7 +108,7 @@ export function initSides(root, cards, saved, persistSaved, resetShop) {
     for (const p of catalog) {
       if (
         !p.type ||
-        (f.design && p.design !== f.design) ||
+        (f.design && !p.design.split(' ').includes(f.design)) ||
         (f.type && p.type !== f.type) ||
         (f.size && p.type === 'extras')
       )
@@ -322,7 +322,7 @@ export function initSides(root, cards, saved, persistSaved, resetShop) {
   function summary(f) {
     return (
       [
-        f.design ? (f.design === 'vinyl' ? 'Vinyl' : 'Lucha') : '',
+        f.design ? (f.design === 'new' ? 'New tees' : f.design === 'vinyl' ? 'Vinyl' : 'Lucha') : '',
         f.type
           ? {
               tees: 'Tees',

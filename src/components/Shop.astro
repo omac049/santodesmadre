@@ -37,7 +37,7 @@ const testBanner = testPreview;
       <p class="kicker">{studio ? 'Private preview' : liveShop ? (showRuido ? 'Sin Tanto Ruido + Tanda 01 + Sacred Heart' : 'Tanda 01 + Sacred Heart') : testBanner ? 'Test mode' : 'Coming soon'}</p>
       <h2 class="display">The shop<span>.</span></h2>
       {offers && <p class="offer-intro">Free standard US shipping on $65+ before discounts. Try <strong>PRIMERA10</strong> for 10% off your first eligible order. <a href="/tos/#offers">Offer details</a></p>}
-      {studio && <p class="shop-test-note">Private preview · 47 products · US estimates only. No charges or orders.</p>}
+      {studio && <p class="shop-test-note">Private preview · {cards.length} products · US estimates only. No charges or orders.</p>}
       {testBanner && <p class="shop-test-note">Test shop: no real payment is taken. Use Stripe test card details only.</p>}
     </div>
 
@@ -46,6 +46,13 @@ const testBanner = testPreview;
       <p class="shop-outcome" data-shop-outcome role="status" tabindex="-1" hidden></p>
       <div class="product-grid">
         {cards.map((product) => {
+          const gallery = product.image.startsWith('/ruido/sd12-') ? [
+            { label: 'Tee', src: product.image, alt: product.imageAlt },
+            { label: 'Fit 1', src: product.image.replace('-2000.webp', '-fit1.webp'), alt: product.name + ' on a male model' },
+            { label: 'Fit 2', src: product.image.replace('-2000.webp', '-fit2.webp'), alt: product.name + ' on a female model' },
+            { label: 'Flat', src: product.image.replace('-2000.webp', '-flat.webp'), alt: product.name + ' laid flat' },
+            { label: 'Artwork', src: product.image.replace('-2000.webp', '-print.webp'), alt: 'Artwork · ' + product.name },
+          ] : null;
           const def = product.variants.find((v) => v.id === product.defaultVariant) ?? product.variants[0];
           return (
             <article class="product" id={product.key} data-low={fromPrice(product)} data-product={product.key} data-collection={product.chapter} data-category={product.group}>
@@ -69,6 +76,9 @@ const testBanner = testPreview;
               <div class="product-info">
                 {expanded && <p class="edition">{product.number && product.number + " / "}{product.chapter}</p>}
                 <h3>{product.name}</h3>
+                {gallery && <div class="product-views" role="group" aria-label="Product photos">
+                  {gallery.map((v,i) => <button type="button" data-view={v.src} data-alt={v.alt} aria-pressed={i === 0 ? 'true' : 'false'}>{v.label}</button>)}
+                </div>}
                 <p class="product-detail">{product.detail}</p>
                 {product.copy && <details><summary>Behind the design</summary><p>{product.copy}</p><p lang="es">{product.es}</p></details>}
                 <p class="product-price" data-price>{shopEnabled ? usd(def.cents) : `From ${usd(fromPrice(product))}`}</p>
