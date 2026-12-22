@@ -3,6 +3,7 @@
 import { catalog } from './catalog.mjs';
 import { stripeCall } from './first-orders.mjs';
 import { deriveExternalId } from './fulfillment.mjs';
+import { withTimeout } from './shipping.mjs';
 
 const APPROVAL_REASONS = new Set([
   'tanda_manual_review',
@@ -14,7 +15,7 @@ const BATCH = 10;
 export const ALERT_CRON = '*/10 * * * *';
 
 export const alertsConfigured = (env) =>
-  Boolean(env.ALERT_EMAIL && env.ALERT_EMAIL_FROM && env.ALERT_EMAIL_TO && env.ORDER_EVENTS);
+  Boolean(env.RESEND_API_KEY && env.ALERT_EMAIL_TO && env.ORDER_EVENTS);
 
 // `settledFor` skips orders logged in the last N seconds, whose webhook may still be running.
 async function pendingOrders(db, settledFor) {
@@ -101,12 +102,28 @@ export async function orderAlert(sessionId, env, request) {
   };
 }
 
-const sendEmail = (env, alert) =>
-  env.ALERT_EMAIL.send({
-    from: { email: env.ALERT_EMAIL_FROM, name: 'Santo Desmadre' },
-    to: env.ALERT_EMAIL_TO,
-    ...alert,
-  });
+// Resend lets onboarding@resend.dev write only to the address its account was opened with.
+async function sendEmail(env, alert, key, request) {
+  const res = await request('https://api.resend.com/emails', withTimeout({
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${env.RESEND_API_KEY}`,
+      'Content-Type': 'application/json',
+      'User-Agent': 'santo-desmadre-checkout',
+      'Idempotency-Key': `new-order/${key}`,
+    },
+    body: JSON.stringify({
+      from: env.ALERT_EMAIL_FROM || 'Santo Desmadre <onboarding@resend.dev>',
+      to: [env.ALERT_EMAIL_TO],
+      ...alert,
+    }),
+  }));
+  if (res.ok) return;
+  const name = (await res.json().catch(() => null))?.name;
+  // The key was already used with other wording, so an earlier try did send this alert.
+  if (name === 'invalid_idempotent_request') return;
+  throw Object.assign(Error('Alert not accepted'), { code: name || `http_${res.status}` });
+}
 
 export async function sendOrderAlerts(env, { settledFor = 0, request = fetch } = {}) {
   if (!alertsConfigured(env)) return 0;
@@ -115,7 +132,8 @@ export async function sendOrderAlerts(env, { settledFor = 0, request = fetch } =
   for (const sessionId of await pendingOrders(db, settledFor)) {
     if (!(await claimAlert(db, sessionId))) continue;
     try {
-      await sendEmail(env, await orderAlert(sessionId, env, request));
+      const key = await deriveExternalId(sessionId);
+      await sendEmail(env, await orderAlert(sessionId, env, request), key, request);
     } catch (error) {
       // The code only: provider messages can contain the email address.
       console.error(JSON.stringify({ event: 'order_alert_failed', session_id: sessionId, code: error?.code ?? 'unknown' }));

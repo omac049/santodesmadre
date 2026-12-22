@@ -27,7 +27,7 @@ const log = (raw, outcome, reason = null, id = ORDER, age = '-0 seconds') =>
     "INSERT INTO order_events (session_id, event_id, outcome, reason, created_at) VALUES (?, 'evt_1', ?, ?, strftime('%Y-%m-%dT%H:%M:%fZ', 'now', ?))",
   ).run(id, outcome, reason, age);
 
-const stripe = async () =>
+const stripeSession = () =>
   Response.json({
     livemode: true,
     amount_total: 3655,
@@ -39,15 +39,23 @@ const stripe = async () =>
 function setup(options) {
   const db = database(options);
   const mail = [];
+  const api = { stripe: stripeSession, resend: () => Response.json({ id: 'm1' }) };
+  const request = async (url, init) => {
+    if (url.startsWith('https://api.stripe.com/')) return api.stripe();
+    assert.equal(url, 'https://api.resend.com/emails');
+    assert.equal(init.headers.Authorization, 'Bearer re_fixture');
+    const res = api.resend();
+    if (res.ok) mail.push({ ...JSON.parse(init.body), key: init.headers['Idempotency-Key'] });
+    return res;
+  };
   const env = {
     ORDER_EVENTS: db,
     STRIPE_LIVE_SECRET_KEY: 'sk_live_fixture',
     OPS_ORIGIN: 'https://desk.example',
-    ALERT_EMAIL_FROM: 'alerts@shop.example',
+    RESEND_API_KEY: 're_fixture',
     ALERT_EMAIL_TO: 'owner@example.com',
-    ALERT_EMAIL: { send: async (message) => { mail.push(message); return { messageId: 'm1' }; } },
   };
-  return { raw: db.raw, env, mail, run: (o) => sendOrderAlerts(env, { request: stripe, ...o }) };
+  return { raw: db.raw, env, mail, api, request, run: (o) => sendOrderAlerts(env, { request, ...o }) };
 }
 
 test('emails the owner once per order, without customer details', async () => {
@@ -59,7 +67,8 @@ test('emails the owner once per order, without customer details', async () => {
   log(raw, 'received');
   assert.equal(await run(), 0);
   assert.equal(mail.length, 1);
-  assert.equal(mail[0].to, 'owner@example.com');
+  assert.deepEqual(mail[0].to, ['owner@example.com']);
+  assert.match(mail[0].key, /^new-order\/sd-[0-9a-f]{28}$/);
   assert.equal(mail[0].subject, 'New order $36.55: needs your approval');
   assert.match(mail[0].text, /- 2 x Sacred Heart T-Shirt — M\n- 1 x Sacred Heart Die-Cut Sticker/);
   assert.match(mail[0].text, /https:\/\/desk\.example\//);
@@ -74,9 +83,9 @@ test('simultaneous runs send one alert', async () => {
 });
 
 test('a failed alert is retried later, waiting longer each time', async () => {
-  const { raw, env, mail, run } = setup();
-  const send = env.ALERT_EMAIL.send;
-  env.ALERT_EMAIL.send = async () => { throw Object.assign(Error('no owner@example.com'), { code: 'E_DELIVERY_FAILED' }); };
+  const { raw, mail, api, run } = setup();
+  const working = api.resend;
+  api.resend = () => Response.json({ name: 'rate_limit_exceeded', message: 'no owner@example.com' }, { status: 429 });
   const errors = [];
   const original = console.error;
   console.error = (line) => errors.push(line);
@@ -94,19 +103,28 @@ test('a failed alert is retried later, waiting longer each time', async () => {
   } finally {
     console.error = original;
   }
-  assert.match(errors[0], /E_DELIVERY_FAILED/);
+  assert.match(errors[0], /rate_limit_exceeded/);
   assert.doesNotMatch(errors.join(), /owner@/);
-  env.ALERT_EMAIL.send = send;
+  api.resend = working;
   elapse();
   assert.equal(await run(), 1);
   assert.equal(mail.length, 1);
 });
 
+test('an alert Resend already sent under other wording is not retried', async () => {
+  const { raw, api, run } = setup();
+  api.resend = () => Response.json({ name: 'invalid_idempotent_request' }, { status: 409 });
+  log(raw, 'received');
+  assert.equal(await run(), 1);
+  assert.equal(await run(), 0);
+});
+
 test('still alerts when Stripe cannot be reached', async () => {
-  const { raw, mail, run } = setup();
+  const { raw, mail, api, run } = setup();
+  api.stripe = () => { throw Error('down'); };
   log(raw, 'received');
   log(raw, 'draft');
-  await run({ request: async () => { throw Error('down'); } });
+  await run();
   assert.equal(mail[0].subject, 'New order: needs your approval');
   assert.match(mail[0].text, /open the order desk/);
 });
@@ -140,24 +158,24 @@ test('describes what the order needs', () => {
 });
 
 test('only a successful Stripe webhook triggers an alert, and only when configured', async () => {
-  const { raw, env, mail } = setup();
+  const { raw, env, mail, request } = setup();
   log(raw, 'received');
   const jobs = [];
   const ctx = { waitUntil: (job) => jobs.push(job) };
-  alertAfterWebhook('/api/checkout', new Response(), env, ctx, stripe);
-  alertAfterWebhook('/api/stripe-webhook', new Response('', { status: 503 }), env, ctx, stripe);
-  alertAfterWebhook('/api/stripe-webhook', new Response(), { ...env, ALERT_EMAIL_TO: '' }, ctx, stripe);
+  alertAfterWebhook('/api/checkout', new Response(), env, ctx, request);
+  alertAfterWebhook('/api/stripe-webhook', new Response('', { status: 503 }), env, ctx, request);
+  alertAfterWebhook('/api/stripe-webhook', new Response(), { ...env, ALERT_EMAIL_TO: '' }, ctx, request);
   assert.equal(jobs.length, 0);
   // A missing table must never surface in the webhook.
   const original = console.error;
   console.error = () => {};
   try {
-    alertAfterWebhook('/api/stripe-webhook', new Response(), { ...env, ORDER_EVENTS: { prepare() { throw Error('no table'); } } }, ctx, stripe);
+    alertAfterWebhook('/api/stripe-webhook', new Response(), { ...env, ORDER_EVENTS: { prepare() { throw Error('no table'); } } }, ctx, request);
     await jobs.pop();
   } finally {
     console.error = original;
   }
-  alertAfterWebhook('/api/stripe-webhook', new Response('', { status: 202 }), env, ctx, stripe);
+  alertAfterWebhook('/api/stripe-webhook', new Response('', { status: 202 }), env, ctx, request);
   await Promise.all(jobs);
   assert.equal(mail.length, 1);
 });

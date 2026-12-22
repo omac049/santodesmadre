@@ -7,9 +7,7 @@
   "main": "ops/entry.mjs",
   "rules": [{"type":"Text","globs":["**/ops/*.html","**/ops/*.css","**/ops/*.txt"],"fallthrough":true}],
   "triggers": {"crons":["17 8 * * *", "*/10 * * * *"]},
-  "vars": { "SD_RUIDO_RELEASE": "enabled", "SHOP_METRICS": "enabled", "ALERT_EMAIL_FROM": "alerts@santodesmother.com", "OPS_ORIGIN":"https://santo-desmadre-admin.omar-seogears.workers.dev" },
-  // New-order alerts. They stay off until the ALERT_EMAIL_TO secret is set; see "New-order alerts" in README.md.
-  "send_email": [{"name":"ALERT_EMAIL"}],
+  "vars": { "SD_RUIDO_RELEASE": "enabled", "SHOP_METRICS": "enabled", "OPS_ORIGIN":"https://santo-desmadre-admin.omar-seogears.workers.dev" },
   "compatibility_date": "2026-12-03",
   "compatibility_flags": ["nodejs_compat"],
   "upload_source_maps": true,
