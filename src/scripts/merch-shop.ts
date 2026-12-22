@@ -61,34 +61,38 @@ function saveBag(bag: BagLine[]) {
 }
 
 const MAX_RESUME = 8;
-function loadResume(): string[] {
+function readResume(): { saved: number; token: string }[] {
   try {
     const kept = JSON.parse(localStorage.getItem(RESUME_KEY) || '[]');
-    return kept.filter((row: { saved: number }) => Date.now() - row.saved < 86_400_000).map((row: { token: string }) => row.token);
+    return Array.isArray(kept) ? kept.filter((row) => Date.now() - row?.saved < 86_400_000) : [];
   } catch { return []; }
 }
+const loadResume = () => readResume().map((row) => row.token);
 function updateResume(add?: string | null, drop?: string | null) {
   try {
-    const live = new Set(loadResume());
-    const kept = JSON.parse(localStorage.getItem(RESUME_KEY) || '[]')
-      .filter((row: { token: string }) => live.has(row.token) && row.token !== drop && row.token !== add);
+    const kept = readResume().filter((row) => row.token !== drop && row.token !== add);
     if (add) kept.push({ saved: Date.now(), token: add });
     if (kept.length) localStorage.setItem(RESUME_KEY, JSON.stringify(kept.slice(-MAX_RESUME)));
     else localStorage.removeItem(RESUME_KEY);
   } catch { /* private mode */ }
 }
 type Sent = { ref: string | null; token: string | null; lines: { id: string; quantity: number }[] };
-function saveSent(sent: Sent) {
-  try { sessionStorage.setItem(SENT_KEY, JSON.stringify(sent)); } catch { /* private mode */ }
-}
-// Returns what this tab sent to the checkout it is coming back from, once.
-function takeSent(ref: string | null): Sent | null {
+function readSent(): Sent[] {
   try {
-    const sent = JSON.parse(sessionStorage.getItem(SENT_KEY) || 'null');
-    if (!Array.isArray(sent?.lines) || sent.ref !== ref) return null;
-    sessionStorage.removeItem(SENT_KEY);
-    return sent;
-  } catch { return null; }
+    const all = JSON.parse(sessionStorage.getItem(SENT_KEY) || '[]');
+    return Array.isArray(all) ? all.filter((sent) => Array.isArray(sent?.lines)) : [];
+  } catch { return []; }
+}
+function writeSent(all: Sent[]) {
+  try { sessionStorage.setItem(SENT_KEY, JSON.stringify(all.slice(-MAX_RESUME))); } catch { /* private mode */ }
+}
+const saveSent = (sent: Sent) => writeSent([...readSent(), sent]);
+// Returns what this tab sent to the checkout it is coming back from, once.
+function takeSent(ref: string | null): Sent | undefined {
+  const all = readSent();
+  const sent = all.find((row) => row.ref === ref);
+  if (sent) writeSent(all.filter((row) => row !== sent));
+  return sent;
 }
 const storedBag = () => { try { return localStorage.getItem(STORAGE_KEY); } catch { return null; } };
 
@@ -104,8 +108,9 @@ function showCheckoutOutcome(outcome: HTMLElement, removeSent: (sent: Sent) => v
   };
   const message = result && Object.hasOwn(messages, result) ? messages[result] : undefined;
   if (!message) return;
-  const sent = takeSent(params.get('ref'));
-  if (result === 'success' && sent) removeSent(sent);
+  // A cancelled payment page can still be reopened and paid, so only a payment uses up its record.
+  const sent = result === 'success' ? takeSent(params.get('ref')) : undefined;
+  if (sent) removeSent(sent);
   outcome.textContent = message;
   outcome.hidden = false;
   outcome.focus();
@@ -121,6 +126,7 @@ async function errorMessage(response: Response): Promise<string> {
     try {
       const data = await response.json();
       if (data?.error === 'already_paid') updateResume(null, data.resume);
+      if (data?.replaced) updateResume(null, data.replaced);
       const reasons: Record<string,string> = {
         invalid_coupon: 'Check the code or remove it and check your total again.',
         coupon_excluded: 'PRIMERA10 excludes bags with stickers or the Tu Lugar tee. Remove the code and check again.',
@@ -471,7 +477,8 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
     if (statusEl) statusEl.textContent = 'Check your email for a receipt. If you haven’t paid, start checkout again.';
   };
   resume?.addEventListener('click', event => {
-    expireLink();
+    if (syncBag() && statusEl) statusEl.textContent = bagChanged;
+    else expireLink();
     if (!expiresAt) event.preventDefault();
   });
   document.addEventListener('visibilitychange', expireLink);
@@ -502,6 +509,13 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
       for (const field of [...fields, clear]) if (field) field.disabled = true;
       if (!await quoted) { unlock(); return; }
       if (bagMoved()) { unlock(); statusEl.textContent = bagChanged; showStatus(); return; }
+    }
+    // Another tab opened a payment page meanwhile and may have paid on it. Starting one here too could charge twice.
+    if (loadResume().some((token) => !tokens.includes(token))) {
+      unlock();
+      statusEl.textContent = 'Checkout was started in another tab. If you paid there, check your email for a receipt. If not, try again here.';
+      showStatus();
+      return;
     }
     const body = payload(true, tokens);
     if (!body) { unlock(); return; }

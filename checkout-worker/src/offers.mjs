@@ -104,6 +104,9 @@ export async function offerCheckout({ items, destination, payload, env, request,
     return reject('address_required', 400);
   const email = emailOf(payload.email);
   if (!email) return reject('email_required', 400);
+  // Set once an old payment page is closed, so the shop can drop its link even if the new one fails.
+  let replaced = null;
+  const failed = (reason, status) => reply({ error: reason, ...(replaced && { replaced }) }, status);
   try {
     const buyer = identity(email, env.SD_IDENTITY_KEY);
     // `resume` lists the private claims given to this browser for payment pages it opened.
@@ -158,18 +161,18 @@ export async function offerCheckout({ items, destination, payload, env, request,
       payload.expected_shipping !== offer.shipping
     )
       return reject('requote');
-    let replaced = null;
     if (state === 'pending') {
       // Only the page seen at the start may be closed, never one opened since.
-      replaced = hold.claim;
-      hold = await buyerState(env, buyer, key, request, { replace: replaced });
+      const old = hold.claim;
+      hold = await buyerState(env, buyer, key, request, { replace: old });
       if (hold.state === 'paid' && owns(hold)) return alreadyPaid(hold);
       // Another tab replaced it first, or the old page could not be closed.
       if (hold.state) return reject('session_open');
+      replaced = old;
       state = undefined;
     }
     const claim = state === 'paid' ? null : await reserve(env.ORDER_EVENTS, buyer);
-    if (state !== 'paid' && !claim) return reject('session_open');
+    if (state !== 'paid' && !claim) return failed('session_open', 409);
     // Never attach an existing customer's payment methods based on an unverified email.
     let customer;
     try {
@@ -233,6 +236,6 @@ export async function offerCheckout({ items, destination, payload, env, request,
       throw Error('Session quote mismatch');
     return reply({ url: url.href, resume: claim || null, replaced, ref, ...amounts });
   } catch {
-    return reject('offers_unavailable', 503);
+    return failed('offers_unavailable', 503);
   }
 }

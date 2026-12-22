@@ -780,6 +780,21 @@ test('one browser can hold payment pages for two emails and return to either', a
   assert.equal(back.status, 200);
   assert.equal(back.replaced, a.resume);
 });
+test('a failed replacement still reports the page it closed', async () => {
+  const { run, log } = rig();
+  const { resume } = await run(true);
+  log.status = 500;
+  const res = await run(true, { resume: [resume] });
+  assert.equal(log.session.status, 'expired');
+  assert.equal(res.status, 503);
+  assert.equal(res.error, 'offers_unavailable');
+  assert.equal(res.replaced, resume);
+  // Nothing is reported closed when Stripe did not confirm it.
+  const unclear = rig();
+  const open = await unclear.run(true);
+  unclear.log.expireStatus = 500;
+  assert.equal('replaced' in (await unclear.run(true, { resume: [open.resume] })), false);
+});
 test('a slower retry cannot close the payment page a faster one just opened', async () => {
   const { run, log, send, env } = rig();
   const { resume } = await run(true);
