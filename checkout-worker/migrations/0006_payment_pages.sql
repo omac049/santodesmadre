@@ -9,3 +9,4 @@ CREATE TABLE IF NOT EXISTS sd_payment_pages (
   created INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS sd_payment_pages_buyer ON sd_payment_pages (buyer, state);
+CREATE INDEX IF NOT EXISTS sd_payment_pages_next ON sd_payment_pages (next);

@@ -68,10 +68,16 @@ function readResume(): { saved: number; token: string }[] {
   } catch { return []; }
 }
 const loadResume = () => readResume().map((row) => row.token);
+// Changes whenever any tab opens a payment page. A code can come and go while another tab is waiting; this stays.
+const OPENED_KEY = STORAGE_KEY + '-opened';
+const lastOpened = () => { try { return localStorage.getItem(OPENED_KEY); } catch { return null; } };
 function updateResume(add?: string | null, ...drop: (string | null | undefined)[]) {
   try {
     const kept = readResume().filter((row) => row.token !== add && !drop.includes(row.token));
-    if (add) kept.push({ saved: Date.now(), token: add });
+    if (add) {
+      kept.push({ saved: Date.now(), token: add });
+      localStorage.setItem(OPENED_KEY, String(Date.now()) + Math.random());
+    }
     if (kept.length) localStorage.setItem(RESUME_KEY, JSON.stringify(kept.slice(-MAX_RESUME)));
     else localStorage.removeItem(RESUME_KEY);
   } catch { /* private mode */ }
@@ -501,6 +507,8 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
     if (syncBag()) { statusEl.textContent = bagChanged; showStatus(); return; }
     // Hold on to the codes this attempt began with, whatever other tabs do meanwhile.
     const tokens = loadResume();
+    const opened = lastOpened();
+    const openedElsewhere = () => lastOpened() !== opened || loadResume().some((token) => !tokens.includes(token));
     busy = true;
     checkoutBtn.disabled = true;
     checkoutBtn.setAttribute('aria-busy', 'true');
@@ -512,7 +520,7 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
       if (bagMoved()) { unlock(); statusEl.textContent = bagChanged; showStatus(); return; }
     }
     // Another tab opened a payment page meanwhile and may have paid on it. Starting one here too could charge twice.
-    if (loadResume().some((token) => !tokens.includes(token))) {
+    if (openedElsewhere()) {
       unlock();
       statusEl.textContent = startedElsewhere;
       showStatus();
@@ -542,7 +550,7 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
         const url = new URL(data.url);
         if (url.origin !== 'https://checkout.stripe.com' || url.username || url.password) throw Error('Invalid checkout');
         // Two tabs checked out at the same moment. Leave this page unopened so only one can be paid.
-        const crossed = offers && loadResume().some((token) => !tokens.includes(token));
+        const crossed = offers && openedElsewhere();
         if (offers) updateResume(data.resume, ...(data.closed ?? []));
         if (crossed) { changed = startedElsewhere; return; }
         if (bagMoved()) { changed = bagChanged; return; }

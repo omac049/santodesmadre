@@ -7,15 +7,29 @@ import { UNBOUND_HOLD_SECONDS, sessionState } from './first-orders.mjs';
 const STARTING_SECONDS = 120;
 const live = (page) => page.state === 'starting' || page.state === 'open';
 
-async function setState(db, claim, state) {
-  await db
+const setState = (db, claim, state) =>
+  db
     .prepare("UPDATE sd_payment_pages SET state=? WHERE claim=? AND state IN ('starting','open')")
-    .bind(state, claim)
-    .run();
+    .bind(state, claim);
+// Gives up a checkout whose payment page does not exist or can no longer be paid.
+export async function abandonPage(db, claim) {
+  const writes = [
+    setState(db, claim, 'closed'),
+    db.prepare("DELETE FROM sd_first_orders WHERE claim=? AND state='pending'").bind(claim),
+  ];
+  // Left behind, these rows would block the buyer for up to an hour, so try twice.
+  await db.batch(writes).catch(() => db.batch(writes));
 }
-export const closePage = (db, claim) => setState(db, claim, 'closed');
+// Closes an abandoned row, unless its request came back to life after the row was read.
+async function closeStale(db, page) {
+  const closed = await db
+    .prepare('UPDATE sd_payment_pages SET state=\'closed\' WHERE claim=? AND state=? AND session IS NULL RETURNING state')
+    .bind(page.claim, page.state)
+    .first();
+  return closed ?? db.prepare('SELECT * FROM sd_payment_pages WHERE claim=?').bind(page.claim).first();
+}
 
-// Finds this email's unpaid pages and every page reached from the browser's codes.
+// Finds this email's unpaid pages and every page linked to the browser's codes, in either direction.
 export async function findPages(env, buyer, codes, key, request) {
   const db = env.ORDER_EVENTS;
   const list = JSON.stringify(codes);
@@ -35,7 +49,8 @@ export async function findPages(env, buyer, codes, key, request) {
       `WITH RECURSIVE mine(claim, code) AS (
         SELECT claim, claim FROM sd_payment_pages WHERE claim IN (SELECT value FROM json_each(?))
         UNION
-        SELECT page.next, mine.code FROM sd_payment_pages page JOIN mine ON page.claim=mine.claim
+        SELECT CASE WHEN page.claim=mine.claim THEN page.next ELSE page.claim END, mine.code
+        FROM sd_payment_pages page JOIN mine ON page.claim=mine.claim OR page.next=mine.claim
         WHERE page.next IS NOT NULL
       )
       SELECT page.*, mine.code FROM sd_payment_pages page LEFT JOIN mine ON mine.claim=page.claim
@@ -48,11 +63,12 @@ export async function findPages(env, buyer, codes, key, request) {
   for (const page of pages.filter(live)) {
     if (page.session) {
       const state = await sessionState(key, request, page.session);
-      if (state !== 'open') page.state = state;
+      if (state === 'open') continue;
+      page.state = state;
+      await setState(db, page.claim, state).run();
     } else if (page.created < now - (page.state === 'starting' ? STARTING_SECONDS : UNBOUND_HOLD_SECONDS)) {
-      page.state = 'closed';
+      Object.assign(page, await closeStale(db, page));
     }
-    if (!live(page)) await setState(db, page.claim, page.state);
   }
   const owned = (page) => page.session && codes.includes(page.claim);
   return {
@@ -80,7 +96,7 @@ export async function startPage(db, buyer, ends) {
     ),
   ]);
   if (taken.every(({ results }) => results.length)) return claim;
-  await closePage(db, claim);
+  await abandonPage(db, claim);
   return undefined;
 }
 // Only one checkout per email can be open, whichever browser it came from.
@@ -97,7 +113,7 @@ export async function openPage(db, buyer, claim) {
 // Closes a payment page this browser opened. Returns 'open' if Stripe did not close it.
 export async function replacePage(db, page, key, request) {
   const state = await sessionState(key, request, page.session, true);
-  if (state !== 'open') await setState(db, page.claim, state);
+  if (state !== 'open') await setState(db, page.claim, state).run();
   return state;
 }
 // Saves the Stripe session for the page and, on a first order, its reservation. Both or neither.

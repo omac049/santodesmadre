@@ -2,8 +2,8 @@ import { catalog, catalogSnapshot, getTaxCode } from './catalog.mjs';
 import { CODE, RULE, totals, couponAllowed } from './offer-policy.mjs';
 import { getCustomerShippingQuote } from './shipping.mjs';
 import { reviewRuidoCart } from './ruido-review.mjs';
-import { emailOf, identity, buyerState, reserve, release, stripeCall } from './first-orders.mjs';
-import { findPages, startPage, openPage, replacePage, bindPage, closePage } from './payment-pages.mjs';
+import { emailOf, identity, buyerState, reserve, sessionState, stripeCall } from './first-orders.mjs';
+import { findPages, startPage, openPage, replacePage, bindPage, abandonPage } from './payment-pages.mjs';
 
 const validAddress = (s, min, max) =>
   typeof s === 'string' && s.trim().length >= min && s.length <= max && !/[\x00-\x1f\x7f]/.test(s);
@@ -110,6 +110,7 @@ export async function offerCheckout({ items, destination, payload, env, request,
   const closed = [];
   let page;
   let code;
+  let session;
   const failed = (reason, status, extra) =>
     reply({ error: reason, ...extra, ...(closed.length && { closed, code }) }, status);
   try {
@@ -121,13 +122,14 @@ export async function offerCheckout({ items, destination, payload, env, request,
       : [];
     const owns = (hold) => Boolean(hold.claim) && resume.includes(hold.claim);
     const alreadyPaid = (hold) => failed('already_paid', 409, { resume: hold.claim });
+    // Look at pages first: checking the buyer can delete an expired row that a code still refers to.
+    const pages = await findPages(env, buyer, resume, key, request);
+    if (pages.paid) return alreadyPaid({ claim: pages.paid });
+    if (pages.blocked) return reject('session_open');
     let hold = await buyerState(env, buyer, key, request);
     // That page was just paid. Stop here so the same bag is not charged twice.
     if (hold.state === 'paid' && owns(hold)) return alreadyPaid(hold);
     if (hold.state === 'pending' && !owns(hold)) return reject('session_open');
-    const pages = await findPages(env, buyer, resume, key, request);
-    if (pages.paid) return alreadyPaid({ claim: pages.paid });
-    if (pages.blocked) return reject('session_open');
     let { state } = hold;
     if (coupon && state === 'paid') return reject('coupon_unavailable');
     const couponId = env.SD_COUPON_ID;
@@ -212,7 +214,6 @@ export async function offerCheckout({ items, destination, payload, env, request,
       couponId,
       now: Math.floor(Date.now() / 1000),
     });
-    let session;
     // From here Stripe may hold a payable page, so the record stays unless Stripe clearly refused.
     page = undefined;
     try {
@@ -225,7 +226,6 @@ export async function offerCheckout({ items, destination, payload, env, request,
       );
     } catch (error) {
       if (error.rejected) page = code;
-      if (claim && error.rejected) await release(env.ORDER_EVENTS, claim);
       throw error;
     }
     if (!new RegExp('^cs_' + (live ? 'live' : 'test') + '_[a-zA-Z0-9_-]+$').test(session.id))
@@ -255,8 +255,13 @@ export async function offerCheckout({ items, destination, payload, env, request,
     const dropped = [...new Set([...closed, ...pages.known])];
     return reply({ url: url.href, resume: code, replaced: dropped[0] ?? null, closed: dropped, ref, ...amounts });
   } catch {
+    // Stripe opened a page the buyer will never see. Close it so they can try again now.
+    if (session?.id && !page) {
+      const state = await sessionState(key, request, session.id, true).catch(() => 'open');
+      if (state === 'closed') page = code;
+    }
     return failed('offers_unavailable', 503);
   } finally {
-    if (page) await closePage(env.ORDER_EVENTS, page).catch(() => {});
+    if (page) await abandonPage(env.ORDER_EVENTS, page).catch(() => {});
   }
 }
