@@ -1,0 +1,168 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import { readFileSync, readdirSync } from 'node:fs';
+import { ALERT_CRON, alertAfterWebhook, orderStatus, sendOrderAlerts } from '../src/order-alerts.mjs';
+
+const migrations = new URL('../migrations/', import.meta.url);
+const read = (file) => readFileSync(new URL(file, migrations), 'utf8');
+const ORDER = 'cs_live_alertorder1';
+
+function database({ before = () => {} } = {}) {
+  const raw = new DatabaseSync(':memory:');
+  for (const file of readdirSync(migrations).sort()) {
+    if (file.startsWith('0007')) before(raw);
+    raw.exec(read(file));
+  }
+  const prepare = (sql, args = []) => ({
+    bind: (...next) => prepare(sql, next),
+    first: async () => raw.prepare(sql).get(...args) ?? null,
+    all: async () => ({ results: raw.prepare(sql).all(...args) }),
+    run: async () => ({ success: true, meta: { changes: Number(raw.prepare(sql).run(...args).changes) } }),
+  });
+  return { raw, prepare: (sql) => prepare(sql) };
+}
+const log = (raw, outcome, reason = null, id = ORDER, age = '-0 seconds') =>
+  raw.prepare(
+    "INSERT INTO order_events (session_id, event_id, outcome, reason, created_at) VALUES (?, 'evt_1', ?, ?, strftime('%Y-%m-%dT%H:%M:%fZ', 'now', ?))",
+  ).run(id, outcome, reason, age);
+
+const stripe = async () =>
+  Response.json({
+    livemode: true,
+    amount_total: 3655,
+    metadata: { item_0: 'tee-m:2', item_1: 'sticker-3:1' },
+    customer_details: { email: 'buyer@example.com', name: 'Private Buyer' },
+    collected_information: { shipping_details: { address: { line1: '100 Central Ave' } } },
+  });
+
+function setup(options) {
+  const db = database(options);
+  const mail = [];
+  const env = {
+    ORDER_EVENTS: db,
+    STRIPE_LIVE_SECRET_KEY: 'sk_live_fixture',
+    OPS_ORIGIN: 'https://desk.example',
+    ALERT_EMAIL_FROM: 'alerts@shop.example',
+    ALERT_EMAIL_TO: 'owner@example.com',
+    ALERT_EMAIL: { send: async (message) => { mail.push(message); return { messageId: 'm1' }; } },
+  };
+  return { raw: db.raw, env, mail, run: (o) => sendOrderAlerts(env, { request: stripe, ...o }) };
+}
+
+test('emails the owner once per order, without customer details', async () => {
+  const { raw, mail, run } = setup();
+  log(raw, 'received');
+  log(raw, 'draft');
+  log(raw, 'review_required', 'tanda_manual_review');
+  assert.equal(await run(), 1);
+  log(raw, 'received');
+  assert.equal(await run(), 0);
+  assert.equal(mail.length, 1);
+  assert.equal(mail[0].to, 'owner@example.com');
+  assert.equal(mail[0].subject, 'New order $36.55: needs your approval');
+  assert.match(mail[0].text, /- 2 x Sacred Heart T-Shirt — M\n- 1 x Sacred Heart Die-Cut Sticker/);
+  assert.match(mail[0].text, /https:\/\/desk\.example\//);
+  assert.doesNotMatch(JSON.stringify(mail), /buyer@|Private Buyer|Central Ave|cs_live_/);
+});
+
+test('simultaneous runs send one alert', async () => {
+  const { raw, mail, run } = setup();
+  log(raw, 'received');
+  await Promise.all([run(), run(), run()]);
+  assert.equal(mail.length, 1);
+});
+
+test('a failed alert is retried later, waiting longer each time', async () => {
+  const { raw, env, mail, run } = setup();
+  const send = env.ALERT_EMAIL.send;
+  env.ALERT_EMAIL.send = async () => { throw Object.assign(Error('no owner@example.com'), { code: 'E_DELIVERY_FAILED' }); };
+  const errors = [];
+  const original = console.error;
+  console.error = (line) => errors.push(line);
+  const wait = () => raw.prepare('SELECT next_try - unixepoch() w FROM sd_order_alerts').get().w;
+  const elapse = () => raw.exec('UPDATE sd_order_alerts SET next_try = unixepoch()');
+  try {
+    log(raw, 'received');
+    assert.equal(await run(), 0);
+    assert.ok(wait() > 290 && wait() <= 300);
+    assert.equal(await run(), 0);
+    assert.equal(errors.length, 1, 'no second try while waiting');
+    elapse();
+    await run();
+    assert.ok(wait() > 590 && wait() <= 600);
+  } finally {
+    console.error = original;
+  }
+  assert.match(errors[0], /E_DELIVERY_FAILED/);
+  assert.doesNotMatch(errors.join(), /owner@/);
+  env.ALERT_EMAIL.send = send;
+  elapse();
+  assert.equal(await run(), 1);
+  assert.equal(mail.length, 1);
+});
+
+test('still alerts when Stripe cannot be reached', async () => {
+  const { raw, mail, run } = setup();
+  log(raw, 'received');
+  log(raw, 'draft');
+  await run({ request: async () => { throw Error('down'); } });
+  assert.equal(mail[0].subject, 'New order: needs your approval');
+  assert.match(mail[0].text, /open the order desk/);
+});
+
+test('the schedule leaves an order alone while its webhook may still be running', async () => {
+  const { raw, run } = setup();
+  log(raw, 'received');
+  assert.equal(await run({ settledFor: 120 }), 0);
+  log(raw, 'received', null, 'cs_live_olderorder', '-3 minutes');
+  assert.equal(await run({ settledFor: 120 }), 1);
+});
+
+test('turning alerts on stays quiet about earlier orders', async () => {
+  const { raw, mail, run } = setup({ before: (r) => log(r, 'received') });
+  assert.equal(await run(), 0);
+  log(raw, 'received', null, 'cs_live_ancientorder', '-8 days');
+  assert.equal(await run(), 0);
+  log(raw, 'received', null, 'cs_live_neworder1');
+  assert.equal(await run(), 1);
+  assert.equal(mail.length, 1);
+});
+
+test('describes what the order needs', () => {
+  const label = (...events) => orderStatus(events.map(([outcome, reason]) => ({ outcome, reason }))).label;
+  assert.equal(label(['received']), 'no draft yet');
+  assert.equal(label(['received'], ['draft']), 'needs your approval');
+  assert.equal(label(['received'], ['draft'], ['review_required', 'promotion_manual_review']), 'needs your approval');
+  assert.equal(label(['received'], ['review_required', 'shipping_undercharged']), 'has a problem');
+  assert.equal(label(['received'], ['draft'], ['confirmed', 'pending']), 'confirmed');
+  assert.equal(label(['received'], ['draft'], ['refunded'], ['printful_canceled']), 'refunded, disputed or canceled');
+});
+
+test('only a successful Stripe webhook triggers an alert, and only when configured', async () => {
+  const { raw, env, mail } = setup();
+  log(raw, 'received');
+  const jobs = [];
+  const ctx = { waitUntil: (job) => jobs.push(job) };
+  alertAfterWebhook('/api/checkout', new Response(), env, ctx, stripe);
+  alertAfterWebhook('/api/stripe-webhook', new Response('', { status: 503 }), env, ctx, stripe);
+  alertAfterWebhook('/api/stripe-webhook', new Response(), { ...env, ALERT_EMAIL_TO: '' }, ctx, stripe);
+  assert.equal(jobs.length, 0);
+  // A missing table must never surface in the webhook.
+  const original = console.error;
+  console.error = () => {};
+  try {
+    alertAfterWebhook('/api/stripe-webhook', new Response(), { ...env, ORDER_EVENTS: { prepare() { throw Error('no table'); } } }, ctx, stripe);
+    await jobs.pop();
+  } finally {
+    console.error = original;
+  }
+  alertAfterWebhook('/api/stripe-webhook', new Response('', { status: 202 }), env, ctx, stripe);
+  await Promise.all(jobs);
+  assert.equal(mail.length, 1);
+});
+
+test('the alert schedule matches the live configuration', async () => {
+  const config = readFileSync(new URL('../wrangler.live.jsonc', import.meta.url), 'utf8');
+  assert.ok(config.includes(`"${ALERT_CRON}"`));
+});

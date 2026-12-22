@@ -1,5 +1,6 @@
 import { WorkerEntrypoint } from 'cloudflare:workers';
 import { handleLive } from '../src/live.mjs';
+import { ALERT_CRON, alertAfterWebhook, sendOrderAlerts } from '../src/order-alerts.mjs';
 import { activity } from './activity.mjs';
 import { privateRoute } from './guard.mjs';
 import html from './desk.html';
@@ -18,13 +19,19 @@ export class Operations extends WorkerEntrypoint {
   }
 }
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const path = new URL(req.url).pathname;
     if (path === '/api/activity')
       return activity(req, env).catch(() => new Response(null, { status: 503 }));
-    return handleLive(req, env);
+    const res = await handleLive(req, env);
+    alertAfterWebhook(path, res, env, ctx);
+    return res;
   },
-  async scheduled(_event, env) {
+  async scheduled(event, env) {
+    if (event.cron === ALERT_CRON) {
+      await sendOrderAlerts(env, { settledFor: 120 });
+      return;
+    }
     if (env.SHOP_METRICS === 'enabled')
       await env.ORDER_EVENTS.prepare(
         "DELETE FROM shop_activity WHERE day < date('now','-89 days')",
