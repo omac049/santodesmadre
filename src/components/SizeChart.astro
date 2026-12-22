@@ -3,14 +3,15 @@
 import sizeCharts from '../data/sizeCharts.json';
 interface Chart { garment: string; note: string; columns: string[]; rows: Record<string, string[]> }
 const chart = (sizeCharts.charts as unknown as Record<string, Chart>)[Astro.props.chart];
-if (!chart) throw new Error('Missing size chart ' + Astro.props.chart);
+const labels: string[] = Astro.props.labels;
+if (!chart || labels.some((label) => !chart.rows[label])) throw new Error('Missing size chart ' + Astro.props.chart);
 ---
 <details class="size-chart">
   <summary>Size chart</summary>
   <p class="garment">{chart.garment}</p>
   <table>
     <thead><tr><th scope="col">Size</th>{chart.columns.map((c) => <th scope="col">{c}</th>)}</tr></thead>
-    <tbody>{Object.entries(chart.rows).map(([size, values]) => <tr><th scope="row">{size}</th>{values.map((v) => <td>{v}</td>)}</tr>)}</tbody>
+    <tbody>{labels.map((size) => <tr><th scope="row">{size}</th>{chart.rows[size].map((v) => <td>{v}</td>)}</tr>)}</tbody>
   </table>
   <p>{chart.note}</p>
 </details>

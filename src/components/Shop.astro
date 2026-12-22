@@ -132,7 +132,7 @@ const chartFor = (key: string) => (sizeCharts.products as Record<string, string>
                     ) : (
                       <input type="hidden" name="variant" value={def.id} data-cents={def.cents} data-label={def.label} />
                     )}
-                    {chartFor(product.key) && <SizeChart chart={chartFor(product.key)} />}
+                    {chartFor(product.key) && <SizeChart chart={chartFor(product.key)} labels={product.variants.map((v) => v.label)} />}
                     <div class="product-actions">
                       <label class="qty"><span class="sr-only">Quantity</span>
                         <select name="quantity">{[1, 2, 3, 4, 5].map((n) => <option value={n}>{n}</option>)}</select>

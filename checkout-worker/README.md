@@ -39,7 +39,9 @@ Run `node --test checkout-worker/test/*.test.mjs`, `npm run check` and `npm run 
 
 ## Returning buyers, address prefill and shipping estimate · December 21, 2026
 
-- A first-time buyer who leaves Stripe without paying can check out again right away. The Worker expires the old unpaid session first, so only one payment page stays open. If Stripe reports that session as paid, or its answer is unclear, no new session is created.
+- A first-time buyer who leaves Stripe without paying can check out again right away in the same browser. Checkout returns a private `resume` value, and the shop sends it back with the next request. The Worker expires the old unpaid session first, so only one payment page stays open.
+- An email address alone never closes a payment page. Without the matching `resume` value the buyer gets `session_open` until the old session expires, about 35 minutes.
+- If the earlier session was paid in the meantime, the Worker answers `already_paid` and creates nothing. If Stripe's answer is unclear, it also creates nothing.
 - A hold with no Stripe session attached clears after one hour.
 - `/api/shipping` with `"estimate": true` returns a typical rate for the bag without an address. The buyer's own address still sets the final rate.
 - `destination.name` and `destination.address2` are optional. When a name is present, the address is saved on the Stripe customer so Stripe can prefill its shipping form.

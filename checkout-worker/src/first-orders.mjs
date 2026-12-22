@@ -42,16 +42,19 @@ export async function release(db, claim) {
 }
 // Stripe sessions last 35 minutes. After an hour, one whose creation never returned a URL cannot be paid.
 const UNBOUND_HOLD_SECONDS = 3600;
-export async function buyerState(env, buyer, key, request, { replace = false } = {}) {
+const current = (row) => ({ state: row?.state, claim: row?.claim });
+// Returns the buyer's state and the claim it belongs to. Pass `replace` with a claim to close that
+// claim's unpaid payment page. A reservation made since then is never touched.
+export async function buyerState(env, buyer, key, request, { replace } = {}) {
   const db = env.ORDER_EVENTS;
   const row = await find(db, buyer);
-  if (!row || row.state === 'paid') return row?.state;
+  if (!row || row.state === 'paid') return current(row);
   if (row.session) {
     // A missing webhook or clock drift cannot by itself reopen a paid reservation.
     const path = 'checkout/sessions/' + encodeURIComponent(row.session);
     let session = await stripeCall(key, request, path);
     if (session.id !== row.session) throw Error('Invalid session');
-    if (replace && session.status === 'open' && session.payment_status === 'unpaid') {
+    if (replace && replace === row.claim && session.status === 'open' && session.payment_status === 'unpaid') {
       // The shopper came back to change something. Close the old payment page so only one can be paid.
       try {
         session = await stripeCall(key, request, path + '/expire', {});
@@ -64,14 +67,14 @@ export async function buyerState(env, buyer, key, request, { replace = false } =
     }
     if (session.status === 'expired' && session.payment_status === 'unpaid') {
       await release(db, row.claim);
-      return (await find(db, buyer))?.state;
+      return current(await find(db, buyer));
     }
-    if (session.payment_status === 'paid') return 'paid';
+    if (session.payment_status === 'paid') return { state: 'paid', claim: row.claim };
   } else if (row.created < Math.floor(Date.now() / 1000) - UNBOUND_HOLD_SECONDS) {
     await release(db, row.claim);
-    return (await find(db, buyer))?.state;
+    return current(await find(db, buyer));
   }
-  return 'pending';
+  return current(row);
 }
 export async function reserve(db, buyer) {
   const claim = crypto.randomUUID();

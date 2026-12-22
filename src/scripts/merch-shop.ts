@@ -10,6 +10,10 @@ const STORAGE_KEY = studio ? 'sd-str-stage' : isLive ? 'sd-bag' : 'sd-bag-test';
 const MAX_QTY = 5;
 const MAX_LINES = 10;
 const BAG_DAYS = 30;
+// Lets this browser replace its own unpaid Stripe page. Kept for a day.
+const RESUME_KEY = STORAGE_KEY + '-resume';
+// What this tab took to Stripe, so a completed payment removes only those items.
+const SENT_KEY = STORAGE_KEY + '-sent';
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 
 interface BagLine { id: string; name: string; size: string; cents: number; image: string; quantity: number }
@@ -19,6 +23,7 @@ function loadBag(): BagLine[] {
     // Older visits kept the bag for one tab only.
     const kept = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
     const fresh = kept && Date.now() - kept.saved < BAG_DAYS * 86_400_000;
+    if (kept && !fresh) localStorage.removeItem(STORAGE_KEY);
     const raw = kept ? (fresh ? kept.lines : []) : JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '[]');
     const restored: BagLine[] = [];
     if (!Array.isArray(raw) || !raw.length) return restored;
@@ -55,6 +60,32 @@ function saveBag(bag: BagLine[]) {
   } catch { /* private mode */ }
 }
 
+function loadResume(): string | undefined {
+  try {
+    const kept = JSON.parse(localStorage.getItem(RESUME_KEY) || 'null');
+    if (kept && Date.now() - kept.saved < 86_400_000) return kept.token;
+    localStorage.removeItem(RESUME_KEY);
+  } catch { /* private mode */ }
+  return undefined;
+}
+function saveResume(token?: string | null) {
+  try {
+    if (token) localStorage.setItem(RESUME_KEY, JSON.stringify({ saved: Date.now(), token }));
+    else localStorage.removeItem(RESUME_KEY);
+  } catch { /* private mode */ }
+}
+type Sent = { token: string | null; lines: { id: string; quantity: number }[] };
+function saveSent(sent: Sent) {
+  try { sessionStorage.setItem(SENT_KEY, JSON.stringify(sent)); } catch { /* private mode */ }
+}
+function takeSent(): Sent | null {
+  try {
+    const sent = JSON.parse(sessionStorage.getItem(SENT_KEY) || 'null');
+    sessionStorage.removeItem(SENT_KEY);
+    return Array.isArray(sent?.lines) ? sent : null;
+  } catch { return null; }
+}
+
 function showCheckoutOutcome(outcome: HTMLElement, clearBag: () => void) {
   const params = new URLSearchParams(window.location.search);
   const raw = params.get('checkout');
@@ -81,11 +112,13 @@ async function errorMessage(response: Response): Promise<string> {
   if ([409,400,503].includes(response.status)) {
     try {
       const data = await response.json();
+      if (data?.error === 'already_paid') saveResume();
       const reasons: Record<string,string> = {
         invalid_coupon: 'Check the code or remove it and check your total again.',
         coupon_excluded: 'PRIMERA10 excludes bags with stickers or the Tu Lugar tee. Remove the code and check again.',
         coupon_unavailable: 'PRIMERA10 isn’t available for this order. Remove the code and check your total again.',
-        session_open: 'Another checkout is open for this email. If you just paid, check your email for a receipt. If not, wait a minute and try again.',
+        session_open: 'A payment page is already open for this email. Finish it in the browser where you opened it. If you just paid, check your email for a receipt. Unpaid pages close after about 35 minutes.',
+        already_paid: 'Your last checkout was already paid. Check your email for a receipt. To place another order, review your bag and check out again.',
         offer_hold: 'We can’t verify this offer for your bag. Check your address or try a different combination.',
         email_required: 'Enter a valid email for checkout.',
         address_required: 'Check your name, street address and city.',
@@ -119,6 +152,8 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
   });
   let bag = loadBag();
   let busy = false;
+  // Another tab changed the bag while this one was busy.
+  let stale = false;
 
   const state = shop.querySelector<HTMLSelectElement>('[data-state]')!;
   const zip = shop.querySelector<HTMLInputElement>('[data-zip]')!;
@@ -164,6 +199,7 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
 
     if (estimate) estimate.textContent = '';
     if (quote) quote.disabled = !bag.length || busy;
+    if (checkoutBtn) checkoutBtn.disabled = !bag.length || busy;
     if (statusEl && !busy) statusEl.textContent = '';
   };
   clear?.addEventListener('click', () => {
@@ -191,7 +227,7 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
         return null;
       }
       if (checkout && offers && !confirmed) return null;
-      const extra = offers ? {email:email?.value.trim(),coupon:code?.value.trim(),ruleset:shop.dataset.offers,
+      const extra = offers ? {email:email?.value.trim(),coupon:code?.value.trim(),ruleset:shop.dataset.offers,resume:loadResume(),
         ...(checkout ? confirmed : {})} : {};
       const person = offers ? {name:fullName?.value.trim(),address2:unit?.value.trim()} : {};
       return JSON.stringify({items: lines, destination: {...destination, address1, city: town, ...person}, ...extra});
@@ -394,8 +430,10 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
     });
   });
 
+  const bagChanged = 'Your bag changed in another tab. Check it, then try again.';
   const unlock = () => {
     busy = false;
+    if (stale) { stale = false; bag = loadBag(); render(); }
     for (const field of [...fields, clear]) if (field) field.disabled = false;
     if (quote) quote.disabled = !bag.length;
     checkoutBtn?.removeAttribute('aria-busy');
@@ -434,6 +472,7 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
       const quoted = requestQuote();
       for (const field of [...fields, clear]) if (field) field.disabled = true;
       if (!await quoted) { unlock(); return; }
+      if (stale) { unlock(); statusEl.textContent = bagChanged; showStatus(); return; }
     }
     const body = payload(true);
     if (!body) { unlock(); return; }
@@ -441,6 +480,7 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
     const total = estimate?.textContent ?? '';
     invalidateQuote();
     if (estimate) estimate.textContent = total;
+    let changed = false;
     statusEl.textContent = studio ? 'Checking estimate…' : 'Opening secure checkout…';
     try {
       const response = await fetch(`${api}${pathPrefix}checkout`, {
@@ -457,6 +497,9 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
       } else {
         const url = new URL(data.url);
         if (url.origin !== 'https://checkout.stripe.com' || url.username || url.password) throw Error('Invalid checkout');
+        if (offers) saveResume(data.resume);
+        if (stale) { changed = true; return; }
+        saveSent({ token: data.resume ?? null, lines: bag.map(({ id, quantity }) => ({ id, quantity })) });
         // Offer a normal user-initiated navigation if the automatic one stalls.
         if (resume) {
           expiresAt = Date.now() + 35 * 60_000;
@@ -474,6 +517,7 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
       if (!expiresAt) statusEl.textContent = 'Checkout is temporarily unavailable. Please try again in a moment.';
     } finally {
       unlock();
+      if (changed) statusEl.textContent = bagChanged;
       showStatus();
     }
   });
@@ -495,11 +539,22 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
 
   // Keep the bag in step when the shop is open in more than one tab.
   window.addEventListener('storage', (event) => {
-    if (event.key !== STORAGE_KEY || busy) return;
+    if (event.key !== STORAGE_KEY) return;
+    if (busy) { stale = true; return; }
     bag = loadBag();
     render();
   });
 
-  if (outcomeEl) showCheckoutOutcome(outcomeEl, () => { bag = []; saveBag(bag); });
+  if (outcomeEl) showCheckoutOutcome(outcomeEl, () => {
+    const sent = takeSent();
+    if (!sent) return;
+    if (sent.token && sent.token === loadResume()) saveResume();
+    for (const { id, quantity } of sent.lines) {
+      const line = bag.find((l) => l.id === id);
+      if (line) line.quantity -= quantity;
+    }
+    bag = bag.filter((l) => l.quantity > 0);
+    saveBag(bag);
+  });
   render();
 }

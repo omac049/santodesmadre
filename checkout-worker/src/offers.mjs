@@ -105,7 +105,15 @@ export async function offerCheckout({ items, destination, payload, env, request,
   if (!email) return reject('email_required', 400);
   try {
     const buyer = identity(email, env.SD_IDENTITY_KEY);
-    let state = await buyerState(env, buyer, key, request);
+    // `resume` is the private claim given to the browser that opened the buyer's last payment page.
+    // An email address alone never closes a payment page.
+    const resume = typeof payload.resume === 'string' ? payload.resume : '';
+    const owns = (hold) => Boolean(resume) && hold.claim === resume;
+    let hold = await buyerState(env, buyer, key, request);
+    // That page was just paid. Stop here so the same bag is not charged twice.
+    if (hold.state === 'paid' && owns(hold)) return reject('already_paid');
+    if (hold.state === 'pending' && !owns(hold)) return reject('session_open');
+    let { state } = hold;
     if (coupon && state === 'paid') return reject('coupon_unavailable');
     const couponId = env.SD_COUPON_ID;
     if (coupon) {
@@ -149,9 +157,11 @@ export async function offerCheckout({ items, destination, payload, env, request,
     )
       return reject('requote');
     if (state === 'pending') {
-      state = await buyerState(env, buyer, key, request, { replace: true });
-      // Still pending means another checkout is being created. Paid means they just bought it.
-      if (state) return reject('session_open');
+      hold = await buyerState(env, buyer, key, request, { replace: resume });
+      if (hold.state === 'paid' && owns(hold)) return reject('already_paid');
+      // Another tab replaced it first, or the old page could not be closed.
+      if (hold.state) return reject('session_open');
+      state = undefined;
     }
     const claim = state === 'paid' ? null : await reserve(env.ORDER_EVENTS, buyer);
     if (state !== 'paid' && !claim) return reject('session_open');
@@ -214,7 +224,7 @@ export async function offerCheckout({ items, destination, payload, env, request,
       session.shipping_options[0].shipping_amount !== offer.shipping
     )
       throw Error('Session quote mismatch');
-    return reply({ url: url.href, ...amounts });
+    return reply({ url: url.href, resume: claim || null, ...amounts });
   } catch {
     return reject('offers_unavailable', 503);
   }
