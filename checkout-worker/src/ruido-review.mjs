@@ -1,4 +1,4 @@
-import { clearsFloor } from './offer-policy.mjs';
+import { clearsFloor, promotionFloorBps } from './offer-policy.mjs';
 import {catalog} from './catalog.mjs';
 import {getCustomerShippingQuote, withTimeout, MAX_STICKER_SHIPPING_SUBSIDY_CENTS} from './shipping.mjs';
 import {matchesRuido} from './ruido-art.mjs';
@@ -59,7 +59,7 @@ export async function reviewRuidoCart(items, destination, paidShipping, token, r
     if (!total || !production || !postage || postage-(offer?.free ? offer.standard : shipping)>MAX_STICKER_SHIPPING_SUBSIDY_CENTS ||
         total<postage+tax || total<production+postage+tax+fees+digitization-money(costs.discount??0)-1) return false;
     const setup=Math.max(0,lines.reduce((n,l)=>n+(catalog[l.id].setup||0),0)-digitization);
-    if(promoted) return clearsFloor(revenue,total+setup,buyerTax);
+    if (promoted) return clearsFloor(revenue, total + setup, buyerTax, promotionFloorBps(lines));
     const contribution=revenue-total-setup-30-Math.round((revenue+buyerTax)*29/1000);
     if (contribution*4>=revenue) return true;
     // Only the specific single-unit tee sizes and hats with approved exceptions.

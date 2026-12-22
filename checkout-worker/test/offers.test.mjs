@@ -124,7 +124,7 @@ const requestCart = (payload, path = '/api/checkout') =>
     body: JSON.stringify({ items, destination, ...payload }),
   });
 import { handle } from '../src/index.mjs';
-import { totals, clearsFloor, RULE } from '../src/offer-policy.mjs';
+import { totals, clearsFloor, promotionFloorBps, RULE } from '../src/offer-policy.mjs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 const email = 'shopper@example.com';
@@ -163,8 +163,10 @@ function rig(live = false) {
     if (url.endsWith('/checkout/sessions')) {
       if (log.status !== 200) return new Response('', { status: log.status });
       const b = (log.form = opt.body);
-      const amount =
-        Number(b.get('line_items[0][price_data][unit_amount]')) * Number(b.get('line_items[0][quantity]'));
+      let amount = 0;
+      for (let i = 0; b.has(`line_items[${i}][quantity]`); i++) {
+        amount += Number(b.get(`line_items[${i}][price_data][unit_amount]`)) * Number(b.get(`line_items[${i}][quantity]`));
+      }
       const shipping = Number(b.get('shipping_options[0][shipping_rate_data][fixed_amount][amount]'));
       const code = b.get('discounts[0][coupon]');
       const discount = code ? Math.round(amount / 10) : 0;
@@ -201,7 +203,7 @@ function rig(live = false) {
     if (url.endsWith('/shipping/rates')) {
       const body = JSON.parse(opt.body);
       return Response.json({
-        result: [{ id: 'STANDARD', rate: body.items[0].quantity === 2 ? '7.15' : '4.95', currency: 'USD' }],
+        result: [{ id: 'STANDARD', rate: log.rate ?? (body.items[0].quantity === 2 ? '7.15' : '4.95'), currency: 'USD' }],
       });
     }
     if (url.includes('/store/products/')) {
@@ -862,5 +864,102 @@ test('the early shipping estimate needs no address, reserves nothing and cannot 
     assert.ok(log.calls.every((u) => u.endsWith('/shipping/rates')));
     assert.ok((await run(true, ask)).status >= 400);
     assert.equal(db.raw.prepare('SELECT COUNT(*) AS n FROM sd_first_orders').get().n, 0);
+  }
+});
+test('only the six approved pairs use 25%, in either order and with extra lines', () => {
+  const cards = JSON.parse(readFileSync(new URL('../../src/data/sinTantoRuido.json', import.meta.url)));
+  const pairs = new Set(['17+19', '17+21', '19+54', '17+20', '21+54', '21+24']);
+  const families = new Map(cards.flatMap(p => p.variants.map(v => [v.id, p.number])));
+  const ids = Object.keys(catalog);
+  let count = 0;
+  for (const [i, first] of ids.entries()) {
+    const a = { id: first, quantity: 2 };
+    assert.equal(promotionFloorBps([a]), 1500);
+    for (const second of ids.slice(i + 1)) {
+      const b = { id: second, quantity: 1 };
+      const match = pairs.has([families.get(first), families.get(second)].sort().join('+'));
+      const expected = match ? 2500 : 1500;
+      assert.equal(promotionFloorBps([a, b]), expected);
+      assert.equal(promotionFloorBps([b, a]), expected);
+      if (match) {
+        count++;
+        assert.equal(promotionFloorBps([b, { id: 'tee-m', quantity: 1 }, a]), 2500);
+      }
+    }
+  }
+  assert.equal(count, 105);
+});
+
+// Synthetic costs. The $66 pair keeps free shipping even when the code brings it to $59.40.
+const bundleCart = {
+  items: ['21', '24'].map(n => ({
+    id: nuevo.find(([k, v]) => k.startsWith('str-' + n + '-') && v.title.endsWith('— M'))[0],
+    quantity: 1,
+  })),
+  expected_cents: 5940, expected_discount: 660, expected_shipping: 0,
+};
+function bundleCosts(log, cents) {
+  log.rate = '9.00';
+  log.costs = { subtotal: '25.00', shipping: '9.00', tax: '2.00', total: (cents / 100).toFixed(2) };
+}
+
+test('bundle rejects a one-cent miss without locking the buyer or silently raising the price', async () => {
+  for (const live of [false, true]) {
+    const { db, run, log } = rig(live);
+    try {
+      bundleCosts(log, 4132);
+      assert.equal((await run(false, bundleCart)).due_cents, 5940);
+      bundleCosts(log, 4133);
+      for (const checkout of [false, true]) {
+        const rejected = await run(checkout, { ...bundleCart, marginBps: 1500 });
+        assert.equal(rejected.status, 409);
+        assert.equal(rejected.error, 'coupon_unavailable');
+      }
+      const retry = { ...bundleCart, coupon: '' };
+      assert.equal((await run(true, retry)).error, 'requote');
+      assert.equal(db.raw.prepare('SELECT COUNT(*) AS n FROM sd_first_orders').get().n, 0);
+      assert(!log.calls.some(url => url.endsWith('/customers') || url.endsWith('/checkout/sessions')));
+      bundleCosts(log, 4595);
+      assert.equal((await run(false, retry)).error, 'offer_hold');
+      bundleCosts(log, 4594);
+      const quote = await run(false, retry);
+      assert.equal(quote.shipping_cents, 0);
+      assert.equal(quote.due_cents, 6600);
+      assert.equal((await run(true, { ...retry, expected_discount: 0, expected_cents: 6600 })).status, 200);
+      assert.equal(log.session.amount_subtotal, 6600);
+      assert.equal(log.session.total_details.amount_shipping, 0);
+      assert.deepEqual(log.session.discounts, []);
+    } finally {
+      db.raw.close();
+    }
+  }
+});
+
+test('bundle fulfillment rechecks actual tax and cost before creating any draft', async () => {
+  for (const live of [false, true]) {
+    for (const change of ['none', 'tax', 'cost']) {
+      const { db, run, log, paid, webhook } = rig(live);
+      try {
+        bundleCosts(log, 4132);
+        assert.equal((await run(true, bundleCart)).status, 200);
+        assert.equal(log.session.total_details.amount_shipping, 0);
+        assert.equal(log.session.total_details.amount_discount, 660);
+        paid(change === 'tax' ? 700 : 594);
+        if (change === 'cost') bundleCosts(log, 4133);
+        const result = await webhook();
+        if (change !== 'none') {
+          assert.equal(result.status, 202);
+          assert.equal(result.code, 'ruido_manual_check');
+        } else if (live) {
+          assert.equal(result.code, 'sin_tanto_ruido_manual_review');
+        } else {
+          assert.equal(result.fulfillment, 'validated');
+        }
+        assert.equal(log.drafts, live && change === 'none' ? 1 : 0);
+        assert(!log.calls.some(url => url.endsWith('/confirm') || url.includes('confirm=true')));
+      } finally {
+        db.raw.close();
+      }
+    }
   }
 });
