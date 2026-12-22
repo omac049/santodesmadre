@@ -1,0 +1,138 @@
+---
+import { cards } from '../data/studioMerch';
+import { fromPrice, usd } from '../data/merch';
+import { thumbnail } from '../data/productPhotos';
+import '../styles/duos.css';
+import guides from '../data/sizeCharts.json';
+
+const guideTypes:Record<number,string> = {
+  17:'Chamarra de mezclilla para hombre', 19:'Sudadera unisex', 20:'Playera corta de espalda deportiva para mujer',
+  21:'Playera unisex de manga larga', 24:'Calcetas',
+};
+function guideFor(key:string, id:number) {
+  const type = guides.products[key as keyof typeof guides.products];
+  if (!type) return;
+  const guide = guides.charts[type as keyof typeof guides.charts];
+  return {...guide, translated:guideTypes[id], socks:id===24, rows:guide.rows as Record<string,string[]>};
+}
+
+
+const spanish: Record<number,string> = {
+  17:'Chamarra de mezclilla Ghost', 19:'Sudadera Sunset', 20:'Playera sin mangas Ghost',
+  21:'Manga larga Marigold', 24:'Calcetas Ghost', 54:'Cobija Marigold',
+};
+const duos = [
+  {ids:[17,19], color:'#f4b844', title:'One more song', titulo:'Otra y nos vamos',
+   en:'The band’s packed up, but you’re still outside trading stories. Pull on the denim and stay a little longer.',
+   es:'Ya se fue la banda y tú sigues en la plática. Ponte la chamarra, que apenas viene el chisme bueno.'},
+  {ids:[17,21], color:'#ef9476', title:'Denim in bloom', titulo:'Flor y mezclilla',
+   en:'Leave the jacket open. That little marigold deserves a bit of sun.',
+   es:'Lleva la chamarra abierta, que le dé tantito sol a la flor de cempasúchil.'},
+  {ids:[19,54], color:'#80b5a1', title:'Side B at home', titulo:'Lado B en casa',
+   en:'You pick the record. I’ll grab the blanket. Tonight we’re playing both sides.',
+   es:'Tú escoge el disco. Yo traigo la cobija. Hoy sí escuchamos los dos lados.'},
+  {ids:[17,20], color:'#9bb9d0', title:'Double shift', titulo:'Turno doble',
+   en:'Tank for the afternoon, denim for the ride home. The little ghost works both shifts.',
+   es:'Sin mangas por la tarde y con chamarra de regreso. Al fantasmita le tocó turno doble.'},
+  {ids:[21,54], color:'#e5a7a4', title:'Movie night', titulo:'Noche de pelis',
+   en:'One marigold to wear, one to fight over on the couch. You bring the popcorn.',
+   es:'Una flor para ti y otra que te van a pelear en el sillón. Tú pon las palomitas.'},
+  {ids:[21,24], color:'#efc35b', title:'Ghost steps', titulo:'Pasito fantasma',
+   en:'Marigold up top, Ghost socks down low. Cuff your jeans and let the little guy dance.',
+   es:'Manga larga arriba y calcetas Ghost abajo. Dobla el pantalón, que baile el fantasmita.'},
+].map(d => {
+  const pieces = d.ids.map(id => {
+    const card = cards.find(p=>p.key==='str-'+id);
+    if (!card?.variants.length) throw new Error('Missing duo piece '+id);
+    return {...card, guide:guideFor(card.key,id), cover:thumbnail((id===24 && card.variants.find(v=>v.label==='M')?.img) || card.image), translated:spanish[id]};
+  });
+  const total = pieces.reduce((n,p)=>n+fromPrice(p),0);
+  const from = pieces.some(p=>p.variants.some(v=>v.cents!==fromPrice(p)));
+  return {...d,pieces,total,from};
+});
+---
+<section id="duos" class="wrap" lang="en" aria-labelledby="duos-heading">
+  <div class="duo-top">
+    <p class="duo-kicker"><i aria-hidden="true"></i> <span lang="en">Side A &nbsp;/&nbsp; Featured bundles</span><span lang="es">Lado A &nbsp;/&nbsp; Combos destacados</span></p>
+    <div class="duo-lang" role="group" aria-label="Language / Idioma">
+      <button type="button" lang="en" data-language="en" aria-label="English" aria-pressed="true">EN</button>
+      <button type="button" lang="es" data-language="es" aria-label="Español" aria-pressed="false">ES</button>
+    </div>
+  </div>
+  <div class="duo-heading">
+    <h2 id="duos-heading"><b lang="en">Better together</b><b lang="es">Mejor en dúo</b><span>.</span></h2>
+    <p><span lang="en">Six duos. Two pieces each. <br/>Free US shipping on all six.</span><span lang="es">Seis combos de dos piezas. <br/>Todos con envío gratis en EE. UU.</span></p>
+  </div>
+  <div class="duo-grid">
+    {duos.map(({pieces,color,title,titulo,en,es,total,from},i) => (
+      <article class="duo" style={{'--sleeve':color}}>
+        <div class="duo-art" aria-hidden="true">
+          <div class="duo-grooves"></div><small>SD ✦ 0{i+1}</small>
+          <svg viewBox="0 0 48 58" fill="currentColor"><path d="M18 3Q19 25 35 26Q20 28 18 51Q16 29 1 26Q16 23 18 3M39 30Q40 42 48 44Q40 45 39 56Q38 45 30 44Q38 42 39 30"/></svg>
+          {pieces.map(p=><img alt="" loading="lazy" src={p.cover} width="540" height="540" class={p.key} />)}
+        </div>
+        <div class="duo-meta">
+          <h3><span lang="en">{title}</span><span lang="es">{titulo}</span></h3>
+          <strong>{from && <><span lang="en">From </span><span lang="es">Desde </span></>}{usd(total)}</strong>
+        </div>
+        <p class="duo-pieces"><span lang="en">{pieces.map(p=>p.name).join(' + ')}</span><span lang="es">{pieces.map(p=>p.translated).join(' + ')}</span></p>
+        <p class="duo-story"><span lang="en">{en}</span><span lang="es">{es}</span></p>
+        <button type="button" class="duo-open" aria-haspopup="dialog" aria-controls={'duo-'+i}>
+          <span lang="en">Choose sizes<span class="sr-only"> · {title}</span></span>
+          <span lang="es">Elige tus tallas<span class="sr-only"> · {titulo}</span></span>
+          <span aria-hidden="true">↗</span>
+        </button>
+        <dialog id={'duo-'+i} aria-labelledby={'duo-title-'+i}>
+          <form data-duo>
+            <div class="duo-top">
+              <p class="duo-kicker">SD ✦ 0{i+1}</p>
+              <button type="button" data-close><span class="sr-only" lang="en">Close</span><span class="sr-only" lang="es">Cerrar</span><span aria-hidden="true">×</span></button>
+            </div>
+            <h3 id={'duo-title-'+i}><span lang="en">{title}</span><span lang="es">{titulo}</span></h3>
+            {pieces.map((p,n)=><fieldset data-key={p.key}>
+              <legend class="sr-only"><span lang="en">{p.name} size</span><span lang="es">Talla de {p.translated}</span></legend>
+              <div class="duo-line">
+                <img src={p.cover} alt="" width="90" height="90" loading="lazy"/>
+                <div>
+                  <div class="duo-label"><strong><span lang="en">{p.name}</span><span lang="es">{p.translated}</span></strong> <span data-amount>{usd(fromPrice(p))}</span></div>
+                  <div class="duo-sizes">
+                    {p.variants.map(v=><label>
+                      <input type="radio" name={'piece'+n} value={v.id} required checked={p.variants.length===1} data-price={v.cents} data-img={thumbnail(v.img||p.image)} />
+                      <span>{v.label}</span>
+                    </label>)}
+                  </div>
+                </div>
+              </div>
+              {p.guide && <details class="duo-guide">
+                <summary><span lang="en">Size guide</span><span lang="es">Guía de tallas</span></summary>
+                <p><span lang="en">{p.guide.garment}</span><span lang="es">{p.guide.translated}</span></p>
+                <table>
+                  <thead><tr>
+                    <th scope="col"><span lang="en">Size</span><span lang="es">Talla</span></th>
+                    {p.guide.columns.map((col,j)=><th scope="col"><span lang="en">{col}</span><span lang="es">{(p.guide!.socks ? ['Mujer (US)','Hombre (US)'] : ['Ancho de pecho','Largo'])[j]}</span></th>)}
+                  </tr></thead>
+                  <tbody>{p.variants.map(v=><tr>
+                    <th scope="row">{v.label}</th>{p.guide!.rows[v.label].map(value=><td>{value}</td>)}
+                  </tr>)}</tbody>
+                </table>
+                <p><span lang="en">{p.guide.note}</span><span lang="es">{p.guide.socks ? 'Tallas de calzado de EE. UU.' : 'Medidas en pulgadas con la prenda extendida. Compáralas con una que ya tengas. Pueden variar hasta 2 pulgadas.'}</span></p>
+              </details>}
+            </fieldset>)}
+            <p class="duo-hint" role="status"><span lang="en">Pick a size for each piece.</span><span lang="es">Elige una talla para cada prenda.</span></p>
+            <button type="submit" disabled><span lang="en">Add both to bag</span><span lang="es">Agrega las dos piezas</span><strong data-total>{usd(total)}</strong></button>
+            <p class="duo-error" role="alert"></p>
+          </form>
+        </dialog>
+      </article>
+    ))}
+  </div>
+  <div class="duo-nav">
+    <button type="button" data-move="-1"><span class="sr-only" lang="en">Previous bundle</span><span class="sr-only" lang="es">Combo anterior</span><span aria-hidden="true">←</span></button>
+    <span class="duo-count" aria-live="polite">01 / 06</span>
+    <button type="button" data-move="1"><span class="sr-only" lang="en">Next bundle</span><span class="sr-only" lang="es">Siguiente combo</span><span aria-hidden="true">→</span></button>
+  </div>
+  <p class="duo-note">
+    <span lang="en">Free standard US shipping on $65+ before discounts. Try <b>PRIMERA10</b> for 10% off your first eligible order. Eligibility depends on your bag and destination.</span>
+    <span lang="es">Envío estándar gratis en EE. UU. desde $65 antes de descuentos. Prueba <b>PRIMERA10</b> en tu primera compra. El 10% de descuento depende de los productos y la dirección de envío.</span>
+  </p>
+</section>

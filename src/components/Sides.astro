@@ -1,4 +1,5 @@
 ---
+import Duos from './Duos.astro';
 import { cards, type StoreCard } from '../data/studioMerch';
 import { fromPrice, usd } from '../data/merch';
 import { gridPhoto } from '../data/productPhotos';
@@ -52,6 +53,7 @@ if (/@(cover|url|prices)\d+@/.test(hero)) throw new Error('Unresolved sleeve art
   </section>
   <a href="/tu-lugar-sigue-aqui/" style="display:block;padding:1rem;text-align:center;background:#651526;color:#fff2d8;font-weight:700"><span lang="es">Tu Lugar Sigue Aquí</span> <span aria-hidden="true"> · </span> <u>Read the story ↗︎</u></a>
   <div class="band"><div>Made to order<b>✦</b><a href="/shipping/">US shipping only</a><b>✦</b>Secure checkout</div></div>
+  <Duos />
   <section id="collection" class="wrap">
     <div class="sectionhead"><div><p class="eyebrow">Side A &nbsp;/&nbsp; Santo Desmadre</p><h2>Shop the collection<span>.</span></h2></div><a class="more" href="#shop">All {cards.length} pieces ↗</a></div>
     <div class="promo"><div><p class="eyebrow">Your Mix</p><h3 id="hook">Which pieces fit your style?</h3></div><button id="personal">Find my fit ↗</button><button id="favorites">♡ Saved (0)</button></div>
