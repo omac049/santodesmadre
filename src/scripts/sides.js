@@ -431,6 +431,7 @@ export function initSides(root, cards, saved, persistSaved, resetShop) {
       [fit ? 'Your mix' : 'Find my fit', openMix],
       ['Saved pieces (' + saved.size + ')', openSaved],
       ['Search the shop', search],
+      ['Bundles · Combos', '#duos'],
       ['Shop the OGs', '#collection'],
       ['Full shop', '#shop'],
       ['Playlists', '#music'],

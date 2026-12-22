@@ -1,3 +1,4 @@
+import { initDuos } from './duos';
 import { track } from './analytics';
 
 const shop = document.querySelector<HTMLElement>('[data-shop]');
@@ -380,6 +381,28 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
       return li;
     }));
   };
+
+  // Apply both items or neither. Standard bag rendering invalidates any previous quote.
+  if (offers && bagEl) initDuos(pieces => {
+    if (busy) return 'busy';
+    syncBag();
+    const next = bag.map(line => ({...line}));
+    for (const piece of pieces) {
+      const existing = next.find(line => line.id === piece.id);
+      if (existing) {
+        if (existing.quantity >= MAX_QTY) return 'limit';
+        existing.quantity++;
+      } else {
+        if (next.length >= MAX_LINES) return 'full';
+        next.push({...piece});
+      }
+    }
+    bag = next;
+    keepBag();
+    render();
+    track('add_to_cart', pieces);
+    return 'added';
+  });
 
   shop.querySelectorAll<HTMLFormElement>('[data-product-form]').forEach((form) => {
     const card = form.closest<HTMLElement>('[data-product]');
