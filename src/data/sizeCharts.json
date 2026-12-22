@@ -1,0 +1,925 @@
+{
+ "source": "Printful catalog size guides (api.printful.com/products/{id}/sizes), checked 2026-12-21. Collar sizes are from the Printful product description.",
+ "products": {
+  "str-67": "586",
+  "str-68": "145",
+  "str-55": "586",
+  "str-56": "586",
+  "str-57": "586",
+  "str-58": "586",
+  "str-59": "586",
+  "str-60": "586",
+  "str-61": "586",
+  "str-62": "586",
+  "str-63": "586",
+  "str-64": "586",
+  "str-65": "586",
+  "str-66": "586",
+  "str-01": "586",
+  "str-02": "586",
+  "str-03": "586",
+  "str-04": "586",
+  "str-05": "586",
+  "str-06": "586",
+  "str-07": "586",
+  "str-08": "586",
+  "str-09": "586",
+  "str-10": "586",
+  "str-11": "644",
+  "str-12": "835",
+  "str-13": "693",
+  "str-14": "390",
+  "str-15": "615",
+  "str-16": "692",
+  "str-17": "1783",
+  "str-18": "146",
+  "str-19": "145",
+  "str-20": "1464",
+  "str-21": "356",
+  "str-22": "412",
+  "str-23": "482",
+  "str-24": "882",
+  "str-25": "597",
+  "str-33": "350",
+  "str-35": "732",
+  "str-36": "689",
+  "str-37": "843",
+  "str-38": "489",
+  "str-40": "749",
+  "surco": "713",
+  "transbordo": "146",
+  "lunes": "71",
+  "taller": "145",
+  "paro": "713",
+  "alacran": "146",
+  "vuelta": "71",
+  "chispa": "145",
+  "voy": "713",
+  "modo": "71",
+  "aire": "146",
+  "cruzado": "145",
+  "tee": "71",
+  "hoodie": "146"
+ },
+ "charts": {
+  "586": {
+   "garment": "Unisex heavyweight tee · Comfort Colors 1717",
+   "note": "Inches, garment laid flat. Compare with one you own. Can vary by up to 2″.",
+   "columns": [
+    "Chest width",
+    "Length"
+   ],
+   "rows": {
+    "S": [
+     "18.25",
+     "26.6"
+    ],
+    "M": [
+     "20.25",
+     "28"
+    ],
+    "L": [
+     "22",
+     "29.4"
+    ],
+    "XL": [
+     "24",
+     "30.75"
+    ],
+    "2XL": [
+     "26",
+     "31.6"
+    ],
+    "3XL": [
+     "27.75",
+     "32.5"
+    ],
+    "4XL": [
+     "29.75",
+     "33.5"
+    ]
+   }
+  },
+  "145": {
+   "garment": "Unisex crewneck · Gildan 18000",
+   "note": "Inches, garment laid flat. Compare with one you own. Can vary by up to 2″.",
+   "columns": [
+    "Chest width",
+    "Length"
+   ],
+   "rows": {
+    "S": [
+     "20",
+     "27"
+    ],
+    "M": [
+     "22",
+     "28"
+    ],
+    "L": [
+     "24",
+     "29"
+    ],
+    "XL": [
+     "26",
+     "30"
+    ],
+    "2XL": [
+     "28",
+     "31"
+    ],
+    "3XL": [
+     "30",
+     "32"
+    ]
+   }
+  },
+  "146": {
+   "garment": "Unisex hoodie · Gildan 18500",
+   "note": "Inches, garment laid flat. Compare with one you own. Can vary by up to 2″.",
+   "columns": [
+    "Chest width",
+    "Length"
+   ],
+   "rows": {
+    "S": [
+     "20",
+     "27"
+    ],
+    "M": [
+     "22",
+     "28"
+    ],
+    "L": [
+     "24",
+     "29"
+    ],
+    "XL": [
+     "26",
+     "30"
+    ],
+    "2XL": [
+     "28",
+     "31"
+    ],
+    "3XL": [
+     "30",
+     "32"
+    ],
+    "4XL": [
+     "32",
+     "33"
+    ],
+    "5XL": [
+     "34",
+     "34"
+    ]
+   }
+  },
+  "692": {
+   "garment": "Unisex zip hoodie · Gildan 18600",
+   "note": "Inches, garment laid flat. Compare with one you own. Can vary by up to 2″.",
+   "columns": [
+    "Chest width",
+    "Length"
+   ],
+   "rows": {
+    "S": [
+     "19.25",
+     "27"
+    ],
+    "M": [
+     "21.25",
+     "28"
+    ],
+    "L": [
+     "23.25",
+     "29"
+    ],
+    "XL": [
+     "25.25",
+     "30"
+    ],
+    "2XL": [
+     "27.25",
+     "31"
+    ],
+    "3XL": [
+     "29.25",
+     "32"
+    ],
+    "4XL": [
+     "31.25",
+     "33"
+    ],
+    "5XL": [
+     "32.25",
+     "34"
+    ]
+   }
+  },
+  "713": {
+   "garment": "Men’s oversized faded tee · AS Colour 5082",
+   "note": "Inches, garment laid flat. Compare with one you own. Can vary by up to 2″.",
+   "columns": [
+    "Chest width",
+    "Length"
+   ],
+   "rows": {
+    "S": [
+     "20",
+     "27.75"
+    ],
+    "M": [
+     "21.5",
+     "29"
+    ],
+    "L": [
+     "23.25",
+     "30.5"
+    ],
+    "XL": [
+     "24.75",
+     "31.75"
+    ],
+    "2XL": [
+     "26.25",
+     "33.25"
+    ],
+    "3XL": [
+     "28",
+     "34"
+    ]
+   }
+  },
+  "71": {
+   "garment": "Unisex tee · Bella + Canvas 3001",
+   "note": "Inches, garment laid flat. Compare with one you own. Can vary by up to 2″.",
+   "columns": [
+    "Chest width",
+    "Length"
+   ],
+   "rows": {
+    "S": [
+     "18",
+     "28"
+    ],
+    "M": [
+     "20",
+     "29"
+    ],
+    "L": [
+     "22",
+     "30"
+    ],
+    "XL": [
+     "24",
+     "31"
+    ],
+    "2XL": [
+     "26",
+     "32"
+    ],
+    "3XL": [
+     "28",
+     "33"
+    ]
+   }
+  },
+  "644": {
+   "garment": "Unisex sports jersey",
+   "note": "Inches, measured on your body. Between sizes? Go up one.",
+   "columns": [
+    "Chest",
+    "Waist",
+    "Hips"
+   ],
+   "rows": {
+    "2XS": [
+     "34.7",
+     "28.4",
+     "35.4"
+    ],
+    "XS": [
+     "36.2",
+     "29.9",
+     "37"
+    ],
+    "S": [
+     "37.8",
+     "31.5",
+     "38.6"
+    ],
+    "M": [
+     "39.4",
+     "33.1",
+     "40.2"
+    ],
+    "L": [
+     "42.5",
+     "36.2",
+     "43.3"
+    ],
+    "XL": [
+     "45.7",
+     "39.4",
+     "46.5"
+    ],
+    "2XL": [
+     "48.8",
+     "42.5",
+     "49.6"
+    ],
+    "3XL": [
+     "52",
+     "45.7",
+     "52.8"
+    ],
+    "4XL": [
+     "55.1",
+     "48.8",
+     "55.9"
+    ],
+    "5XL": [
+     "58.3",
+     "52",
+     "59.1"
+    ],
+    "6XL": [
+     "61.4",
+     "55.1",
+     "62.2"
+    ]
+   }
+  },
+  "835": {
+   "garment": "Unisex basketball jersey",
+   "note": "Inches, measured on your body. Between sizes? Go up one.",
+   "columns": [
+    "Chest",
+    "Waist",
+    "Hips"
+   ],
+   "rows": {
+    "2XS": [
+     "34.6",
+     "28.3",
+     "35.4"
+    ],
+    "XS": [
+     "36.2",
+     "29.9",
+     "37"
+    ],
+    "S": [
+     "37.8",
+     "31.5",
+     "38.6"
+    ],
+    "M": [
+     "39.4",
+     "33.1",
+     "40.2"
+    ],
+    "L": [
+     "42.5",
+     "36.2",
+     "43.3"
+    ],
+    "XL": [
+     "45.7",
+     "39.4",
+     "46.5"
+    ],
+    "2XL": [
+     "48.8",
+     "42.5",
+     "49.6"
+    ],
+    "3XL": [
+     "52",
+     "45.7",
+     "52.8"
+    ],
+    "4XL": [
+     "55.1",
+     "48.8",
+     "55.9"
+    ],
+    "5XL": [
+     "58.3",
+     "52",
+     "59.1"
+    ],
+    "6XL": [
+     "61.4",
+     "55.1",
+     "62.2"
+    ]
+   }
+  },
+  "390": {
+   "garment": "Unisex bomber jacket",
+   "note": "Inches, measured on your body. Between sizes? Go up one.",
+   "columns": [
+    "Chest",
+    "Waist",
+    "Hips"
+   ],
+   "rows": {
+    "XS": [
+     "36.2",
+     "29.9",
+     "37"
+    ],
+    "S": [
+     "37.8",
+     "31.5",
+     "38.6"
+    ],
+    "M": [
+     "39.4",
+     "33.1",
+     "40.2"
+    ],
+    "L": [
+     "42.5",
+     "36.2",
+     "43.3"
+    ],
+    "XL": [
+     "45.7",
+     "39.4",
+     "46.5"
+    ],
+    "2XL": [
+     "48.8",
+     "42.5",
+     "49.6"
+    ],
+    "3XL": [
+     "52",
+     "45.7",
+     "52.8"
+    ]
+   }
+  },
+  "693": {
+   "garment": "Unisex mesh shorts",
+   "note": "Inches, measured on your body. Between sizes? Go up one.",
+   "columns": [
+    "Waist",
+    "Hips"
+   ],
+   "rows": {
+    "2XS": [
+     "28.3",
+     "35.4"
+    ],
+    "XS": [
+     "29.9",
+     "37"
+    ],
+    "S": [
+     "31.5",
+     "38.6"
+    ],
+    "M": [
+     "33.1",
+     "40.2"
+    ],
+    "L": [
+     "36.2",
+     "43.3"
+    ],
+    "XL": [
+     "39.4",
+     "46.5"
+    ],
+    "2XL": [
+     "42.5",
+     "49.6"
+    ],
+    "3XL": [
+     "45.7",
+     "52.8"
+    ],
+    "4XL": [
+     "48.8",
+     "55.9"
+    ],
+    "5XL": [
+     "52",
+     "59.1"
+    ],
+    "6XL": [
+     "55.1",
+     "62.2"
+    ]
+   }
+  },
+  "615": {
+   "garment": "Men’s windbreaker",
+   "note": "Inches, garment laid flat. Compare with one you own. Can vary by up to 2″.",
+   "columns": [
+    "Chest width",
+    "Length"
+   ],
+   "rows": {
+    "XS": [
+     "21",
+     "28"
+    ],
+    "S": [
+     "22",
+     "28.75"
+    ],
+    "M": [
+     "23",
+     "29.5"
+    ],
+    "L": [
+     "24",
+     "30.25"
+    ],
+    "XL": [
+     "25",
+     "31"
+    ],
+    "2XL": [
+     "26",
+     "31.75"
+    ],
+    "3XL": [
+     "27",
+     "32.5"
+    ]
+   }
+  },
+  "1783": {
+   "garment": "Men’s denim jacket",
+   "note": "Inches, garment laid flat. Compare with one you own. Can vary by up to 2″.",
+   "columns": [
+    "Chest width",
+    "Length"
+   ],
+   "rows": {
+    "S": [
+     "20.25",
+     "24"
+    ],
+    "M": [
+     "22.4",
+     "24.75"
+    ],
+    "L": [
+     "24.5",
+     "25.75"
+    ],
+    "XL": [
+     "25.4",
+     "26.75"
+    ],
+    "2XL": [
+     "27.25",
+     "27.75"
+    ]
+   }
+  },
+  "1464": {
+   "garment": "Women’s cropped racerback tank · Bella + Canvas 6682",
+   "note": "Inches, garment laid flat. Compare with one you own. Can vary by up to 2″.",
+   "columns": [
+    "Chest width",
+    "Length"
+   ],
+   "rows": {
+    "S": [
+     "16.25",
+     "19.5"
+    ],
+    "M": [
+     "17.75",
+     "20"
+    ],
+    "L": [
+     "19.5",
+     "22"
+    ]
+   }
+  },
+  "356": {
+   "garment": "Unisex long sleeve tee · Bella + Canvas 3501",
+   "note": "Inches, garment laid flat. Compare with one you own. Can vary by up to 2″.",
+   "columns": [
+    "Chest width",
+    "Length"
+   ],
+   "rows": {
+    "XS": [
+     "16.5",
+     "27"
+    ],
+    "S": [
+     "18",
+     "28"
+    ],
+    "M": [
+     "20",
+     "29"
+    ],
+    "L": [
+     "22",
+     "30"
+    ],
+    "XL": [
+     "24",
+     "31"
+    ],
+    "2XL": [
+     "26",
+     "32"
+    ]
+   }
+  },
+  "412": {
+   "garment": "Unisex fleece joggers · Cotton Heritage M7580",
+   "note": "Inches. Can vary by up to 2″.",
+   "columns": [
+    "Waistband",
+    "Inseam"
+   ],
+   "rows": {
+    "XS": [
+     "28",
+     "28"
+    ],
+    "S": [
+     "30",
+     "29"
+    ],
+    "M": [
+     "32",
+     "30"
+    ],
+    "L": [
+     "34",
+     "31"
+    ],
+    "XL": [
+     "36",
+     "32"
+    ],
+    "2XL": [
+     "38",
+     "33"
+    ]
+   }
+  },
+  "482": {
+   "garment": "Men’s fleece shorts · Independent Trading Co.",
+   "note": "Inches. Can vary by up to 2″.",
+   "columns": [
+    "Waistband",
+    "Outseam"
+   ],
+   "rows": {
+    "S": [
+     "28–31",
+     "20"
+    ],
+    "M": [
+     "31–33",
+     "20.5"
+    ],
+    "L": [
+     "33–35",
+     "21"
+    ],
+    "XL": [
+     "35–38",
+     "21.5"
+    ],
+    "2XL": [
+     "39–42",
+     "22"
+    ]
+   }
+  },
+  "882": {
+   "garment": "Socks",
+   "note": "US shoe sizes.",
+   "columns": [
+    "Women’s US shoe",
+    "Men’s US shoe"
+   ],
+   "rows": {
+    "S": [
+     "6–8",
+     "5–6.5"
+    ],
+    "M": [
+     "8.5–11",
+     "7–9.5"
+    ],
+    "L": [
+     "11.5–13",
+     "10–13"
+    ]
+   }
+  },
+  "597": {
+   "garment": "Men’s slides",
+   "note": "Men’s US sizes. Foot length in inches.",
+   "columns": [
+    "EU",
+    "Foot length"
+   ],
+   "rows": {
+    "6.5": [
+     "39",
+     "9.6"
+    ],
+    "7": [
+     "40",
+     "9.75"
+    ],
+    "8": [
+     "41",
+     "10.1"
+    ],
+    "8.5": [
+     "42",
+     "10.25"
+    ],
+    "9.5": [
+     "43",
+     "10.6"
+    ],
+    "10": [
+     "44",
+     "10.75"
+    ],
+    "11": [
+     "45",
+     "11.25"
+    ],
+    "11.5": [
+     "46",
+     "11.5"
+    ],
+    "12.5": [
+     "47",
+     "11.9"
+    ]
+   }
+  },
+  "350": {
+   "garment": "Waist bag",
+   "note": "Inches, garment laid flat. Compare with one you own. Can vary by up to 1″.",
+   "columns": [
+    "Strap length",
+    "Bag width",
+    "Bag height"
+   ],
+   "rows": {
+    "S/M": [
+     "27.6–37.8",
+     "14.2",
+     "5.5"
+    ],
+    "M/L": [
+     "35.4–52.4",
+     "14.2",
+     "5.5"
+    ]
+   }
+  },
+  "732": {
+   "garment": "Youth tee · Gildan 5000B",
+   "note": "Inches, garment laid flat. Compare with one you own. Can vary by up to 2″.",
+   "columns": [
+    "Chest width",
+    "Length"
+   ],
+   "rows": {
+    "XS": [
+     "16",
+     "20.5"
+    ],
+    "S": [
+     "17",
+     "22"
+    ],
+    "M": [
+     "18",
+     "23.5"
+    ],
+    "L": [
+     "19",
+     "25"
+    ],
+    "XL": [
+     "20",
+     "26.5"
+    ]
+   }
+  },
+  "689": {
+   "garment": "Youth hoodie · Gildan 18500B",
+   "note": "Inches, garment laid flat. Compare with one you own. Can vary by up to 2″.",
+   "columns": [
+    "Chest width",
+    "Length"
+   ],
+   "rows": {
+    "XS": [
+     "16",
+     "19.75"
+    ],
+    "S": [
+     "17",
+     "21.25"
+    ],
+    "M": [
+     "18",
+     "22.5"
+    ],
+    "L": [
+     "19",
+     "24"
+    ],
+    "XL": [
+     "20",
+     "25.5"
+    ]
+   }
+  },
+  "843": {
+   "garment": "Baby bodysuit · Rabbit Skins 4424",
+   "note": "Inches, garment laid flat. Compare with one you own. Can vary by up to 0.5″.",
+   "columns": [
+    "Chest width",
+    "Length"
+   ],
+   "rows": {
+    "12M": [
+     "10",
+     "12.75"
+    ],
+    "18M": [
+     "11",
+     "13.75"
+    ],
+    "24M": [
+     "12",
+     "14.75"
+    ]
+   }
+  },
+  "489": {
+   "garment": "Toddler tee · Rabbit Skins 3321",
+   "note": "Inches, garment laid flat. Compare with one you own. Can vary by up to 2″.",
+   "columns": [
+    "Chest width",
+    "Length"
+   ],
+   "rows": {
+    "2": [
+     "13",
+     "15.5"
+    ],
+    "3": [
+     "14",
+     "16.5"
+    ],
+    "4": [
+     "15",
+     "17.5"
+    ],
+    "5/6": [
+     "16",
+     "18.5"
+    ]
+   }
+  },
+  "749": {
+   "garment": "Adjustable pet collar",
+   "note": "Inches. Measure around the neck.",
+   "columns": [
+    "Fits neck"
+   ],
+   "rows": {
+    "S": [
+     "11.8–17.8"
+    ],
+    "M": [
+     "13.5–20.5"
+    ],
+    "L": [
+     "14.8–23.8"
+    ]
+   }
+  }
+ }
+}

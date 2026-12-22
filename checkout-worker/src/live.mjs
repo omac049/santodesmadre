@@ -1,4 +1,4 @@
-import {offerCheckout} from './offers.mjs';
+import {offerCheckout, shippingEstimate} from './offers.mjs';
 import {RULE} from './offer-policy.mjs';
 import {recordPaidBuyer} from './first-orders.mjs';
 import {reviewRuidoCart} from './ruido-review.mjs';
@@ -591,6 +591,9 @@ export async function handleLive(request, env, stripeFetch = fetch) {
   const hasRuido = items.some(({id})=>catalog[id].ruido);
   if (hasRuido && (env.SD_RUIDO_RELEASE !== 'enabled' || items.some(({id})=>catalog[id].proofHold))) {
     return reply({error:'Collection on hold'},409);
+  }
+  if (url.pathname === '/api/shipping' && payload.estimate === true) {
+    return shippingEstimate({items, env, request: stripeFetch, reply});
   }
   const destination = validateDestination(payload?.destination);
   if (!destination) return reply({ error: 'Valid US state and five-digit ZIP required' }, 400);

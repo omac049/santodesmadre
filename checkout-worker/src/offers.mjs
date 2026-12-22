@@ -7,14 +7,39 @@ import { emailOf, identity, buyerState, reserve, release, bindSession, stripeCal
 const validAddress = (s, min, max) =>
   typeof s === 'string' && s.trim().length >= min && s.length <= max && !/[\x00-\x1f\x7f]/.test(s);
 const meta = (name) => 'metadata[' + name + ']';
+// Typical address for the early shipping estimate. The buyer's own address always sets the final rate.
+export const ESTIMATE_DESTINATION = Object.freeze({ state: 'AZ', zip: '85003' });
+export async function shippingEstimate({ items, env, request, reply }) {
+  try {
+    const { cents } = await getCustomerShippingQuote(items, ESTIMATE_DESTINATION, env.PRINTFUL_API_KEY, request);
+    return reply({ estimate: true, shipping_cents: totals(items, cents, false).shipping, currency: 'usd' });
+  } catch {
+    return reply({ error: 'offers_unavailable' }, 503);
+  }
+}
+// Stripe fills in its shipping form from the customer record, so buyers type their address once.
+function customerForm(email, destination, { address1, address2, city, name }) {
+  if (!name) return { email };
+  return {
+    email,
+    'shipping[name]': name.trim(),
+    'shipping[address][line1]': address1.trim(),
+    ...(address2?.trim() ? { 'shipping[address][line2]': address2.trim() } : {}),
+    'shipping[address][city]': city.trim(),
+    'shipping[address][state]': destination.state,
+    'shipping[address][postal_code]': destination.zip,
+    'shipping[address][country]': 'US',
+  };
+}
 export function checkoutForm(items, destination, offer, options) {
-  const { live, customer, claim, couponId, now } = options;
+  const { live, customer, claim, couponId, now, ref } = options;
   const base = 'https://santodesmother.com/merch/?checkout=';
   const form = {
     mode: 'payment',
     expires_at: String(now + 2100),
-    success_url: base + (live ? 'success' : 'test-success'),
-    cancel_url: base + (live ? 'cancelled' : 'test-cancelled'),
+    // `ref` ties the return page to the checkout this browser tab started.
+    success_url: base + (live ? 'success' : 'test-success') + (ref ? '&ref=' + ref : ''),
+    cancel_url: base + (live ? 'cancelled' : 'test-cancelled') + (ref ? '&ref=' + ref : ''),
     customer,
     'customer_update[shipping]': 'auto',
     'automatic_tax[enabled]': 'true',
@@ -69,14 +94,31 @@ export async function offerCheckout({ items, destination, payload, env, request,
   const coupon = raw.trim().toUpperCase();
   if (coupon && coupon !== CODE) return reject('invalid_coupon', 400);
   if (coupon && !couponAllowed(items)) return reject('coupon_excluded');
-  const { address1, city } = payload.destination;
-  if (!validAddress(address1, 3, 120) || !validAddress(city, 2, 80)) return reject('address_required', 400);
+  const { address1, address2, city, name } = payload.destination;
+  if (
+    !validAddress(address1, 3, 120) ||
+    !validAddress(city, 2, 80) ||
+    (address2 !== undefined && !validAddress(address2, 0, 120)) ||
+    (name !== undefined && !validAddress(name, 1, 100))
+  )
+    return reject('address_required', 400);
   const email = emailOf(payload.email);
   if (!email) return reject('email_required', 400);
+  // Set once an old payment page is closed, so the shop can drop its link even if the new one fails.
+  let replaced = null;
+  const failed = (reason, status) => reply({ error: reason, ...(replaced && { replaced }) }, status);
   try {
     const buyer = identity(email, env.SD_IDENTITY_KEY);
-    const state = await buyerState(env, buyer, key, request);
-    if (state === 'pending') return reject('session_open');
+    // `resume` lists the private claims given to this browser for payment pages it opened.
+    // An email address alone never closes a payment page.
+    const resume = Array.isArray(payload.resume) ? payload.resume.slice(0, 8) : [];
+    const owns = (hold) => Boolean(hold.claim) && resume.includes(hold.claim);
+    const alreadyPaid = (hold) => reply({ error: 'already_paid', resume: hold.claim }, 409);
+    let hold = await buyerState(env, buyer, key, request);
+    // That page was just paid. Stop here so the same bag is not charged twice.
+    if (hold.state === 'paid' && owns(hold)) return alreadyPaid(hold);
+    if (hold.state === 'pending' && !owns(hold)) return reject('session_open');
+    let { state } = hold;
     if (coupon && state === 'paid') return reject('coupon_unavailable');
     const couponId = env.SD_COUPON_ID;
     if (coupon) {
@@ -119,8 +161,18 @@ export async function offerCheckout({ items, destination, payload, env, request,
       payload.expected_shipping !== offer.shipping
     )
       return reject('requote');
+    if (state === 'pending') {
+      // Only the page seen at the start may be closed, never one opened since.
+      const old = hold.claim;
+      hold = await buyerState(env, buyer, key, request, { replace: old });
+      if (hold.state === 'paid' && owns(hold)) return alreadyPaid(hold);
+      // Another tab replaced it first, or the old page could not be closed.
+      if (hold.state) return reject('session_open');
+      replaced = old;
+      state = undefined;
+    }
     const claim = state === 'paid' ? null : await reserve(env.ORDER_EVENTS, buyer);
-    if (state !== 'paid' && !claim) return reject('session_open');
+    if (state !== 'paid' && !claim) return failed('session_open', 409);
     // Never attach an existing customer's payment methods based on an unverified email.
     let customer;
     try {
@@ -128,7 +180,7 @@ export async function offerCheckout({ items, destination, payload, env, request,
         key,
         request,
         'customers',
-        { email },
+        customerForm(email, destination, payload.destination),
         'sd-email-' + (claim || crypto.randomUUID()),
       );
       if (!/^cus_[a-zA-Z0-9]+$/.test(customer.id) || emailOf(customer.email) !== email)
@@ -137,7 +189,9 @@ export async function offerCheckout({ items, destination, payload, env, request,
       if (claim) await release(env.ORDER_EVENTS, claim);
       throw err;
     }
+    const ref = crypto.randomUUID();
     const form = checkoutForm(items, destination, offer, {
+      ref,
       live,
       customer: customer.id,
       claim,
@@ -180,8 +234,8 @@ export async function offerCheckout({ items, destination, payload, env, request,
       session.shipping_options[0].shipping_amount !== offer.shipping
     )
       throw Error('Session quote mismatch');
-    return reply({ url: url.href, ...amounts });
+    return reply({ url: url.href, resume: claim || null, replaced, ref, ...amounts });
   } catch {
-    return reject('offers_unavailable', 503);
+    return failed('offers_unavailable', 503);
   }
 }

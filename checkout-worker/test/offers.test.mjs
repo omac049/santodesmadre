@@ -157,6 +157,7 @@ function rig(live = false) {
         livemode: live,
         ...log.coupon,
       });
+    if (url.endsWith('/customers')) log.customer = opt.body;
     if (url.endsWith('/customers'))
       return Response.json({ id: 'cus_QA', livemode: live, email: opt.body.get('email') });
     if (url.endsWith('/checkout/sessions')) {
@@ -169,7 +170,7 @@ function rig(live = false) {
       const shipping = Number(b.get('shipping_options[0][shipping_rate_data][fixed_amount][amount]'));
       const code = b.get('discounts[0][coupon]');
       const discount = code ? Math.round(amount / 10) : 0;
-      const sid = 'cs_' + (live ? 'live' : 'test') + '_sample12345';
+      const sid = 'cs_' + (live ? 'live' : 'test') + '_' + (log.sid ?? 'sample12345');
       const metadata = Object.fromEntries(
         [...b.entries()].filter(([k]) => k.startsWith('metadata[')).map(([k, v]) => [k.slice(9, -1), v]),
       );
@@ -189,6 +190,13 @@ function rig(live = false) {
         metadata,
         ...log.override,
       };
+      return Response.json(log.session);
+    }
+    if (url.endsWith('/expire')) {
+      log.expired = (log.expired || 0) + 1;
+      if (log.expireStatus) return new Response('', { status: log.expireStatus });
+      if (log.session.status !== 'open') return new Response('', { status: 400 });
+      log.session = { ...log.session, status: 'expired' };
       return Response.json(log.session);
     }
     if (url.includes('/checkout/sessions/')) return Response.json(log.session);
@@ -327,7 +335,8 @@ test('signed sandbox checkout is read-only, replay-safe and consumes first order
   assert.equal(b.has('metadata[item_0]'), false);
   assert.equal(b.has('metadata[sandbox_item_0]'), true);
   assert.equal((await webhook()).payment, 'pending');
-  assert.equal((await run(true)).error, 'session_open');
+  assert.equal((await run(false)).error, 'session_open');
+  assert.equal(log.session.status, 'open');
   paid();
   assert.equal((await webhook(undefined, true)).status, 400);
   for (let i = 0; i < 2; i++) assert.equal((await webhook()).fulfillment, 'validated');
@@ -698,6 +707,165 @@ test('SD12 the free shipping threshold applies before PRIMERA10, and a bad quote
   }
 });
 
+test('a buyer who backs out of payment can check out again, and only the newest session stays payable', async () => {
+  const { run, log, db } = rig(true);
+  const { resume, status } = await run(true);
+  assert.equal(status, 200);
+  const first = log.session;
+  const again = { resume: [resume], items: [{ id, quantity: 2 }], coupon: '', expected_discount: 0, expected_cents: 6800 };
+  // Looking at a new total never closes the payment page that is already open.
+  assert.equal((await run(false, again)).status, 200);
+  assert.equal(log.expired, undefined);
+  // Neither does a checkout that fails validation.
+  assert.equal((await run(true, { ...again, expected_cents: 1 })).error, 'requote');
+  assert.equal(log.expired, undefined);
+  assert.equal((await run(true, again)).status, 200);
+  assert.equal(log.expired, 1);
+  assert.notEqual(log.session.metadata.sd_claim, first.metadata.sd_claim);
+  const rows = db.raw.prepare('SELECT * FROM sd_first_orders').all();
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].claim, log.session.metadata.sd_claim);
+});
+test('replacing a session never starts a second charge when the first was just paid', async () => {
+  const { run, log, paid, send, env } = rig();
+  const { resume } = await run(true);
+  log.expireStatus = 400;
+  // The status check sees an open session, then the payment lands before Stripe can expire it.
+  const racing = async (url, opt) => {
+    if (url.endsWith('/expire')) paid();
+    return send(url, opt);
+  };
+  const res = await handle(requestCart({ ...basket, ...expected, resume: [resume] }, '/api/test-checkout'), env, racing);
+  assert.equal(res.status, 409);
+  assert.deepEqual(await res.json(), { error: 'already_paid', resume });
+  assert.equal(log.calls.filter((u) => u.endsWith('/checkout/sessions')).length, 1);
+});
+const created = (log) => log.calls.filter((u) => u.endsWith('/checkout/sessions')).length;
+test('a payment that lands after the new quote blocks that checkout, not a later purchase', async () => {
+  for (const viaWebhook of [false, true]) {
+    const { run, log, paid, webhook } = rig();
+    const { resume } = await run(true);
+    assert.equal((await run(false, { resume: [resume] })).status, 200);
+    paid();
+    if (viaWebhook) await webhook();
+    const plain = { coupon: '', expected_discount: 0, expected_cents: 6800 };
+    assert.equal((await run(true, { ...plain, resume: [resume] })).error, 'already_paid');
+    assert.equal(created(log), 1);
+    // The shop drops the code after that answer. A deliberate second order then works.
+    assert.equal((await run(true, plain)).status, 200);
+    assert.equal(created(log), 2);
+  }
+});
+test('knowing an email never closes the open payment page', async () => {
+  const { run, log } = rig(true);
+  await run(true);
+  for (const resume of [undefined, 'guess', 7, [], [null], [undefined], [''], ['guess', crypto.randomUUID()]]) {
+    assert.equal((await run(false, { resume })).error, 'session_open');
+    assert.equal((await run(true, { resume })).error, 'session_open');
+  }
+  assert.equal(log.expired, undefined);
+  assert.equal(log.session.status, 'open');
+  assert.equal(created(log), 1);
+});
+test('one browser can hold payment pages for two emails and return to either', async () => {
+  const { run, log } = rig();
+  const a = await run(true);
+  const first = log.session;
+  log.sid = 'second12345';
+  const b = await run(true, { email: 'second@example.com', resume: [a.resume] });
+  assert.equal(b.status, 200);
+  assert.equal(b.replaced, null);
+  assert.match(log.form.get('success_url'), new RegExp('&ref=' + b.ref + '$'));
+  log.session = first;
+  log.sid = 'third12345';
+  const back = await run(true, { resume: [a.resume, b.resume] });
+  assert.equal(back.status, 200);
+  assert.equal(back.replaced, a.resume);
+});
+test('a failed replacement still reports the page it closed', async () => {
+  const { run, log } = rig();
+  const { resume } = await run(true);
+  log.status = 500;
+  const res = await run(true, { resume: [resume] });
+  assert.equal(log.session.status, 'expired');
+  assert.equal(res.status, 503);
+  assert.equal(res.error, 'offers_unavailable');
+  assert.equal(res.replaced, resume);
+  // Nothing is reported closed when Stripe did not confirm it.
+  const unclear = rig();
+  const open = await unclear.run(true);
+  unclear.log.expireStatus = 500;
+  assert.equal('replaced' in (await unclear.run(true, { resume: [open.resume] })), false);
+});
+test('a slower retry cannot close the payment page a faster one just opened', async () => {
+  const { run, log, send, env } = rig();
+  const { resume } = await run(true);
+  let fast;
+  // The faster retry finishes while the slower one is still waiting for its shipping quote.
+  const slowSend = async (url, opt) => {
+    if (url.endsWith('/shipping/rates') && !fast) fast = await run(true, { resume: [resume] });
+    return send(url, opt);
+  };
+  const res = await handle(requestCart({ ...basket, ...expected, resume: [resume] }, '/api/test-checkout'), env, slowSend);
+  assert.equal(fast.status, 200);
+  assert.deepEqual(await res.json(), { error: 'session_open' });
+  assert.equal(log.expired, 1);
+  assert.equal(log.session.status, 'open');
+  assert.equal(created(log), 2);
+});
+test('an unclear Stripe answer while closing the old session keeps the hold', async () => {
+  const { run, log, db } = rig();
+  const { resume } = await run(true);
+  log.expireStatus = 500;
+  assert.equal((await run(true, { resume: [resume] })).status, 503);
+  assert.equal(db.raw.prepare("SELECT state FROM sd_first_orders").get().state, 'pending');
+  assert.equal(log.calls.filter((u) => u.endsWith('/checkout/sessions')).length, 1);
+});
+test('a hold left by a failed session creation clears after an hour, not before', async () => {
+  const { run, log, db } = rig();
+  log.status = 500;
+  assert.equal((await run(true)).status, 503);
+  log.status = 200;
+  assert.equal((await run(true)).error, 'session_open');
+  db.raw.exec('UPDATE sd_first_orders SET created=created-3601');
+  assert.equal((await run(true)).status, 200);
+});
+test('the delivery address reaches Stripe once, and older shop pages without a name still work', async () => {
+  const full = rig();
+  const to = { ...destination, name: ' Ana Ruiz ', address2: 'Apt 4' };
+  assert.equal((await full.run(true, { destination: to })).status, 200);
+  const sent = Object.fromEntries(full.log.customer);
+  assert.deepEqual(sent, {
+    email,
+    'shipping[name]': 'Ana Ruiz',
+    'shipping[address][line1]': '200 W Washington St',
+    'shipping[address][line2]': 'Apt 4',
+    'shipping[address][city]': 'Phoenix',
+    'shipping[address][state]': 'AZ',
+    'shipping[address][postal_code]': '85003',
+    'shipping[address][country]': 'US',
+  });
+  const older = rig();
+  assert.equal((await older.run(true)).status, 200);
+  assert.deepEqual(Object.fromEntries(older.log.customer), { email });
+  for (const bad of [{ name: '' }, { name: 'x'.repeat(101) }, { address2: 5 }, { name: 'a\nb' }]) {
+    const { run } = rig();
+    assert.equal((await run(true, { destination: { ...to, ...bad } })).error, 'address_required');
+  }
+});
+test('the early shipping estimate needs no address, reserves nothing and cannot start checkout', async () => {
+  for (const live of [true, false]) {
+    const { run, log, db } = rig(live);
+    const ask = { estimate: true, email: undefined, coupon: undefined, destination: undefined };
+    assert.deepEqual(await run(false, { ...ask, items: [{ id, quantity: 1 }] }), {
+      status: 200, estimate: true, shipping_cents: 495, currency: 'usd',
+    });
+    assert.equal((await run(false, ask)).shipping_cents, 0);
+    assert.ok(log.calls.every((u) => u.endsWith('/shipping/rates')));
+    assert.ok((await run(true, ask)).status >= 400);
+    assert.equal(db.raw.prepare('SELECT COUNT(*) AS n FROM sd_first_orders').get().n, 0);
+  }
+});
 test('only the six approved pairs use 25%, in either order and with extra lines', () => {
   const cards = JSON.parse(readFileSync(new URL('../../src/data/sinTantoRuido.json', import.meta.url)));
   const pairs = new Set(['17+19', '17+21', '19+54', '17+20', '21+54', '21+24']);
