@@ -168,7 +168,7 @@ function rig(live = false) {
       const shipping = Number(b.get('shipping_options[0][shipping_rate_data][fixed_amount][amount]'));
       const code = b.get('discounts[0][coupon]');
       const discount = code ? Math.round(amount / 10) : 0;
-      const sid = 'cs_' + (live ? 'live' : 'test') + '_sample12345';
+      const sid = 'cs_' + (live ? 'live' : 'test') + '_' + (log.sid ?? 'sample12345');
       const metadata = Object.fromEntries(
         [...b.entries()].filter(([k]) => k.startsWith('metadata[')).map(([k, v]) => [k.slice(9, -1), v]),
       );
@@ -710,7 +710,7 @@ test('a buyer who backs out of payment can check out again, and only the newest 
   const { resume, status } = await run(true);
   assert.equal(status, 200);
   const first = log.session;
-  const again = { resume, items: [{ id, quantity: 2 }], coupon: '', expected_discount: 0, expected_cents: 6800 };
+  const again = { resume: [resume], items: [{ id, quantity: 2 }], coupon: '', expected_discount: 0, expected_cents: 6800 };
   // Looking at a new total never closes the payment page that is already open.
   assert.equal((await run(false, again)).status, 200);
   assert.equal(log.expired, undefined);
@@ -733,9 +733,9 @@ test('replacing a session never starts a second charge when the first was just p
     if (url.endsWith('/expire')) paid();
     return send(url, opt);
   };
-  const res = await handle(requestCart({ ...basket, ...expected, resume }, '/api/test-checkout'), env, racing);
+  const res = await handle(requestCart({ ...basket, ...expected, resume: [resume] }, '/api/test-checkout'), env, racing);
   assert.equal(res.status, 409);
-  assert.deepEqual(await res.json(), { error: 'already_paid' });
+  assert.deepEqual(await res.json(), { error: 'already_paid', resume });
   assert.equal(log.calls.filter((u) => u.endsWith('/checkout/sessions')).length, 1);
 });
 const created = (log) => log.calls.filter((u) => u.endsWith('/checkout/sessions')).length;
@@ -743,11 +743,11 @@ test('a payment that lands after the new quote blocks that checkout, not a later
   for (const viaWebhook of [false, true]) {
     const { run, log, paid, webhook } = rig();
     const { resume } = await run(true);
-    assert.equal((await run(false, { resume })).status, 200);
+    assert.equal((await run(false, { resume: [resume] })).status, 200);
     paid();
     if (viaWebhook) await webhook();
     const plain = { coupon: '', expected_discount: 0, expected_cents: 6800 };
-    assert.equal((await run(true, { ...plain, resume })).error, 'already_paid');
+    assert.equal((await run(true, { ...plain, resume: [resume] })).error, 'already_paid');
     assert.equal(created(log), 1);
     // The shop drops the code after that answer. A deliberate second order then works.
     assert.equal((await run(true, plain)).status, 200);
@@ -757,7 +757,7 @@ test('a payment that lands after the new quote blocks that checkout, not a later
 test('knowing an email never closes the open payment page', async () => {
   const { run, log } = rig(true);
   await run(true);
-  for (const resume of [undefined, '', 'guess', 7, null, crypto.randomUUID()]) {
+  for (const resume of [undefined, 'guess', 7, [], [null], [undefined], [''], ['guess', crypto.randomUUID()]]) {
     assert.equal((await run(false, { resume })).error, 'session_open');
     assert.equal((await run(true, { resume })).error, 'session_open');
   }
@@ -765,16 +765,31 @@ test('knowing an email never closes the open payment page', async () => {
   assert.equal(log.session.status, 'open');
   assert.equal(created(log), 1);
 });
+test('one browser can hold payment pages for two emails and return to either', async () => {
+  const { run, log } = rig();
+  const a = await run(true);
+  const first = log.session;
+  log.sid = 'second12345';
+  const b = await run(true, { email: 'second@example.com', resume: [a.resume] });
+  assert.equal(b.status, 200);
+  assert.equal(b.replaced, null);
+  assert.match(log.form.get('success_url'), new RegExp('&ref=' + b.ref + '$'));
+  log.session = first;
+  log.sid = 'third12345';
+  const back = await run(true, { resume: [a.resume, b.resume] });
+  assert.equal(back.status, 200);
+  assert.equal(back.replaced, a.resume);
+});
 test('a slower retry cannot close the payment page a faster one just opened', async () => {
   const { run, log, send, env } = rig();
   const { resume } = await run(true);
   let fast;
   // The faster retry finishes while the slower one is still waiting for its shipping quote.
   const slowSend = async (url, opt) => {
-    if (url.endsWith('/shipping/rates') && !fast) fast = await run(true, { resume });
+    if (url.endsWith('/shipping/rates') && !fast) fast = await run(true, { resume: [resume] });
     return send(url, opt);
   };
-  const res = await handle(requestCart({ ...basket, ...expected, resume }, '/api/test-checkout'), env, slowSend);
+  const res = await handle(requestCart({ ...basket, ...expected, resume: [resume] }, '/api/test-checkout'), env, slowSend);
   assert.equal(fast.status, 200);
   assert.deepEqual(await res.json(), { error: 'session_open' });
   assert.equal(log.expired, 1);
@@ -785,7 +800,7 @@ test('an unclear Stripe answer while closing the old session keeps the hold', as
   const { run, log, db } = rig();
   const { resume } = await run(true);
   log.expireStatus = 500;
-  assert.equal((await run(true, { resume })).status, 503);
+  assert.equal((await run(true, { resume: [resume] })).status, 503);
   assert.equal(db.raw.prepare("SELECT state FROM sd_first_orders").get().state, 'pending');
   assert.equal(log.calls.filter((u) => u.endsWith('/checkout/sessions')).length, 1);
 });

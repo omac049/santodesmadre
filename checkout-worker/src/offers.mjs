@@ -32,13 +32,14 @@ function customerForm(email, destination, { address1, address2, city, name }) {
   };
 }
 export function checkoutForm(items, destination, offer, options) {
-  const { live, customer, claim, couponId, now } = options;
+  const { live, customer, claim, couponId, now, ref } = options;
   const base = 'https://santodesmother.com/merch/?checkout=';
   const form = {
     mode: 'payment',
     expires_at: String(now + 2100),
-    success_url: base + (live ? 'success' : 'test-success'),
-    cancel_url: base + (live ? 'cancelled' : 'test-cancelled'),
+    // `ref` ties the return page to the checkout this browser tab started.
+    success_url: base + (live ? 'success' : 'test-success') + (ref ? '&ref=' + ref : ''),
+    cancel_url: base + (live ? 'cancelled' : 'test-cancelled') + (ref ? '&ref=' + ref : ''),
     customer,
     'customer_update[shipping]': 'auto',
     'automatic_tax[enabled]': 'true',
@@ -105,13 +106,14 @@ export async function offerCheckout({ items, destination, payload, env, request,
   if (!email) return reject('email_required', 400);
   try {
     const buyer = identity(email, env.SD_IDENTITY_KEY);
-    // `resume` is the private claim given to the browser that opened the buyer's last payment page.
+    // `resume` lists the private claims given to this browser for payment pages it opened.
     // An email address alone never closes a payment page.
-    const resume = typeof payload.resume === 'string' ? payload.resume : '';
-    const owns = (hold) => Boolean(resume) && hold.claim === resume;
+    const resume = Array.isArray(payload.resume) ? payload.resume.slice(0, 8) : [];
+    const owns = (hold) => Boolean(hold.claim) && resume.includes(hold.claim);
+    const alreadyPaid = (hold) => reply({ error: 'already_paid', resume: hold.claim }, 409);
     let hold = await buyerState(env, buyer, key, request);
     // That page was just paid. Stop here so the same bag is not charged twice.
-    if (hold.state === 'paid' && owns(hold)) return reject('already_paid');
+    if (hold.state === 'paid' && owns(hold)) return alreadyPaid(hold);
     if (hold.state === 'pending' && !owns(hold)) return reject('session_open');
     let { state } = hold;
     if (coupon && state === 'paid') return reject('coupon_unavailable');
@@ -156,9 +158,12 @@ export async function offerCheckout({ items, destination, payload, env, request,
       payload.expected_shipping !== offer.shipping
     )
       return reject('requote');
+    let replaced = null;
     if (state === 'pending') {
-      hold = await buyerState(env, buyer, key, request, { replace: resume });
-      if (hold.state === 'paid' && owns(hold)) return reject('already_paid');
+      // Only the page seen at the start may be closed, never one opened since.
+      replaced = hold.claim;
+      hold = await buyerState(env, buyer, key, request, { replace: replaced });
+      if (hold.state === 'paid' && owns(hold)) return alreadyPaid(hold);
       // Another tab replaced it first, or the old page could not be closed.
       if (hold.state) return reject('session_open');
       state = undefined;
@@ -181,7 +186,9 @@ export async function offerCheckout({ items, destination, payload, env, request,
       if (claim) await release(env.ORDER_EVENTS, claim);
       throw err;
     }
+    const ref = crypto.randomUUID();
     const form = checkoutForm(items, destination, offer, {
+      ref,
       live,
       customer: customer.id,
       claim,
@@ -224,7 +231,7 @@ export async function offerCheckout({ items, destination, payload, env, request,
       session.shipping_options[0].shipping_amount !== offer.shipping
     )
       throw Error('Session quote mismatch');
-    return reply({ url: url.href, resume: claim || null, ...amounts });
+    return reply({ url: url.href, resume: claim || null, replaced, ref, ...amounts });
   } catch {
     return reject('offers_unavailable', 503);
   }
