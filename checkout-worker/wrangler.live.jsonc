@@ -6,7 +6,7 @@
   "name": "santo-desmadre-checkout",
   "main": "ops/entry.mjs",
   "rules": [{"type":"Text","globs":["**/ops/*.html","**/ops/*.css","**/ops/*.txt"],"fallthrough":true}],
-  "triggers": {"crons":["17 8 * * *"]},
+  "triggers": {"crons":["17 8 * * *", "*/10 * * * *"]},
   "vars": { "SD_RUIDO_RELEASE": "enabled", "SHOP_METRICS": "enabled", "OPS_ORIGIN":"https://santo-desmadre-admin.omar-seogears.workers.dev" },
   "compatibility_date": "2026-12-03",
   "compatibility_flags": ["nodejs_compat"],

@@ -52,3 +52,23 @@ Run `node --test checkout-worker/test/*.test.mjs`, `npm run check` and `npm run 
 - `destination.name` and `destination.address2` are optional. When a name is present, the address is saved on the Stripe customer so Stripe can prefill its shipping form.
 
 The new shop page works with the previous Worker, and the previous shop page works with this one. Deploy the Worker first anyway, because the buyer lockout is fixed there. Before release, confirm in Stripe test mode that cancelling and checking out again works and that the shipping form is prefilled.
+
+## New-order alerts
+
+`src/order-alerts.mjs` emails the owner once for each new paid order: total, items, whether it needs approval, and a link to the order desk. It leaves out the buyer's name, email and address. It covers new orders only, not later refunds, disputes or Printful problems.
+
+- The alert goes out right after Stripe's webhook has been answered, so it can't delay or change an order. A run every 10 minutes retries failed alerts for up to 7 days, waiting 5 minutes and then longer between tries.
+- `sd_order_alerts` (migration 0007) records which orders were alerted. The migration marks existing orders as already sent. Resend also refuses to send the same order's alert twice within 24 hours.
+- Failures are logged as `order_alert_failed` with Resend's error code.
+- Alerts are off, and nothing else changes, until both `RESEND_API_KEY` and `ALERT_EMAIL_TO` are set.
+
+Email goes through [Resend](https://resend.com) because the domain's DNS is at GoDaddy, and Cloudflare's own email service needs Cloudflare DNS (checked 2026-12-22).
+
+To turn them on:
+
+1. Open a free Resend account with the address that should get the alerts, and create an API key with sending access only. Without a verified domain, Resend delivers only to that address, from `onboarding@resend.dev`, which it describes as a testing sender.
+2. Run migration `0007_order_alerts.sql` on the live database as a single file, before deploying. Never use the normal migrate command there.
+3. Deploy the Worker with `--keep-vars`. This adds a third cron trigger for the shop; the Workers Free plan allows five per account.
+4. Run `wrangler secret put RESEND_API_KEY` and `wrangler secret put ALERT_EMAIL_TO`, each with `--config wrangler.live.jsonc`. Delete either secret to turn alerts off.
+
+To send from the shop's own domain later, verify it in Resend by adding its records at GoDaddy, then set `ALERT_EMAIL_FROM`.
