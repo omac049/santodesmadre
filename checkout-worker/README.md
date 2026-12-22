@@ -36,3 +36,12 @@ The public shop uses the live Worker. The test setup above is historical. The re
 **Review paid orders daily.** A cart containing any Tanda item stays at a Printful draft even if automatic confirmation is turned on for the originals. Check the authenticated admin orders view and match each draft with its paid Stripe session. A `tanda_manual_review` event requires operator approval. An `artwork_changed` event also requires investigating files, thread options, quantities or placement. Hold any discrepancies. Check for refunds, disputes, shipping changes, address, production cost and embroidery digitization before any separately authorized submission. Never confirm during testing.
 
 Run `node --test checkout-worker/test/*.test.mjs`, `npm run check` and `npm run build` with the live Pages variables. Verify the release in an isolated browser. Deploy the live Worker with existing bindings before updating Pages, then check live shipping and an unpaid Stripe session. To roll back, stop new sales first and keep the released catalog available for existing webhooks until open sessions and outstanding orders have been reconciled.
+
+## Returning buyers, address prefill and shipping estimate · December 21, 2026
+
+- A first-time buyer who leaves Stripe without paying can check out again right away. The Worker expires the old unpaid session first, so only one payment page stays open. If Stripe reports that session as paid, or its answer is unclear, no new session is created.
+- A hold with no Stripe session attached clears after one hour.
+- `/api/shipping` with `"estimate": true` returns a typical rate for the bag without an address. The buyer's own address still sets the final rate.
+- `destination.name` and `destination.address2` are optional. When a name is present, the address is saved on the Stripe customer so Stripe can prefill its shipping form.
+
+The new shop page works with the previous Worker, and the previous shop page works with this one. Deploy the Worker first anyway, because the buyer lockout is fixed there. Before release, confirm in Stripe test mode that cancelling and checking out again works and that the shipping form is prefilled.

@@ -9,6 +9,8 @@ import '../styles/store.css';
 import StudioFilters from '../components/StudioFilters.astro';
 import { studio, cards, expanded, showRuido } from '../data/studioMerch';
 import { usd, fromPrice } from '../data/merch';
+import sizeCharts from '../data/sizeCharts.json';
+import SizeChart from './SizeChart.astro';
 import { merchStructuredData } from '../data/merchSchema';
 
 // Shop modes: off by default (coming-soon page). `PUBLIC_MERCH_LIVE=true` renders the live shop and
@@ -29,6 +31,8 @@ const shopPathPrefix = studio ? '/studio/' : liveShop ? '/api/' : '/api/test-';
 
 
 const testBanner = testPreview;
+const states = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
+const chartFor = (key: string) => (sizeCharts.products as Record<string, string>)[key];
 ---
 <Base bag={shopEnabled} title="Santo Desmadre | Mexican-American Streetwear & Accessories" description={studio ? 'Sin Tanto Ruido · Private review' : 'Explore Santo Desmadre streetwear, graphic tees and accessories. Shop Sin Tanto Ruido and listen to the playlists behind the designs.'} image={{src:'/drop/0.webp',width:1080,height:1350,alt:'Sin Tanto Ruido graphic tees at the record shop'}} robots={studio || testPreview ? 'noindex, nofollow' : undefined} structuredData={studio ? undefined : merchStructuredData(Astro.site?.href ?? 'https://santodesmother.com/')}>
   {showRuido && offers && shopEnabled && !studio ? <Sides /> : <Campaign expanded={showRuido} />}
@@ -88,7 +92,7 @@ const testBanner = testPreview;
                 </div>}
                 <p class="product-detail">{product.detail}</p>
                 {product.copy && <details><summary>Behind the design</summary><p>{product.copy}</p><p lang="es">{product.es}</p></details>}
-                <p class="product-price" data-price>{shopEnabled ? usd(def.cents) : `From ${usd(fromPrice(product))}`}</p>
+                <p class="product-price" data-price>{shopEnabled && product.variants.every((v) => v.cents === def.cents) ? usd(def.cents) : `From ${usd(fromPrice(product))}`}</p>
                 {shopEnabled ? (
                   <form class="product-form" data-product-form>
                     {product.variants.length > 1 ? (
@@ -97,15 +101,17 @@ const testBanner = testPreview;
                         <div class="size-options">
                           {product.variants.map((v) => (
                             <label class="size">
-                              <input type="radio" name="variant" value={v.id} data-cents={v.cents} data-label={v.label} disabled={v.available === false} data-photo={v.img} checked={v.id === def.id} />
+                              <input type="radio" name="variant" value={v.id} data-cents={v.cents} data-label={v.label} disabled={v.available === false} data-photo={v.img} required />
                               <span>{v.label}{v.available === false && " · Sold out"}</span>
                             </label>
                           ))}
                         </div>
+                        <p class="size-error" data-size-error role="alert"></p>
                       </fieldset>
                     ) : (
                       <input type="hidden" name="variant" value={def.id} data-cents={def.cents} data-label={def.label} />
                     )}
+                    {chartFor(product.key) && <SizeChart chart={chartFor(product.key)} />}
                     <div class="product-actions">
                       <label class="qty"><span class="sr-only">Quantity</span>
                         <select name="quantity">{[1, 2, 3, 4, 5].map((n) => <option value={n}>{n}</option>)}</select>
@@ -137,25 +143,37 @@ const testBanner = testPreview;
             {offers && <div class="bag-offers">
               <strong data-progress aria-live="polite">Free US shipping at $65</strong>
               <progress value="0" max="6500" aria-label="Merchandise toward free shipping"></progress>
-              <p class="bag-note">First order? Try PRIMERA10 for 10% off. Eligibility depends on your bag and destination. The code excludes bags with stickers or the Tu Lugar tee.</p>
-              <div class="destination"><label>Email for checkout<input type="email" required data-email maxlength="254" autocomplete="email" /></label></div>
-              <div class="destination"><label>Promo code (optional)<input data-coupon maxlength="40" autocapitalize="characters" spellcheck="false" placeholder="PRIMERA10" /></label>
-              <button type="button" data-clear-code hidden>Remove</button></div>
+              <div class="bag-line" data-early hidden><span>Estimated US shipping</span><span data-early-amount></span></div>
             </div>}
-            {((liveShop && showRuido) || offers) && <div data-address hidden>
-              <p class="bag-note">{offers ? 'We check shipping with Printful and use your email to verify first orders. Use the same address at Stripe.' : 'For Sin Tanto Ruido, we send this address to Printful to check delivery costs before payment. Enter the same address at Stripe.'}</p>
-              <div class="destination street">
-                <label>Street address<input data-street autocomplete="shipping address-line1" maxlength="120" /></label>
-                <label>City<input data-city autocomplete="shipping address-level2" maxlength="80" /></label>
+            <div class="delivery" data-delivery hidden={offers}>
+              {offers && <h3 tabindex="-1" data-delivery-title>Where should we send it?</h3>}
+              {offers && <div class="destination"><label>Email<input type="email" required data-email maxlength="254" autocomplete="email" /></label></div>}
+              {offers && <div class="destination"><label>Full name<input required data-name maxlength="100" autocomplete="shipping name" /></label></div>}
+              {((liveShop && showRuido) || offers) && <div data-address hidden>
+                {!offers && <p class="bag-note">For Sin Tanto Ruido, we send this address to Printful to check delivery costs before payment. Enter the same address at Stripe.</p>}
+                <div class="destination street">
+                  <label>Street address<input data-street required={offers} minlength="3" autocomplete="shipping address-line1" maxlength="120" /></label>
+                </div>
+                {offers && <div class="destination"><label>Apt or unit (optional)<input data-unit autocomplete="shipping address-line2" maxlength="120" /></label></div>}
+                <div class="destination city"><label>City<input data-city required={offers} minlength="2" autocomplete="shipping address-level2" maxlength="80" /></label></div>
+              </div>}
+              <div class="destination">
+                <label>State<select data-state required={offers} autocomplete="shipping address-level1">
+                  <option value="">Choose</option>
+                  {states.map((code) => <option value={code} selected={studio && code === 'AZ'}>{code}</option>)}
+                </select></label>
+                <label>ZIP code<input data-zip required={offers} pattern="[0-9]{5}" title="Five-digit ZIP code" maxlength="5" inputmode="numeric" placeholder="85701" autocomplete="shipping postal-code" value={studio ? "85003" : undefined} /></label>
               </div>
-            </div>}
-            <div class="destination">
-              <label>US state<input data-state aria-label="US state" maxlength="2" placeholder="AZ" autocomplete="shipping address-level1" value={studio ? "AZ" : undefined} /></label>
-              <label>ZIP code<input data-zip aria-label="ZIP code" maxlength="5" inputmode="numeric" placeholder="85701" autocomplete="shipping postal-code" value={studio ? "85003" : undefined} /></label>
+              {offers && <details class="promo"><summary>Have a promo code?</summary>
+                <p class="bag-note">First order? PRIMERA10 takes 10% off eligible bags. It excludes stickers and the Tu Lugar tee.</p>
+                <div class="destination"><label>Promo code<input data-coupon maxlength="40" autocapitalize="characters" spellcheck="false" placeholder="PRIMERA10" /></label>
+                <button type="button" data-clear-code hidden>Remove</button></div>
+              </details>}
+              {offers && <p class="bag-note">Printful, our print partner, uses your address to set the shipping cost.</p>}
             </div>
-            {(studio || liveShop || offers) && <div class="shipping"><button data-quote type="button" disabled>{offers ? 'Check offers & shipping' : 'Estimate US shipping'}</button> <output data-estimate aria-live="polite"></output></div>}
-            {offers && <p class="bag-note" data-quote-hint>Check shipping to unlock Stripe checkout.</p>}
-            <p class="bag-note">{studio ? 'Private pricing projection. No payment or order.' : 'Final US shipping and sales tax appear before you pay.'}</p>
+            {(studio || liveShop) && !offers && <div class="shipping"><button data-quote type="button" disabled>Estimate US shipping</button></div>}
+            <output data-estimate aria-live="polite"></output>
+            <p class="bag-note">{studio ? 'Private pricing projection. No payment or order.' : 'You’ll see the full total, with shipping and tax, before you pay.'}</p>
             <button type="button" class="button checkout-button" data-checkout disabled>Checkout <span aria-hidden="true">→</span></button>
             {!studio && <a hidden data-stripe-link class="button checkout-button" referrerpolicy="no-referrer" rel="noreferrer">Continue to Stripe</a>}
             <p class="bag-status" data-shop-status role="status" aria-live="polite"></p>
@@ -184,20 +202,27 @@ const testBanner = testPreview;
   #str-24 img {rotate:180deg}
   #str-54 img {rotate:-90deg}
   .destination { display:flex; gap:.75rem; font-size:.82rem; }
-  .destination.street { grid-template-columns:1fr; }
-  .destination input { display:block; width:100%; padding:.55rem; color:var(--cream); border:1px solid #756543; background:#171714; font:inherit; }
+  .destination label { flex:1; min-width:0; }
+  .destination :is(input,select) { display:block; width:100%; padding:.55rem; color:var(--cream); border:1px solid #756543; background:#171714; font:inherit; }
   .offer-intro, .bag-offers strong { color:var(--gold); }
   .offer-intro a { color:inherit; text-decoration:underline; }
   .bag-offers { display:grid; gap:.45rem; min-width:0; }
-  .bag[data-empty] .bag-offers { display:none; }
+  .bag[data-empty] :is(.bag-offers,.delivery,[data-estimate]) { display:none; }
+  .bag-line { display:flex; justify-content:space-between; font-size:.9rem; }
+  .delivery { display:grid; gap:.75rem; min-width:0; }
+  .delivery [data-address]:not([hidden]) { display:grid; gap:.75rem; }
+  .delivery h3 { font-size:1.1rem; line-height:1.2; margin:.5rem 0 0; }
+  .delivery h3:focus { outline:none; }
+  .promo summary { min-height:44px; display:flex; align-items:center; font-size:.9rem; }
+  .promo .bag-note { margin-bottom:.6rem; }
+  .promo .destination { align-items:end; }
+  .promo button { background:none; color:var(--gold); text-decoration:underline; border:0; cursor:pointer; min-height:44px; }
+  [data-estimate] { white-space:pre-line; line-height:1.5; font-size:.9rem; }
+  [data-estimate]:empty { display:none; }
+  .size-error { color:var(--gold); font-weight:700; font-size:.85rem; margin:.5rem 0 0; }
+  .size-error:empty { display:none; }
   .bag-offers progress { width:100%; height:.4rem; accent-color:var(--gold); }
-  .bag-offers .destination { display:flex; align-items:end; }
-  .bag-offers label { flex:1; min-width:0; }
-  .bag-offers button { background:none; color:var(--gold); text-decoration:underline; border:0; cursor:pointer; min-height:44px; }
-  [data-offers] .destination input { font-size:1rem; box-sizing:border-box; }
-  [data-offers] .shipping { flex-direction:column; align-items:start; gap:.5rem; }
-  [data-offers] .shipping button { min-height:44px; font-weight:bold; }
-  [data-offers] .shipping output { white-space:pre-line; line-height:1.5; }
+  [data-offers] .destination :is(input,select) { font-size:1rem; box-sizing:border-box; min-height:44px; }
   .shipping { display:flex; justify-content:space-between; font-size:.9rem; }
   .shipping button { padding:0; color:var(--gold); background:none; border:none; text-decoration:underline; cursor:pointer; }
   .shipping button:disabled { opacity:.6; cursor:default; }
@@ -236,11 +261,8 @@ const testBanner = testPreview;
   .checkout-button[aria-busy="true"] { opacity: .7; cursor: progress; }
   .bag [hidden] { display:none !important; }
   .bag[data-empty] .shipping { display:none; }
-  .bag[data-resume] .shipping, .bag[data-resume] [data-checkout] { display:none; }
+  .bag[data-resume] :is(.shipping,[data-checkout]) { display:none; }
   .bag [data-stripe-link] { padding-inline:.5rem; text-align:center; }
-  [data-offers] .bag .shipping button { min-height:46px; width:100%; border:1px solid var(--gold); text-decoration:none; font-weight:750; }
-  [data-offers] .bag .shipping output:empty { display:none; }
-  [data-offers] .bag [data-quote-hint] { color:var(--gold); }
   [data-offers] .bag-status { line-height:1.45; font-size:.95rem; }
   .bag-status { min-height: 1.2em; margin: 0; font-size: .85rem; color: var(--cream); }
   .merch-footnote { color: var(--muted); line-height: 1.6; max-width: 48rem; font-size: .875rem; margin-top: 2rem; }
