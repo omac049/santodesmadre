@@ -69,10 +69,16 @@ function readResume(): { saved: number; token: string }[] {
   } catch { return []; }
 }
 const loadResume = () => readResume().map((row) => row.token);
-function updateResume(add?: string | null, drop?: string | null) {
+// Changes whenever any tab opens a payment page. A code can come and go while another tab is waiting; this stays.
+const OPENED_KEY = STORAGE_KEY + '-opened';
+const lastOpened = () => { try { return localStorage.getItem(OPENED_KEY); } catch { return null; } };
+function updateResume(add?: string | null, ...drop: (string | null | undefined)[]) {
   try {
-    const kept = readResume().filter((row) => row.token !== drop && row.token !== add);
-    if (add) kept.push({ saved: Date.now(), token: add });
+    const kept = readResume().filter((row) => row.token !== add && !drop.includes(row.token));
+    if (add) {
+      kept.push({ saved: Date.now(), token: add });
+      localStorage.setItem(OPENED_KEY, String(Date.now()) + Math.random());
+    }
     if (kept.length) localStorage.setItem(RESUME_KEY, JSON.stringify(kept.slice(-MAX_RESUME)));
     else localStorage.removeItem(RESUME_KEY);
   } catch { /* private mode */ }
@@ -127,7 +133,7 @@ async function errorMessage(response: Response): Promise<string> {
     try {
       const data = await response.json();
       if (data?.error === 'already_paid') updateResume(null, data.resume);
-      if (data?.replaced) updateResume(null, data.replaced);
+      if (Array.isArray(data?.closed)) updateResume(data.code, ...data.closed);
       const reasons: Record<string,string> = {
         invalid_coupon: 'Check the code or remove it and check your total again.',
         coupon_excluded: 'PRIMERA10 excludes bags with stickers or the Tu Lugar tee. Remove the code and check again.',
@@ -480,6 +486,7 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
     });
   });
 
+  const startedElsewhere = 'Checkout was started in another tab. If you paid there, check your email for a receipt. If not, try again here.';
   const bagChanged = 'Your bag changed in another tab. Check it, then try again.';
   const unlock = () => {
     busy = false;
@@ -523,6 +530,8 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
     if (syncBag()) { statusEl.textContent = bagChanged; showStatus(); return; }
     // Hold on to the codes this attempt began with, whatever other tabs do meanwhile.
     const tokens = loadResume();
+    const opened = lastOpened();
+    const openedElsewhere = () => lastOpened() !== opened || loadResume().some((token) => !tokens.includes(token));
     busy = true;
     checkoutBtn.disabled = true;
     checkoutBtn.setAttribute('aria-busy', 'true');
@@ -534,9 +543,9 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
       if (bagMoved()) { unlock(); statusEl.textContent = bagChanged; showStatus(); return; }
     }
     // Another tab opened a payment page meanwhile and may have paid on it. Starting one here too could charge twice.
-    if (loadResume().some((token) => !tokens.includes(token))) {
+    if (openedElsewhere()) {
       unlock();
-      statusEl.textContent = 'Checkout was started in another tab. If you paid there, check your email for a receipt. If not, try again here.';
+      statusEl.textContent = startedElsewhere;
       showStatus();
       return;
     }
@@ -546,7 +555,7 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
     const total = estimate?.textContent ?? '';
     invalidateQuote();
     if (estimate) estimate.textContent = total;
-    let changed = false;
+    let changed = '';
     statusEl.textContent = studio ? 'Checking estimate…' : 'Opening secure checkout…';
     try {
       const response = await fetch(`${api}${pathPrefix}checkout`, {
@@ -563,8 +572,11 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
       } else {
         const url = new URL(data.url);
         if (url.origin !== 'https://checkout.stripe.com' || url.username || url.password) throw Error('Invalid checkout');
-        if (offers) updateResume(data.resume, data.replaced);
-        if (bagMoved()) { changed = true; return; }
+        // Two tabs checked out at the same moment. Leave this page unopened so only one can be paid.
+        const crossed = offers && openedElsewhere();
+        if (offers) updateResume(data.resume, ...(data.closed ?? []));
+        if (crossed) { changed = startedElsewhere; return; }
+        if (bagMoved()) { changed = bagChanged; return; }
         saveSent({ ref: data.ref ?? null, token: data.resume ?? null, lines: bag.map(({ id, quantity }) => ({ id, quantity })) });
         // Offer a normal user-initiated navigation if the automatic one stalls.
         if (resume) {
@@ -584,7 +596,7 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
       if (!expiresAt) statusEl.textContent = 'Checkout is temporarily unavailable. Please try again in a moment.';
     } finally {
       unlock();
-      if (changed) statusEl.textContent = bagChanged;
+      if (changed) statusEl.textContent = changed;
       showStatus();
     }
   });

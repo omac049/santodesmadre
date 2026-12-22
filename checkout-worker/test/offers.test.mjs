@@ -13,15 +13,31 @@ function createTestD1() {
     '../migrations/0002_confirmation_claims.sql',
     '../migrations/0003_live_fulfillment_and_rate_limits.sql',
     '../migrations/0005_first_orders.sql',
+    '../migrations/0006_payment_pages.sql',
   ]) {
     db.exec(readFileSync(new URL(file, import.meta.url), 'utf8'));
   }
   return {
     raw: db,
+    async batch(statements) {
+      db.exec('BEGIN');
+      try {
+        // Runs without yielding, so like D1 no other request can slip in between.
+        const results = statements.map((statement) => statement.now());
+        db.exec('COMMIT');
+        return results;
+      } catch (error) {
+        db.exec('ROLLBACK');
+        throw error;
+      }
+    },
     prepare(sql) {
       return {
         bind(...args) {
           return {
+            now() {
+              return { results: db.prepare(sql).all(...args) };
+            },
             async run() {
               const res = db.prepare(sql).run(...args);
               return { success: true, meta: { changes: Number(res.changes) } };
@@ -125,6 +141,7 @@ const requestCart = (payload, path = '/api/checkout') =>
   });
 import { handle } from '../src/index.mjs';
 import { totals, clearsFloor, promotionFloorBps, RULE } from '../src/offer-policy.mjs';
+import { identity } from '../src/first-orders.mjs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 const email = 'shopper@example.com';
@@ -170,7 +187,8 @@ function rig(live = false) {
       const shipping = Number(b.get('shipping_options[0][shipping_rate_data][fixed_amount][amount]'));
       const code = b.get('discounts[0][coupon]');
       const discount = code ? Math.round(amount / 10) : 0;
-      const sid = 'cs_' + (live ? 'live' : 'test') + '_' + (log.sid ?? 'sample12345');
+      const sid = 'cs_' + (live ? 'live' : 'test') + '_' + (log.sid ?? 'sample12345' + (log.opened ? '_' + log.opened : ''));
+      log.opened = (log.opened || 0) + 1;
       const metadata = Object.fromEntries(
         [...b.entries()].filter(([k]) => k.startsWith('metadata[')).map(([k, v]) => [k.slice(9, -1), v]),
       );
@@ -767,21 +785,6 @@ test('knowing an email never closes the open payment page', async () => {
   assert.equal(log.session.status, 'open');
   assert.equal(created(log), 1);
 });
-test('one browser can hold payment pages for two emails and return to either', async () => {
-  const { run, log } = rig();
-  const a = await run(true);
-  const first = log.session;
-  log.sid = 'second12345';
-  const b = await run(true, { email: 'second@example.com', resume: [a.resume] });
-  assert.equal(b.status, 200);
-  assert.equal(b.replaced, null);
-  assert.match(log.form.get('success_url'), new RegExp('&ref=' + b.ref + '$'));
-  log.session = first;
-  log.sid = 'third12345';
-  const back = await run(true, { resume: [a.resume, b.resume] });
-  assert.equal(back.status, 200);
-  assert.equal(back.replaced, a.resume);
-});
 test('a failed replacement still reports the page it closed', async () => {
   const { run, log } = rig();
   const { resume } = await run(true);
@@ -790,12 +793,14 @@ test('a failed replacement still reports the page it closed', async () => {
   assert.equal(log.session.status, 'expired');
   assert.equal(res.status, 503);
   assert.equal(res.error, 'offers_unavailable');
-  assert.equal(res.replaced, resume);
+  assert.deepEqual(res.closed, [resume]);
+  // Older shop pages forget `replaced` codes, and this one still has a use.
+  assert.equal('replaced' in res, false);
   // Nothing is reported closed when Stripe did not confirm it.
   const unclear = rig();
   const open = await unclear.run(true);
   unclear.log.expireStatus = 500;
-  assert.equal('replaced' in (await unclear.run(true, { resume: [open.resume] })), false);
+  assert.equal('closed' in (await unclear.run(true, { resume: [open.resume] })), false);
 });
 test('a slower retry cannot close the payment page a faster one just opened', async () => {
   const { run, log, send, env } = rig();
@@ -828,6 +833,7 @@ test('a hold left by a failed session creation clears after an hour, not before'
   log.status = 200;
   assert.equal((await run(true)).error, 'session_open');
   db.raw.exec('UPDATE sd_first_orders SET created=created-3601');
+  db.raw.exec('UPDATE sd_payment_pages SET created=created-3601');
   assert.equal((await run(true)).status, 200);
 });
 test('the delivery address reaches Stripe once, and older shop pages without a name still work', async () => {
@@ -962,4 +968,354 @@ test('bundle fulfillment rechecks actual tax and cost before creating any draft'
       }
     }
   }
+});
+
+// Keeps every Stripe session separately, as Stripe does, so tests can count the pages that can still be paid.
+function shopper(live = false) {
+  const base = rig(live);
+  const sessions = new Map();
+  let n = 0;
+  const send = async (url, opt) => {
+    const id = url.match(/\/checkout\/sessions\/([^/]+)/)?.[1];
+    if (id) base.log.session = sessions.get(id);
+    if (url.endsWith('/checkout/sessions')) base.log.sid = 'page' + ++n;
+    const res = await base.send(url, opt);
+    if (base.log.session && (id || url.endsWith('/checkout/sessions'))) sessions.set(base.log.session.id, base.log.session);
+    return res;
+  };
+  const path = live ? '/api/' : '/api/test-';
+  const plain = { ...basket, coupon: '', expected_shipping: 0, expected_discount: 0, expected_cents: 6800 };
+  const call = async (step, payload, via = send) => {
+    const res = await (live ? handleLive : handle)(requestCart({ ...plain, ...payload }, path + step), base.env, via);
+    return { status: res.status, ...(await res.json()) };
+  };
+  const pay = (id) => sessions.set(id, { ...sessions.get(id), status: 'complete', payment_status: 'paid' });
+  const payable = () => [...sessions.values()].filter((s) => s.status === 'open').map((s) => s.id);
+  // Makes this email a returning customer.
+  const returning = (address = email) =>
+    base.db.raw
+      .prepare("INSERT INTO sd_first_orders(buyer,claim,state,session,created) VALUES(?,?,'paid',?,1)")
+      .run(identity(address, base.env.SD_IDENTITY_KEY), crypto.randomUUID(), 'cs_old_' + address);
+  return { ...base, send, sessions, pay, payable, returning,
+    checkout: (payload, via) => call('checkout', payload, via), quote: (payload) => call('shipping', payload) };
+}
+test('a returning customer has one payable page at a time', async () => {
+  for (const live of [false, true]) {
+    const s = shopper(live);
+    s.returning();
+    const first = await s.checkout();
+    assert.equal(first.status, 200);
+    assert.ok(first.resume);
+    // Without the private code nothing is closed and no second page opens.
+    assert.equal((await s.checkout()).error, 'session_open');
+    assert.equal((await s.quote()).error, 'session_open');
+    assert.equal(s.payable().length, 1);
+    const second = await s.checkout({ resume: [first.resume] });
+    assert.equal(second.status, 200);
+    assert.equal(second.replaced, first.resume);
+    assert.deepEqual(second.closed, [first.resume]);
+    assert.equal(s.payable().length, 1);
+    // Paying it blocks a repeat of the same checkout, then a deliberate new order works.
+    s.pay(s.payable()[0]);
+    const again = await s.checkout({ resume: [second.resume] });
+    assert.equal(again.error, 'already_paid');
+    assert.equal(again.resume, second.resume);
+    assert.equal((await s.checkout()).status, 200);
+  }
+});
+test('a returning customer never gets first-order metadata or loses the paid record', async () => {
+  const s = shopper();
+  s.returning();
+  await s.checkout();
+  assert.equal(s.log.form.get('metadata[sd_claim]'), null);
+  assert.equal(s.db.raw.prepare('SELECT state FROM sd_first_orders').get().state, 'paid');
+});
+test('one browser has one payable page across two emails', async () => {
+  const s = shopper();
+  const a = await s.checkout();
+  const b = await s.checkout({ email: 'second@example.com', resume: [a.resume] });
+  assert.equal(b.status, 200);
+  assert.deepEqual(b.closed, [a.resume]);
+  assert.equal(s.payable().length, 1);
+  // The first email is free again and can take over from the second.
+  const back = await s.checkout({ resume: [b.resume] });
+  assert.equal(back.status, 200);
+  assert.equal(s.payable().length, 1);
+  s.pay(s.payable()[0]);
+  assert.equal((await s.checkout({ email: 'second@example.com', resume: [back.resume] })).error, 'already_paid');
+});
+test('a browser that shares no code with another is not affected by it', async () => {
+  const s = shopper();
+  await s.checkout();
+  assert.equal((await s.checkout({ email: 'second@example.com' })).status, 200);
+  assert.equal(s.payable().length, 2);
+});
+test('a slow checkout stops when another tab replaced its page and paid', async () => {
+  for (const repeat of [false, true]) {
+    for (const other of [email, 'second@example.com']) {
+      const s = shopper();
+      if (repeat) s.returning();
+      const a = await s.checkout();
+      const b = await s.checkout({ email: other, resume: [a.resume] });
+      assert.equal(b.status, 200);
+      s.pay(s.payable()[0]);
+      const late = await s.checkout({ resume: [a.resume] });
+      assert.equal(late.error, 'already_paid');
+      assert.equal(late.resume, a.resume);
+      assert.equal(s.payable().length, 0);
+    }
+  }
+});
+test('two overlapping checkouts from one browser never leave two payable pages', async () => {
+  for (const repeat of [false, true]) {
+    for (const other of [email, 'second@example.com']) {
+      for (const at of ['/shipping/rates', '/expire', '/customers']) {
+        const s = shopper();
+        if (repeat) s.returning();
+        const a = await s.checkout();
+        let fast;
+        const slow = await s.checkout({ resume: [a.resume] }, async (url, opt) => {
+          if (url.endsWith(at) && !fast) {
+            fast = {};
+            fast = await s.checkout({ email: other, resume: [a.resume] });
+          }
+          return s.send(url, opt);
+        });
+        assert.ok(fast, at);
+        assert.deepEqual([fast.status, slow.status].sort(), [200, 409], `${repeat} ${other} ${at}`);
+        assert.equal(s.payable().length, 1);
+      }
+    }
+  }
+});
+test('a failed Stripe call never strands or forgets a payment page', async () => {
+  const s = shopper();
+  s.returning();
+  const a = await s.checkout();
+  // Unclear answer while closing: the old page may still be payable, so nothing new opens.
+  s.log.expireStatus = 500;
+  assert.equal((await s.checkout({ resume: [a.resume] })).status, 503);
+  assert.equal(s.payable().length, 1);
+  s.log.expireStatus = undefined;
+  // Stripe rejects the new page: the buyer can try again at once.
+  s.log.status = 400;
+  const rejected = await s.checkout({ resume: [a.resume] });
+  assert.equal(rejected.status, 503);
+  assert.deepEqual(rejected.closed, [a.resume]);
+  s.log.status = 200;
+  assert.equal((await s.checkout()).status, 200);
+  // An unclear answer while opening holds the email for an hour.
+  const t = shopper();
+  t.returning();
+  t.log.status = 500;
+  assert.equal((await t.checkout()).status, 503);
+  t.log.status = 200;
+  assert.equal((await t.checkout()).error, 'session_open');
+  t.db.raw.exec('UPDATE sd_payment_pages SET created=created-3601');
+  assert.equal((await t.checkout()).status, 200);
+});
+test('a page that expired by itself frees the email without the private code', async () => {
+  const s = shopper();
+  s.returning();
+  const a = await s.checkout();
+  const [open] = s.payable();
+  s.sessions.set(open, { ...s.sessions.get(open), status: 'expired' });
+  assert.equal((await s.checkout()).status, 200);
+  assert.equal(s.payable().length, 1);
+  assert.equal((await s.checkout({ resume: [a.resume] })).error, 'session_open');
+});
+test('payment page records hold no email or address', async () => {
+  const s = shopper();
+  await s.checkout();
+  const saved = JSON.stringify(s.db.raw.prepare('SELECT * FROM sd_payment_pages').all());
+  assert.ok(saved.length > 20);
+  for (const secret of [email, 'Washington', '85003']) assert.equal(saved.includes(secret), false);
+});
+test('a code from the previous Worker still closes its page for a different email', async () => {
+  const s = shopper();
+  const a = await s.checkout();
+  s.db.raw.exec('DELETE FROM sd_payment_pages');
+  const b = await s.checkout({ email: 'second@example.com', resume: [a.resume] });
+  assert.equal(b.status, 200);
+  assert.deepEqual(b.closed, [a.resume]);
+  assert.equal(s.payable().length, 1);
+});
+test('a page paid under the previous Worker still blocks a repeat under a different email', async () => {
+  const s = shopper();
+  const a = await s.checkout();
+  s.pay(s.payable()[0]);
+  s.db.raw.exec("DELETE FROM sd_payment_pages; UPDATE sd_first_orders SET state='paid'");
+  assert.equal((await s.checkout({ email: 'second@example.com', resume: [a.resume] })).error, 'already_paid');
+  assert.equal((await s.checkout({ email: 'second@example.com' })).status, 200);
+});
+test('a Stripe rate limit does not hold the email', async () => {
+  for (const repeat of [false, true]) {
+    const s = shopper();
+    if (repeat) s.returning();
+    s.log.status = 429;
+    assert.equal((await s.checkout()).status, 503);
+    s.log.status = 200;
+    assert.equal((await s.checkout()).status, 200);
+  }
+});
+test('finding payment pages uses the indexes, however many orders there have been', async () => {
+  const s = shopper();
+  const queries = [];
+  const { prepare } = s.env.ORDER_EVENTS;
+  s.env.ORDER_EVENTS.prepare = (sql) => (queries.push(sql), prepare(sql));
+  await s.checkout();
+  const sql = queries.find((query) => query.startsWith('WITH RECURSIVE'));
+  const plan = s.db.raw.prepare('EXPLAIN QUERY PLAN ' + sql).all('[]', 'x').map((row) => row.detail);
+  assert.ok(plan.some((step) => /SEARCH page USING/.test(step)));
+  assert.deepEqual(plan.filter((step) => /SCAN (page|sd_payment_pages)/.test(step)), []);
+});
+test('after a failed replacement, an old tab and a fresh retry cannot both open a page', async () => {
+  for (const status of [400, 500]) {
+    const s = shopper();
+    const a = await s.checkout();
+    s.log.status = status;
+    const bad = await s.checkout({ resume: [a.resume] });
+    assert.equal(bad.status, 503);
+    assert.ok(bad.code);
+    s.log.status = 200;
+    let fresh;
+    const late = await s.checkout({ resume: [a.resume] }, async (url, opt) => {
+      if (url.endsWith('/shipping/rates') && !fresh) {
+        fresh = {};
+        fresh = await s.checkout({ email: 'second@example.com', resume: [bad.code] });
+      }
+      return s.send(url, opt);
+    });
+    assert.ok(s.payable().length <= 1);
+    if (status === 400) assert.deepEqual([fresh.status, late.status], [200, 409]);
+  }
+});
+test('a database failure or crash before Stripe opens a page does not lock the buyer out for long', async () => {
+  const s = shopper();
+  s.returning();
+  const a = await s.checkout();
+  const { batch } = s.env.ORDER_EVENTS;
+  s.env.ORDER_EVENTS.batch = async (list) => batch([...list, { now() { throw Error('D1 down'); } }]);
+  assert.equal((await s.checkout({ resume: [a.resume] })).status, 503);
+  s.env.ORDER_EVENTS.batch = batch;
+  const b = await s.checkout({ resume: [a.resume] });
+  assert.equal(b.status, 200);
+  // A request that died before opening its page is ignored after two minutes.
+  s.db.raw.exec("UPDATE sd_payment_pages SET state='closed'");
+  s.db.raw.prepare("INSERT INTO sd_payment_pages(claim,buyer,state,created) VALUES('dead',?,'starting',unixepoch())").run(identity(email, s.env.SD_IDENTITY_KEY));
+  assert.equal((await s.checkout()).error, 'session_open');
+  s.db.raw.exec("UPDATE sd_payment_pages SET created=created-121 WHERE claim='dead'");
+  assert.equal((await s.checkout()).status, 200);
+});
+test('the session id is saved for the page and the first order together', async () => {
+  const s = shopper();
+  const { batch } = s.env.ORDER_EVENTS;
+  let n = 0;
+  // The first batch reserves the page, the second saves the session.
+  s.env.ORDER_EVENTS.batch = async (list) => batch(++n === 2 ? [...list, { now() { throw Error('D1 down'); } }] : list);
+  assert.equal((await s.checkout()).status, 503);
+  assert.equal(s.db.raw.prepare('SELECT session FROM sd_payment_pages').get().session, null);
+  assert.equal(s.db.raw.prepare('SELECT session FROM sd_first_orders').get(), undefined);
+  s.env.ORDER_EVENTS.batch = batch;
+  const t = shopper();
+  await t.checkout();
+  assert.equal(
+    t.db.raw.prepare('SELECT session FROM sd_payment_pages').get().session,
+    t.db.raw.prepare('SELECT session FROM sd_first_orders').get().session,
+  );
+});
+test('a code whose page expired by itself is dropped, so the next order is not called paid', async () => {
+  for (const repeat of [false, true]) {
+    const s = shopper();
+    if (repeat) s.returning();
+    const a = await s.checkout();
+    const [open] = s.payable();
+    s.sessions.set(open, { ...s.sessions.get(open), status: 'expired' });
+    const b = await s.checkout({ resume: [a.resume] });
+    assert.deepEqual(b.closed, [a.resume]);
+    assert.equal(b.replaced, a.resume);
+  }
+});
+test('a stalled checkout that wakes up while another gives up on it leaves one payable page', async () => {
+  const s = shopper();
+  s.returning();
+  let second;
+  const first = await s.checkout({}, async (url, opt) => {
+    if (!url.endsWith('/customers') || second) return s.send(url, opt);
+    s.db.raw.exec('UPDATE sd_payment_pages SET created=created-121');
+    // The second request reads the stalled row, then the first opens its page before the second acts on it.
+    const { prepare } = s.env.ORDER_EVENTS;
+    let wake;
+    const woken = new Promise((done) => (wake = done));
+    s.env.ORDER_EVENTS.prepare = (sql) => {
+      const statement = prepare(sql);
+      if (!sql.startsWith('WITH RECURSIVE')) return statement;
+      return { bind: (...args) => ({ async all() {
+        const rows = await statement.bind(...args).all();
+        s.env.ORDER_EVENTS.prepare = prepare;
+        wake();
+        await new Promise((done) => setTimeout(done, 20));
+        return rows;
+      } }) };
+    };
+    second = s.checkout();
+    await woken;
+    return s.send(url, opt);
+  });
+  const statuses = [first.status, (await second).status].sort();
+  assert.deepEqual(statuses, [200, 409]);
+  assert.equal(s.payable().length, 1);
+});
+test('an expired code from the previous Worker still ties two requests together', async () => {
+  const s = shopper();
+  const a = await s.checkout();
+  s.db.raw.exec('DELETE FROM sd_payment_pages');
+  const [open] = s.payable();
+  s.sessions.set(open, { ...s.sessions.get(open), status: 'expired' });
+  assert.equal((await s.quote({ resume: [a.resume] })).status, 200);
+  assert.equal((await s.checkout({ resume: [a.resume] })).status, 200);
+  assert.equal((await s.checkout({ email: 'second@example.com', resume: [a.resume] })).error, 'session_open');
+  assert.equal(s.payable().length, 1);
+});
+test('a request holding one of two codes sees the other page that could not be closed', async () => {
+  const s = shopper();
+  const a = await s.checkout();
+  const b = await s.checkout({ email: 'second@example.com' });
+  let n = 0;
+  const flaky = async (url, opt) =>
+    url.endsWith('/expire') && ++n === 2 ? new Response('', { status: 500 }) : s.send(url, opt);
+  assert.equal((await s.checkout({ resume: [a.resume, b.resume] }, flaky)).status, 503);
+  assert.equal(s.payable().length, 1);
+  for (const { resume } of [a, b]) await s.checkout({ email: 'third@example.com', resume: [resume] });
+  assert.equal(s.payable().length, 1);
+});
+test('a page the buyer never received is closed, so they can try again at once', async () => {
+  for (const repeat of [false, true]) {
+    const s = shopper();
+    if (repeat) s.returning();
+    const { batch } = s.env.ORDER_EVENTS;
+    let n = 0;
+    s.env.ORDER_EVENTS.batch = async (list) => batch(++n === 2 ? [...list, { now() { throw Error('D1 down'); } }] : list);
+    assert.equal((await s.checkout()).status, 503);
+    assert.equal(s.payable().length, 0);
+    assert.equal((await s.checkout()).status, 200);
+    // Same when Stripe returns a page that does not match the quote.
+    const t = shopper();
+    if (repeat) t.returning();
+    t.log.override = { amount_subtotal: 1 };
+    assert.equal((await t.checkout()).status, 503);
+    assert.equal(t.payable().length, 0);
+    t.log.override = undefined;
+    assert.equal((await t.checkout()).status, 200);
+  }
+});
+test('one failed clean-up write does not lock the buyer out', async () => {
+  const s = shopper();
+  const { batch } = s.env.ORDER_EVENTS;
+  s.log.status = 400;
+  let n = 0;
+  s.env.ORDER_EVENTS.batch = async (list) => { if (++n === 2) throw Error('D1 down'); return batch(list); };
+  assert.equal((await s.checkout()).status, 503);
+  s.log.status = 200;
+  assert.equal((await s.checkout()).status, 200);
 });
