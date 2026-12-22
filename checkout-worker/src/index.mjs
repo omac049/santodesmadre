@@ -1,4 +1,4 @@
-import {offerCheckout} from './offers.mjs';
+import {offerCheckout, shippingEstimate} from './offers.mjs';
 import {RULE} from './offer-policy.mjs';
 import {recordPaidBuyer} from './first-orders.mjs';
 // TEST ONLY: this Worker creates Stripe test sessions and Printful drafts; it never confirms orders.
@@ -180,6 +180,9 @@ export async function handle(request, env, stripeFetch = fetch) {
   if (payload?.ruleset === RULE && env.SD_OFFERS !== RULE) return reply({error:'offers_unavailable'},503);
   const items = validateCart(payload?.items, env.SD_OFFERS === RULE && env.SD_RUIDO_RELEASE === 'enabled');
   if (!items) return reply({ error: 'Invalid cart' }, 400);
+  if (url.pathname === '/api/test-shipping' && payload.estimate === true) {
+    return shippingEstimate({items, env, request: stripeFetch, reply});
+  }
   const destination = validateDestination(payload?.destination);
   if (!destination) return reply({ error: 'Valid US state and five-digit ZIP required' }, 400);
 

@@ -2,13 +2,15 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'pull_request' && github.ref || 'pages' }}
   cancel-in-progress: false
 jobs:
   build:
@@ -20,17 +22,23 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: node --test checkout-worker/test/*.test.mjs
+      - run: npm ci --prefix checkout-worker/ops --ignore-scripts
+      - run: node --test checkout-worker/test/*.test.mjs checkout-worker/ops/*.test.mjs
       - run: npm run check
       - run: npm run build
         env:
           PUBLIC_MERCH_LIVE: ${{ vars.PUBLIC_MERCH_LIVE }}
           PUBLIC_CHECKOUT_API: ${{ vars.PUBLIC_CHECKOUT_API }}
-      - uses: actions/upload-pages-artifact@v3
+      # A pull request from a fork cannot read the live shop variables, so it builds without products.
+      - if: vars.PUBLIC_MERCH_LIVE == 'true'
+        run: node scripts/check-product-pages.mjs
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

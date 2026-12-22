@@ -1,0 +1,25 @@
+---
+// Measurements come from Printful's published size guides. See src/data/sizeCharts.json.
+import sizeCharts from '../data/sizeCharts.json';
+interface Chart { garment: string; note: string; columns: string[]; rows: Record<string, string[]> }
+const chart = (sizeCharts.charts as unknown as Record<string, Chart>)[Astro.props.chart];
+if (!chart) throw new Error('Missing size chart ' + Astro.props.chart);
+---
+<details class="size-chart">
+  <summary>Size chart</summary>
+  <p class="garment">{chart.garment}</p>
+  <table>
+    <thead><tr><th scope="col">Size</th>{chart.columns.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+    <tbody>{Object.entries(chart.rows).map(([size, values]) => <tr><th scope="row">{size}</th>{values.map((v) => <td>{v}</td>)}</tr>)}</tbody>
+  </table>
+  <p>{chart.note}</p>
+</details>
+<style>
+  .size-chart { font-size:.85rem; color:var(--cream); }
+  .size-chart summary { min-height:44px; display:flex; align-items:center; font-weight:700; }
+  .size-chart p { margin:.4rem 0; color:var(--muted); line-height:1.45; }
+  .size-chart .garment { color:var(--cream); }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  th, td { text-align:left; padding:.4rem .5rem .4rem 0; border-bottom:1px solid #6f5d3f; }
+  thead th { font-size:.75rem; color:var(--gold); }
+</style>

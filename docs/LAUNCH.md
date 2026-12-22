@@ -1,5 +1,7 @@
 # Launch status
 
+> **Historical.** This page records the 2026-12-04 launch check. The shop has since gone live with 86 products. See `checkout-worker/README.md` and `checkout-worker/ops/README.md` for the current shop and order desk.
+
 Checked 2026-12-04. The website is an independent Santo Desmadre music discovery site at `https://santodesmother.com/`.
 
 ## Ready

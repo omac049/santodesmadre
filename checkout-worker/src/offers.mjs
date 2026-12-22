@@ -7,6 +7,30 @@ import { emailOf, identity, buyerState, reserve, release, bindSession, stripeCal
 const validAddress = (s, min, max) =>
   typeof s === 'string' && s.trim().length >= min && s.length <= max && !/[\x00-\x1f\x7f]/.test(s);
 const meta = (name) => 'metadata[' + name + ']';
+// Typical address for the early shipping estimate. The buyer's own address always sets the final rate.
+export const ESTIMATE_DESTINATION = Object.freeze({ state: 'AZ', zip: '85003' });
+export async function shippingEstimate({ items, env, request, reply }) {
+  try {
+    const { cents } = await getCustomerShippingQuote(items, ESTIMATE_DESTINATION, env.PRINTFUL_API_KEY, request);
+    return reply({ estimate: true, shipping_cents: totals(items, cents, false).shipping, currency: 'usd' });
+  } catch {
+    return reply({ error: 'offers_unavailable' }, 503);
+  }
+}
+// Stripe fills in its shipping form from the customer record, so buyers type their address once.
+function customerForm(email, destination, { address1, address2, city, name }) {
+  if (!name) return { email };
+  return {
+    email,
+    'shipping[name]': name.trim(),
+    'shipping[address][line1]': address1.trim(),
+    ...(address2?.trim() ? { 'shipping[address][line2]': address2.trim() } : {}),
+    'shipping[address][city]': city.trim(),
+    'shipping[address][state]': destination.state,
+    'shipping[address][postal_code]': destination.zip,
+    'shipping[address][country]': 'US',
+  };
+}
 export function checkoutForm(items, destination, offer, options) {
   const { live, customer, claim, couponId, now } = options;
   const base = 'https://santodesmother.com/merch/?checkout=';
@@ -69,14 +93,19 @@ export async function offerCheckout({ items, destination, payload, env, request,
   const coupon = raw.trim().toUpperCase();
   if (coupon && coupon !== CODE) return reject('invalid_coupon', 400);
   if (coupon && !couponAllowed(items)) return reject('coupon_excluded');
-  const { address1, city } = payload.destination;
-  if (!validAddress(address1, 3, 120) || !validAddress(city, 2, 80)) return reject('address_required', 400);
+  const { address1, address2, city, name } = payload.destination;
+  if (
+    !validAddress(address1, 3, 120) ||
+    !validAddress(city, 2, 80) ||
+    (address2 !== undefined && !validAddress(address2, 0, 120)) ||
+    (name !== undefined && !validAddress(name, 1, 100))
+  )
+    return reject('address_required', 400);
   const email = emailOf(payload.email);
   if (!email) return reject('email_required', 400);
   try {
     const buyer = identity(email, env.SD_IDENTITY_KEY);
-    const state = await buyerState(env, buyer, key, request);
-    if (state === 'pending') return reject('session_open');
+    let state = await buyerState(env, buyer, key, request);
     if (coupon && state === 'paid') return reject('coupon_unavailable');
     const couponId = env.SD_COUPON_ID;
     if (coupon) {
@@ -119,6 +148,11 @@ export async function offerCheckout({ items, destination, payload, env, request,
       payload.expected_shipping !== offer.shipping
     )
       return reject('requote');
+    if (state === 'pending') {
+      state = await buyerState(env, buyer, key, request, { replace: true });
+      // Still pending means another checkout is being created. Paid means they just bought it.
+      if (state) return reject('session_open');
+    }
     const claim = state === 'paid' ? null : await reserve(env.ORDER_EVENTS, buyer);
     if (state !== 'paid' && !claim) return reject('session_open');
     // Never attach an existing customer's payment methods based on an unverified email.
@@ -128,7 +162,7 @@ export async function offerCheckout({ items, destination, payload, env, request,
         key,
         request,
         'customers',
-        { email },
+        customerForm(email, destination, payload.destination),
         'sd-email-' + (claim || crypto.randomUUID()),
       );
       if (!/^cus_[a-zA-Z0-9]+$/.test(customer.id) || emailOf(customer.email) !== email)

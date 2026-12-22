@@ -40,19 +40,36 @@ const find = (db, buyer) => db.prepare('SELECT * FROM sd_first_orders WHERE buye
 export async function release(db, claim) {
   await db.prepare("DELETE FROM sd_first_orders WHERE claim=? AND state='pending'").bind(claim).run();
 }
-export async function buyerState(env, buyer, key, request) {
+// Stripe sessions last 35 minutes. After an hour, one whose creation never returned a URL cannot be paid.
+const UNBOUND_HOLD_SECONDS = 3600;
+export async function buyerState(env, buyer, key, request, { replace = false } = {}) {
   const db = env.ORDER_EVENTS;
   const row = await find(db, buyer);
   if (!row || row.state === 'paid') return row?.state;
   if (row.session) {
     // A missing webhook or clock drift cannot by itself reopen a paid reservation.
-    const session = await stripeCall(key, request, 'checkout/sessions/' + encodeURIComponent(row.session));
+    const path = 'checkout/sessions/' + encodeURIComponent(row.session);
+    let session = await stripeCall(key, request, path);
     if (session.id !== row.session) throw Error('Invalid session');
+    if (replace && session.status === 'open' && session.payment_status === 'unpaid') {
+      // The shopper came back to change something. Close the old payment page so only one can be paid.
+      try {
+        session = await stripeCall(key, request, path + '/expire', {});
+      } catch (error) {
+        if (!error.rejected) throw error;
+        // Stripe refuses if the session was just paid or already expired. Trust its current status.
+        session = await stripeCall(key, request, path);
+      }
+      if (session.id !== row.session) throw Error('Invalid session');
+    }
     if (session.status === 'expired' && session.payment_status === 'unpaid') {
       await release(db, row.claim);
       return (await find(db, buyer))?.state;
     }
     if (session.payment_status === 'paid') return 'paid';
+  } else if (row.created < Math.floor(Date.now() / 1000) - UNBOUND_HOLD_SECONDS) {
+    await release(db, row.claim);
+    return (await find(db, buyer))?.state;
   }
   return 'pending';
 }

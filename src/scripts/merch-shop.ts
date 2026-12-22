@@ -9,13 +9,17 @@ const studio = shop?.dataset.mode === 'studio' && location.origin === 'http://12
 const STORAGE_KEY = studio ? 'sd-str-stage' : isLive ? 'sd-bag' : 'sd-bag-test';
 const MAX_QTY = 5;
 const MAX_LINES = 10;
+const BAG_DAYS = 30;
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 
 interface BagLine { id: string; name: string; size: string; cents: number; image: string; quantity: number }
 
 function loadBag(): BagLine[] {
   try {
-    const raw = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '[]');
+    // Older visits kept the bag for one tab only.
+    const kept = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    const fresh = kept && Date.now() - kept.saved < BAG_DAYS * 86_400_000;
+    const raw = kept ? (fresh ? kept.lines : []) : JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '[]');
     const restored: BagLine[] = [];
     if (!Array.isArray(raw) || !raw.length) return restored;
     const catalog = document.getElementById('bag-catalog');
@@ -45,7 +49,10 @@ function loadBag(): BagLine[] {
   } catch { return []; }
 }
 function saveBag(bag: BagLine[]) {
-  try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(bag.map(({ id, quantity }) => ({ id, quantity })))); } catch { /* private mode */ }
+  try {
+    sessionStorage.removeItem(STORAGE_KEY);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ saved: Date.now(), lines: bag.map(({ id, quantity }) => ({ id, quantity })) }));
+  } catch { /* private mode */ }
 }
 
 function showCheckoutOutcome(outcome: HTMLElement, clearBag: () => void) {
@@ -78,11 +85,11 @@ async function errorMessage(response: Response): Promise<string> {
         invalid_coupon: 'Check the code or remove it and check your total again.',
         coupon_excluded: 'PRIMERA10 excludes bags with stickers or the Tu Lugar tee. Remove the code and check again.',
         coupon_unavailable: 'PRIMERA10 isn’t available for this order. Remove the code and check your total again.',
-        session_open: 'Stripe checkout is already open. Check your browser tabs or history for checkout.stripe.com. If you paid, check for a receipt before trying again. Unpaid checkouts expire about 35 minutes after opening.',
+        session_open: 'Another checkout is open for this email. If you just paid, check your email for a receipt. If not, wait a minute and try again.',
         offer_hold: 'We can’t verify this offer for your bag. Check your address or try a different combination.',
         email_required: 'Enter a valid email for checkout.',
-        address_required: 'Check your street address and city.',
-        requote: 'The total changed. Please check offers and shipping again.',
+        address_required: 'Check your name, street address and city.',
+        requote: 'The total changed. Please try again to see the new total.',
         refresh_shop: 'Refresh the shop to check the latest offers.',
         offers_unavailable: 'We couldn’t verify this total. Please try again shortly.',
       };
@@ -113,11 +120,16 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
   let bag = loadBag();
   let busy = false;
 
-  const state = shop.querySelector<HTMLInputElement>('[data-state]')!;
+  const state = shop.querySelector<HTMLSelectElement>('[data-state]')!;
   const zip = shop.querySelector<HTMLInputElement>('[data-zip]')!;
   const address = shop.querySelector<HTMLElement>('[data-address]');
   const street = shop.querySelector<HTMLInputElement>('[data-street]');
   const city = shop.querySelector<HTMLInputElement>('[data-city]');
+  const fullName = shop.querySelector<HTMLInputElement>('[data-name]');
+  const unit = shop.querySelector<HTMLInputElement>('[data-unit]');
+  const delivery = shop.querySelector<HTMLElement>('[data-delivery]');
+  const early = shop.querySelector<HTMLElement>('[data-early]');
+  const earlyAmount = shop.querySelector<HTMLElement>('[data-early-amount]');
   const offers = shop.dataset.offers === 'sd65-v1';
   const email = shop.querySelector<HTMLInputElement>('[data-email]');
   const code = shop.querySelector<HTMLInputElement>('[data-coupon]');
@@ -127,7 +139,6 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
   let confirmed: {expected_cents:number,expected_shipping:number,expected_discount:number} | null = null;
   const wantsAddress = () => offers || (isLive && bag.some(({id}) => /^(?:sticker-)?str-/.test(id)));
   const quote = shop.querySelector<HTMLButtonElement>('[data-quote]');
-  const hint = shop.querySelector<HTMLElement>('[data-quote-hint]');
   const resume = shop.querySelector<HTMLAnchorElement>('[data-stripe-link]');
   // This link belongs only to the current page and cart. Never store or log the session URL.
   let expiresAt = 0;
@@ -144,12 +155,11 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
   };
   const estimate = shop.querySelector<HTMLElement>('[data-estimate]');
   let revision = 0;
+  const fields = [email, fullName, street, unit, city, state, zip, code];
   const invalidateQuote = () => {
     forgetLink();
-    if (hint) hint.hidden = busy;
     revision++;
     confirmed = null;
-    if (offers && checkoutBtn) checkoutBtn.disabled = true;
     if (clear) clear.hidden = !code?.value;
 
     if (estimate) estimate.textContent = '';
@@ -160,9 +170,9 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
     if (busy || !code) return;
     code.value = '';
     invalidateQuote();
-    quote?.focus();
+    code.focus();
   });
-  for (const input of [state, zip, street, city, email, code]) input?.addEventListener('input', invalidateQuote);
+  for (const input of fields) input?.addEventListener('input', invalidateQuote);
 
   const payload = (checkout = false) => {
     const destination = { state: state.value.trim().toUpperCase(), zip: zip.value.trim() };
@@ -180,21 +190,23 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
         (!address1 || address1.length < 3 ? street : city)?.focus();
         return null;
       }
-      if (offers && (!email?.reportValidity() || (checkout && !confirmed))) return null;
-      const fields = offers ? {email:email?.value.trim(),coupon:code?.value.trim(),ruleset:shop.dataset.offers,
+      if (checkout && offers && !confirmed) return null;
+      const extra = offers ? {email:email?.value.trim(),coupon:code?.value.trim(),ruleset:shop.dataset.offers,
         ...(checkout ? confirmed : {})} : {};
-      return JSON.stringify({items: lines, destination: {...destination, address1, city: town}, ...fields});
+      const person = offers ? {name:fullName?.value.trim(),address2:unit?.value.trim()} : {};
+      return JSON.stringify({items: lines, destination: {...destination, address1, city: town, ...person}, ...extra});
     }
     return JSON.stringify({items: lines, destination});
   };
-  quote?.addEventListener('click', async () => {
-    if (!estimate || !statusEl || busy || !bag.length) return;
+  // Prices the bag for this address. Returns true when the total is ready for checkout.
+  const requestQuote = async (): Promise<boolean> => {
+    if (!estimate || !statusEl || !bag.length) return false;
     invalidateQuote();
     const body = payload();
-    if (!body) return;
+    if (!body) return false;
     const current = ++revision;
-    quote.disabled = true;
-    estimate.textContent = 'Checking…';
+    if (quote) quote.disabled = true;
+    estimate.textContent = 'Checking shipping…';
     statusEl.textContent = '';
     try {
       const response = await fetch(api + pathPrefix + 'shipping', {
@@ -203,33 +215,69 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
       if (!response.ok) {
         const message = await errorMessage(response);
         if (revision === current) { estimate.textContent = ''; statusEl.textContent = message; showStatus(); }
-        return;
+        return false;
       }
       const { shipping_cents: cents, currency, discount_cents: discount, subtotal_cents: subtotal, due_cents: due, ruleset } = await response.json();
       if (currency !== 'usd' || !Number.isSafeInteger(cents) || cents < 0) throw Error('Invalid rate');
-      if (revision !== current) return;
-      if (offers && checkoutBtn) {
-        const expectedSubtotal = bag.reduce((n,l) => n+l.cents*l.quantity,0);
-        if (ruleset !== shop.dataset.offers || subtotal !== expectedSubtotal ||
-            discount !== (code?.value.trim() ? Math.round(subtotal/10) : 0) ||
-            (subtotal >= 6500 && cents !== 0) || due !== subtotal-discount+cents) throw Error('Check quote');
-        confirmed = {expected_cents:due,expected_shipping:cents,expected_discount:discount};
-        estimate.textContent = [
-          discount ? 'PRIMERA10  −'+usd.format(discount/100) : '',
-          'Standard shipping  '+(cents ? usd.format(cents/100) : 'Free'),
-          'Total before tax  '+usd.format(due/100)
-        ].filter(Boolean).join('\n');
-        checkoutBtn.disabled = false;
-        if (hint) hint.hidden = true;
-        checkoutBtn.scrollIntoView({ block: 'nearest' });
-      } else estimate.textContent = usd.format(cents / 100);
+      if (revision !== current) return false;
+      if (!offers) { estimate.textContent = 'Estimated US shipping: ' + usd.format(cents / 100); return true; }
+      const expectedSubtotal = bag.reduce((n,l) => n+l.cents*l.quantity,0);
+      if (ruleset !== shop.dataset.offers || subtotal !== expectedSubtotal ||
+          discount !== (code?.value.trim() ? Math.round(subtotal/10) : 0) ||
+          (subtotal >= 6500 && cents !== 0) || due !== subtotal-discount+cents) throw Error('Check quote');
+      confirmed = {expected_cents:due,expected_shipping:cents,expected_discount:discount};
+      if (early) early.hidden = true;
+      estimate.textContent = [
+        discount ? 'PRIMERA10  −'+usd.format(discount/100) : '',
+        'Standard shipping  '+(cents ? usd.format(cents/100) : 'Free'),
+        'Total before tax  '+usd.format(due/100)
+      ].filter(Boolean).join('\n');
+      return true;
     } catch {
-      if (revision === current) estimate.textContent = 'Try again';
+      if (revision === current) {
+        estimate.textContent = '';
+        statusEl.textContent = 'We couldn’t check shipping. Please try again.';
+        showStatus();
+      }
+      return false;
     } finally {
-      if (revision === current) quote.disabled = false;
+      if (quote && revision === current) quote.disabled = busy;
     }
-  });
+  };
+  quote?.addEventListener('click', () => { if (!busy) void requestQuote(); });
 
+  // Typical shipping before an address is entered. Optional: if it fails, the line stays hidden.
+  const estimates = new Map<string, number>();
+  const showEarly = async () => {
+    if (!offers || !early || !earlyAmount) return;
+    const lines = JSON.stringify(bag.map(({ id, quantity }) => ({ id, quantity })));
+    const subtotal = bag.reduce((n, l) => n + l.cents * l.quantity, 0);
+    const show = (cents: number) => { earlyAmount.textContent = cents ? usd.format(cents / 100) : 'Free'; early.hidden = !!confirmed; };
+    if (!bag.length) { early.hidden = true; return; }
+    if (subtotal >= 6500) { show(0); return; }
+    const known = estimates.get(lines);
+    if (known !== undefined) { show(known); return; }
+    early.hidden = true;
+    if (!bagEl?.hasAttribute('open')) return;
+    try {
+      const response = await fetch(api + pathPrefix + 'shipping', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: JSON.parse(lines), estimate: true, ruleset: shop.dataset.offers }), signal: AbortSignal.timeout(12000),
+      });
+      if (!response.ok) return;
+      const data = await response.json();
+      if (data.estimate !== true || data.currency !== 'usd' || !Number.isSafeInteger(data.shipping_cents) || data.shipping_cents < 0) return;
+      estimates.set(lines, data.shipping_cents);
+      if (lines === JSON.stringify(bag.map(({ id, quantity }) => ({ id, quantity })))) show(data.shipping_cents);
+    } catch { /* The exact amount still appears before payment. */ }
+  };
+  if (bagEl) new MutationObserver(() => { if (bagEl.hasAttribute('open')) void showEarly(); }).observe(bagEl, { attributes: true, attributeFilter: ['open'] });
+
+  const checkoutLabel = () => {
+    if (!checkoutBtn) return;
+    const count = bag.reduce((n, l) => n + l.quantity, 0);
+    checkoutBtn.innerHTML = `${offers && !delivery?.hidden ? 'Continue to payment' : `Checkout (${count})`} <span aria-hidden="true">→</span>`;
+  };
   const render = () => {
     invalidateQuote();
     if (!bagEl || !itemsEl || !countEl || !subtotalEl || !checkoutBtn) return;
@@ -245,10 +293,12 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
       if (address.hidden && street && city) street.value = city.value = '';
     }
     bagEl.toggleAttribute('data-empty', count === 0);
-    if (!busy) checkoutBtn.disabled = offers || count === 0;
+    if (!busy) checkoutBtn.disabled = count === 0;
+    if (delivery && offers && count === 0) delivery.hidden = true;
     countEl.textContent = `${count} item${count === 1 ? '' : 's'}`;
     subtotalEl.textContent = usd.format(subtotal / 100);
-    checkoutBtn.innerHTML = `Checkout (${count}) <span aria-hidden="true">→</span>`;
+    checkoutLabel();
+    void showEarly();
     itemsEl.replaceChildren(...bag.map((line) => {
       const li = document.createElement('li');
       li.className = 'bag-item';
@@ -283,15 +333,24 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
       const match = Array.from(form.querySelectorAll<HTMLInputElement>('input[type="radio"]:enabled'))
         .find(option => option.value === requested);
       if (match) match.checked = true;
-      const v = selected();
+      // No size is preselected, so count the view against the first one on sale.
+      const v = selected() ?? form.querySelector<HTMLInputElement>('input[name="variant"]:not(:disabled)');
       if (v) track('view_item', [{ id: v.value, quantity: 1, cents: Number(v.dataset.cents), name }]);
     }
     card?.querySelector('.view')?.addEventListener('click', () => {
-      const v = selected();
+      const v = selected() ?? form.querySelector<HTMLInputElement>('input[name="variant"]:not(:disabled)');
       if (v) track('view_item', [{ id: v.value, quantity: 1, cents: Number(v.dataset.cents), name }]);
     });
+    const sizeError = form.querySelector<HTMLElement>('[data-size-error]');
+    form.addEventListener('invalid', (event) => {
+      if ((event.target as HTMLInputElement).name !== 'variant') return;
+      event.preventDefault();
+      if (sizeError) sizeError.textContent = 'Choose a size first.';
+      form.querySelector<HTMLInputElement>('input[name="variant"]:not(:disabled)')?.focus();
+    }, true);
     const updateVariant = (event?: Event) => {
       const v = selected();
+      if (v && sizeError) sizeError.textContent = '';
       const picture = card?.querySelector<HTMLImageElement>('dialog img, .piece-panel img');
       if (event?.target instanceof HTMLInputElement && v && v.type === 'radio') {
         if (detail) {
@@ -337,16 +396,15 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
 
   const unlock = () => {
     busy = false;
-    for (const field of [email, code, clear, street, city, state, zip]) if (field) field.disabled = false;
+    for (const field of [...fields, clear]) if (field) field.disabled = false;
     if (quote) quote.disabled = !bag.length;
     checkoutBtn?.removeAttribute('aria-busy');
-    if (checkoutBtn) checkoutBtn.disabled = offers || !bag.length || !!expiresAt;
-    if (hint) hint.hidden = !!expiresAt;
+    if (checkoutBtn) checkoutBtn.disabled = !bag.length || !!expiresAt;
   };
   const expireLink = () => {
     if (!expiresAt || Date.now() < expiresAt) return;
     invalidateQuote();
-    if (statusEl) statusEl.textContent = 'Check your email for a receipt. If you haven’t paid, check shipping again.';
+    if (statusEl) statusEl.textContent = 'Check your email for a receipt. If you haven’t paid, start checkout again.';
   };
   resume?.addEventListener('click', event => {
     expireLink();
@@ -355,15 +413,34 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
   document.addEventListener('visibilitychange', expireLink);
   checkoutBtn?.addEventListener('click', async () => {
     if (!bag.length || !statusEl || busy || expiresAt) return;
-    const body = payload(true);
-    if (!body) return;
-    if (street && city) street.disabled = city.disabled = true;
-    for (const field of [email, code, clear]) if (field) field.disabled = true;
+    if (offers && delivery?.hidden) {
+      delivery.hidden = false;
+      checkoutLabel();
+      statusEl.textContent = '';
+      const title = delivery.querySelector<HTMLElement>('[data-delivery-title]');
+      title?.focus({ preventScroll: true });
+      title?.scrollIntoView({ block: 'start' });
+      return;
+    }
+    if (offers) {
+      const problem = fields.find((field) => field && !field.checkValidity());
+      if (problem) { problem.reportValidity(); return; }
+    }
     busy = true;
-    invalidateQuote();
-    state.disabled = zip.disabled = true;
     checkoutBtn.disabled = true;
     checkoutBtn.setAttribute('aria-busy', 'true');
+    if (offers) {
+      // One tap: price the bag for this address, show the total, then open Stripe, which shows it again.
+      const quoted = requestQuote();
+      for (const field of [...fields, clear]) if (field) field.disabled = true;
+      if (!await quoted) { unlock(); return; }
+    }
+    const body = payload(true);
+    if (!body) { unlock(); return; }
+    for (const field of [...fields, clear]) if (field) field.disabled = true;
+    const total = estimate?.textContent ?? '';
+    invalidateQuote();
+    if (estimate) estimate.textContent = total;
     statusEl.textContent = studio ? 'Checking estimate…' : 'Opening secure checkout…';
     try {
       const response = await fetch(`${api}${pathPrefix}checkout`, {
@@ -414,6 +491,13 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
       } else if (expiresAt) expireLink();
       else invalidateQuote();
     }
+  });
+
+  // Keep the bag in step when the shop is open in more than one tab.
+  window.addEventListener('storage', (event) => {
+    if (event.key !== STORAGE_KEY || busy) return;
+    bag = loadBag();
+    render();
   });
 
   if (outcomeEl) showCheckoutOutcome(outcomeEl, () => { bag = []; saveBag(bag); });
