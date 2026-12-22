@@ -36,7 +36,7 @@ function expand(source:HTMLElement,index:number) {
   show(light,index);
   light.showModal();
 }
-const gallery=light.cloneNode(false) as HTMLElement;
+const gallery=light?.cloneNode(false) as HTMLElement;
 const street=one('[data-street-photos]');
 if(street) street.onclick=()=>expand(street,0);
 if(reel) one('.enlarge').onclick=()=>expand(reel,Number(reel.dataset.index||0));
@@ -58,72 +58,80 @@ if(bag) {
   update();
   all('[data-product-form]').forEach(f=>f.addEventListener('submit',e=>{
     if(!e.defaultPrevented) return;
-    f.closest('dialog')!.close();
+    f.closest('dialog')?.close();
     bag.showModal();
   }));
 }
-const list=all('[data-product]');
-const search=one<HTMLInputElement>('[data-find]');
-const chapter=one<HTMLSelectElement>('[data-chapter]');
-const sort=one<HTMLSelectElement>('[data-sort]');
-const tabs=all('[data-tab]');
-const fold=(v:string)=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const tags=[/.*/,/t-shirt|tee/i,/sport|outerwear|layers|kids|hoodie|crewneck/i,/headwear|footwear|bags|pets|drinkware|hat|beanie|tote/i,/desk|home|art print|sticker/i];
-const saved=new Set<string>();
-try {
-  const keys=JSON.parse(localStorage.getItem('sd-favorites')||'[]');
-  if(Array.isArray(keys)) keys.filter(k=>list.some(c=>c.id===k)).forEach(k=>saved.add(k));
-} catch {}
-let tab=0;
-function filter() {
-  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(tab===i)));
-  let n=0;
-  const sorted=[...list].sort((a,b)=>Number(sort.value)*(Number(a.dataset.low)-Number(b.dataset.low)));
-  for(const card of sorted) {
-    const isSaved=saved.has(card.id);
-    card.querySelector('[data-save]')!.setAttribute('aria-pressed',String(isSaved));
-    const group=card.dataset.category||card.querySelector('.product-name')!.textContent!;
-    const match=tab===5 ? isSaved : tags[tab].test(group);
-    card.hidden=!match || !!(chapter.value && chapter.value!==card.dataset.collection) ||
-      !fold(card.textContent!).includes(fold(search.value.trim()));
-    if(!card.hidden)n++;
-    card.parentElement!.appendChild(card);
+if (one('[data-filters]')) initCollection();
+
+function initCollection() {
+  const list=all('[data-product]');
+  const search=one<HTMLInputElement>('[data-find]');
+  const chapter=one<HTMLSelectElement>('[data-chapter]');
+  const sort=one<HTMLSelectElement>('[data-sort]');
+  const tabs=all('[data-tab]');
+  const fold=(v:string)=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const tags=[/.*/,/t-shirt|tee/i,/sport|outerwear|layers|kids|hoodie|crewneck/i,/headwear|footwear|bags|pets|drinkware|hat|beanie|tote/i,/desk|home|art print|sticker/i];
+  const saved=new Set<string>();
+  try {
+    const keys=JSON.parse(localStorage.getItem('sd-favorites')||'[]');
+    if(Array.isArray(keys)) keys.filter(k=>list.some(c=>c.id===k)).forEach(k=>saved.add(k));
+  } catch {}
+  let tab=0;
+  function filter() {
+    tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(tab===i)));
+    let n=0;
+    const sorted=[...list].sort((a,b)=>Number(sort.value)*(Number(a.dataset.low)-Number(b.dataset.low)));
+    for(const card of sorted) {
+      const isSaved=saved.has(card.id);
+      card.querySelector('[data-save]')!.setAttribute('aria-pressed',String(isSaved));
+      const group=card.dataset.category||card.querySelector('.product-name')!.textContent!;
+      const match=tab===5 ? isSaved : tags[tab].test(group);
+      card.hidden=!match || !!(chapter.value && chapter.value!==card.dataset.collection) ||
+        !fold(card.textContent!).includes(fold(search.value.trim()));
+      if(!card.hidden)n++;
+      card.parentElement!.appendChild(card);
+    }
+    one('[data-count]').textContent=n ? n+(n===1?' piece':' pieces') :
+      tab===5&&!saved.size ? 'Tap a heart to save a piece here.' : 'No matches. Try resetting your filters.';
   }
-  one('[data-count]').textContent=n ? n+(n===1?' piece':' pieces') :
-    tab===5&&!saved.size ? 'Tap a heart to save a piece here.' : 'No matches. Try resetting your filters.';
-}
-function reset(){tab=0;search.value=chapter.value='';sort.value='0';filter()}
-tabs.forEach((b,i)=>b.onclick=()=>{tab=i;filter()});
-one('[data-filters]').oninput=filter;
-one('[data-clear]').onclick=reset;
-function persistSaved(){
-  let persisted=true;
-  try {localStorage.setItem('sd-favorites',JSON.stringify([...saved]))} catch {persisted=false}
+  function reset(){tab=0;search.value=chapter.value='';sort.value='0';filter()}
+  tabs.forEach((b,i)=>b.onclick=()=>{tab=i;filter()});
+  one('[data-filters]').oninput=filter;
+  one('[data-clear]').onclick=reset;
+  function persistSaved(){
+    let persisted=true;
+    try {localStorage.setItem('sd-favorites',JSON.stringify([...saved]))} catch {persisted=false}
+    filter();
+    return persisted;
+  }
+  let refreshSaved=()=>{};
+  for(const card of list) {
+    card.querySelector<HTMLButtonElement>('.view')!.onclick=()=>card.querySelector('dialog')!.showModal();
+    const save=card.querySelector<HTMLButtonElement>('[data-save]')!;
+    save.onclick=()=>{
+      if(saved.has(card.id)) saved.delete(card.id); else saved.add(card.id);
+      persistSaved();
+      refreshSaved();
+      (card.hidden ? tabs[tab] : save).focus({preventScroll:true});
+    };
+  }
   filter();
-  return persisted;
+  function deepLink(){
+    const card=list.find(c=>'#'+c.id===location.hash);
+    if(card){reset();card.scrollIntoView();card.querySelector('dialog')!.showModal()}
+  }
+  window.addEventListener('hashchange',deepLink);
+  if(!new URLSearchParams(location.search).has('checkout')) deepLink();
+
+  // Featured pieces and the full catalog use the same product dialogs, bag and favorites.
+  const sides=one('#sides');
+  if(sides) refreshSaved=initSides(sides,list,saved,persistSaved,reset);
 }
-let refreshSaved=()=>{};
-for(const card of list) {
-  card.querySelector<HTMLButtonElement>('.view')!.onclick=()=>card.querySelector('dialog')!.showModal();
-  const save=card.querySelector<HTMLButtonElement>('[data-save]')!;
-  save.onclick=()=>{
-    if(saved.has(card.id)) saved.delete(card.id); else saved.add(card.id);
-    persistSaved();
-    refreshSaved();
-    (card.hidden ? tabs[tab] : save).focus({preventScroll:true});
-  };
-}
-filter();
-function deepLink(){
-  const card=list.find(c=>'#'+c.id===location.hash);
-  if(card){reset();card.scrollIntoView();card.querySelector('dialog')!.showModal()}
-}
-window.addEventListener('hashchange',deepLink);
-if(!new URLSearchParams(location.search).has('checkout')) deepLink();
 
 // Magnify the original mockup at the point tapped. Keyboard activation uses the default artwork position.
 for (const photo of all<HTMLButtonElement>('.detail-photo')) {
-  const dialog = photo.closest('dialog')!;
+  const dialog = photo.closest<HTMLElement>('dialog, .piece-panel')!;
   const label = photo.querySelector('span')!;
   const zoomed = () => photo.getAttribute('aria-pressed') === 'true';
   const setZoom = (on: boolean) => {
@@ -165,7 +173,3 @@ for (const photo of all<HTMLButtonElement>('.detail-photo')) {
   dialog.addEventListener('change', () => setZoom(false));
   dialog.addEventListener('close', () => setZoom(false));
 }
-
-// Featured pieces and the full catalog use the same product dialogs, bag and favorites.
-const sides=one('#sides');
-if(sides) refreshSaved=initSides(sides,list,saved,persistSaved,reset);

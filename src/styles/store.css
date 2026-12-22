@@ -132,3 +132,31 @@ html:has(dialog[open]){overflow:hidden}
 .product-views button{font:600 13px/1.2 system-ui;min-height:38px;padding:6px 11px;color:inherit;background:none;border:1px solid #ffffff60;border-radius:40px;cursor:pointer}
 .product-views button[aria-pressed=true]{background:#fac54d;border-color:#fac54d;color:#161511}
 @media(max-width:420px){.product-views button{padding:6px 8px;font-size:12px}}
+
+.piece-link:hover,.full-piece,.back-shop,.piece-panel a,.crumbs a {text-decoration:underline;text-underline-offset:.2em}
+.full-piece,.back-shop {display:inline-block;color:var(--gold);padding:1rem 0;font-size:.92rem}
+.piece-page {max-width:1180px;padding-bottom:3rem}
+.crumbs {display:flex;gap:.85rem;align-items:baseline;padding:1.1rem 0;color:var(--muted);font-size:.85rem}
+.crumbs a {color:var(--gold);white-space:nowrap}
+.piece-panel {display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:start}
+.store .piece-panel .detail-photo {width:100%;aspect-ratio:1;min-height:0;height:auto;position:sticky;top:94px}
+.piece-panel .product-info {padding:1.1rem 0}
+.piece-panel .edition {letter-spacing:.09em;margin:0 0 .65rem}
+.piece-panel h1 {font:700 clamp(2.5rem,4.7vw,4.5rem)/.98 var(--title);text-transform:uppercase;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.piece-panel .product-detail,.one-option {color:var(--muted);margin:.7rem 0;font-size:.96rem}
+.piece-panel .product-price {margin:.8rem 0 1.2rem;font-size:1.6rem}
+.piece-panel .terms,.behind {border-top:1px solid var(--line);margin-top:1.5rem;padding-top:.8rem}
+.piece-panel .terms {font-size:.85rem;line-height:1.55;color:var(--muted)}
+.piece-panel .terms p {margin:.4rem 0}
+.piece-panel a,.behind h2 {color:var(--gold)}
+.behind h2 {font:700 1.5rem var(--title);text-transform:uppercase;margin:.25rem 0}
+.behind p {margin:.6rem 0}
+.behind [lang=es] {color:var(--muted);font:italic 1.08rem/1.4 Georgia,serif}
+@media(max-width:760px){
+  .piece-panel {grid-template-columns:minmax(0,1fr);gap:1rem}
+  .piece-panel .product-price {margin:.5rem 0 .75rem}
+  .piece-panel .product-views {margin:.65rem 0}
+  .store .piece-panel .detail-photo {position:relative;top:auto;max-height:40svh}
+  .piece-panel .product-info {padding:0}
+  .crumbs {padding:.8rem 0}
+}

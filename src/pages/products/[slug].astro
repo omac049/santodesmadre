@@ -1,0 +1,22 @@
+---
+import Shop from '../../components/Shop.astro';
+import { cards, type StoreCard } from '../../data/studioMerch';
+import { merchLive } from '../../data/shopStatus';
+import { productSlug } from '../../data/merchSchema';
+
+interface Props { product: StoreCard }
+
+export function getStaticPaths() {
+  if (!merchLive) return [];
+  const paths = new Set<string>();
+  return cards.map(product => {
+    const slug = productSlug(product);
+    if (!slug || paths.has(slug) || !product.variants.length) {
+      throw new Error('Invalid storefront route for ' + product.key);
+    }
+    paths.add(slug);
+    return { params: { slug }, props: { product } };
+  });
+}
+---
+<Shop detail={Astro.props.product} />

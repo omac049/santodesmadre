@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { productPath } from '../../data/merchSchema';
 import { cards } from '../../data/studioMerch';
 import { merchLive } from '../../data/shopStatus';
 import { usd, fromPrice } from '../../data/merch';
@@ -13,7 +14,7 @@ const schema = {
   '@context':'https://schema.org', '@type':'CollectionPage', name:'Tu Lugar Sigue Aquí', description,
   url: Astro.url.href, image: new URL(share.src, Astro.site).href,
   ...(merchLive && pieces.length ? {mainEntity:{'@type':'ItemList',itemListElement:pieces.map((p,i)=>({
-    '@type':'ListItem',position:i+1,name:p.name,url:new URL('/#'+p.key,Astro.site).href
+    '@type':'ListItem',position:i+1,name:p.name,url:new URL(productPath(p),Astro.site).href
   }))}} : {})
 };
 ---
@@ -55,7 +56,7 @@ const schema = {
       </div>
       <div class="trio">
         {pieces.map(p => (
-          <a class="piece" href={'/#'+p.key}>
+          <a class="piece" href={merchLive ? productPath(p) : '/#'+p.key}>
             <div class="shot"><img src={p.image} alt={p.imageAlt} width="800" height="800" loading="lazy"/></div>
             <div class="name"><h3>{p.name}</h3><span>{p.variants.some(v => v.cents !== fromPrice(p)) && 'From '}{usd(fromPrice(p))}</span></div>
             <p>{p.detail}</p>

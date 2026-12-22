@@ -17,18 +17,28 @@ function loadBag(): BagLine[] {
   try {
     const raw = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '[]');
     const restored: BagLine[] = [];
-    if (!Array.isArray(raw)) return restored;
+    if (!Array.isArray(raw) || !raw.length) return restored;
+    const catalog = document.getElementById('bag-catalog');
+    const lines = new Map<string, Omit<BagLine, 'quantity'>>();
+    if (catalog) {
+      for (const [id, cents, size, name, image] of JSON.parse(catalog.textContent || '[]')) {
+        lines.set(id, { id, cents, size, name, image });
+      }
+    }
     const variants = new Map(Array.from(document.querySelectorAll<HTMLInputElement>('[data-product-form] input[name="variant"]'), v => [v.value, v]));
     for (const row of raw) {
-      const v = variants.get(row?.id);
+      if (!Number.isInteger(row?.quantity) || row.quantity < 1 || row.quantity > MAX_QTY) continue;
+      const v = variants.get(row.id);
       const card = v?.closest('[data-product]');
-      if (!v || v.disabled || !card || !Number.isInteger(row.quantity) || row.quantity < 1 || row.quantity > MAX_QTY) continue;
-      restored.push({
-        id: v.value, quantity: row.quantity, cents: Number(v.dataset.cents), size: v.dataset.label ?? '',
+      const line = catalog ? lines.get(row.id) : v && !v.disabled && card ? {
+        id: v.value, cents: Number(v.dataset.cents), size: v.dataset.label ?? '',
         name: card.querySelector('.product-name')?.textContent?.trim() ?? '',
         image: v.dataset.photo ?? card.querySelector('.product-media img')?.getAttribute('src') ?? '',
-      });
-      variants.delete(v.value);
+      } : undefined;
+      if (!line) continue;
+      restored.push({ ...line, quantity: row.quantity });
+      lines.delete(line.id);
+      variants.delete(line.id);
       if (restored.length === MAX_LINES) break;
     }
     return restored;
@@ -267,16 +277,37 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
     const addBtn = form.querySelector<HTMLButtonElement>('.add-button');
     const selected = () => form.querySelector<HTMLInputElement>('input[name="variant"]:checked, input[type="hidden"][name="variant"]');
 
+    const detail = card?.querySelector('.piece-panel');
+    if (detail) {
+      const requested = new URLSearchParams(location.search).get('variant');
+      const match = Array.from(form.querySelectorAll<HTMLInputElement>('input[type="radio"]:enabled'))
+        .find(option => option.value === requested);
+      if (match) match.checked = true;
+      const v = selected();
+      if (v) track('view_item', [{ id: v.value, quantity: 1, cents: Number(v.dataset.cents), name }]);
+    }
     card?.querySelector('.view')?.addEventListener('click', () => {
       const v = selected();
       if (v) track('view_item', [{ id: v.value, quantity: 1, cents: Number(v.dataset.cents), name }]);
     });
-    form.addEventListener('change', () => {
+    const updateVariant = (event?: Event) => {
       const v = selected();
-      const picture = card?.querySelector<HTMLImageElement>('dialog img')
+      const picture = card?.querySelector<HTMLImageElement>('dialog img, .piece-panel img');
+      if (event?.target instanceof HTMLInputElement && v && v.type === 'radio') {
+        if (detail) {
+          const link = new URL(location.href);
+          link.searchParams.set('variant', v.value);
+          history.replaceState(history.state, '', link);
+        } else {
+          const link = card?.querySelector<HTMLAnchorElement>('.full-piece');
+          if (link) link.search = new URLSearchParams({ variant: v.value }).toString();
+        }
+      }
       if (picture && v?.dataset.photo) picture.src=v.dataset.photo
       if (v && priceEl) priceEl.textContent = usd.format(Number(v.dataset.cents) / 100).replace('.00', '');
-    });
+    };
+    form.addEventListener('change', updateVariant);
+    if (detail) updateVariant();
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -374,7 +405,13 @@ if (shop && ((studio && !api && pathPrefix === '/studio/') ||
   window.addEventListener('pageshow', (event) => {
     if (event.persisted && checkoutBtn) {
       unlock();
-      if (expiresAt) expireLink();
+      // Restore cross-page changes without discarding an active Stripe resume link
+      // when the customer comes straight back to an unchanged bag.
+      const restored = loadBag();
+      if (restored.length !== bag.length || restored.some((line, i) => line.id !== bag[i].id || line.quantity !== bag[i].quantity)) {
+        bag = restored;
+        render();
+      } else if (expiresAt) expireLink();
       else invalidateQuote();
     }
   });

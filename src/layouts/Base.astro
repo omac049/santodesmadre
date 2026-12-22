@@ -6,12 +6,13 @@ import { GENRE_FILTERS } from '../data/playlistMeta';
 
 interface Props {
   bag?: boolean;
+  storePolicies?: Record<string, unknown>;
   title: string;
   description: string;
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
   robots?: string;
   /** Square or wide share image path; defaults to the 1200x630 brand card. */
-  image?: { src: string; width: number; height: number; alt?: string };
+  image?: { src: string; width?: number; height?: number; alt?: string };
   ogType?: 'website' | 'music.playlist' | 'article';
 }
 
@@ -32,6 +33,7 @@ const websiteSchema: Record<string, unknown> = {
 const organizationSchema: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  ...Astro.props.storePolicies,
   name: 'Santo Desmadre',
   url: siteUrl,
   logo: new URL('/brand/icon.png', siteUrl).href,
@@ -62,11 +64,11 @@ const isPlaylistsSection = pathname.startsWith('/playlists');
   <meta property="og:url" content={canonical} />
   <meta property="og:site_name" content="Santo Desmadre" />
   <meta property="og:image" content={socialImage} />
-  <meta property="og:image:width" content={String(shareImage.width)} />
-  <meta property="og:image:height" content={String(shareImage.height)} />
+  {shareImage.width && <meta property="og:image:width" content={String(shareImage.width)} />}
+  {shareImage.height && <meta property="og:image:height" content={String(shareImage.height)} />}
   {shareImage.alt && <meta property="og:image:alt" content={shareImage.alt} />}
   <meta property="og:locale" content="en_US" />
-  <meta name="twitter:card" content={shareImage.width > shareImage.height ? 'summary_large_image' : 'summary'} />
+  <meta name="twitter:card" content={(shareImage.width ?? 0) > (shareImage.height ?? 0) ? 'summary_large_image' : 'summary'} />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={socialImage} />
@@ -77,7 +79,7 @@ const isPlaylistsSection = pathname.startsWith('/playlists');
     <script type="application/ld+json" set:html={JSON.stringify(item).replace(/</g, '\\u003c')} />
   ))}
 </head>
-<body class:list={{store:isStore}}>
+<body class:list={{store:isStore || pathname.startsWith('/products/')}}>
 
   <a class="skip" href="#content">Skip to content</a>
   <div class="mast"><header class="header wrap">

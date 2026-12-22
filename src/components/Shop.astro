@@ -2,14 +2,14 @@
 import { offersEnabled as offers } from '../data/shopStatus';
 import { gridPhoto, hasDetail } from '../data/productPhotos';
 import Base from '../layouts/Base.astro';
-import { contactEmailReady } from '../data/store';
+import { contactEmailReady, CLAIM_WINDOW_DAYS } from '../data/store';
 import Sides from './Sides.astro';
 import Campaign from './Campaign.astro';
 import '../styles/store.css';
 import StudioFilters from '../components/StudioFilters.astro';
-import { studio, cards, expanded, showRuido } from '../data/studioMerch';
+import { studio, cards, expanded, showRuido, type StoreCard } from '../data/studioMerch';
 import { usd, fromPrice } from '../data/merch';
-import { merchStructuredData } from '../data/merchSchema';
+import { merchStructuredData, productStructuredData, productPath, productSummary, storePolicies } from '../data/merchSchema';
 
 // Shop modes: off by default (coming-soon page). `PUBLIC_MERCH_LIVE=true` renders the live shop and
 // needs `PUBLIC_CHECKOUT_API` (the live Worker's https origin). `PUBLIC_MERCH_TEST_PREVIEW=true`
@@ -29,10 +29,26 @@ const shopPathPrefix = studio ? '/studio/' : liveShop ? '/api/' : '/api/test-';
 
 
 const testBanner = testPreview;
+interface Props { detail?: StoreCard }
+const { detail } = Astro.props;
+const site = Astro.site!.href;
+const Panel = detail ? 'div' : 'dialog';
+const products = detail ? [detail] : cards;
+// Only public display fields. A single-product page must restore other lines in the bag too.
+const bagCatalog = detail ? cards.flatMap(p => p.variants.filter(v => v.available !== false).map(v =>
+  [v.id, v.cents, v.label, p.name, gridPhoto(v.img || p.image).src]
+)) : undefined;
 ---
-<Base bag={shopEnabled} title="Santo Desmadre | Mexican-American Streetwear & Accessories" description={studio ? 'Sin Tanto Ruido · Private review' : 'Explore Santo Desmadre streetwear, graphic tees and accessories. Shop Sin Tanto Ruido and listen to the playlists behind the designs.'} image={{src:'/drop/0.webp',width:1080,height:1350,alt:'Sin Tanto Ruido graphic tees at the record shop'}} robots={studio || testPreview ? 'noindex, nofollow' : undefined} structuredData={studio ? undefined : merchStructuredData(Astro.site?.href ?? 'https://santodesmother.com/')}>
-  {showRuido && offers && shopEnabled && !studio ? <Sides /> : <Campaign expanded={showRuido} />}
-  <section class="wrap merch" id="shop">
+<Base bag={shopEnabled}
+  title={detail ? detail.name + ' | Santo Desmadre' : 'Santo Desmadre | Mexican-American Streetwear & Accessories'}
+  description={detail ? productSummary(detail) : studio ? 'Sin Tanto Ruido · Private review' : 'Explore Santo Desmadre streetwear, graphic tees and accessories. Shop Sin Tanto Ruido and listen to the playlists behind the designs.'}
+  image={detail ? {src:detail.image, alt:detail.imageAlt} : {src:'/drop/0.webp',width:1080,height:1350,alt:'Sin Tanto Ruido graphic tees at the record shop'}}
+  robots={studio || testPreview ? 'noindex, nofollow' : undefined}
+  storePolicies={liveShop && !detail ? storePolicies(site) : undefined}
+  structuredData={studio ? undefined : detail ? productStructuredData(detail, site) : merchStructuredData(site)}>
+  {!detail && (showRuido && offers && shopEnabled && !studio ? <Sides /> : <Campaign expanded={showRuido} />)}
+  <section class={detail ? 'wrap piece-page' : 'wrap merch'} id="shop">
+    {detail ? <nav aria-label="Breadcrumb" class="crumbs"><a href="/#shop">← Shop</a><span aria-hidden="true">/</span>{detail.name}</nav> : <>
     <div class="merch-intro">
       <p class="kicker">{studio ? 'Private preview' : liveShop ? (showRuido ? 'Tu Lugar Sigue Aquí + Sin Tanto Ruido + Tanda 01 + Sacred Heart' : 'Tanda 01 + Sacred Heart') : testBanner ? 'Test mode' : 'Coming soon'}</p>
       <h2 class="display">The shop<span>.</span></h2>
@@ -42,10 +58,12 @@ const testBanner = testPreview;
     </div>
 
     <StudioFilters />
+    </>}
+    {bagCatalog && <script id="bag-catalog" type="application/json" set:html={JSON.stringify(bagCatalog).replace(/</g, '\\u003c')} />}
     <div class="shop" data-offers={offers ? "sd65-v1" : undefined} data-shop={shopEnabled ? '' : undefined} data-api={shopEnabled ? shopApi : undefined} data-path-prefix={shopEnabled ? shopPathPrefix : undefined} data-mode={studio ? 'studio' : liveShop ? 'live' : 'test'}>
       <p class="shop-outcome" data-shop-outcome role="status" tabindex="-1" hidden></p>
-      <div class="product-grid">
-        {cards.map((product) => {
+      <div class={detail ? "single-piece" : "product-grid"}>
+        {products.map((product) => {
           const tribute = product.image.startsWith('/tu-lugar/');
           const gallery = tribute ? [
             { label: product.group === 'Tees' ? 'Back' : 'Front', src: product.image, alt: product.imageAlt },
@@ -63,18 +81,20 @@ const testBanner = testPreview;
           const def = product.variants.find((v) => v.id === product.defaultVariant) ?? product.variants[0];
           return (
             <article class="product" id={product.key} data-low={fromPrice(product)} data-product={product.key} data-collection={product.chapter} data-category={product.group}>
+              {!detail && <>
               <button type="button" data-save aria-label={'Save ' + product.name} aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3 12C-3 4 7 0 12 6 17 0 27 4 21 12Z"/></svg></button>
-              <button type="button" class="view" aria-haspopup="dialog">
+              <button type="button" class="view" aria-label={"Quick view " + product.name} aria-haspopup="dialog">
                 <span class="product-media"><img {...gridPhoto(product.image)} alt={product.imageAlt} width="1000" height="1000" loading="lazy" decoding="async" /><span class="plus" aria-hidden="true">+</span></span>
-                <span class="summary-line">{product.chapter ?? 'Sacred Heart'}</span>
-                <span class="product-name">{product.name}</span>
-                <span class="starting">{fromPrice(product) !== Math.max(...product.variants.map(v=>v.cents)) && 'From '}{usd(fromPrice(product))}</span>
               </button>
-              <dialog class="quick" aria-label={product.name}>
-                <button data-close aria-label="Close product">×</button>
-                {hasDetail(product.image) || tribute ? (
-                  <button type="button" class="detail-photo" aria-pressed="false" aria-label={'Zoom · ' + product.name}>
-                    <img src={product.image} alt={product.imageAlt} loading="lazy" width={tribute ? 800 : 2000} height={tribute ? 800 : 2000} />
+                <span class="summary-line">{product.chapter ?? 'Sacred Heart'}</span>
+                {liveShop ? <a class="product-name piece-link" href={productPath(product)}>{product.name}</a> : <span class="product-name">{product.name}</span>}
+                <span class="starting">{fromPrice(product) !== Math.max(...product.variants.map(v=>v.cents)) && 'From '}{usd(fromPrice(product))}</span>
+              </>}
+              <Panel class={detail ? 'piece-panel' : 'quick'} aria-label={product.name}>
+                {!detail && <button data-close aria-label="Close product">×</button>}
+                {detail || hasDetail(product.image) || tribute ? (
+                  <button type="button" class:list={["detail-photo", {"product-media": !!detail}]} aria-pressed="false" aria-label={'Zoom · ' + product.name}>
+                    <img src={detail ? def.img || product.image : product.image} alt={product.imageAlt} loading={detail ? 'eager' : 'lazy'} fetchpriority={detail ? 'high' : undefined} width={tribute ? 800 : 2000} height={tribute ? 800 : 2000} />
                     <span aria-hidden="true">Zoom</span>
                   </button>
                 ) : (
@@ -82,13 +102,14 @@ const testBanner = testPreview;
                 )}
               <div class="product-info">
                 {expanded && <p class="edition">{product.number && product.number + " / "}{product.chapter}</p>}
-                <h3>{product.name}</h3>
+                {detail ? <h1 class="product-name">{product.name}</h1> : <h3>{product.name}</h3>}
                 {gallery && <div class="product-views" role="group" aria-label="Product photos">
                   {gallery.map((v,i) => <button type="button" data-view={v.src} data-alt={v.alt} aria-pressed={i === 0 ? 'true' : 'false'}>{v.label}</button>)}
                 </div>}
                 <p class="product-detail">{product.detail}</p>
-                {product.copy && <details><summary>Behind the design</summary><p>{product.copy}</p><p lang="es">{product.es}</p></details>}
-                <p class="product-price" data-price>{shopEnabled ? usd(def.cents) : `From ${usd(fromPrice(product))}`}</p>
+                {detail && product.variants.length === 1 && <p class="one-option">{def.label}</p>}
+                {!detail && product.copy && <details><summary>Behind the design</summary><p>{product.copy}</p><p lang="es">{product.es}</p></details>}
+                <p class="product-price" aria-live="polite" data-price>{shopEnabled ? usd(def.cents) : `From ${usd(fromPrice(product))}`}</p>
                 {shopEnabled ? (
                   <form class="product-form" data-product-form>
                     {product.variants.length > 1 ? (
@@ -116,8 +137,20 @@ const testBanner = testPreview;
                 ) : (
                   <p class="product-soon">Coming soon</p>
                 )}
+                {detail ? <>
+                  <div class="terms">
+                    <p><a href="/shipping/">US shipping</a>{offers ? ' is free on $65+ before discounts and tax. Below $65, check your rate in the bag.' : ' is calculated in the bag.'}</p>
+                    <p>Made to order. Please check your selection. <a href="/returns/">Returns &amp; replacements</a> cover defects, damage or incorrect orders reported within {CLAIM_WINDOW_DAYS} days of delivery. No exchanges for fit or change of mind.</p>
+                  </div>
+                  {product.copy && <div class="behind">
+                    <h2>Behind the design</h2>
+                    <p>{product.copy}</p>
+                    {product.es && <p lang="es">{product.es}</p>}
+                    {tribute && <a href="/tu-lugar-sigue-aqui/">Tu Lugar Sigue Aquí ↗</a>}
+                  </div>}
+                </> : liveShop && <a class="full-piece" href={productPath(product)}>View product page →</a>}
               </div>
-              </dialog>
+              </Panel>
             </article>
           );
         })}
@@ -165,15 +198,17 @@ const testBanner = testPreview;
       {shopEnabled && <noscript><p class="shop-test-note">Enable JavaScript to check out.</p></noscript>}
     </div>
 
-    {studio || liveShop || testBanner
+    {detail ? <a class="back-shop" href="/#shop">← Explore the full shop</a> : studio || liveShop || testBanner
       ? <p class="merch-footnote">Prices are in USD. We ship within the United States. Each piece is made to order, so please check your size. See <a href="/shipping/">shipping</a>, <a href="/returns/">returns</a>, <a href="/private-policy/">privacy</a> and <a href="/tos/">terms</a>.</p>
       : <p class="merch-footnote">Prices shown are planned in USD and may change. Shipping will be available within the United States when the store opens.</p>}
   </section>
+  {!detail && <>
   <Campaign gallery />
   <section class="story wrap" id="about">
     <div><p class="kicker">Santo Desmadre</p><h2 class="display" lang="es">Del clóset al baile<span>.</span></h2></div>
     <div><p>It started with playlists. Now the last song at the baile and the hand-painted signs on the way home live on our tees, hats and prints.</p><a class="text-link" href="/playlists/">Explore the playlists <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2"><path d="M2 14 13 3M3 3h10v10"/></svg></a></div>
   </section>
+  </>}
 </Base>
 <script>
   import '../scripts/merch-shop';
