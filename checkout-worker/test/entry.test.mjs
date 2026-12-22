@@ -42,7 +42,8 @@ function setup(t) {
       mail.push(JSON.parse(init.body));
       return Response.json({ id: 'm1' });
     }
-    // A paid session with no address, so the webhook stops for review without calling Printful.
+    if (url.startsWith('https://api.printful.com/')) return new Response('', { status: 404 });
+    // A paid session with no address, so the webhook stops for review before creating a draft.
     const id = /checkout\/sessions\/(cs_live_\w+)/.exec(url)[1];
     return Response.json({ id, livemode: true, payment_status: 'paid', amount_total: 3655, metadata: { item_0: 'tee-m:1' } });
   });

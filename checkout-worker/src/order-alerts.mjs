@@ -2,7 +2,7 @@
 // so an alert that fails can never delay or change an order.
 import { catalog } from './catalog.mjs';
 import { stripeCall } from './first-orders.mjs';
-import { deriveExternalId } from './fulfillment.mjs';
+import { deriveExternalId, SUBMITTED_STATUSES } from './fulfillment.mjs';
 import { withTimeout } from './shipping.mjs';
 
 const APPROVAL_REASONS = new Set([
@@ -24,7 +24,7 @@ async function pendingOrders(db) {
     .prepare(
       `SELECT session_id FROM (
          SELECT id, session_id, created_at FROM order_events
-         WHERE outcome = 'received' ORDER BY id DESC LIMIT 500) e
+         WHERE outcome = 'received' ORDER BY id DESC LIMIT 5000) e
        WHERE NOT EXISTS (SELECT 1 FROM sd_order_alerts a WHERE a.session_id = e.session_id
          AND (a.sent_at IS NOT NULL OR a.next_try > unixepoch()))
        GROUP BY session_id
@@ -58,39 +58,48 @@ async function claimAlert(db, sessionId) {
   );
 }
 
+// Printful's current status for the order, 'none' if it has no such order, or 'unknown'.
+async function printfulStatus(key, env, request) {
+  try {
+    const res = await request(`https://api.printful.com/orders/@${key}`, withTimeout({
+      headers: { Authorization: `Bearer ${env.PRINTFUL_API_KEY}`, 'X-PF-Store-Id': '19178238' },
+    }));
+    if (res.status === 404) return 'none';
+    const order = res.ok ? (await res.json()).result : null;
+    return order?.external_id === key && typeof order.status === 'string' ? order.status : 'unknown';
+  } catch {
+    return 'unknown';
+  }
+}
+
 // `claimed` means sending the order to Printful was started, whatever the log says happened next.
-export function orderStatus(events, claimed = false) {
+export function orderStatus(events, { claimed = false, printful = 'unknown' } = {}) {
   const has = (...outcomes) => events.some((event) => outcomes.includes(event.outcome));
-  if (has('refunded', 'disputed', 'printful_canceled'))
+  const latest = (...outcomes) => events.filter((event) => outcomes.includes(event.outcome)).at(-1);
+  if (has('refunded', 'disputed', 'printful_canceled') || printful === 'canceled')
     return { label: 'refunded, disputed or canceled', detail: 'It was refunded, disputed or canceled after payment. Do not approve it before checking.' };
-  if (has('printful_shipped'))
-    return { label: 'shipped', detail: 'Printful has already shipped it. There is nothing to approve.' };
-  if (has('printful_failed', 'printful_hold'))
+  // An order can ship in parts, so only the newest update counts.
+  const update = latest('printful_shipped', 'printful_failed', 'printful_hold')?.outcome;
+  if (['failed', 'onhold'].includes(printful) || (update && update !== 'printful_shipped'))
     return { label: 'has a problem', detail: 'Printful put it on hold or could not make it. Check it in Printful.' };
-  if (has('confirmed'))
-    return { label: 'confirmed', detail: 'It was sent to Printful automatically. There is nothing to approve.' };
+  if (update)
+    return { label: 'shipped', detail: 'Printful has already shipped at least part of it. There is nothing to approve.' };
+  if (has('confirmed') || SUBMITTED_STATUSES.has(printful))
+    return { label: 'already sent to Printful', detail: 'It has already been sent to Printful. There is nothing to approve.' };
   if (claimed)
     return { label: 'check it in Printful', detail: 'It may already have been sent to Printful, but the result is unclear. Check it there before approving anything.' };
-  const last = events.filter((event) => ['draft', 'review_required'].includes(event.outcome)).at(-1);
+  const last = latest('draft', 'review_required');
   if (!last)
     return { label: 'no draft yet', detail: 'It is paid, but there is no Printful draft yet. Check it in the order desk.' };
   if (last.outcome === 'draft' || APPROVAL_REASONS.has(last.reason))
-    return { label: 'needs your approval', detail: 'The Printful draft is waiting for your approval.' };
+    return printful === 'draft'
+      ? { label: 'needs your approval', detail: 'The Printful draft is waiting for your approval.' }
+      : { label: 'check it in Printful', detail: 'It should be waiting for your approval, but Printful could not confirm that. Check it there first.' };
   return { label: 'has a problem', detail: `Something needs checking before you approve it (${last.reason || 'unknown'}).` };
 }
 
 async function orderAlert(sessionId, key, env, request) {
   const db = env.ORDER_EVENTS;
-  // Printful's own updates are logged under the order key, not the Stripe session.
-  const { results: events } = await db
-    .prepare('SELECT outcome, reason FROM order_events WHERE session_id IN (?1, ?2) ORDER BY id')
-    .bind(sessionId, key)
-    .all();
-  const claim = await db
-    .prepare('SELECT 1 AS found FROM confirmation_claims WHERE session_id = ?1')
-    .bind(sessionId)
-    .first();
-  const status = orderStatus(events, Boolean(claim));
   let total = '';
   let items = ['Items: open the order desk to see them.'];
   try {
@@ -110,6 +119,18 @@ async function orderAlert(sessionId, key, env, request) {
   } catch {
     // Stripe being down is no reason to stay silent about an order.
   }
+  // Read last, so a refund or update that arrives during the lookups above is included.
+  const printful = await printfulStatus(key, env, request);
+  // Printful's own updates are logged under the order key, not the Stripe session.
+  const { results: events } = await db
+    .prepare('SELECT outcome, reason FROM order_events WHERE session_id IN (?1, ?2) ORDER BY id')
+    .bind(sessionId, key)
+    .all();
+  const claim = await db
+    .prepare('SELECT 1 AS found FROM confirmation_claims WHERE session_id = ?1')
+    .bind(sessionId)
+    .first();
+  const status = orderStatus(events, { claimed: Boolean(claim), printful });
   return {
     subject: `New order${total && ` ${total}`}: ${status.label}`,
     text: [

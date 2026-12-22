@@ -41,9 +41,14 @@ const stripeSession = () =>
 function setup(options) {
   const db = database(options);
   const mail = [];
-  const api = { stripe: stripeSession, resend: () => Response.json({ id: 'm1' }) };
+  const api = { stripe: stripeSession, printful: 'draft', resend: () => Response.json({ id: 'm1' }) };
   const request = async (url, init) => {
     if (url.startsWith('https://api.stripe.com/')) return api.stripe();
+    if (url.startsWith('https://api.printful.com/orders/@')) {
+      if (api.printful === 'down') throw Error('down');
+      if (api.printful === 'none') return new Response('', { status: 404 });
+      return Response.json({ result: { external_id: url.split('@')[1], status: api.printful } });
+    }
     assert.equal(url, 'https://api.resend.com/emails');
     assert.equal(init.headers.Authorization, 'Bearer re_fixture');
     const res = api.resend();
@@ -150,15 +155,16 @@ test('turning alerts on stays quiet about earlier orders', async () => {
 });
 
 test('describes what the order needs', () => {
-  const label = (...events) => orderStatus(events.map(([outcome, reason]) => ({ outcome, reason }))).label;
+  const label = (...events) => orderStatus(events.map(([outcome, reason]) => ({ outcome, reason })), { printful: 'draft' }).label;
   assert.equal(label(['received']), 'no draft yet');
   assert.equal(label(['received'], ['draft']), 'needs your approval');
   assert.equal(label(['received'], ['draft'], ['review_required', 'promotion_manual_review']), 'needs your approval');
   assert.equal(label(['received'], ['review_required', 'shipping_undercharged']), 'has a problem');
-  assert.equal(label(['received'], ['draft'], ['confirmed', 'pending']), 'confirmed');
+  assert.equal(label(['received'], ['draft'], ['confirmed', 'pending']), 'already sent to Printful');
   assert.equal(label(['received'], ['draft'], ['refunded'], ['printful_canceled']), 'refunded, disputed or canceled');
   assert.equal(label(['received'], ['draft'], ['confirmed'], ['printful_hold']), 'has a problem');
   assert.equal(label(['received'], ['draft'], ['confirmed'], ['printful_hold'], ['printful_shipped']), 'shipped');
+  assert.equal(label(['received'], ['confirmed'], ['printful_shipped'], ['printful_hold']), 'has a problem');
 });
 
 test('a late alert includes what Printful has reported since', async () => {
@@ -184,6 +190,52 @@ test('an order that may already be at Printful is never offered for approval', a
   raw.prepare("INSERT INTO confirmation_claims (session_id, external_id) VALUES (?, 'x')").run(ORDER);
   await run();
   assert.equal(mail[0].subject, 'New order $36.55: check it in Printful');
+});
+
+test('approval is only asked for while Printful still has a draft', async () => {
+  for (const [printful, label] of [
+    ['draft', 'needs your approval'],
+    ['pending', 'already sent to Printful'],
+    ['fulfilled', 'already sent to Printful'],
+    ['onhold', 'has a problem'],
+    ['canceled', 'refunded, disputed or canceled'],
+    ['none', 'check it in Printful'],
+    ['down', 'check it in Printful'],
+  ]) {
+    const { raw, mail, api, run } = setup();
+    api.printful = printful;
+    log(raw, 'received');
+    log(raw, 'draft');
+    await run();
+    assert.equal(mail[0].subject, `New order $36.55: ${label}`, printful);
+  }
+});
+
+test('a problem order that reached Printful is not described as unsent', async () => {
+  const { raw, mail, api, run } = setup();
+  api.printful = 'pending';
+  log(raw, 'received');
+  log(raw, 'review_required', 'existing_order_non_draft');
+  await run();
+  assert.equal(mail[0].subject, 'New order $36.55: already sent to Printful');
+});
+
+test('a refund that arrives while the email is being prepared is included', async () => {
+  const { raw, mail, api, run } = setup();
+  log(raw, 'received');
+  log(raw, 'draft');
+  api.stripe = () => { log(raw, 'refunded'); return stripeSession(); };
+  await run();
+  assert.equal(mail[0].subject, 'New order $36.55: refunded, disputed or canceled');
+});
+
+test('a waiting alert survives hundreds of newer orders', async () => {
+  const { raw, mail, run } = setup();
+  log(raw, 'received');
+  for (let i = 0; i < 600; i++) log(raw, 'received', null, `cs_live_newer${i}`);
+  raw.exec("INSERT INTO sd_order_alerts (session_id, sent_at) SELECT DISTINCT session_id, 1 FROM order_events WHERE session_id LIKE '%newer%'");
+  assert.equal(await run(), 1);
+  assert.equal(mail.length, 1);
 });
 
 test('unrecognized item text is not copied into the email', async () => {
