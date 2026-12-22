@@ -38,8 +38,8 @@ export async function findPages(env, buyer, codes, key, request) {
     await db
       .prepare(
         `INSERT OR IGNORE INTO sd_payment_pages(claim,buyer,session,state,created)
-        SELECT claim,buyer,session,'open',created FROM sd_first_orders
-        WHERE state='pending' AND session IS NOT NULL AND claim IN (SELECT value FROM json_each(?))`,
+        SELECT claim,buyer,session,CASE state WHEN 'paid' THEN 'paid' ELSE 'open' END,created FROM sd_first_orders
+        WHERE session IS NOT NULL AND claim IN (SELECT value FROM json_each(?))`,
       )
       .bind(list)
       .run();
@@ -53,11 +53,13 @@ export async function findPages(env, buyer, codes, key, request) {
         FROM sd_payment_pages page JOIN mine ON page.claim=mine.claim OR page.next=mine.claim
         WHERE page.next IS NOT NULL
       )
-      SELECT page.*, mine.code FROM sd_payment_pages page LEFT JOIN mine ON mine.claim=page.claim
-      WHERE mine.code IS NOT NULL OR (page.buyer=? AND page.state IN ('starting','open'))`,
+      SELECT page.*, NULL AS code FROM sd_payment_pages page WHERE page.buyer=? AND page.state IN ('starting','open')
+      UNION ALL
+      SELECT page.*, mine.code FROM mine JOIN sd_payment_pages page ON page.claim=mine.claim`,
     )
     .bind(list, buyer)
     .all();
+  // A page found both ways keeps its code, because those rows come last.
   const pages = [...new Map(results.map((page) => [page.claim, page])).values()];
   const now = Math.floor(Date.now() / 1000);
   for (const page of pages.filter(live)) {

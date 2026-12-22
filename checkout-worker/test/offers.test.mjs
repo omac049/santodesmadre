@@ -1140,6 +1140,35 @@ test('a code from the previous Worker still closes its page for a different emai
   assert.deepEqual(b.closed, [a.resume]);
   assert.equal(s.payable().length, 1);
 });
+test('a page paid under the previous Worker still blocks a repeat under a different email', async () => {
+  const s = shopper();
+  const a = await s.checkout();
+  s.pay(s.payable()[0]);
+  s.db.raw.exec("DELETE FROM sd_payment_pages; UPDATE sd_first_orders SET state='paid'");
+  assert.equal((await s.checkout({ email: 'second@example.com', resume: [a.resume] })).error, 'already_paid');
+  assert.equal((await s.checkout({ email: 'second@example.com' })).status, 200);
+});
+test('a Stripe rate limit does not hold the email', async () => {
+  for (const repeat of [false, true]) {
+    const s = shopper();
+    if (repeat) s.returning();
+    s.log.status = 429;
+    assert.equal((await s.checkout()).status, 503);
+    s.log.status = 200;
+    assert.equal((await s.checkout()).status, 200);
+  }
+});
+test('finding payment pages uses the indexes, however many orders there have been', async () => {
+  const s = shopper();
+  const queries = [];
+  const { prepare } = s.env.ORDER_EVENTS;
+  s.env.ORDER_EVENTS.prepare = (sql) => (queries.push(sql), prepare(sql));
+  await s.checkout();
+  const sql = queries.find((query) => query.startsWith('WITH RECURSIVE'));
+  const plan = s.db.raw.prepare('EXPLAIN QUERY PLAN ' + sql).all('[]', 'x').map((row) => row.detail);
+  assert.ok(plan.some((step) => /SEARCH page USING/.test(step)));
+  assert.deepEqual(plan.filter((step) => /SCAN (page|sd_payment_pages)/.test(step)), []);
+});
 test('after a failed replacement, an old tab and a fresh retry cannot both open a page', async () => {
   for (const status of [400, 500]) {
     const s = shopper();

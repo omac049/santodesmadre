@@ -28,8 +28,8 @@ export async function stripeCall(key, request, path, body, idempotency) {
   );
   if (!res.ok) {
     const err = Error('Stripe request unavailable');
-    // Only a definitive rejection, never a timeout, permits another reservation.
-    err.rejected = [400, 401, 403, 404, 422].includes(res.status);
+    // Only a definitive rejection, never a timeout, permits another reservation. 429 is refused before it runs.
+    err.rejected = [400, 401, 403, 404, 422, 429].includes(res.status);
     throw err;
   }
   const obj = await res.json();
