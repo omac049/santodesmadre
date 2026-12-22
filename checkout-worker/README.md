@@ -43,6 +43,7 @@ Run `node --test checkout-worker/test/*.test.mjs`, `npm run check` and `npm run 
 - An email address alone never closes a payment page. Without the matching `resume` value the buyer gets `session_open` until the old session expires, about 35 minutes.
 - This covers returning customers too. `sd_payment_pages` (migration 0006) records every payment page, so one email, or one browser using several emails, has only one that can be paid. `closed` lists every page a checkout closed; `replaced` is its first entry, for shop pages loaded earlier.
 - `next` in that table links a page to the checkout that took over from it. A slower request that still holds the old code gets `already_paid` or `session_open` instead of a second page.
+- If a checkout fails after closing an old page, the answer has `closed` and a `code` that the shop keeps in place of the closed ones.
 - **Apply migration 0006 before deploying the Worker.** Without the table every quote and checkout answers `offers_unavailable`. The previous Worker ignores the table, so rolling back needs no database change.
 - If the earlier session was paid in the meantime, the Worker answers `already_paid` and creates nothing. If Stripe's answer is unclear, it also creates nothing.
 - Return URLs carry a random `ref`, also in the checkout response. The shop removes items from the bag only when the two match.

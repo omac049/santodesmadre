@@ -126,7 +126,7 @@ async function errorMessage(response: Response): Promise<string> {
     try {
       const data = await response.json();
       if (data?.error === 'already_paid') updateResume(null, data.resume);
-      if (Array.isArray(data?.closed)) updateResume(null, ...data.closed);
+      if (Array.isArray(data?.closed)) updateResume(data.code, ...data.closed);
       const reasons: Record<string,string> = {
         invalid_coupon: 'Check the code or remove it and check your total again.',
         coupon_excluded: 'PRIMERA10 excludes bags with stickers or the Tu Lugar tee. Remove the code and check again.',

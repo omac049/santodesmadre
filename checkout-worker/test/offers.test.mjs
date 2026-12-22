@@ -19,10 +19,25 @@ function createTestD1() {
   }
   return {
     raw: db,
+    async batch(statements) {
+      db.exec('BEGIN');
+      try {
+        // Runs without yielding, so like D1 no other request can slip in between.
+        const results = statements.map((statement) => statement.now());
+        db.exec('COMMIT');
+        return results;
+      } catch (error) {
+        db.exec('ROLLBACK');
+        throw error;
+      }
+    },
     prepare(sql) {
       return {
         bind(...args) {
           return {
+            now() {
+              return { results: db.prepare(sql).all(...args) };
+            },
             async run() {
               const res = db.prepare(sql).run(...args);
               return { success: true, meta: { changes: Number(res.changes) } };
@@ -778,12 +793,14 @@ test('a failed replacement still reports the page it closed', async () => {
   assert.equal(log.session.status, 'expired');
   assert.equal(res.status, 503);
   assert.equal(res.error, 'offers_unavailable');
-  assert.equal(res.replaced, resume);
+  assert.deepEqual(res.closed, [resume]);
+  // Older shop pages forget `replaced` codes, and this one still has a use.
+  assert.equal('replaced' in res, false);
   // Nothing is reported closed when Stripe did not confirm it.
   const unclear = rig();
   const open = await unclear.run(true);
   unclear.log.expireStatus = 500;
-  assert.equal('replaced' in (await unclear.run(true, { resume: [open.resume] })), false);
+  assert.equal('closed' in (await unclear.run(true, { resume: [open.resume] })), false);
 });
 test('a slower retry cannot close the payment page a faster one just opened', async () => {
   const { run, log, send, env } = rig();
@@ -1113,4 +1130,80 @@ test('payment page records hold no email or address', async () => {
   const saved = JSON.stringify(s.db.raw.prepare('SELECT * FROM sd_payment_pages').all());
   assert.ok(saved.length > 20);
   for (const secret of [email, 'Washington', '85003']) assert.equal(saved.includes(secret), false);
+});
+test('a code from the previous Worker still closes its page for a different email', async () => {
+  const s = shopper();
+  const a = await s.checkout();
+  s.db.raw.exec('DELETE FROM sd_payment_pages');
+  const b = await s.checkout({ email: 'second@example.com', resume: [a.resume] });
+  assert.equal(b.status, 200);
+  assert.deepEqual(b.closed, [a.resume]);
+  assert.equal(s.payable().length, 1);
+});
+test('after a failed replacement, an old tab and a fresh retry cannot both open a page', async () => {
+  for (const status of [400, 500]) {
+    const s = shopper();
+    const a = await s.checkout();
+    s.log.status = status;
+    const bad = await s.checkout({ resume: [a.resume] });
+    assert.equal(bad.status, 503);
+    assert.ok(bad.code);
+    s.log.status = 200;
+    let fresh;
+    const late = await s.checkout({ resume: [a.resume] }, async (url, opt) => {
+      if (url.endsWith('/shipping/rates') && !fresh) {
+        fresh = {};
+        fresh = await s.checkout({ email: 'second@example.com', resume: [bad.code] });
+      }
+      return s.send(url, opt);
+    });
+    assert.ok(s.payable().length <= 1);
+    if (status === 400) assert.deepEqual([fresh.status, late.status], [200, 409]);
+  }
+});
+test('a database failure or crash before Stripe opens a page does not lock the buyer out for long', async () => {
+  const s = shopper();
+  s.returning();
+  const a = await s.checkout();
+  const { batch } = s.env.ORDER_EVENTS;
+  s.env.ORDER_EVENTS.batch = async (list) => batch([...list, { now() { throw Error('D1 down'); } }]);
+  assert.equal((await s.checkout({ resume: [a.resume] })).status, 503);
+  s.env.ORDER_EVENTS.batch = batch;
+  const b = await s.checkout({ resume: [a.resume] });
+  assert.equal(b.status, 200);
+  // A request that died before opening its page is ignored after two minutes.
+  s.db.raw.exec("UPDATE sd_payment_pages SET state='closed'");
+  s.db.raw.prepare("INSERT INTO sd_payment_pages(claim,buyer,state,created) VALUES('dead',?,'starting',unixepoch())").run(identity(email, s.env.SD_IDENTITY_KEY));
+  assert.equal((await s.checkout()).error, 'session_open');
+  s.db.raw.exec("UPDATE sd_payment_pages SET created=created-121 WHERE claim='dead'");
+  assert.equal((await s.checkout()).status, 200);
+});
+test('the session id is saved for the page and the first order together', async () => {
+  const s = shopper();
+  const { batch } = s.env.ORDER_EVENTS;
+  let n = 0;
+  // The first batch reserves the page, the second saves the session.
+  s.env.ORDER_EVENTS.batch = async (list) => batch(++n === 2 ? [...list, { now() { throw Error('D1 down'); } }] : list);
+  assert.equal((await s.checkout()).status, 503);
+  assert.equal(s.db.raw.prepare('SELECT session FROM sd_payment_pages').get().session, null);
+  assert.equal(s.db.raw.prepare('SELECT session FROM sd_first_orders').get().session, null);
+  s.env.ORDER_EVENTS.batch = batch;
+  const t = shopper();
+  await t.checkout();
+  assert.equal(
+    t.db.raw.prepare('SELECT session FROM sd_payment_pages').get().session,
+    t.db.raw.prepare('SELECT session FROM sd_first_orders').get().session,
+  );
+});
+test('a code whose page expired by itself is dropped, so the next order is not called paid', async () => {
+  for (const repeat of [false, true]) {
+    const s = shopper();
+    if (repeat) s.returning();
+    const a = await s.checkout();
+    const [open] = s.payable();
+    s.sessions.set(open, { ...s.sessions.get(open), status: 'expired' });
+    const b = await s.checkout({ resume: [a.resume] });
+    assert.deepEqual(b.closed, [a.resume]);
+    assert.equal(b.replaced, a.resume);
+  }
 });

@@ -2,7 +2,7 @@ import { catalog, catalogSnapshot, getTaxCode } from './catalog.mjs';
 import { CODE, RULE, totals, couponAllowed } from './offer-policy.mjs';
 import { getCustomerShippingQuote } from './shipping.mjs';
 import { reviewRuidoCart } from './ruido-review.mjs';
-import { emailOf, identity, buyerState, reserve, release, bindSession, stripeCall } from './first-orders.mjs';
+import { emailOf, identity, buyerState, reserve, release, stripeCall } from './first-orders.mjs';
 import { findPages, startPage, openPage, replacePage, bindPage, closePage } from './payment-pages.mjs';
 
 const validAddress = (s, min, max) =>
@@ -105,12 +105,13 @@ export async function offerCheckout({ items, destination, payload, env, request,
     return reject('address_required', 400);
   const email = emailOf(payload.email);
   if (!email) return reject('email_required', 400);
-  // Codes of the old payment pages closed here, so the shop can drop their links even if the new one fails.
-  // `replaced` is for shop pages loaded before `closed` existed.
+  // If a checkout fails after closing old payment pages, the shop drops their links and keeps `code`,
+  // which stands in for them: a slower request that still holds an old code cannot open a second page.
   const closed = [];
-  const failed = (reason, status, extra) =>
-    reply({ error: reason, ...extra, ...(closed.length && { replaced: closed[0], closed }) }, status);
   let page;
+  let code;
+  const failed = (reason, status, extra) =>
+    reply({ error: reason, ...extra, ...(closed.length && { closed, code }) }, status);
   try {
     const buyer = identity(email, env.SD_IDENTITY_KEY);
     // `resume` lists the private claims given to this browser for payment pages it opened.
@@ -172,12 +173,23 @@ export async function offerCheckout({ items, destination, payload, env, request,
       return reject('requote');
     page = await startPage(env.ORDER_EVENTS, buyer, pages.ends);
     if (!page) return reject('session_open');
+    code = page;
     for (const old of pages.replaceable) {
       const now = await replacePage(env.ORDER_EVENTS, old, key, request);
       if (now === 'paid') return alreadyPaid(old);
       if (now === 'open') return failed('session_open', 409);
       closed.push(old.claim);
     }
+    // Never attach an existing customer's payment methods based on an unverified email.
+    const customer = await stripeCall(
+      key,
+      request,
+      'customers',
+      customerForm(email, destination, payload.destination),
+      'sd-email-' + page,
+    );
+    if (!/^cus_[a-zA-Z0-9]+$/.test(customer.id) || emailOf(customer.email) !== email)
+      throw Error('Customer mismatch');
     if (!(await openPage(env.ORDER_EVENTS, buyer, page))) return failed('session_open', 409);
     if (state === 'pending') {
       // Only the page seen at the start may be closed, never one opened since.
@@ -191,22 +203,6 @@ export async function offerCheckout({ items, destination, payload, env, request,
     }
     const claim = state === 'paid' ? null : await reserve(env.ORDER_EVENTS, buyer, page);
     if (state !== 'paid' && !claim) return failed('session_open', 409);
-    // Never attach an existing customer's payment methods based on an unverified email.
-    let customer;
-    try {
-      customer = await stripeCall(
-        key,
-        request,
-        'customers',
-        customerForm(email, destination, payload.destination),
-        'sd-email-' + page,
-      );
-      if (!/^cus_[a-zA-Z0-9]+$/.test(customer.id) || emailOf(customer.email) !== email)
-        throw Error('Customer mismatch');
-    } catch (err) {
-      if (claim) await release(env.ORDER_EVENTS, claim);
-      throw err;
-    }
     const ref = crypto.randomUUID();
     const form = checkoutForm(items, destination, offer, {
       ref,
@@ -217,7 +213,6 @@ export async function offerCheckout({ items, destination, payload, env, request,
       now: Math.floor(Date.now() / 1000),
     });
     let session;
-    const opened = page;
     // From here Stripe may hold a payable page, so the record stays unless Stripe clearly refused.
     page = undefined;
     try {
@@ -226,17 +221,16 @@ export async function offerCheckout({ items, destination, payload, env, request,
         request,
         'checkout/sessions',
         form,
-        'sd-checkout-' + opened,
+        'sd-checkout-' + code,
       );
     } catch (error) {
-      if (error.rejected) page = opened;
+      if (error.rejected) page = code;
       if (claim && error.rejected) await release(env.ORDER_EVENTS, claim);
       throw error;
     }
     if (!new RegExp('^cs_' + (live ? 'live' : 'test') + '_[a-zA-Z0-9_-]+$').test(session.id))
       throw Error('Session mismatch');
-    await bindPage(env.ORDER_EVENTS, opened, session.id);
-    if (claim) await bindSession(env.ORDER_EVENTS, claim, session.id);
+    await bindPage(env.ORDER_EVENTS, code, session.id, Boolean(claim));
     const url = new URL(session.url);
     if (
       url.origin !== 'https://checkout.stripe.com' ||
@@ -257,7 +251,9 @@ export async function offerCheckout({ items, destination, payload, env, request,
       session.shipping_options[0].shipping_amount !== offer.shipping
     )
       throw Error('Session quote mismatch');
-    return reply({ url: url.href, resume: opened, replaced: closed[0] ?? null, closed, ref, ...amounts });
+    // Every older code now leads to this page. `replaced` is for shop pages loaded before `closed` existed.
+    const dropped = [...new Set([...closed, ...pages.known])];
+    return reply({ url: url.href, resume: code, replaced: dropped[0] ?? null, closed: dropped, ref, ...amounts });
   } catch {
     return failed('offers_unavailable', 503);
   } finally {

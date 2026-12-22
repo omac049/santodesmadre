@@ -87,15 +87,6 @@ export async function reserve(db, buyer, claim) {
     .first();
   return row?.claim;
 }
-export async function bindSession(db, claim, id) {
-  const row = await db
-    .prepare(
-      "UPDATE sd_first_orders SET session=? WHERE claim=? AND state='pending' AND session IS NULL RETURNING claim",
-    )
-    .bind(id, claim)
-    .first();
-  if (!row) throw Error('Reservation changed');
-}
 // A paid order counts once even if subsequent fulfillment goes to review or is refunded.
 export async function recordPaidBuyer(env, session) {
   const db = env.ORDER_EVENTS;
