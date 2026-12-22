@@ -23,13 +23,14 @@ export default {
     const path = new URL(req.url).pathname;
     if (path === '/api/activity')
       return activity(req, env).catch(() => new Response(null, { status: 503 }));
+    const copy = path === '/api/stripe-webhook' ? req.clone() : null;
     const res = await handleLive(req, env);
-    alertAfterWebhook(path, res, env, ctx);
+    if (copy) alertAfterWebhook(copy, res, env, ctx);
     return res;
   },
   async scheduled(event, env) {
     if (event.cron === ALERT_CRON) {
-      await sendOrderAlerts(env, { settledFor: 120 });
+      await sendOrderAlerts(env);
       return;
     }
     if (env.SHOP_METRICS === 'enabled')

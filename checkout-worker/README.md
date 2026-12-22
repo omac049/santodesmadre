@@ -59,7 +59,7 @@ The new shop page works with the previous Worker, and the previous shop page wor
 
 - The alert goes out right after Stripe's webhook has been answered, so it can't delay or change an order. A run every 10 minutes retries failed alerts for up to 7 days, waiting 5 minutes and then longer between tries.
 - `sd_order_alerts` (migration 0007) records which orders were alerted. The migration marks existing orders as already sent. Resend also refuses to send the same order's alert twice within 24 hours.
-- Failures are logged as `order_alert_failed` with Resend's error code.
+- Failures are logged as `order_alert_failed` with Resend's error code. `order_alert_unrecorded` means the email went out but saving that failed.
 - Alerts are off, and nothing else changes, until both `RESEND_API_KEY` and `ALERT_EMAIL_TO` are set.
 
 Email goes through [Resend](https://resend.com) because the domain's DNS is at GoDaddy, and Cloudflare's own email service needs Cloudflare DNS (checked 2026-12-22).

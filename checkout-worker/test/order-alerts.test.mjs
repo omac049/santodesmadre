@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync, readdirSync } from 'node:fs';
-import { ALERT_CRON, alertAfterWebhook, orderStatus, sendOrderAlerts } from '../src/order-alerts.mjs';
+import { deriveExternalId } from '../src/fulfillment.mjs';
+import { ALERT_CRON, orderStatus, sendOrderAlerts } from '../src/order-alerts.mjs';
 
 const migrations = new URL('../migrations/', import.meta.url);
 const read = (file) => readFileSync(new URL(file, migrations), 'utf8');
@@ -22,7 +23,8 @@ function database({ before = () => {} } = {}) {
   });
   return { raw, prepare: (sql) => prepare(sql) };
 }
-const log = (raw, outcome, reason = null, id = ORDER, age = '-0 seconds') =>
+// Old enough for the schedule unless a test says otherwise.
+const log = (raw, outcome, reason = null, id = ORDER, age = '-3 minutes') =>
   raw.prepare(
     "INSERT INTO order_events (session_id, event_id, outcome, reason, created_at) VALUES (?, 'evt_1', ?, ?, strftime('%Y-%m-%dT%H:%M:%fZ', 'now', ?))",
   ).run(id, outcome, reason, age);
@@ -55,7 +57,7 @@ function setup(options) {
     RESEND_API_KEY: 're_fixture',
     ALERT_EMAIL_TO: 'owner@example.com',
   };
-  return { raw: db.raw, env, mail, api, request, run: (o) => sendOrderAlerts(env, { request, ...o }) };
+  return { raw: db.raw, env, mail, api, request, run: () => sendOrderAlerts(env, request) };
 }
 
 test('emails the owner once per order, without customer details', async () => {
@@ -131,10 +133,10 @@ test('still alerts when Stripe cannot be reached', async () => {
 
 test('the schedule leaves an order alone while its webhook may still be running', async () => {
   const { raw, run } = setup();
-  log(raw, 'received');
-  assert.equal(await run({ settledFor: 120 }), 0);
-  log(raw, 'received', null, 'cs_live_olderorder', '-3 minutes');
-  assert.equal(await run({ settledFor: 120 }), 1);
+  log(raw, 'received', null, ORDER, '-0 seconds');
+  assert.equal(await run(), 0);
+  log(raw, 'received', null, 'cs_live_olderorder');
+  assert.equal(await run(), 1);
 });
 
 test('turning alerts on stays quiet about earlier orders', async () => {
@@ -155,29 +157,67 @@ test('describes what the order needs', () => {
   assert.equal(label(['received'], ['review_required', 'shipping_undercharged']), 'has a problem');
   assert.equal(label(['received'], ['draft'], ['confirmed', 'pending']), 'confirmed');
   assert.equal(label(['received'], ['draft'], ['refunded'], ['printful_canceled']), 'refunded, disputed or canceled');
+  assert.equal(label(['received'], ['draft'], ['confirmed'], ['printful_hold']), 'has a problem');
+  assert.equal(label(['received'], ['draft'], ['confirmed'], ['printful_hold'], ['printful_shipped']), 'shipped');
 });
 
-test('only a successful Stripe webhook triggers an alert, and only when configured', async () => {
-  const { raw, env, mail, request } = setup();
+test('a late alert includes what Printful has reported since', async () => {
+  for (const [outcome, label] of [
+    ['printful_canceled', 'refunded, disputed or canceled'],
+    ['printful_hold', 'has a problem'],
+    ['printful_failed', 'has a problem'],
+    ['printful_shipped', 'shipped'],
+  ]) {
+    const { raw, mail, run } = setup();
+    log(raw, 'received');
+    log(raw, 'draft');
+    log(raw, outcome, null, await deriveExternalId(ORDER));
+    await run();
+    assert.equal(mail[0].subject, `New order $36.55: ${label}`);
+  }
+});
+
+test('an order that may already be at Printful is never offered for approval', async () => {
+  const { raw, mail, run } = setup();
   log(raw, 'received');
-  const jobs = [];
-  const ctx = { waitUntil: (job) => jobs.push(job) };
-  alertAfterWebhook('/api/checkout', new Response(), env, ctx, request);
-  alertAfterWebhook('/api/stripe-webhook', new Response('', { status: 503 }), env, ctx, request);
-  alertAfterWebhook('/api/stripe-webhook', new Response(), { ...env, ALERT_EMAIL_TO: '' }, ctx, request);
-  assert.equal(jobs.length, 0);
-  // A missing table must never surface in the webhook.
+  log(raw, 'draft');
+  raw.prepare("INSERT INTO confirmation_claims (session_id, external_id) VALUES (?, 'x')").run(ORDER);
+  await run();
+  assert.equal(mail[0].subject, 'New order $36.55: check it in Printful');
+});
+
+test('unrecognized item text is not copied into the email', async () => {
+  const { raw, mail, api, run } = setup();
+  api.stripe = () => Response.json({ livemode: true, metadata: { item_0: 'Jane 100 Main St:1', item_1: 'tee-m:Jane' } });
+  log(raw, 'received');
+  await run();
+  assert.match(mail[0].text, /- Unknown item\n- Unknown item/);
+  assert.doesNotMatch(mail[0].text, /Jane/);
+});
+
+test('one order that cannot be recorded does not stop the others', async () => {
+  const { raw, env, mail, run } = setup();
+  log(raw, 'received');
+  log(raw, 'received', null, 'cs_live_secondorder');
+  const { prepare } = env.ORDER_EVENTS;
+  let failed = false;
+  env.ORDER_EVENTS.prepare = (sql) => {
+    if (sql.startsWith('UPDATE sd_order_alerts') && !failed) {
+      failed = true;
+      throw Error('database unavailable');
+    }
+    return prepare(sql);
+  };
+  const errors = [];
   const original = console.error;
-  console.error = () => {};
+  console.error = (line) => errors.push(line);
   try {
-    alertAfterWebhook('/api/stripe-webhook', new Response(), { ...env, ORDER_EVENTS: { prepare() { throw Error('no table'); } } }, ctx, request);
-    await jobs.pop();
+    assert.equal(await run(), 1);
   } finally {
     console.error = original;
   }
-  alertAfterWebhook('/api/stripe-webhook', new Response('', { status: 202 }), env, ctx, request);
-  await Promise.all(jobs);
-  assert.equal(mail.length, 1);
+  assert.equal(mail.length, 2);
+  assert.match(errors.join(), /order_alert_unrecorded/);
 });
 
 test('the alert schedule matches the live configuration', async () => {
