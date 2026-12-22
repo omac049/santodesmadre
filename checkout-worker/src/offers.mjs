@@ -3,6 +3,7 @@ import { CODE, RULE, totals, couponAllowed } from './offer-policy.mjs';
 import { getCustomerShippingQuote } from './shipping.mjs';
 import { reviewRuidoCart } from './ruido-review.mjs';
 import { emailOf, identity, buyerState, reserve, release, bindSession, stripeCall } from './first-orders.mjs';
+import { findPages, startPage, openPage, replacePage, bindPage, closePage } from './payment-pages.mjs';
 
 const validAddress = (s, min, max) =>
   typeof s === 'string' && s.trim().length >= min && s.length <= max && !/[\x00-\x1f\x7f]/.test(s);
@@ -104,20 +105,28 @@ export async function offerCheckout({ items, destination, payload, env, request,
     return reject('address_required', 400);
   const email = emailOf(payload.email);
   if (!email) return reject('email_required', 400);
-  // Set once an old payment page is closed, so the shop can drop its link even if the new one fails.
-  let replaced = null;
-  const failed = (reason, status) => reply({ error: reason, ...(replaced && { replaced }) }, status);
+  // Codes of the old payment pages closed here, so the shop can drop their links even if the new one fails.
+  // `replaced` is for shop pages loaded before `closed` existed.
+  const closed = [];
+  const failed = (reason, status, extra) =>
+    reply({ error: reason, ...extra, ...(closed.length && { replaced: closed[0], closed }) }, status);
+  let page;
   try {
     const buyer = identity(email, env.SD_IDENTITY_KEY);
     // `resume` lists the private claims given to this browser for payment pages it opened.
     // An email address alone never closes a payment page.
-    const resume = Array.isArray(payload.resume) ? payload.resume.slice(0, 8) : [];
+    const resume = Array.isArray(payload.resume)
+      ? payload.resume.slice(0, 8).filter((code) => typeof code === 'string' && code.length <= 64)
+      : [];
     const owns = (hold) => Boolean(hold.claim) && resume.includes(hold.claim);
-    const alreadyPaid = (hold) => reply({ error: 'already_paid', resume: hold.claim }, 409);
+    const alreadyPaid = (hold) => failed('already_paid', 409, { resume: hold.claim });
     let hold = await buyerState(env, buyer, key, request);
     // That page was just paid. Stop here so the same bag is not charged twice.
     if (hold.state === 'paid' && owns(hold)) return alreadyPaid(hold);
     if (hold.state === 'pending' && !owns(hold)) return reject('session_open');
+    const pages = await findPages(env, buyer, resume, key, request);
+    if (pages.paid) return alreadyPaid({ claim: pages.paid });
+    if (pages.blocked) return reject('session_open');
     let { state } = hold;
     if (coupon && state === 'paid') return reject('coupon_unavailable');
     const couponId = env.SD_COUPON_ID;
@@ -161,17 +170,26 @@ export async function offerCheckout({ items, destination, payload, env, request,
       payload.expected_shipping !== offer.shipping
     )
       return reject('requote');
+    page = await startPage(env.ORDER_EVENTS, buyer, pages.ends);
+    if (!page) return reject('session_open');
+    for (const old of pages.replaceable) {
+      const now = await replacePage(env.ORDER_EVENTS, old, key, request);
+      if (now === 'paid') return alreadyPaid(old);
+      if (now === 'open') return failed('session_open', 409);
+      closed.push(old.claim);
+    }
+    if (!(await openPage(env.ORDER_EVENTS, buyer, page))) return failed('session_open', 409);
     if (state === 'pending') {
       // Only the page seen at the start may be closed, never one opened since.
       const old = hold.claim;
       hold = await buyerState(env, buyer, key, request, { replace: old });
       if (hold.state === 'paid' && owns(hold)) return alreadyPaid(hold);
       // Another tab replaced it first, or the old page could not be closed.
-      if (hold.state) return reject('session_open');
-      replaced = old;
+      if (hold.state) return failed('session_open', 409);
+      if (!closed.includes(old)) closed.push(old);
       state = undefined;
     }
-    const claim = state === 'paid' ? null : await reserve(env.ORDER_EVENTS, buyer);
+    const claim = state === 'paid' ? null : await reserve(env.ORDER_EVENTS, buyer, page);
     if (state !== 'paid' && !claim) return failed('session_open', 409);
     // Never attach an existing customer's payment methods based on an unverified email.
     let customer;
@@ -181,7 +199,7 @@ export async function offerCheckout({ items, destination, payload, env, request,
         request,
         'customers',
         customerForm(email, destination, payload.destination),
-        'sd-email-' + (claim || crypto.randomUUID()),
+        'sd-email-' + page,
       );
       if (!/^cus_[a-zA-Z0-9]+$/.test(customer.id) || emailOf(customer.email) !== email)
         throw Error('Customer mismatch');
@@ -199,20 +217,25 @@ export async function offerCheckout({ items, destination, payload, env, request,
       now: Math.floor(Date.now() / 1000),
     });
     let session;
+    const opened = page;
+    // From here Stripe may hold a payable page, so the record stays unless Stripe clearly refused.
+    page = undefined;
     try {
       session = await stripeCall(
         key,
         request,
         'checkout/sessions',
         form,
-        'sd-checkout-' + (claim || crypto.randomUUID()),
+        'sd-checkout-' + opened,
       );
     } catch (error) {
+      if (error.rejected) page = opened;
       if (claim && error.rejected) await release(env.ORDER_EVENTS, claim);
       throw error;
     }
     if (!new RegExp('^cs_' + (live ? 'live' : 'test') + '_[a-zA-Z0-9_-]+$').test(session.id))
       throw Error('Session mismatch');
+    await bindPage(env.ORDER_EVENTS, opened, session.id);
     if (claim) await bindSession(env.ORDER_EVENTS, claim, session.id);
     const url = new URL(session.url);
     if (
@@ -234,8 +257,10 @@ export async function offerCheckout({ items, destination, payload, env, request,
       session.shipping_options[0].shipping_amount !== offer.shipping
     )
       throw Error('Session quote mismatch');
-    return reply({ url: url.href, resume: claim || null, replaced, ref, ...amounts });
+    return reply({ url: url.href, resume: opened, replaced: closed[0] ?? null, closed, ref, ...amounts });
   } catch {
     return failed('offers_unavailable', 503);
+  } finally {
+    if (page) await closePage(env.ORDER_EVENTS, page).catch(() => {});
   }
 }

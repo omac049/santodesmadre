@@ -41,7 +41,26 @@ export async function release(db, claim) {
   await db.prepare("DELETE FROM sd_first_orders WHERE claim=? AND state='pending'").bind(claim).run();
 }
 // Stripe sessions last 35 minutes. After an hour, one whose creation never returned a URL cannot be paid.
-const UNBOUND_HOLD_SECONDS = 3600;
+export const UNBOUND_HOLD_SECONDS = 3600;
+// Returns 'open', 'paid' or 'closed'. With `close`, an unpaid page is expired first.
+// Stripe decides: a missing webhook or clock drift cannot by itself reopen a paid checkout.
+export async function sessionState(key, request, id, close = false) {
+  const path = 'checkout/sessions/' + encodeURIComponent(id);
+  let session = await stripeCall(key, request, path);
+  if (session.id !== id) throw Error('Invalid session');
+  if (close && session.status === 'open' && session.payment_status === 'unpaid') {
+    try {
+      session = await stripeCall(key, request, path + '/expire', {});
+    } catch (error) {
+      if (!error.rejected) throw error;
+      // Stripe refuses if the session was just paid or already expired. Trust its current status.
+      session = await stripeCall(key, request, path);
+    }
+    if (session.id !== id) throw Error('Invalid session');
+  }
+  if (session.payment_status === 'paid') return 'paid';
+  return session.status === 'expired' && session.payment_status === 'unpaid' ? 'closed' : 'open';
+}
 const current = (row) => ({ state: row?.state, claim: row?.claim });
 // Returns the buyer's state and the claim it belongs to. Pass `replace` with a claim to close that
 // claim's unpaid payment page. A reservation made since then is never touched.
@@ -50,34 +69,16 @@ export async function buyerState(env, buyer, key, request, { replace } = {}) {
   const row = await find(db, buyer);
   if (!row || row.state === 'paid') return current(row);
   if (row.session) {
-    // A missing webhook or clock drift cannot by itself reopen a paid reservation.
-    const path = 'checkout/sessions/' + encodeURIComponent(row.session);
-    let session = await stripeCall(key, request, path);
-    if (session.id !== row.session) throw Error('Invalid session');
-    if (replace && replace === row.claim && session.status === 'open' && session.payment_status === 'unpaid') {
-      // The shopper came back to change something. Close the old payment page so only one can be paid.
-      try {
-        session = await stripeCall(key, request, path + '/expire', {});
-      } catch (error) {
-        if (!error.rejected) throw error;
-        // Stripe refuses if the session was just paid or already expired. Trust its current status.
-        session = await stripeCall(key, request, path);
-      }
-      if (session.id !== row.session) throw Error('Invalid session');
-    }
-    if (session.status === 'expired' && session.payment_status === 'unpaid') {
-      await release(db, row.claim);
-      return current(await find(db, buyer));
-    }
-    if (session.payment_status === 'paid') return { state: 'paid', claim: row.claim };
-  } else if (row.created < Math.floor(Date.now() / 1000) - UNBOUND_HOLD_SECONDS) {
-    await release(db, row.claim);
-    return current(await find(db, buyer));
+    const state = await sessionState(key, request, row.session, Boolean(replace) && replace === row.claim);
+    if (state === 'paid') return { state, claim: row.claim };
+    if (state === 'open') return current(row);
+  } else if (row.created >= Math.floor(Date.now() / 1000) - UNBOUND_HOLD_SECONDS) {
+    return current(row);
   }
-  return current(row);
+  await release(db, row.claim);
+  return current(await find(db, buyer));
 }
-export async function reserve(db, buyer) {
-  const claim = crypto.randomUUID();
+export async function reserve(db, buyer, claim) {
   const row = await db
     .prepare(
       "INSERT INTO sd_first_orders(buyer,claim,state,created) VALUES(?,?,'pending',unixepoch()) ON CONFLICT(buyer) DO NOTHING RETURNING claim",
