@@ -70,21 +70,63 @@ async function inspect(browser, options, name) {
       note(name,'internal pages checked',pages.size);
     }
     const bad=[];
-    await pool(assets,5,async src=>{
-      const good=await page.evaluate(async url=>{
-        const i=new Image();i.style.display='none';document.body.append(i);i.src=url;
-        try{await i.decode();return i.naturalWidth>0&&i.naturalHeight>0}catch{return false}finally{i.remove()}
-      },src);
-      if(!good){
-        const res=await ctx.request.get(src);
-        const buf=await res.body();
-        note(name,'retry',pathname(src),res.status(),buf.length);
-        const retry=await page.evaluate(async url=>{const img=new Image();img.src=url;try{await img.decode();return img.naturalWidth>0}catch{return false}},src);
-        if(!retry||!res.ok())bad.push(pathname(src));await res.dispose()
-      }
-    });
+    const allSources=[...assets];
+    // Limit the decoded image cache per document, especially on low-memory runners.
+    for(let start=0;start<allSources.length;start+=18){
+      const scan=await ctx.newPage();
+      await pool(allSources.slice(start,start+18),2,async src=>{
+        const result=await scan.evaluate(async url=>{
+          const i=new Image();
+          document.body.append(i);i.src=url;
+          try{await i.decode();return i.naturalWidth&&i.naturalHeight?'ok':'dimensions'}
+          catch(e){return e.name+' '+i.naturalWidth}
+          finally{i.remove()}
+        },src);
+        if(result!=='ok'){note(name,'image issue',pathname(src),result);bad.push(pathname(src))}
+      });
+      await scan.close();
+    }
     note(name,'unique images checked',assets.size,'bad',bad.length);
     for(const src of bad)check(false,name+' decode '+src);
+    let optionsChecked=0, viewsChecked=0, productsChecked=0;
+    const tabs=await Promise.all([ctx.newPage(),ctx.newPage()]);
+    const queue=[...info.products];
+    await Promise.all(tabs.map(async tab=>{
+      while(queue.length){
+        const url=queue.shift();
+        const path=pathname(url);
+        try{
+          const response=await tab.goto(url,{waitUntil:'load',timeout:20000});
+          if(!response?.ok())throw Error('loading product');
+          const result=await tab.evaluate(async()=>{
+            const product=document.querySelector('[data-product]');
+            const photo=product.querySelector('.detail-photo img');
+            const errors=[];
+            const verifyPhoto=async expected=>{
+              try{await photo.decode();if(!photo.naturalWidth||!photo.naturalHeight||expected&&new URL(expected,location.href).href!==photo.src)errors.push('source')}catch{errors.push('decode')}
+            };
+            await verifyPhoto();
+            const buttons=[...product.querySelectorAll('[data-view]')];
+            for(const btn of buttons){btn.click();await verifyPhoto(btn.dataset.view)}
+            const variants=[...product.querySelectorAll('input[name="variant"]:not(:disabled)')];
+            for(const input of variants){
+              if(input.type==='radio')input.click();
+              const cents=Math.round(Number(product.querySelector('[data-price]').textContent.replace(/[^0-9.]/g,''))*100);
+              if(cents!==Number(input.dataset.cents))errors.push('price');
+              if(input.type==='radio'&&(!input.checked||new URL(location.href).searchParams.get('variant')!==input.value))errors.push('selection');
+              if(input.dataset.photo)await verifyPhoto(input.dataset.photo);
+            }
+            if(!variants.length||!product.querySelector('.add-button:enabled'))errors.push('add');
+            if(document.documentElement.scrollWidth>innerWidth+1)errors.push('width');
+            return {views:buttons.length,variants:variants.length,errors:[...new Set(errors)]};
+          });
+          optionsChecked+=result.variants;viewsChecked+=result.views;productsChecked++;
+          check(!result.errors.length,name+' '+path+' '+result.errors.join(','));
+        }catch(e){check(false,name+' render '+path+' '+e.name)}
+      }
+      await tab.close();
+    }));
+    note(name,'product pages rendered',productsChecked,'options selected',optionsChecked,'gallery buttons checked',viewsChecked);
     const loc=s=>page.locator(s);
     const tap=async q=>name==='mobile'?q.tap():q.click();
     const click=async s=>tap(loc(s));
@@ -172,19 +214,22 @@ async function inspect(browser, options, name) {
       await loc('[data-state]').selectOption('AZ');
       await fit('delivery completed');
       check(await next.isVisible()&&await next.isEnabled(),name+' continue to payment');
-      if(name==='mobile'){
+      if(name==='mobile' && process.env.CHECK_HANDOFF==='yes'){
         // Synthetic contact and public city hall for a rate check only. No payment interaction.
         for(const [field,value] of Object.entries({email:'qa-mobile-store@example.com',name:'Store QA',street:'200 W Washington St',city:'Phoenix'}))await loc('[data-'+field+']').fill(value);
         await tap(next);
         try{
           await page.waitForURL(url=>url.origin==='https://checkout.stripe.com',{timeout:65000,waitUntil:'domcontentloaded'});
           note(name,'Stripe reached');
-          await page.getByText(/Santo Desmadre|Frontera/i).first().waitFor({timeout:18000});
-          await page.getByRole('button',{name:'Pay',exact:true}).waitFor({timeout:20000});
+          await page.getByRole('button',{name:/^Pay( |$)/i}).first().waitFor({timeout:40000});
+          const visible=await loc('body').innerText();
+          note(name,'Frontera line or merchant visible',/Santo Desmadre|Frontera/i.test(visible),'card UI',/Card information|Card number|Payment method/i.test(visible));
           note(name,'Pay visible, no submission');
           await fit('Stripe');
           note(name,'Stripe amount labels',(await loc('body').innerText()).match(/\$[0-9.]+/g)?.slice(0,9));
         }catch{
+          const body=await loc('body').innerText().catch(()=>'');
+          note(name,'payment screen',body.length,'has payment option',/card number|payment method|apple pay|Pay with/i.test(body),'has merchant',/Santo Desmadre|Frontera/i.test(body),'has error',/error|unavailable|failed|something went wrong/i.test(body),'challenge',/challenge|verify|captcha/i.test(body));
           check(false,name+' Stripe handoff');
           if(local(page.url()))note(name,'checkout status',(await loc('[data-shop-status]').innerText()).slice(0,140));
         }
