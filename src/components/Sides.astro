@@ -9,7 +9,10 @@ import '../styles/sides.css';
 
 const newTees = [55, 58, 56, 57, 60, 59, 61, 62, 63, 64, 65, 66];
 const tribute = [67, 68, 69];
-const features = [...tribute, ...newTees, 1, 2, 14, 18, 11, 16, 25, 31, 33, 46, 47];
+const coqui = [70, 71, 72, 73, 74, 75];
+const fiebre = [76, 77, 78, 79, 80, 81];
+const drop = coqui.flatMap((id, i) => [id, fiebre[i]]);
+const features = [...drop, ...tribute, ...newTees, 1, 2, 14, 18, 11, 16, 25, 31, 33, 46, 47];
 const getCard = (id: number) => {
   const key = 'str-' + String(id).padStart(2, '0');
   const card = cards.find(p => p.key === key);
@@ -19,7 +22,7 @@ const getCard = (id: number) => {
 const vinyl = [1, 14, 31, 47];
 const featured = features.map(n => {
   const p = getCard(n);
-  const tags = tribute.includes(n) ? ['tu-lugar'] : newTees.includes(n) ? ['new'] : [vinyl.includes(n) ? 'vinyl' : 'lucha'];
+  const tags = coqui.includes(n) ? ['coqui', 'new'] : fiebre.includes(n) ? ['bendita-fiebre', 'new'] : tribute.includes(n) ? ['tu-lugar'] : newTees.includes(n) ? ['new'] : [vinyl.includes(n) ? 'vinyl' : 'lucha'];
   if ([60,63,64].includes(n)) tags.push('vinyl');
   if (p.group === 'Tees') tags.push('tees');
   if (fromPrice(p) < 4000) tags.push('under');
@@ -58,7 +61,7 @@ if (/@(cover|url|prices)\d+@/.test(hero)) throw new Error('Unresolved sleeve art
     <div class="sectionhead"><div><p class="eyebrow">Side A &nbsp;/&nbsp; Santo Desmadre</p><h2>Shop the collection<span>.</span></h2></div><a class="more" href="#shop">All {cards.length} pieces ↗</a></div>
     <div class="promo"><div><p class="eyebrow">Your Mix</p><h3 id="hook">Which pieces fit your style?</h3></div><button id="personal">Find my fit ↗</button><button id="favorites">♡ Saved (0)</button></div>
     <div id="tu-lugar-sigue-aqui" style="scroll-margin-top: 7rem" class="filters" role="group" aria-label="Browse the designs">
-      {['All','Tu Lugar Sigue Aquí','New tees','Vinyl','Lucha','Tees','Under $40'].map((label,i)=><button data-filter={['all','tu-lugar','new','vinyl','lucha','tees','under'][i]} aria-pressed={i===0?'true':'false'}>{label}</button>)}
+      {['All','Coquí','Bendita Fiebre','Tu Lugar Sigue Aquí','New tees','Vinyl','Lucha','Tees','Under $40'].map((label,i)=><button data-filter={['all','coqui','bendita-fiebre','tu-lugar','new','vinyl','lucha','tees','under'][i]} aria-pressed={i===0?'true':'false'}>{label}</button>)}
     </div>
     <div class="grid">
       {featured.map(({p,tags},i)=><article class="item" data-kind={tags}>
@@ -94,7 +97,7 @@ if (/@(cover|url|prices)\d+@/.test(hero)) throw new Error('Unresolved sleeve art
 <p id="note" aria-live="polite"></p>
 <form id="fit" hidden>
 <fieldset><legend>01 &nbsp; Pick a graphic</legend>
-<div class="radios"><label><input type="radio" value="" name="design" checked><span>All designs</span></label><label><input type="radio" value="new" name="design"><span>New tees</span></label><label><input type="radio" value="vinyl" name="design"><span>Vinyl</span></label><label><input type="radio" value="lucha" name="design"><span>Lucha</span></label></div></fieldset>
+<div class="radios"><label><input type="radio" value="" name="design" checked><span>All designs</span></label><label><input type="radio" value="coqui" name="design"><span>Coquí</span></label><label><input type="radio" value="bendita-fiebre" name="design"><span>Bendita Fiebre</span></label><label><input type="radio" value="new" name="design"><span>New tees</span></label><label><input type="radio" value="vinyl" name="design"><span>Vinyl</span></label><label><input type="radio" value="lucha" name="design"><span>Lucha</span></label></div></fieldset>
 <label class="field">02 &nbsp; What are you after?
 <select name="type"><option value="">All pieces in the mix</option><option value="tees">Graphic tees</option><option value="jerseys">Jerseys</option><option value="hoodies">Hoodies &amp; crewnecks</option><option value="jackets">Jackets</option><option value="tops">Tanks &amp; long sleeves</option><option value="bottoms">Shorts &amp; joggers</option><option value="extras">Accessories &amp; extras</option></select></label>
 <div class="fields"><label class="field">03 &nbsp; Clothing size<select name="size"><option value="">Any size</option><option>2XS</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option><option>4XL</option><option>5XL</option><option>6XL</option></select></label>

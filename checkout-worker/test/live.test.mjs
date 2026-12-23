@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createHmac } from 'node:crypto';
+import { createHmac, randomUUID } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import { handleLive, isFullRefund, verifyPrintfulSignature } from '../src/live.mjs';
@@ -81,18 +81,18 @@ const liveSession = (id = 'cs_live_order123456') => ({
   collected_information: {
     shipping_details: {
       name: 'Live Test Buyer',
-      address: { line1: '100 Central Ave', city: 'Phoenix', state: 'AZ', postal_code: '85001', country: 'US' },
+      address: { line1: '1 Example Road', city: 'Phoenix', state: 'AZ', postal_code: '85001', country: 'US' },
     },
   },
-  customer_details: { email: 'buyer@example.com' },
+  customer_details: { email: 'buyer@example.invalid' },
 });
 
 const baseEnv = (db) => ({
-  STRIPE_LIVE_SECRET_KEY: 'sk_live_fixture',
-  STRIPE_LIVE_WEBHOOK_SECRET: 'whsec_live_fixture',
-  PRINTFUL_API_KEY: 'printful_fixture',
-  PRINTFUL_WEBHOOK_SECRET: 'pf_hook_secret',
-  ADMIN_API_TOKEN: 'admin_token_fixture',
+  STRIPE_LIVE_SECRET_KEY: 'sk_live_mock_' + randomUUID(),
+  STRIPE_LIVE_WEBHOOK_SECRET: randomUUID(),
+  PRINTFUL_API_KEY: randomUUID(),
+  PRINTFUL_WEBHOOK_SECRET: randomUUID(),
+  ADMIN_API_TOKEN: randomUUID(),
   LIVE_AUTOMATIC_FULFILLMENT: 'true',
   ORDER_EVENTS: db,
 });
@@ -108,7 +108,7 @@ test('live checkout rejects test keys, enforces origin, sets tax codes, and crea
     });
 
   // Refuses test keys and untrusted origins.
-  assert.equal((await handleLive(makeReq({ items: [{ id: 'tee-m', quantity: 1 }] }), { ...env, STRIPE_LIVE_SECRET_KEY: 'sk_test_nope' })).status, 503);
+  assert.equal((await handleLive(makeReq({ items: [{ id: 'tee-m', quantity: 1 }] }), { ...env, STRIPE_LIVE_SECRET_KEY: 'sk_test_mock_' + randomUUID() })).status, 503);
   assert.equal((await handleLive(makeReq({ items: [{ id: 'tee-m', quantity: 1 }] }, 'https://evil.example'), env)).status, 403);
 
   let sentForm;
@@ -382,9 +382,9 @@ test('all released variants bind prices, artwork and placement to one unique ful
   assert.equal(new Set(products.map(p => p.chapter)).size, 6);
   assert.equal(new Set(products.map(p => p.group)).size, 9);
   assert.equal(new Set(products.map(p => p.variants[0].file)).size, 21);
-  assert.equal(new Set(Object.values(catalog).map(v => v.sync)).size, 410);
+  assert.equal(new Set(Object.values(catalog).map(v => v.sync)).size, 494);
   assert.equal(Object.values(catalog).filter(v => !v.ruido).length, 94);
-  assert.equal(Object.values(catalog).filter(v => v.ruido).length, 316);
+  assert.equal(Object.values(catalog).filter(v => v.ruido).length, 400);
   for (const p of products) {
     assert.ok(p.variants.some(v => v.id === p.defaultVariant));
     assert.ok(readFileSync(new URL('../../public' + p.image, import.meta.url)).length > 1000);
@@ -459,10 +459,10 @@ const artOf = p => ({
 
 test('private variant parity, proof exclusions, two-sided art, thread colors and manual review', () => {
   const cards=JSON.parse(readFileSync(new URL('../../src/data/sinTantoRuido.json',import.meta.url)));
-  assert.equal(cards.length,62);
-  assert.equal(nuevo.length,316);
+  assert.equal(cards.length,74);
+  assert.equal(nuevo.length,400);
   assert.equal(nuevo.filter(([,p])=>p.proofHold).length,0);
-  assert.equal(nuevo.filter(([,p])=>p.exceptionBps).length,44);
+  assert.equal(nuevo.filter(([,p])=>p.exceptionBps).length,68);
   for(const card of cards) for(const {id,cents,available} of card.variants) {
     if(!available){assert.equal(catalog[id],undefined);continue;}
     const p=catalog[id],cart=[{id,quantity:1}];
@@ -482,7 +482,7 @@ test('private variant parity, proof exclusions, two-sided art, thread colors and
 });
 const reqFor=(id,quantity=1,street=true)=>new Request('https://live.example/api/checkout',{
   method:'POST',headers:{origin:'https://santodesmother.com','content-type':'application/json','CF-Connecting-IP':'203.0.113.10'},
-  body:JSON.stringify({destination:{state:'AZ',zip:'85003',...(street?{city:'Phoenix',address1:'200 W Washington St'}:{})},items:[{id,quantity,cents:1}]}),
+  body:JSON.stringify({destination:{state:'AZ',zip:'85003',...(street?{city:'Phoenix',address1:'2 Example Road'}:{})},items:[{id,quantity,cents:1}]}),
 });
 function fixtureFor(p,{production=1000,alter=()=>{},onForm=()=>{},onQuote=()=>{}}={}){
   return async (url,opts)=>{
@@ -635,7 +635,7 @@ test('2XL tee replay uses the revised amount, queues manual review and never con
   session.total_details.amount_tax=0;
   Object.assign(session.payment_intent.latest_charge,{amount:4095,amount_captured:4095});
   Object.assign(session.metadata,{item_0:id+':1',catalog_snapshot_0:catalogSnapshot(id),quoted_zip:'85003'});
-  Object.assign(session.collected_information.shipping_details.address,{postal_code:'85003',line1:'200 W Washington St'});
+  Object.assign(session.collected_information.shipping_details.address,{postal_code:'85003',line1:'2 Example Road'});
   let draft,posts=0,confirmations=0;
   const fake=async(url,opts)=>{
     if(url.startsWith('https://api.stripe.com/v1/checkout/sessions/'))return Response.json(session);

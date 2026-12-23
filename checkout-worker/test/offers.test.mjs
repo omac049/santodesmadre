@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createHmac } from 'node:crypto';
+import { createHmac, randomUUID } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import { handleLive } from '../src/live.mjs';
@@ -97,18 +97,18 @@ const liveSession = (id = 'cs_live_order123456') => ({
   collected_information: {
     shipping_details: {
       name: 'Live Test Buyer',
-      address: { line1: '100 Central Ave', city: 'Phoenix', state: 'AZ', postal_code: '85001', country: 'US' },
+      address: { line1: '1 Example Road', city: 'Phoenix', state: 'AZ', postal_code: '85001', country: 'US' },
     },
   },
-  customer_details: { email: 'buyer@example.com' },
+  customer_details: { email: 'buyer@example.invalid' },
 });
 
 const baseEnv = (db) => ({
-  STRIPE_LIVE_SECRET_KEY: 'sk_live_fixture',
-  STRIPE_LIVE_WEBHOOK_SECRET: 'whsec_live_fixture',
-  PRINTFUL_API_KEY: 'printful_fixture',
-  PRINTFUL_WEBHOOK_SECRET: 'pf_hook_secret',
-  ADMIN_API_TOKEN: 'admin_token_fixture',
+  STRIPE_LIVE_SECRET_KEY: 'sk_live_mock_' + randomUUID(),
+  STRIPE_LIVE_WEBHOOK_SECRET: randomUUID(),
+  PRINTFUL_API_KEY: randomUUID(),
+  PRINTFUL_WEBHOOK_SECRET: randomUUID(),
+  ADMIN_API_TOKEN: randomUUID(),
   LIVE_AUTOMATIC_FULFILLMENT: 'true',
   ORDER_EVENTS: db,
 });
@@ -127,7 +127,7 @@ const artOf = (p) => ({
   options: p.threads.map(([id, value]) => ({ id, value: Array.isArray(value) ? [...value] : value })),
 });
 const [id] = nuevo.find(([k, item]) => k.startsWith('str-01-') && item.title.endsWith('— S'));
-const destination = { state: 'AZ', zip: '85003', city: 'Phoenix', address1: '200 W Washington St' };
+const destination = { state: 'AZ', zip: '85003', city: 'Phoenix', address1: '2 Example Road' };
 const items = [{ id, quantity: 2 }];
 const requestCart = (payload, path = '/api/checkout') =>
   new Request('https://live.example' + path, {
@@ -144,7 +144,7 @@ import { totals, clearsFloor, promotionFloorBps, RULE } from '../src/offer-polic
 import { identity } from '../src/first-orders.mjs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-const email = 'shopper@example.com';
+const email = 'shopper@example.invalid';
 const couponId = 'sd_primera10_v1_test';
 const basket = { items, destination, email, coupon: ' primera10 ', ruleset: RULE };
 const expected = { expected_shipping: 0, expected_discount: 680, expected_cents: 6120 };
@@ -157,8 +157,8 @@ function rig(live = false) {
     SD_HISTORY_READY: 'yes',
     SD_IDENTITY_KEY: 'x'.repeat(36),
     SD_COUPON_ID: couponId,
-    STRIPE_TEST_SECRET_KEY: 'sk_test_fixture',
-    STRIPE_TEST_WEBHOOK_SECRET: 'whsec_fixture',
+    STRIPE_TEST_SECRET_KEY: 'sk_test_mock_' + randomUUID(),
+    STRIPE_TEST_WEBHOOK_SECRET: randomUUID(),
   };
   const log = { draft: undefined, calls: [], drafts: 0, status: 200, total: 4702 };
   const send = async (url, opt) => {
@@ -363,7 +363,7 @@ test('signed sandbox checkout is read-only, replay-safe and consumes first order
     log.calls.some((x) => x.includes('/orders/@') || x.includes('confirm=')),
     false,
   );
-  assert.equal((await run(false, { email: ' SHOPPER@EXAMPLE.COM ' })).error, 'coupon_unavailable');
+  assert.equal((await run(false, { email: ' SHOPPER@EXAMPLE.INVALID ' })).error, 'coupon_unavailable');
   assert.equal((await run(false, { coupon: '' })).due_cents, 6800);
   const entries = db.raw.prepare('SELECT * FROM sd_first_orders').all();
   assert.equal(entries.length, 1);
@@ -431,7 +431,7 @@ test('a refunded payment, changed cost or invalid coupon identity cannot create 
         s.total_details.amount_discount--;
         break;
       case 'buyer':
-        s.customer_details.email = 'someone@example.com';
+        s.customer_details.email = 'someone@example.invalid';
         break;
       case 'tax':
         s.automatic_tax.status = 'failed';
@@ -504,7 +504,7 @@ test('only the configured valid one-time 10% coupon is allowed and session misma
   }
   for (const override of [
     { livemode: true },
-    { url: 'https://example.com/' },
+    { url: 'https://example.invalid/' },
     { amount_subtotal: 1 },
     { discounts: [] },
     { allow_promotion_codes: true },
@@ -597,15 +597,15 @@ test('Stripe form transport works with Workers and never follows a redirect', as
     calls.push([url, init]);
     return Response.json({ livemode: false });
   };
-  await stripeCall('sk_test_fixture', send, 'coupons/test_coupon');
-  await stripeCall('sk_test_fixture', send, 'customers', { email: 'first+order@example.com' }, 'sd-retry-1');
+  await stripeCall('sk_test_mock_' + randomUUID(), send, 'coupons/test_coupon');
+  await stripeCall('sk_test_mock_' + randomUUID(), send, 'customers', { email: 'first+order@example.invalid' }, 'sd-retry-1');
   for (const [, opt] of calls) assert.equal(opt.redirect, 'manual');
   const init = calls[1][1];
   assert.equal(init.headers['Content-Type'], 'application/x-www-form-urlencoded');
   assert.equal(init.headers['Idempotency-Key'], 'sd-retry-1');
-  assert.equal(init.body, 'email=first%2Border%40example.com');
+  assert.equal(init.body, 'email=first%2Border%40example.invalid');
   await assert.rejects(
-    stripeCall('sk_test_fixture', async () => new Response(null, { status: 302 }), 'customers'),
+    stripeCall('sk_test_mock_' + randomUUID(), async () => new Response(null, { status: 302 }), 'customers'),
   );
 });
 test('post-payment validation is recorded only after the actual supplier check passes', async () => {
@@ -644,14 +644,21 @@ test('Radar and Stripe Tax reserves keep a borderline coupon below the cutoff', 
 
 // Per-size Phoenix single-item quotes for the new private run. Avoid any live network calls.
 const newTees = nuevo.filter(([, v]) => v.reference.startsWith('sd12-tee-'));
-test('SD12 all 84 SKUs, label contrast, size ladder and synchronized checkout forms', async () => {
+test('SD12, Coquí and Bendita Fiebre, all 168 SKUs, label contrast, size ladder and synchronized checkout forms', async () => {
   assert.equal(newTees.length, 84);
   assert.equal(new Set(newTees.map(([, v]) => v.productId)).size, 12);
   assert.equal(new Set(newTees.map(([, v]) => v.panels[0][1])).size, 12);
-  for (const [key, item] of newTees) {
-    const [, number, size] = item.reference.match(/^sd12-tee-(\d{2})-(s|m|l|xl|2xl|3xl|4xl)$/);
+  const collections = nuevo.filter(([, v]) => /^sd-(cq|bf)0[1-6]-tee-/.test(v.reference));
+  assert.equal(collections.length, 84);
+  assert.equal(new Set(collections.map(([, v]) => v.productId)).size, 12);
+  assert.equal(new Set(collections.map(([, v]) => v.panels[0][1])).size, 12);
+  const fronts = {cq01:1154722963, cq02:1154722965, cq03:1154722957, cq04:1154722976, cq05:1154722980, cq06:1154722972,
+    bf01:1154722955, bf02:1154722954, bf03:1154722969, bf04:1154722960, bf05:1154722978, bf06:1154722967};
+  for (const [key, item] of [...newTees, ...collections]) {
+    const [, number, code, size] = item.reference.match(/^(?:sd12-tee-(\d{2})|sd-((?:cq|bf)0[1-6])-tee)-(s|m|l|xl|2xl|3xl|4xl)$/);
+    if (code) assert.equal(item.panels[0][1], fronts[code]);
     const ix = ['s', 'm', 'l', 'xl', '2xl', '3xl', '4xl'].indexOf(size);
-    const black = [4, 5, 10, 11].includes(+number);
+    const black = code ? ['cq01','cq03','cq05','bf04','bf05','bf06'].includes(code) : [4, 5, 10, 11].includes(+number);
     const white = [3, 12].includes(+number);
     const variants = black
       ? [15114, 15115, 15116, 15117, 15118, 16326, 17500]
@@ -838,14 +845,14 @@ test('a hold left by a failed session creation clears after an hour, not before'
 });
 test('the delivery address reaches Stripe once, and older shop pages without a name still work', async () => {
   const full = rig();
-  const to = { ...destination, name: ' Ana Ruiz ', address2: 'Apt 4' };
+  const to = { ...destination, name: ' Test Shopper ', address2: 'Unit Test' };
   assert.equal((await full.run(true, { destination: to })).status, 200);
   const sent = Object.fromEntries(full.log.customer);
   assert.deepEqual(sent, {
     email,
-    'shipping[name]': 'Ana Ruiz',
-    'shipping[address][line1]': '200 W Washington St',
-    'shipping[address][line2]': 'Apt 4',
+    'shipping[name]': 'Test Shopper',
+    'shipping[address][line1]': '2 Example Road',
+    'shipping[address][line2]': 'Unit Test',
     'shipping[address][city]': 'Phoenix',
     'shipping[address][state]': 'AZ',
     'shipping[address][postal_code]': '85003',
@@ -1033,7 +1040,7 @@ test('a returning customer never gets first-order metadata or loses the paid rec
 test('one browser has one payable page across two emails', async () => {
   const s = shopper();
   const a = await s.checkout();
-  const b = await s.checkout({ email: 'second@example.com', resume: [a.resume] });
+  const b = await s.checkout({ email: 'second@example.invalid', resume: [a.resume] });
   assert.equal(b.status, 200);
   assert.deepEqual(b.closed, [a.resume]);
   assert.equal(s.payable().length, 1);
@@ -1042,17 +1049,17 @@ test('one browser has one payable page across two emails', async () => {
   assert.equal(back.status, 200);
   assert.equal(s.payable().length, 1);
   s.pay(s.payable()[0]);
-  assert.equal((await s.checkout({ email: 'second@example.com', resume: [back.resume] })).error, 'already_paid');
+  assert.equal((await s.checkout({ email: 'second@example.invalid', resume: [back.resume] })).error, 'already_paid');
 });
 test('a browser that shares no code with another is not affected by it', async () => {
   const s = shopper();
   await s.checkout();
-  assert.equal((await s.checkout({ email: 'second@example.com' })).status, 200);
+  assert.equal((await s.checkout({ email: 'second@example.invalid' })).status, 200);
   assert.equal(s.payable().length, 2);
 });
 test('a slow checkout stops when another tab replaced its page and paid', async () => {
   for (const repeat of [false, true]) {
-    for (const other of [email, 'second@example.com']) {
+    for (const other of [email, 'second@example.invalid']) {
       const s = shopper();
       if (repeat) s.returning();
       const a = await s.checkout();
@@ -1068,7 +1075,7 @@ test('a slow checkout stops when another tab replaced its page and paid', async 
 });
 test('two overlapping checkouts from one browser never leave two payable pages', async () => {
   for (const repeat of [false, true]) {
-    for (const other of [email, 'second@example.com']) {
+    for (const other of [email, 'second@example.invalid']) {
       for (const at of ['/shipping/rates', '/expire', '/customers']) {
         const s = shopper();
         if (repeat) s.returning();
@@ -1135,7 +1142,7 @@ test('a code from the previous Worker still closes its page for a different emai
   const s = shopper();
   const a = await s.checkout();
   s.db.raw.exec('DELETE FROM sd_payment_pages');
-  const b = await s.checkout({ email: 'second@example.com', resume: [a.resume] });
+  const b = await s.checkout({ email: 'second@example.invalid', resume: [a.resume] });
   assert.equal(b.status, 200);
   assert.deepEqual(b.closed, [a.resume]);
   assert.equal(s.payable().length, 1);
@@ -1145,8 +1152,8 @@ test('a page paid under the previous Worker still blocks a repeat under a differ
   const a = await s.checkout();
   s.pay(s.payable()[0]);
   s.db.raw.exec("DELETE FROM sd_payment_pages; UPDATE sd_first_orders SET state='paid'");
-  assert.equal((await s.checkout({ email: 'second@example.com', resume: [a.resume] })).error, 'already_paid');
-  assert.equal((await s.checkout({ email: 'second@example.com' })).status, 200);
+  assert.equal((await s.checkout({ email: 'second@example.invalid', resume: [a.resume] })).error, 'already_paid');
+  assert.equal((await s.checkout({ email: 'second@example.invalid' })).status, 200);
 });
 test('a Stripe rate limit does not hold the email', async () => {
   for (const repeat of [false, true]) {
@@ -1182,7 +1189,7 @@ test('after a failed replacement, an old tab and a fresh retry cannot both open 
     const late = await s.checkout({ resume: [a.resume] }, async (url, opt) => {
       if (url.endsWith('/shipping/rates') && !fresh) {
         fresh = {};
-        fresh = await s.checkout({ email: 'second@example.com', resume: [bad.code] });
+        fresh = await s.checkout({ email: 'second@example.invalid', resume: [bad.code] });
       }
       return s.send(url, opt);
     });
@@ -1274,19 +1281,19 @@ test('an expired code from the previous Worker still ties two requests together'
   s.sessions.set(open, { ...s.sessions.get(open), status: 'expired' });
   assert.equal((await s.quote({ resume: [a.resume] })).status, 200);
   assert.equal((await s.checkout({ resume: [a.resume] })).status, 200);
-  assert.equal((await s.checkout({ email: 'second@example.com', resume: [a.resume] })).error, 'session_open');
+  assert.equal((await s.checkout({ email: 'second@example.invalid', resume: [a.resume] })).error, 'session_open');
   assert.equal(s.payable().length, 1);
 });
 test('a request holding one of two codes sees the other page that could not be closed', async () => {
   const s = shopper();
   const a = await s.checkout();
-  const b = await s.checkout({ email: 'second@example.com' });
+  const b = await s.checkout({ email: 'second@example.invalid' });
   let n = 0;
   const flaky = async (url, opt) =>
     url.endsWith('/expire') && ++n === 2 ? new Response('', { status: 500 }) : s.send(url, opt);
   assert.equal((await s.checkout({ resume: [a.resume, b.resume] }, flaky)).status, 503);
   assert.equal(s.payable().length, 1);
-  for (const { resume } of [a, b]) await s.checkout({ email: 'third@example.com', resume: [resume] });
+  for (const { resume } of [a, b]) await s.checkout({ email: 'third@example.invalid', resume: [resume] });
   assert.equal(s.payable().length, 1);
 });
 test('a page the buyer never received is closed, so they can try again at once', async () => {

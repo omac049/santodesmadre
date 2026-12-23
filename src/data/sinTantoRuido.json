@@ -1,5 +1,773 @@
 [
   {
+    "key": "str-70",
+    "number": "70",
+    "chapter": "Coquí",
+    "name": "Boricua Hasta la Muerte tee",
+    "group": "Tees",
+    "detail": "Black · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/drop-cq01-2000.webp",
+    "imageAlt": "A coquí in a straw pava playing the güiro on a leaf on the front of a black tee",
+    "copy": "The güiro sets the pace. A coquí in a pava keeps the beat from his leaf, red pañuelo and all.",
+    "es": "El güiro marca el paso. Desde su hoja, el coquí sigue el ritmo con la pava puesta y el pañuelo colorao.",
+    "variants": [
+      {
+        "id": "str-70-sd-cq01-tee-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-cq01-2000.webp"
+      },
+      {
+        "id": "str-70-sd-cq01-tee-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-cq01-2000.webp"
+      },
+      {
+        "id": "str-70-sd-cq01-tee-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-cq01-2000.webp"
+      },
+      {
+        "id": "str-70-sd-cq01-tee-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-cq01-2000.webp"
+      },
+      {
+        "id": "str-70-sd-cq01-tee-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/drop-cq01-2000.webp"
+      },
+      {
+        "id": "str-70-sd-cq01-tee-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/drop-cq01-2000.webp"
+      },
+      {
+        "id": "str-70-sd-cq01-tee-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/drop-cq01-2000.webp"
+      }
+    ],
+    "defaultVariant": "str-70-sd-cq01-tee-s"
+  },
+  {
+    "key": "str-77",
+    "number": "77",
+    "chapter": "Bendita Fiebre",
+    "name": "La Combi tee",
+    "group": "Tees",
+    "detail": "Ivory · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/drop-bf02-2000.webp",
+    "imageAlt": "A red and ivory Combi with luggage on its roof on the front of a ivory tee",
+    "copy": "The bags are tied down. Someone’s saved you the window seat in the red Combi.",
+    "es": "Las maletas ya están amarradas. Te guardamos el lugar de la ventanilla en la Combi roja.",
+    "variants": [
+      {
+        "id": "str-77-sd-bf02-tee-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-bf02-2000.webp"
+      },
+      {
+        "id": "str-77-sd-bf02-tee-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-bf02-2000.webp"
+      },
+      {
+        "id": "str-77-sd-bf02-tee-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-bf02-2000.webp"
+      },
+      {
+        "id": "str-77-sd-bf02-tee-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-bf02-2000.webp"
+      },
+      {
+        "id": "str-77-sd-bf02-tee-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/drop-bf02-2000.webp"
+      },
+      {
+        "id": "str-77-sd-bf02-tee-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/drop-bf02-2000.webp"
+      },
+      {
+        "id": "str-77-sd-bf02-tee-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/drop-bf02-2000.webp"
+      }
+    ],
+    "defaultVariant": "str-77-sd-bf02-tee-s"
+  },
+  {
+    "key": "str-71",
+    "number": "71",
+    "chapter": "Coquí",
+    "name": "Primero el Café tee",
+    "group": "Tees",
+    "detail": "Ivory · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/drop-cq02-2000.webp",
+    "imageAlt": "A coquí holding a cup with heart-shaped steam on the front of a ivory tee",
+    "copy": "Give him a minute. The coffee’s still hot and the first sip belongs to him.",
+    "es": "Dale un minuto. El cafecito está caliente y el primer sorbo es suyo.",
+    "variants": [
+      {
+        "id": "str-71-sd-cq02-tee-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-cq02-2000.webp"
+      },
+      {
+        "id": "str-71-sd-cq02-tee-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-cq02-2000.webp"
+      },
+      {
+        "id": "str-71-sd-cq02-tee-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-cq02-2000.webp"
+      },
+      {
+        "id": "str-71-sd-cq02-tee-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-cq02-2000.webp"
+      },
+      {
+        "id": "str-71-sd-cq02-tee-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/drop-cq02-2000.webp"
+      },
+      {
+        "id": "str-71-sd-cq02-tee-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/drop-cq02-2000.webp"
+      },
+      {
+        "id": "str-71-sd-cq02-tee-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/drop-cq02-2000.webp"
+      }
+    ],
+    "defaultVariant": "str-71-sd-cq02-tee-s"
+  },
+  {
+    "key": "str-80",
+    "number": "80",
+    "chapter": "Bendita Fiebre",
+    "name": "Rotativo tee",
+    "group": "Tees",
+    "detail": "Black · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/drop-bf05-2000.webp",
+    "imageAlt": "A rotary coupe with pop-up headlights and a rotor overhead on the front of a black tee",
+    "copy": "Pop-up lights and a rotor above the hood. You heard it coming before it rounded the corner.",
+    "es": "Faros levantados y el rotor sobre el bonete. Se oyó antes de doblar la esquina.",
+    "variants": [
+      {
+        "id": "str-80-sd-bf05-tee-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-bf05-2000.webp"
+      },
+      {
+        "id": "str-80-sd-bf05-tee-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-bf05-2000.webp"
+      },
+      {
+        "id": "str-80-sd-bf05-tee-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-bf05-2000.webp"
+      },
+      {
+        "id": "str-80-sd-bf05-tee-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-bf05-2000.webp"
+      },
+      {
+        "id": "str-80-sd-bf05-tee-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/drop-bf05-2000.webp"
+      },
+      {
+        "id": "str-80-sd-bf05-tee-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/drop-bf05-2000.webp"
+      },
+      {
+        "id": "str-80-sd-bf05-tee-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/drop-bf05-2000.webp"
+      }
+    ],
+    "defaultVariant": "str-80-sd-bf05-tee-s"
+  },
+  {
+    "key": "str-72",
+    "number": "72",
+    "chapter": "Coquí",
+    "name": "Se Trancó tee",
+    "group": "Tees",
+    "detail": "Black · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/drop-cq03-2000.webp",
+    "imageAlt": "A coquí slamming a domino down on the table on the front of a black tee",
+    "copy": "One tile hits the table. Nobody can play. Somebody’s already asking for a rematch.",
+    "es": "Cae la ficha y se trancó el juego. Ya hay quien pide la revancha.",
+    "variants": [
+      {
+        "id": "str-72-sd-cq03-tee-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-cq03-2000.webp"
+      },
+      {
+        "id": "str-72-sd-cq03-tee-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-cq03-2000.webp"
+      },
+      {
+        "id": "str-72-sd-cq03-tee-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-cq03-2000.webp"
+      },
+      {
+        "id": "str-72-sd-cq03-tee-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-cq03-2000.webp"
+      },
+      {
+        "id": "str-72-sd-cq03-tee-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/drop-cq03-2000.webp"
+      },
+      {
+        "id": "str-72-sd-cq03-tee-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/drop-cq03-2000.webp"
+      },
+      {
+        "id": "str-72-sd-cq03-tee-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/drop-cq03-2000.webp"
+      }
+    ],
+    "defaultVariant": "str-72-sd-cq03-tee-s"
+  },
+  {
+    "key": "str-78",
+    "number": "78",
+    "chapter": "Bendita Fiebre",
+    "name": "La Cheyenne tee",
+    "group": "Tees",
+    "detail": "Ivory · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/drop-bf03-2000.webp",
+    "imageAlt": "A calavera in a cowboy hat driving a lifted pickup past an agave on the front of a ivory tee",
+    "copy": "A square grille, a wide brim and some agave in the bed. La Cheyenne is headed back to the rancho.",
+    "es": "Parrilla cuadrada, sombrero de ala ancha y un agave en la caja. La Cheyenne va de vuelta al rancho.",
+    "variants": [
+      {
+        "id": "str-78-sd-bf03-tee-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-bf03-2000.webp"
+      },
+      {
+        "id": "str-78-sd-bf03-tee-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-bf03-2000.webp"
+      },
+      {
+        "id": "str-78-sd-bf03-tee-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-bf03-2000.webp"
+      },
+      {
+        "id": "str-78-sd-bf03-tee-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-bf03-2000.webp"
+      },
+      {
+        "id": "str-78-sd-bf03-tee-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/drop-bf03-2000.webp"
+      },
+      {
+        "id": "str-78-sd-bf03-tee-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/drop-bf03-2000.webp"
+      },
+      {
+        "id": "str-78-sd-bf03-tee-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/drop-bf03-2000.webp"
+      }
+    ],
+    "defaultVariant": "str-78-sd-bf03-tee-s"
+  },
+  {
+    "key": "str-73",
+    "number": "73",
+    "chapter": "Coquí",
+    "name": "¡Se Va! tee",
+    "group": "Tees",
+    "detail": "Ivory · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/drop-cq04-2000.webp",
+    "imageAlt": "A coquí in a baseball cap swinging for the fences on the front of a ivory tee",
+    "copy": "The ball clears the fence before the neighborhood finishes yelling ¡Se va!",
+    "es": "La bola ya salió del parque y el barrio todavía está gritando ¡Se va!",
+    "variants": [
+      {
+        "id": "str-73-sd-cq04-tee-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-cq04-2000.webp"
+      },
+      {
+        "id": "str-73-sd-cq04-tee-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-cq04-2000.webp"
+      },
+      {
+        "id": "str-73-sd-cq04-tee-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-cq04-2000.webp"
+      },
+      {
+        "id": "str-73-sd-cq04-tee-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-cq04-2000.webp"
+      },
+      {
+        "id": "str-73-sd-cq04-tee-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/drop-cq04-2000.webp"
+      },
+      {
+        "id": "str-73-sd-cq04-tee-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/drop-cq04-2000.webp"
+      },
+      {
+        "id": "str-73-sd-cq04-tee-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/drop-cq04-2000.webp"
+      }
+    ],
+    "defaultVariant": "str-73-sd-cq04-tee-s"
+  },
+  {
+    "key": "str-79",
+    "number": "79",
+    "chapter": "Bendita Fiebre",
+    "name": "Punto Ocho tee",
+    "group": "Tees",
+    "detail": "Black · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/drop-bf04-2000.webp",
+    "imageAlt": "A red-striped Punto Ocho launching beside the drag strip lights on the front of a black tee",
+    "copy": "The lights drop and the tires let loose. A nod to Puerto Rico’s weekend drag races.",
+    "es": "Cambia la luz y chilla la goma. Un guiño a los fines de semana en la pista de aceleración de Puerto Rico.",
+    "variants": [
+      {
+        "id": "str-79-sd-bf04-tee-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-bf04-2000.webp"
+      },
+      {
+        "id": "str-79-sd-bf04-tee-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-bf04-2000.webp"
+      },
+      {
+        "id": "str-79-sd-bf04-tee-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-bf04-2000.webp"
+      },
+      {
+        "id": "str-79-sd-bf04-tee-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-bf04-2000.webp"
+      },
+      {
+        "id": "str-79-sd-bf04-tee-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/drop-bf04-2000.webp"
+      },
+      {
+        "id": "str-79-sd-bf04-tee-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/drop-bf04-2000.webp"
+      },
+      {
+        "id": "str-79-sd-bf04-tee-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/drop-bf04-2000.webp"
+      }
+    ],
+    "defaultVariant": "str-79-sd-bf04-tee-s"
+  },
+  {
+    "key": "str-74",
+    "number": "74",
+    "chapter": "Coquí",
+    "name": "De Parranda tee",
+    "group": "Tees",
+    "detail": "Black · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/drop-cq05-2000.webp",
+    "imageAlt": "A coquí playing a cuatro with a red scarf flying behind him on the front of a black tee",
+    "copy": "A few notes on the cuatro and the whole block knows whose door is next.",
+    "es": "Suenan las primeras notas del cuatro y ya todo el barrio sabe a qué casa le toca.",
+    "variants": [
+      {
+        "id": "str-74-sd-cq05-tee-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-cq05-2000.webp"
+      },
+      {
+        "id": "str-74-sd-cq05-tee-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-cq05-2000.webp"
+      },
+      {
+        "id": "str-74-sd-cq05-tee-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-cq05-2000.webp"
+      },
+      {
+        "id": "str-74-sd-cq05-tee-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-cq05-2000.webp"
+      },
+      {
+        "id": "str-74-sd-cq05-tee-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/drop-cq05-2000.webp"
+      },
+      {
+        "id": "str-74-sd-cq05-tee-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/drop-cq05-2000.webp"
+      },
+      {
+        "id": "str-74-sd-cq05-tee-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/drop-cq05-2000.webp"
+      }
+    ],
+    "defaultVariant": "str-74-sd-cq05-tee-s"
+  },
+  {
+    "key": "str-76",
+    "number": "76",
+    "chapter": "Bendita Fiebre",
+    "name": "El Vocho tee",
+    "group": "Tees",
+    "detail": "Ivory · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/drop-bf01-2000.webp",
+    "imageAlt": "A calavera driving a striped Vocho between two cacti on the front of a ivory tee",
+    "copy": "Roof rack on, headphones up. You can spot that round hood from the other end of the block.",
+    "es": "Parrilla en el techo, audífonos puestos. Ese cofre redondito se reconoce desde la otra esquina.",
+    "variants": [
+      {
+        "id": "str-76-sd-bf01-tee-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-bf01-2000.webp"
+      },
+      {
+        "id": "str-76-sd-bf01-tee-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-bf01-2000.webp"
+      },
+      {
+        "id": "str-76-sd-bf01-tee-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-bf01-2000.webp"
+      },
+      {
+        "id": "str-76-sd-bf01-tee-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-bf01-2000.webp"
+      },
+      {
+        "id": "str-76-sd-bf01-tee-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/drop-bf01-2000.webp"
+      },
+      {
+        "id": "str-76-sd-bf01-tee-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/drop-bf01-2000.webp"
+      },
+      {
+        "id": "str-76-sd-bf01-tee-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/drop-bf01-2000.webp"
+      }
+    ],
+    "defaultVariant": "str-76-sd-bf01-tee-s"
+  },
+  {
+    "key": "str-75",
+    "number": "75",
+    "chapter": "Coquí",
+    "name": "Sin Prisa tee",
+    "group": "Tees",
+    "detail": "Ivory · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/drop-cq06-2000.webp",
+    "imageAlt": "A coquí resting in a hammock under a crescent moon on the front of a ivory tee",
+    "copy": "A crescent moon, a hammock and a coquí with nowhere else to be.",
+    "es": "Luna creciente, una hamaca y un coquí que hoy no tiene prisa.",
+    "variants": [
+      {
+        "id": "str-75-sd-cq06-tee-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-cq06-2000.webp"
+      },
+      {
+        "id": "str-75-sd-cq06-tee-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-cq06-2000.webp"
+      },
+      {
+        "id": "str-75-sd-cq06-tee-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-cq06-2000.webp"
+      },
+      {
+        "id": "str-75-sd-cq06-tee-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-cq06-2000.webp"
+      },
+      {
+        "id": "str-75-sd-cq06-tee-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/drop-cq06-2000.webp"
+      },
+      {
+        "id": "str-75-sd-cq06-tee-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/drop-cq06-2000.webp"
+      },
+      {
+        "id": "str-75-sd-cq06-tee-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/drop-cq06-2000.webp"
+      }
+    ],
+    "defaultVariant": "str-75-sd-cq06-tee-s"
+  },
+  {
+    "key": "str-81",
+    "number": "81",
+    "chapter": "Bendita Fiebre",
+    "name": "El Samurai tee",
+    "group": "Tees",
+    "detail": "Black · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/drop-bf06-2000.webp",
+    "imageAlt": "A calavera flashing a peace sign from a 4×4 on a rocky trail on the front of a black tee",
+    "copy": "Short wheelbase, big tires and a peace sign out the window. Take the rocky way home.",
+    "es": "Llantas grandes y dos dedos por la ventana. Hoy nos vamos por la brecha.",
+    "variants": [
+      {
+        "id": "str-81-sd-bf06-tee-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-bf06-2000.webp"
+      },
+      {
+        "id": "str-81-sd-bf06-tee-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-bf06-2000.webp"
+      },
+      {
+        "id": "str-81-sd-bf06-tee-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-bf06-2000.webp"
+      },
+      {
+        "id": "str-81-sd-bf06-tee-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/drop-bf06-2000.webp"
+      },
+      {
+        "id": "str-81-sd-bf06-tee-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/drop-bf06-2000.webp"
+      },
+      {
+        "id": "str-81-sd-bf06-tee-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/drop-bf06-2000.webp"
+      },
+      {
+        "id": "str-81-sd-bf06-tee-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/drop-bf06-2000.webp"
+      }
+    ],
+    "defaultVariant": "str-81-sd-bf06-tee-s"
+  },
+  {
     "key": "str-67",
     "number": "67",
     "chapter": "Tu Lugar Sigue Aquí",

@@ -30,7 +30,7 @@ export function initSides(root, cards, saved, persistSaved, resetShop) {
       key: card.id,
       name,
       type,
-      design: tags?.split(' ').filter((tag) => ['vinyl', 'lucha', 'new'].includes(tag)).join(' ') || '',
+      design: tags?.split(' ').filter((tag) => ['vinyl', 'lucha', 'new', 'coqui', 'bendita-fiebre'].includes(tag)).join(' ') || '',
       options,
       photo: card.querySelector('.product-media img').getAttribute('src'),
       terms: [group, card.dataset.collection, card.querySelector('.product-detail').textContent].join(
@@ -322,7 +322,7 @@ export function initSides(root, cards, saved, persistSaved, resetShop) {
   function summary(f) {
     return (
       [
-        f.design ? (f.design === 'new' ? 'New tees' : f.design === 'vinyl' ? 'Vinyl' : 'Lucha') : '',
+        ({new: 'New tees', vinyl: 'Vinyl', lucha: 'Lucha', coqui: 'Coquí', 'bendita-fiebre': 'Bendita Fiebre'})[f.design] || '',
         f.type
           ? {
               tees: 'Tees',
@@ -513,14 +513,15 @@ export function initSides(root, cards, saved, persistSaved, resetShop) {
         $('.rest').hidden = kind !== 'all';
       }),
   );
-  function openTribute() {
-    if (location.hash === '#tu-lugar-sigue-aqui') {
-      $('[data-filter="tu-lugar"]').click();
-      $('#tu-lugar-sigue-aqui').scrollIntoView();
+  function openCollection() {
+    const filter = { '#tu-lugar-sigue-aqui': 'tu-lugar', '#coqui': 'coqui', '#bendita-fiebre': 'bendita-fiebre' }[location.hash];
+    if (filter) {
+      $('[data-filter="' + filter + '"]').click();
+      $('.filters').scrollIntoView();
     }
   }
-  window.addEventListener('hashchange', openTribute);
-  openTribute();
+  window.addEventListener('hashchange', openCollection);
+  openCollection();
   refresh();
   const mast = document.querySelector('.mast');
   const observer = new IntersectionObserver(([entry]) => {
