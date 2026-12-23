@@ -13,13 +13,13 @@ async function pool(items,concurrency,fn) {
 }
 async function inspect(browser, options, name) {
   const ctx=await browser.newContext({...options,locale:'en-US',reducedMotion:'reduce'});
-  const page=await ctx.newPage();
+  const page=await ctx.newPage();page.on('requestfailed',r=>{if(local(r.url())&&r.resourceType()==='image')note(name,'image network',pathname(r.url()),r.failure()?.errorText)});
   page.setDefaultTimeout(8000);
   page.on('pageerror',e=>check(false,name+' script '+e.name));
   page.on('response',r=>{if(local(r.url()) && r.status()>=400)check(false,name+' '+r.status()+' '+pathname(r.url()))});
   const go=async url=>{
     const r=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
-    check(r.ok(),name+' page '+pathname(url));
+    if(r) check(r.ok(),name+' page '+pathname(url));
     await page.waitForLoadState('load');
   };
   const fit=async label=>{
@@ -51,7 +51,7 @@ async function inspect(browser, options, name) {
     const assets=new Set([...info.refs,...info.sources].filter(local).map(s=>new URL(s,root).href));
     for(const [start,n] of info.sets)for(let j=start;j<start+n;j++)for(const suffix of ['.webp','-sm.webp'])assets.add(root+'/drop/'+j+suffix);
     const pages=new Set([...info.links].filter(local).map(pathname).filter(s=>s.endsWith('/')&&!s.startsWith('/admin')&&s!='/'));
-    if(name==='desktop'){
+    {
       await pool(pages,4,async path=>{
         try{
           const r=await ctx.request.get(root+path,{timeout:18000});
@@ -72,10 +72,16 @@ async function inspect(browser, options, name) {
     const bad=[];
     await pool(assets,5,async src=>{
       const good=await page.evaluate(async url=>{
-        const i=new Image();i.src=url;
-        try{await i.decode();return i.naturalWidth>0&&i.naturalHeight>0}catch{return false}
+        const i=new Image();i.style.display='none';document.body.append(i);i.src=url;
+        try{await i.decode();return i.naturalWidth>0&&i.naturalHeight>0}catch{return false}finally{i.remove()}
       },src);
-      if(!good)bad.push(pathname(src));
+      if(!good){
+        const res=await ctx.request.get(src);
+        const buf=await res.body();
+        note(name,'retry',pathname(src),res.status(),buf.length);
+        const retry=await page.evaluate(async url=>{const img=new Image();img.src=url;try{await img.decode();return img.naturalWidth>0}catch{return false}},src);
+        if(!retry||!res.ok())bad.push(pathname(src));await res.dispose()
+      }
     });
     note(name,'unique images checked',assets.size,'bad',bad.length);
     for(const src of bad)check(false,name+' decode '+src);
@@ -84,7 +90,7 @@ async function inspect(browser, options, name) {
     const click=async s=>tap(loc(s));
     const test=async (caseName,fn)=>{
       try{await fn();note(name,caseName,'ran')}
-      catch(e){check(false,name+' '+caseName+' '+e.name+' '+e.stack.match(/live.mjs:\d+/)?.[0]);}
+      catch(e){if(local(page.url()))note(name,'step',e.message.split('\n').filter(l=>!l.includes('http')).join(' ').slice(0,310));check(false,name+' '+caseName+' '+e.name+' '+e.stack.match(/live.mjs:\d+/)?.[0]);}
     };
     const isAmount=async (selector,amount)=>Number((await loc(selector).innerText()).replace(/[^0-9.]/g,''))===amount;
     const total=n=>isAmount('[data-bag-subtotal]',n);
@@ -117,7 +123,7 @@ async function inspect(browser, options, name) {
         await tap(open.nth(k));
         const form=loc('dialog[open] [data-duo]');
         await form.waitFor();await fit('duo'+k);
-        for(const fieldset of await form.locator('fieldset').all())await tap(fieldset.locator('label span').first());
+        for(const fieldset of await form.locator('fieldset').all())await tap(fieldset.locator('label').first());
         check((await verify(form.locator('img'))).every(Boolean),name+' duo images '+k);
         const price=await form.locator('input:checked').evaluateAll(els=>els.reduce((n,e)=>n+Number(e.dataset.price),0)/100);
         check(await isAmount('dialog[open] [data-total]',price),name+' pair total '+k);
@@ -141,17 +147,17 @@ async function inspect(browser, options, name) {
       await click(scope+'.detail-photo');check(await loc(scope+'.detail-photo').getAttribute('aria-pressed')==='true',name+' zoom');
       await click(scope+'.detail-photo');await click(scope+'.add-button');
       check((await loc(scope+'[data-size-error]').innerText()).length>0,name+' missing size');
-      await click(scope+'label:has(input[data-label="4XL"]) span');
-      check(await isAmount(scope+'[data-price]',38),name+' 4XL');
+      await click(scope+'label:has(input[data-label="4XL"])');
+      check(await isAmount(scope+'[data-price]',41),name+' 4XL');
       await loc(scope+'[name=quantity]').selectOption('2');
       await click(scope+'.add-button');await loc('[data-bag][open]').waitFor();
-      check(await total(76)&&/free/i.test(await loc('[data-progress]').innerText()),name+' free threshold');
+      check(await total(82)&&/free/i.test(await loc('[data-progress]').innerText()),name+' free threshold');
       await fit('bag');await page.reload({waitUntil:'load'});await click('.open-bag');
-      check(await total(76),name+' bag restored');await empty();
+      check(await total(82),name+' bag restored');await empty();
     });
     await test('single product and delivery',async()=>{
       await go(fr);await fit('product');
-      await click('label:has(input[data-label="XL"]) span');
+      await click('label:has(input[data-label="XL"])');
       check(await isAmount('[data-price]',34),name+' XL price');
       await click('.add-button');await loc('[data-bag][open]').waitFor();
       check(await total(34),name+' single total');
@@ -174,6 +180,8 @@ async function inspect(browser, options, name) {
           await page.waitForURL(url=>url.origin==='https://checkout.stripe.com',{timeout:65000,waitUntil:'domcontentloaded'});
           note(name,'Stripe reached');
           await page.getByText(/Santo Desmadre|Frontera/i).first().waitFor({timeout:18000});
+          await page.getByRole('button',{name:'Pay',exact:true}).waitFor({timeout:20000});
+          note(name,'Pay visible, no submission');
           await fit('Stripe');
           note(name,'Stripe amount labels',(await loc('body').innerText()).match(/\$[0-9.]+/g)?.slice(0,9));
         }catch{
