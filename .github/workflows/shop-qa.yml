@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   smoke:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 16
     steps:
       - uses: actions/checkout@v4
@@ -18,6 +18,7 @@ jobs:
       - name: Install isolated browser runners
         working-directory: qa
         run: |
+          echo '{}' > package.json
           npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1
           npx --no-install playwright install --with-deps chromium webkit
       - name: Exercise public pages and stop before payment

@@ -79,7 +79,109 @@ async function inspect(browser, options, name) {
     });
     note(name,'unique images checked',assets.size,'bad',bad.length);
     for(const src of bad)check(false,name+' decode '+src);
-    // Further UI cases below.
+    const loc=s=>page.locator(s);
+    const tap=async q=>name==='mobile'?q.tap():q.click();
+    const click=async s=>tap(loc(s));
+    const test=async (caseName,fn)=>{
+      try{await fn();note(name,caseName,'ran')}
+      catch(e){check(false,name+' '+caseName+' '+e.name+' '+e.stack.match(/live.mjs:\d+/)?.[0]);}
+    };
+    const isAmount=async (selector,amount)=>Number((await loc(selector).innerText()).replace(/[^0-9.]/g,''))===amount;
+    const total=n=>isAmount('[data-bag-subtotal]',n);
+    const empty=async()=>{
+      for(let i=0;i<6&&await loc('.bag-remove').count();i++)await tap(loc('.bag-remove').first());
+      check(await total(0)&&await loc('[data-checkout]').isDisabled(),name+' empty');
+      await click('[data-bag] [data-close]');
+    };
+    const results=()=>loc('[data-product]:visible').count();
+    const fr=info.products.find(s=>s.includes('frontera-horizonte'));
+    await test('filters and saved',async()=>{
+      await loc('[data-chapter]').selectOption({label:'Barras & Recuerdos'});
+      check(await results()===12,name+' chapter');
+      await loc('[data-find]').fill('frontera');
+      check(await results()===1,name+' search');
+      await click('[data-product]:visible [data-save]');
+      await click('[data-clear]');await click('[data-tab="5"]');
+      check(await results()===1,name+' saved');
+      await click('[data-product]:visible [data-save]');check(await results()===0,name+' unsave');
+      await click('[data-clear]');await loc('[data-sort]').selectOption('1');
+      const prices=await cards.evaluateAll(xs=>xs.map(x=>+x.dataset.low));
+      check(prices.every((v,i)=>!i||v>=prices[i-1]),name+' sort');
+      await click('[data-clear]');check(await results()===110,name+' reset');
+    });
+    await test('six bundles',async()=>{
+      await go(root+'/');
+      await click('[data-language=es]');check(await loc('[data-language=es]').getAttribute('aria-pressed')==='true',name+' language');await click('[data-language=en]');
+      const open=loc('.duo-open');check(await open.count()===6,name+' bundles');
+      for(let k=0;k<6;k++){
+        await tap(open.nth(k));
+        const form=loc('dialog[open] [data-duo]');
+        await form.waitFor();await fit('duo'+k);
+        for(const fieldset of await form.locator('fieldset').all())await tap(fieldset.locator('label span').first());
+        check((await verify(form.locator('img'))).every(Boolean),name+' duo images '+k);
+        const price=await form.locator('input:checked').evaluateAll(els=>els.reduce((n,e)=>n+Number(e.dataset.price),0)/100);
+        check(await isAmount('dialog[open] [data-total]',price),name+' pair total '+k);
+        if(k===0){
+          await tap(form.locator('[type=submit]'));
+          await loc('[data-bag][open]').waitFor();
+          check(await total(price)&&await loc('.bag-remove').count()===2,name+' add pair');
+          await empty();
+        }else await tap(form.locator('[data-close]'));
+      }
+    });
+    await test('quick view size and zoom',async()=>{
+      await go(root+'/#shop');
+      const btn=loc('[data-product]').filter({has:loc('.piece-link[href*="frontera-horizonte"]')}).locator('.view');
+      await tap(btn);
+      const scope='dialog.quick[open] ';
+      await fit('quick');
+      for(const v of await loc(scope+'[data-view]').all()){
+        await tap(v);check((await verify(loc(scope+'.detail-photo img')))[0],name+' gallery');
+      }
+      await click(scope+'.detail-photo');check(await loc(scope+'.detail-photo').getAttribute('aria-pressed')==='true',name+' zoom');
+      await click(scope+'.detail-photo');await click(scope+'.add-button');
+      check((await loc(scope+'[data-size-error]').innerText()).length>0,name+' missing size');
+      await click(scope+'label:has(input[data-label="4XL"]) span');
+      check(await isAmount(scope+'[data-price]',38),name+' 4XL');
+      await loc(scope+'[name=quantity]').selectOption('2');
+      await click(scope+'.add-button');await loc('[data-bag][open]').waitFor();
+      check(await total(76)&&/free/i.test(await loc('[data-progress]').innerText()),name+' free threshold');
+      await fit('bag');await page.reload({waitUntil:'load'});await click('.open-bag');
+      check(await total(76),name+' bag restored');await empty();
+    });
+    await test('single product and delivery',async()=>{
+      await go(fr);await fit('product');
+      await click('label:has(input[data-label="XL"]) span');
+      check(await isAmount('[data-price]',34),name+' XL price');
+      await click('.add-button');await loc('[data-bag][open]').waitFor();
+      check(await total(34),name+' single total');
+      check((await verify(loc('[data-bag-items] img')))[0],name+' bag thumbnail');
+      await click('[data-checkout]');await fit('delivery');
+      const next=loc('[data-checkout]');
+      await tap(next);
+      check(await loc('[data-email]').evaluate(i=>!i.validity.valid),name+' missing email');
+      await loc('[data-zip]').fill('123');
+      check(await loc('[data-zip]').evaluate(i=>!i.validity.valid),name+' ZIP validation');
+      await loc('[data-zip]').fill('85003');
+      await loc('[data-state]').selectOption('AZ');
+      await fit('delivery completed');
+      check(await next.isVisible()&&await next.isEnabled(),name+' continue to payment');
+      if(name==='mobile'){
+        // Synthetic contact and public city hall for a rate check only. No payment interaction.
+        for(const [field,value] of Object.entries({email:'qa-mobile-store@example.com',name:'Store QA',street:'200 W Washington St',city:'Phoenix'}))await loc('[data-'+field+']').fill(value);
+        await tap(next);
+        try{
+          await page.waitForURL(url=>url.origin==='https://checkout.stripe.com',{timeout:65000,waitUntil:'domcontentloaded'});
+          note(name,'Stripe reached');
+          await page.getByText(/Santo Desmadre|Frontera/i).first().waitFor({timeout:18000});
+          await fit('Stripe');
+          note(name,'Stripe amount labels',(await loc('body').innerText()).match(/\$[0-9.]+/g)?.slice(0,9));
+        }catch{
+          check(false,name+' Stripe handoff');
+          if(local(page.url()))note(name,'checkout status',(await loc('[data-shop-status]').innerText()).slice(0,140));
+        }
+      }else await empty();
+    });
   }catch(e){check(false,name+' test '+e.message.split('\n')[0].split('https:')[0].slice(0,130)+' '+e.stack.match(/live.mjs:\d+/)?.[0])}
   finally{await ctx.close()}
 }
