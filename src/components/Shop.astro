@@ -54,7 +54,7 @@ const chartFor = (key: string) => (sizeCharts.products as Record<string, string>
   <section class={detail ? 'wrap piece-page' : 'wrap merch'} id="shop">
     {detail ? <nav aria-label="Breadcrumb" class="crumbs"><a href="/#shop">← Shop</a><span aria-hidden="true">/</span>{detail.name}</nav> : <>
     <div class="merch-intro">
-      <p class="kicker">{studio ? 'Private preview' : liveShop ? (showRuido ? 'Coquí + Bendita Fiebre + Tu Lugar Sigue Aquí + Sin Tanto Ruido + Tanda 01 + Sacred Heart' : 'Tanda 01 + Sacred Heart') : testBanner ? 'Test mode' : 'Coming soon'}</p>
+      <p class="kicker">{studio ? 'Private preview' : liveShop ? (showRuido ? 'Barras & Recuerdos + Coquí + Bendita Fiebre + Tu Lugar Sigue Aquí + Sin Tanto Ruido + Tanda 01 + Sacred Heart' : 'Tanda 01 + Sacred Heart') : testBanner ? 'Test mode' : 'Coming soon'}</p>
       <h2 class="display">The shop<span>.</span></h2>
       {offers && <p class="offer-intro">Free standard US shipping on $65+ before discounts. Try <strong>PRIMERA10</strong> for 10% off your first eligible order. <a href="/tos/#offers">Offer details</a></p>}
       {studio && <p class="shop-test-note">Private preview · {cards.length} products · US estimates only. No charges or orders.</p>}
@@ -75,6 +75,11 @@ const chartFor = (key: string) => (sizeCharts.products as Record<string, string>
             ...(product.group === 'Crewneck' ? [] : [{
               label: product.group === 'Tees' ? 'Front' : 'Back', src: product.image.replace('-0.webp', '-2.webp'), alt: product.name + ' · reverse side'
             }]),
+          ] : product.chapter === 'Barras & Recuerdos' ? [
+            { label: 'Tee', src: product.image, alt: product.imageAlt },
+            { label: 'Street style', src: product.image.replace('-800.webp', '-fit.webp'),
+              alt: product.name + ' on the ' + (['82','84','86','88','90','92','93'].includes(product.number ?? '') ? 'left' : 'right') + ' in a two-person styling mockup' },
+            { label: 'Artwork', src: product.image.replace('-800.webp', '-print.webp'), alt: 'Artwork · ' + product.name },
           ] : product.image.startsWith('/ruido/drop-') ? [
             { label: 'Tee', src: product.image, alt: product.imageAlt },
             { label: 'Flat', src: product.image.replace('-2000.webp', '-flat.webp'), alt: product.name + ' laid flat' },

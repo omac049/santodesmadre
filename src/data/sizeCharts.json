@@ -1,6 +1,18 @@
 {
  "source": "Printful catalog size guides (api.printful.com/products/{id}/sizes), checked 2026-12-21. Collar sizes are from the Printful product description.",
  "products": {
+  "str-82": "586",
+  "str-83": "586",
+  "str-84": "586",
+  "str-85": "586",
+  "str-86": "586",
+  "str-87": "586",
+  "str-88": "586",
+  "str-89": "586",
+  "str-90": "586",
+  "str-91": "586",
+  "str-92": "586",
+  "str-93": "586",
   "str-70": "586",
   "str-71": "586",
   "str-72": "586",

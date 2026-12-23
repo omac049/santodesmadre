@@ -1,5 +1,773 @@
 [
   {
+    "key": "str-82",
+    "number": "82",
+    "chapter": "Barras & Recuerdos",
+    "name": "Olvida tee",
+    "group": "Tees",
+    "detail": "Ivory · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/br01-800.webp",
+    "imageAlt": "Front of the ivory Olvida tee with a headphone-wearing skeleton watering a red flower",
+    "copy": "A skeleton in headphones still makes time to water the flowers.",
+    "es": "Con los audífonos puestos, la calaca todavía se acuerda de regar las flores.",
+    "variants": [
+      {
+        "id": "str-82-sd-br01-tee-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br01-800.webp"
+      },
+      {
+        "id": "str-82-sd-br01-tee-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br01-800.webp"
+      },
+      {
+        "id": "str-82-sd-br01-tee-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br01-800.webp"
+      },
+      {
+        "id": "str-82-sd-br01-tee-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br01-800.webp"
+      },
+      {
+        "id": "str-82-sd-br01-tee-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/br01-800.webp"
+      },
+      {
+        "id": "str-82-sd-br01-tee-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/br01-800.webp"
+      },
+      {
+        "id": "str-82-sd-br01-tee-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/br01-800.webp"
+      }
+    ],
+    "defaultVariant": "str-82-sd-br01-tee-s"
+  },
+  {
+    "key": "str-83",
+    "number": "83",
+    "chapter": "Barras & Recuerdos",
+    "name": "Calle, pero elegante tee",
+    "group": "Tees",
+    "detail": "Black · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/br02-800.webp",
+    "imageAlt": "Front of the black Calle, pero elegante tee with a Xolo mid-stride wearing a red bow tie",
+    "copy": "The Xolo put on a bow tie. The walk is still all barrio.",
+    "es": "El Xolo se puso moño. El barrio se le nota al caminar.",
+    "variants": [
+      {
+        "id": "str-83-sd-br02-tee-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br02-800.webp"
+      },
+      {
+        "id": "str-83-sd-br02-tee-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br02-800.webp"
+      },
+      {
+        "id": "str-83-sd-br02-tee-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br02-800.webp"
+      },
+      {
+        "id": "str-83-sd-br02-tee-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br02-800.webp"
+      },
+      {
+        "id": "str-83-sd-br02-tee-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/br02-800.webp"
+      },
+      {
+        "id": "str-83-sd-br02-tee-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/br02-800.webp"
+      },
+      {
+        "id": "str-83-sd-br02-tee-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/br02-800.webp"
+      }
+    ],
+    "defaultVariant": "str-83-sd-br02-tee-s"
+  },
+  {
+    "key": "str-84",
+    "number": "84",
+    "chapter": "Barras & Recuerdos",
+    "name": "Juzgando tee",
+    "group": "Tees",
+    "detail": "Black · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/br03-800.webp",
+    "imageAlt": "Front of the black Juzgando tee with a skeleton under a tilted halo",
+    "copy": "Headphones on, feet up, halo a little crooked. Let them talk.",
+    "es": "Audífonos puestos, pies arriba y la aureola chueca. Que hablen.",
+    "variants": [
+      {
+        "id": "str-84-sd-br03-tee-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br03-800.webp"
+      },
+      {
+        "id": "str-84-sd-br03-tee-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br03-800.webp"
+      },
+      {
+        "id": "str-84-sd-br03-tee-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br03-800.webp"
+      },
+      {
+        "id": "str-84-sd-br03-tee-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br03-800.webp"
+      },
+      {
+        "id": "str-84-sd-br03-tee-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/br03-800.webp"
+      },
+      {
+        "id": "str-84-sd-br03-tee-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/br03-800.webp"
+      },
+      {
+        "id": "str-84-sd-br03-tee-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/br03-800.webp"
+      }
+    ],
+    "defaultVariant": "str-84-sd-br03-tee-s"
+  },
+  {
+    "key": "str-85",
+    "number": "85",
+    "chapter": "Barras & Recuerdos",
+    "name": "Déjale caer tee",
+    "group": "Tees",
+    "detail": "Ivory · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/br04-800.webp",
+    "imageAlt": "Front of the ivory Déjale caer tee with a boxing skeleton in red gloves",
+    "copy": "The bell rings. A red glove flies across the chest.",
+    "es": "Suena la campana y el guante rojo cruza el pecho.",
+    "variants": [
+      {
+        "id": "str-85-sd-br04-tee-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br04-800.webp"
+      },
+      {
+        "id": "str-85-sd-br04-tee-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br04-800.webp"
+      },
+      {
+        "id": "str-85-sd-br04-tee-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br04-800.webp"
+      },
+      {
+        "id": "str-85-sd-br04-tee-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br04-800.webp"
+      },
+      {
+        "id": "str-85-sd-br04-tee-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/br04-800.webp"
+      },
+      {
+        "id": "str-85-sd-br04-tee-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/br04-800.webp"
+      },
+      {
+        "id": "str-85-sd-br04-tee-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/br04-800.webp"
+      }
+    ],
+    "defaultVariant": "str-85-sd-br04-tee-s"
+  },
+  {
+    "key": "str-86",
+    "number": "86",
+    "chapter": "Barras & Recuerdos",
+    "name": "Los amigos tee",
+    "group": "Tees",
+    "detail": "Ivory · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/br05-800.webp",
+    "imageAlt": "Front of the ivory Los amigos tee with a skeleton out walking with a Xolo",
+    "copy": "A calaca and a Xolo take the long way home. Good company is hard to find.",
+    "es": "La calaca y el Xolo se van por el camino largo. Amigos así quedan pocos.",
+    "variants": [
+      {
+        "id": "str-86-sd-br05-tee-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br05-800.webp"
+      },
+      {
+        "id": "str-86-sd-br05-tee-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br05-800.webp"
+      },
+      {
+        "id": "str-86-sd-br05-tee-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br05-800.webp"
+      },
+      {
+        "id": "str-86-sd-br05-tee-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br05-800.webp"
+      },
+      {
+        "id": "str-86-sd-br05-tee-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/br05-800.webp"
+      },
+      {
+        "id": "str-86-sd-br05-tee-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/br05-800.webp"
+      },
+      {
+        "id": "str-86-sd-br05-tee-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/br05-800.webp"
+      }
+    ],
+    "defaultVariant": "str-86-sd-br05-tee-s"
+  },
+  {
+    "key": "str-87",
+    "number": "87",
+    "chapter": "Barras & Recuerdos",
+    "name": "Reina del party tee",
+    "group": "Tees",
+    "detail": "Black · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/br06-800.webp",
+    "imageAlt": "Front of the black Reina del party tee with a crowned skeleton DJ playing vinyl",
+    "copy": "One hand on the record, a crown over her headphones. She picks the next track.",
+    "es": "Una mano en el disco y la corona sobre los audífonos. Ella escoge la que sigue.",
+    "variants": [
+      {
+        "id": "str-87-sd-br06-tee-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br06-800.webp"
+      },
+      {
+        "id": "str-87-sd-br06-tee-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br06-800.webp"
+      },
+      {
+        "id": "str-87-sd-br06-tee-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br06-800.webp"
+      },
+      {
+        "id": "str-87-sd-br06-tee-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br06-800.webp"
+      },
+      {
+        "id": "str-87-sd-br06-tee-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/br06-800.webp"
+      },
+      {
+        "id": "str-87-sd-br06-tee-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/br06-800.webp"
+      },
+      {
+        "id": "str-87-sd-br06-tee-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/br06-800.webp"
+      }
+    ],
+    "defaultVariant": "str-87-sd-br06-tee-s"
+  },
+  {
+    "key": "str-88",
+    "number": "88",
+    "chapter": "Barras & Recuerdos",
+    "name": "Puerto Rico tee",
+    "group": "Tees",
+    "detail": "Black · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/br07-800.webp",
+    "imageAlt": "Front of the black Puerto Rico tee with a coquí in a pava playing the güiro",
+    "copy": "A coquí in a straw pava takes the güiro solo.",
+    "es": "Con la pava puesta, el coquí se luce con un solo de güiro.",
+    "variants": [
+      {
+        "id": "str-88-sd-br07-tee-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br07-800.webp"
+      },
+      {
+        "id": "str-88-sd-br07-tee-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br07-800.webp"
+      },
+      {
+        "id": "str-88-sd-br07-tee-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br07-800.webp"
+      },
+      {
+        "id": "str-88-sd-br07-tee-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br07-800.webp"
+      },
+      {
+        "id": "str-88-sd-br07-tee-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/br07-800.webp"
+      },
+      {
+        "id": "str-88-sd-br07-tee-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/br07-800.webp"
+      },
+      {
+        "id": "str-88-sd-br07-tee-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/br07-800.webp"
+      }
+    ],
+    "defaultVariant": "str-88-sd-br07-tee-s"
+  },
+  {
+    "key": "str-89",
+    "number": "89",
+    "chapter": "Barras & Recuerdos",
+    "name": "El rey tee",
+    "group": "Tees",
+    "detail": "Ivory · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/br08-800.webp",
+    "imageAlt": "Front of the ivory El rey tee with a crowned Xolo perched on vinyl records",
+    "copy": "Three records make a throne for a Xolo in an ochre crown.",
+    "es": "Tres discos de vinilo le hacen de trono al Xolo de la corona dorada.",
+    "variants": [
+      {
+        "id": "str-89-sd-br08-tee-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br08-800.webp"
+      },
+      {
+        "id": "str-89-sd-br08-tee-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br08-800.webp"
+      },
+      {
+        "id": "str-89-sd-br08-tee-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br08-800.webp"
+      },
+      {
+        "id": "str-89-sd-br08-tee-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br08-800.webp"
+      },
+      {
+        "id": "str-89-sd-br08-tee-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/br08-800.webp"
+      },
+      {
+        "id": "str-89-sd-br08-tee-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/br08-800.webp"
+      },
+      {
+        "id": "str-89-sd-br08-tee-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/br08-800.webp"
+      }
+    ],
+    "defaultVariant": "str-89-sd-br08-tee-s"
+  },
+  {
+    "key": "str-90",
+    "number": "90",
+    "chapter": "Barras & Recuerdos",
+    "name": "Enamorarme tee",
+    "group": "Tees",
+    "detail": "Ivory · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/br09-800.webp",
+    "imageAlt": "Front of the ivory Enamorarme tee with a Xolo carrying a red rose",
+    "copy": "One red rose, one nervous question. The Xolo delivers both.",
+    "es": "Una rosa roja y una pregunta que cuesta hacer. El Xolo lleva las dos.",
+    "variants": [
+      {
+        "id": "str-90-sd-br09-tee-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br09-800.webp"
+      },
+      {
+        "id": "str-90-sd-br09-tee-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br09-800.webp"
+      },
+      {
+        "id": "str-90-sd-br09-tee-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br09-800.webp"
+      },
+      {
+        "id": "str-90-sd-br09-tee-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br09-800.webp"
+      },
+      {
+        "id": "str-90-sd-br09-tee-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/br09-800.webp"
+      },
+      {
+        "id": "str-90-sd-br09-tee-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/br09-800.webp"
+      },
+      {
+        "id": "str-90-sd-br09-tee-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/br09-800.webp"
+      }
+    ],
+    "defaultVariant": "str-90-sd-br09-tee-s"
+  },
+  {
+    "key": "str-91",
+    "number": "91",
+    "chapter": "Barras & Recuerdos",
+    "name": "Todo me recuerda a ti tee",
+    "group": "Tees",
+    "detail": "Black · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/br10-800.webp",
+    "imageAlt": "Front of the black Todo me recuerda a ti tee with a Xolo sitting beside a chair with a flower",
+    "copy": "A flower on the seat. A Xolo waiting by the chair.",
+    "es": "Una flor en el asiento y un Xolo que sigue esperando junto a la silla.",
+    "variants": [
+      {
+        "id": "str-91-sd-br10-tee-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br10-800.webp"
+      },
+      {
+        "id": "str-91-sd-br10-tee-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br10-800.webp"
+      },
+      {
+        "id": "str-91-sd-br10-tee-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br10-800.webp"
+      },
+      {
+        "id": "str-91-sd-br10-tee-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br10-800.webp"
+      },
+      {
+        "id": "str-91-sd-br10-tee-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/br10-800.webp"
+      },
+      {
+        "id": "str-91-sd-br10-tee-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/br10-800.webp"
+      },
+      {
+        "id": "str-91-sd-br10-tee-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/br10-800.webp"
+      }
+    ],
+    "defaultVariant": "str-91-sd-br10-tee-s"
+  },
+  {
+    "key": "str-92",
+    "number": "92",
+    "chapter": "Barras & Recuerdos",
+    "name": "Frontera · Horizonte tee",
+    "group": "Tees",
+    "detail": "Black · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/br11-800.webp",
+    "imageAlt": "Front of the black Frontera · Horizonte tee with a skeleton and Xolo watching a red vinyl sunset",
+    "copy": "A calaca and a Xolo watch the last grooves of a red record dip below the horizon.",
+    "es": "La calaca y el Xolo ven cómo un disco rojo se esconde en el horizonte.",
+    "variants": [
+      {
+        "id": "str-92-sd-br11-tee-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br11-800.webp"
+      },
+      {
+        "id": "str-92-sd-br11-tee-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br11-800.webp"
+      },
+      {
+        "id": "str-92-sd-br11-tee-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br11-800.webp"
+      },
+      {
+        "id": "str-92-sd-br11-tee-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br11-800.webp"
+      },
+      {
+        "id": "str-92-sd-br11-tee-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/br11-800.webp"
+      },
+      {
+        "id": "str-92-sd-br11-tee-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/br11-800.webp"
+      },
+      {
+        "id": "str-92-sd-br11-tee-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/br11-800.webp"
+      }
+    ],
+    "defaultVariant": "str-92-sd-br11-tee-s"
+  },
+  {
+    "key": "str-93",
+    "number": "93",
+    "chapter": "Barras & Recuerdos",
+    "name": "Jefe de jefes tee",
+    "group": "Tees",
+    "detail": "Ivory · Comfort Colors 1717 · Heavyweight cotton · DTG",
+    "image": "/ruido/br12-800.webp",
+    "imageAlt": "Front of the ivory Jefe de jefes tee with a skeleton in a sombrero reclining on a record",
+    "copy": "Sombrero low, headphones on. The boss stretches out across the vinyl.",
+    "es": "Sombrero hasta los ojos y audífonos puestos. El jefe descansa sobre el vinilo.",
+    "variants": [
+      {
+        "id": "str-93-sd-br12-tee-s",
+        "label": "S",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br12-800.webp"
+      },
+      {
+        "id": "str-93-sd-br12-tee-m",
+        "label": "M",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br12-800.webp"
+      },
+      {
+        "id": "str-93-sd-br12-tee-l",
+        "label": "L",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br12-800.webp"
+      },
+      {
+        "id": "str-93-sd-br12-tee-xl",
+        "label": "XL",
+        "cents": 3400,
+        "available": true,
+        "img": "/ruido/br12-800.webp"
+      },
+      {
+        "id": "str-93-sd-br12-tee-2xl",
+        "label": "2XL",
+        "cents": 3600,
+        "available": true,
+        "img": "/ruido/br12-800.webp"
+      },
+      {
+        "id": "str-93-sd-br12-tee-3xl",
+        "label": "3XL",
+        "cents": 3800,
+        "available": true,
+        "img": "/ruido/br12-800.webp"
+      },
+      {
+        "id": "str-93-sd-br12-tee-4xl",
+        "label": "4XL",
+        "cents": 4100,
+        "available": true,
+        "img": "/ruido/br12-800.webp"
+      }
+    ],
+    "defaultVariant": "str-93-sd-br12-tee-s"
+  },
+  {
     "key": "str-70",
     "number": "70",
     "chapter": "Coquí",

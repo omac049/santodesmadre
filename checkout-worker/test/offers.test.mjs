@@ -644,7 +644,7 @@ test('Radar and Stripe Tax reserves keep a borderline coupon below the cutoff', 
 
 // Per-size Phoenix single-item quotes for the new private run. Avoid any live network calls.
 const newTees = nuevo.filter(([, v]) => v.reference.startsWith('sd12-tee-'));
-test('SD12, Coquí and Bendita Fiebre, all 168 SKUs, label contrast, size ladder and synchronized checkout forms', async () => {
+test('SD12, Coquí and Bendita Fiebre, Barras & Recuerdos, all 252 SKUs, label contrast, size ladder and synchronized checkout forms', async () => {
   assert.equal(newTees.length, 84);
   assert.equal(new Set(newTees.map(([, v]) => v.productId)).size, 12);
   assert.equal(new Set(newTees.map(([, v]) => v.panels[0][1])).size, 12);
@@ -652,13 +652,18 @@ test('SD12, Coquí and Bendita Fiebre, all 168 SKUs, label contrast, size ladder
   assert.equal(collections.length, 84);
   assert.equal(new Set(collections.map(([, v]) => v.productId)).size, 12);
   assert.equal(new Set(collections.map(([, v]) => v.panels[0][1])).size, 12);
-  const fronts = {cq01:1154722963, cq02:1154722965, cq03:1154722957, cq04:1154722976, cq05:1154722980, cq06:1154722972,
+  const barras = nuevo.filter(([, v]) => /^sd-br(0[1-9]|1[0-2])-tee-/.test(v.reference));
+  assert.equal(barras.length, 84);
+  assert.equal(new Set(barras.map(([, v]) => v.productId)).size, 12);
+  assert.equal(new Set(barras.map(([, v]) => v.sync)).size, 84);
+  const fronts = {br01:1155349443, br02:1155349451, br03:1155349449, br04:1155349468, br05:1155349464, br06:1155349454, br07:1155349473, br08:1155349484, br09:1155349490, br10:1155349478, br11:1155349497, br12:1155349502,
+    cq01:1154722963, cq02:1154722965, cq03:1154722957, cq04:1154722976, cq05:1154722980, cq06:1154722972,
     bf01:1154722955, bf02:1154722954, bf03:1154722969, bf04:1154722960, bf05:1154722978, bf06:1154722967};
-  for (const [key, item] of [...newTees, ...collections]) {
-    const [, number, code, size] = item.reference.match(/^(?:sd12-tee-(\d{2})|sd-((?:cq|bf)0[1-6])-tee)-(s|m|l|xl|2xl|3xl|4xl)$/);
+  for (const [key, item] of [...newTees, ...collections, ...barras]) {
+    const [, number, code, size] = item.reference.match(/^(?:sd12-tee-(\d{2})|sd-((?:cq|bf)0[1-6]|br(?:0[1-9]|1[0-2]))-tee)-(s|m|l|xl|2xl|3xl|4xl)$/);
     if (code) assert.equal(item.panels[0][1], fronts[code]);
     const ix = ['s', 'm', 'l', 'xl', '2xl', '3xl', '4xl'].indexOf(size);
-    const black = code ? ['cq01','cq03','cq05','bf04','bf05','bf06'].includes(code) : [4, 5, 10, 11].includes(+number);
+    const black = code ? ['cq01','cq03','cq05','bf04','bf05','bf06','br02','br03','br06','br07','br10','br11'].includes(code) : [4, 5, 10, 11].includes(+number);
     const white = [3, 12].includes(+number);
     const variants = black
       ? [15114, 15115, 15116, 15117, 15118, 16326, 17500]

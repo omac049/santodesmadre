@@ -382,9 +382,9 @@ test('all released variants bind prices, artwork and placement to one unique ful
   assert.equal(new Set(products.map(p => p.chapter)).size, 6);
   assert.equal(new Set(products.map(p => p.group)).size, 9);
   assert.equal(new Set(products.map(p => p.variants[0].file)).size, 21);
-  assert.equal(new Set(Object.values(catalog).map(v => v.sync)).size, 494);
+  assert.equal(new Set(Object.values(catalog).map(v => v.sync)).size, 578);
   assert.equal(Object.values(catalog).filter(v => !v.ruido).length, 94);
-  assert.equal(Object.values(catalog).filter(v => v.ruido).length, 400);
+  assert.equal(Object.values(catalog).filter(v => v.ruido).length, 484);
   for (const p of products) {
     assert.ok(p.variants.some(v => v.id === p.defaultVariant));
     assert.ok(readFileSync(new URL('../../public' + p.image, import.meta.url)).length > 1000);
@@ -459,10 +459,10 @@ const artOf = p => ({
 
 test('private variant parity, proof exclusions, two-sided art, thread colors and manual review', () => {
   const cards=JSON.parse(readFileSync(new URL('../../src/data/sinTantoRuido.json',import.meta.url)));
-  assert.equal(cards.length,74);
-  assert.equal(nuevo.length,400);
+  assert.equal(cards.length,86);
+  assert.equal(nuevo.length,484);
   assert.equal(nuevo.filter(([,p])=>p.proofHold).length,0);
-  assert.equal(nuevo.filter(([,p])=>p.exceptionBps).length,68);
+  assert.equal(nuevo.filter(([,p])=>p.exceptionBps).length,92);
   for(const card of cards) for(const {id,cents,available} of card.variants) {
     if(!available){assert.equal(catalog[id],undefined);continue;}
     const p=catalog[id],cart=[{id,quantity:1}];

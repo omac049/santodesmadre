@@ -9574,5 +9574,2021 @@
     "setup": 0,
     "taxGroup": "apparel",
     "exceptionBps": 2272
+  },
+  "str-82-sd-br01-tee-s": {
+    "title": "Olvida tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050672,
+    "reference": "sd-br01-tee-s",
+    "variant": 16523,
+    "sync": 5737524676,
+    "panels": [
+      [
+        "default",
+        1155349443
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-82-sd-br01-tee-m": {
+    "title": "Olvida tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050672,
+    "reference": "sd-br01-tee-m",
+    "variant": 16524,
+    "sync": 5737524677,
+    "panels": [
+      [
+        "default",
+        1155349443
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-82-sd-br01-tee-l": {
+    "title": "Olvida tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050672,
+    "reference": "sd-br01-tee-l",
+    "variant": 16525,
+    "sync": 5737524678,
+    "panels": [
+      [
+        "default",
+        1155349443
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-82-sd-br01-tee-xl": {
+    "title": "Olvida tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050672,
+    "reference": "sd-br01-tee-xl",
+    "variant": 16526,
+    "sync": 5737524679,
+    "panels": [
+      [
+        "default",
+        1155349443
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-82-sd-br01-tee-2xl": {
+    "title": "Olvida tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 512050672,
+    "reference": "sd-br01-tee-2xl",
+    "variant": 16527,
+    "sync": 5737524680,
+    "panels": [
+      [
+        "default",
+        1155349443
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-82-sd-br01-tee-3xl": {
+    "title": "Olvida tee — 3XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 512050672,
+    "reference": "sd-br01-tee-3xl",
+    "variant": 16528,
+    "sync": 5737524681,
+    "panels": [
+      [
+        "default",
+        1155349443
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-82-sd-br01-tee-4xl": {
+    "title": "Olvida tee — 4XL",
+    "cents": 4100,
+    "group": "Tees",
+    "productId": 512050672,
+    "reference": "sd-br01-tee-4xl",
+    "variant": 17507,
+    "sync": 5737524682,
+    "panels": [
+      [
+        "default",
+        1155349443
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-83-sd-br02-tee-s": {
+    "title": "Calle, pero elegante tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050707,
+    "reference": "sd-br02-tee-s",
+    "variant": 15114,
+    "sync": 5737525182,
+    "panels": [
+      [
+        "default",
+        1155349451
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-83-sd-br02-tee-m": {
+    "title": "Calle, pero elegante tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050707,
+    "reference": "sd-br02-tee-m",
+    "variant": 15115,
+    "sync": 5737525183,
+    "panels": [
+      [
+        "default",
+        1155349451
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-83-sd-br02-tee-l": {
+    "title": "Calle, pero elegante tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050707,
+    "reference": "sd-br02-tee-l",
+    "variant": 15116,
+    "sync": 5737525184,
+    "panels": [
+      [
+        "default",
+        1155349451
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-83-sd-br02-tee-xl": {
+    "title": "Calle, pero elegante tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050707,
+    "reference": "sd-br02-tee-xl",
+    "variant": 15117,
+    "sync": 5737525185,
+    "panels": [
+      [
+        "default",
+        1155349451
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-83-sd-br02-tee-2xl": {
+    "title": "Calle, pero elegante tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 512050707,
+    "reference": "sd-br02-tee-2xl",
+    "variant": 15118,
+    "sync": 5737525186,
+    "panels": [
+      [
+        "default",
+        1155349451
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-83-sd-br02-tee-3xl": {
+    "title": "Calle, pero elegante tee — 3XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 512050707,
+    "reference": "sd-br02-tee-3xl",
+    "variant": 16326,
+    "sync": 5737525187,
+    "panels": [
+      [
+        "default",
+        1155349451
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-83-sd-br02-tee-4xl": {
+    "title": "Calle, pero elegante tee — 4XL",
+    "cents": 4100,
+    "group": "Tees",
+    "productId": 512050707,
+    "reference": "sd-br02-tee-4xl",
+    "variant": 17500,
+    "sync": 5737525188,
+    "panels": [
+      [
+        "default",
+        1155349451
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-84-sd-br03-tee-s": {
+    "title": "Juzgando tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050708,
+    "reference": "sd-br03-tee-s",
+    "variant": 15114,
+    "sync": 5737525189,
+    "panels": [
+      [
+        "default",
+        1155349449
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-84-sd-br03-tee-m": {
+    "title": "Juzgando tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050708,
+    "reference": "sd-br03-tee-m",
+    "variant": 15115,
+    "sync": 5737525190,
+    "panels": [
+      [
+        "default",
+        1155349449
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-84-sd-br03-tee-l": {
+    "title": "Juzgando tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050708,
+    "reference": "sd-br03-tee-l",
+    "variant": 15116,
+    "sync": 5737525191,
+    "panels": [
+      [
+        "default",
+        1155349449
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-84-sd-br03-tee-xl": {
+    "title": "Juzgando tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050708,
+    "reference": "sd-br03-tee-xl",
+    "variant": 15117,
+    "sync": 5737525193,
+    "panels": [
+      [
+        "default",
+        1155349449
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-84-sd-br03-tee-2xl": {
+    "title": "Juzgando tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 512050708,
+    "reference": "sd-br03-tee-2xl",
+    "variant": 15118,
+    "sync": 5737525194,
+    "panels": [
+      [
+        "default",
+        1155349449
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-84-sd-br03-tee-3xl": {
+    "title": "Juzgando tee — 3XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 512050708,
+    "reference": "sd-br03-tee-3xl",
+    "variant": 16326,
+    "sync": 5737525195,
+    "panels": [
+      [
+        "default",
+        1155349449
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-84-sd-br03-tee-4xl": {
+    "title": "Juzgando tee — 4XL",
+    "cents": 4100,
+    "group": "Tees",
+    "productId": 512050708,
+    "reference": "sd-br03-tee-4xl",
+    "variant": 17500,
+    "sync": 5737525196,
+    "panels": [
+      [
+        "default",
+        1155349449
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-85-sd-br04-tee-s": {
+    "title": "Déjale caer tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050710,
+    "reference": "sd-br04-tee-s",
+    "variant": 16523,
+    "sync": 5737525197,
+    "panels": [
+      [
+        "default",
+        1155349468
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-85-sd-br04-tee-m": {
+    "title": "Déjale caer tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050710,
+    "reference": "sd-br04-tee-m",
+    "variant": 16524,
+    "sync": 5737525198,
+    "panels": [
+      [
+        "default",
+        1155349468
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-85-sd-br04-tee-l": {
+    "title": "Déjale caer tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050710,
+    "reference": "sd-br04-tee-l",
+    "variant": 16525,
+    "sync": 5737525199,
+    "panels": [
+      [
+        "default",
+        1155349468
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-85-sd-br04-tee-xl": {
+    "title": "Déjale caer tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050710,
+    "reference": "sd-br04-tee-xl",
+    "variant": 16526,
+    "sync": 5737525200,
+    "panels": [
+      [
+        "default",
+        1155349468
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-85-sd-br04-tee-2xl": {
+    "title": "Déjale caer tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 512050710,
+    "reference": "sd-br04-tee-2xl",
+    "variant": 16527,
+    "sync": 5737525201,
+    "panels": [
+      [
+        "default",
+        1155349468
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-85-sd-br04-tee-3xl": {
+    "title": "Déjale caer tee — 3XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 512050710,
+    "reference": "sd-br04-tee-3xl",
+    "variant": 16528,
+    "sync": 5737525202,
+    "panels": [
+      [
+        "default",
+        1155349468
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-85-sd-br04-tee-4xl": {
+    "title": "Déjale caer tee — 4XL",
+    "cents": 4100,
+    "group": "Tees",
+    "productId": 512050710,
+    "reference": "sd-br04-tee-4xl",
+    "variant": 17507,
+    "sync": 5737525203,
+    "panels": [
+      [
+        "default",
+        1155349468
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-86-sd-br05-tee-s": {
+    "title": "Los amigos tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050713,
+    "reference": "sd-br05-tee-s",
+    "variant": 16523,
+    "sync": 5737525206,
+    "panels": [
+      [
+        "default",
+        1155349464
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-86-sd-br05-tee-m": {
+    "title": "Los amigos tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050713,
+    "reference": "sd-br05-tee-m",
+    "variant": 16524,
+    "sync": 5737525207,
+    "panels": [
+      [
+        "default",
+        1155349464
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-86-sd-br05-tee-l": {
+    "title": "Los amigos tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050713,
+    "reference": "sd-br05-tee-l",
+    "variant": 16525,
+    "sync": 5737525208,
+    "panels": [
+      [
+        "default",
+        1155349464
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-86-sd-br05-tee-xl": {
+    "title": "Los amigos tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050713,
+    "reference": "sd-br05-tee-xl",
+    "variant": 16526,
+    "sync": 5737525209,
+    "panels": [
+      [
+        "default",
+        1155349464
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-86-sd-br05-tee-2xl": {
+    "title": "Los amigos tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 512050713,
+    "reference": "sd-br05-tee-2xl",
+    "variant": 16527,
+    "sync": 5737525210,
+    "panels": [
+      [
+        "default",
+        1155349464
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-86-sd-br05-tee-3xl": {
+    "title": "Los amigos tee — 3XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 512050713,
+    "reference": "sd-br05-tee-3xl",
+    "variant": 16528,
+    "sync": 5737525211,
+    "panels": [
+      [
+        "default",
+        1155349464
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-86-sd-br05-tee-4xl": {
+    "title": "Los amigos tee — 4XL",
+    "cents": 4100,
+    "group": "Tees",
+    "productId": 512050713,
+    "reference": "sd-br05-tee-4xl",
+    "variant": 17507,
+    "sync": 5737525212,
+    "panels": [
+      [
+        "default",
+        1155349464
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-87-sd-br06-tee-s": {
+    "title": "Reina del party tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050714,
+    "reference": "sd-br06-tee-s",
+    "variant": 15114,
+    "sync": 5737525213,
+    "panels": [
+      [
+        "default",
+        1155349454
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-87-sd-br06-tee-m": {
+    "title": "Reina del party tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050714,
+    "reference": "sd-br06-tee-m",
+    "variant": 15115,
+    "sync": 5737525214,
+    "panels": [
+      [
+        "default",
+        1155349454
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-87-sd-br06-tee-l": {
+    "title": "Reina del party tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050714,
+    "reference": "sd-br06-tee-l",
+    "variant": 15116,
+    "sync": 5737525215,
+    "panels": [
+      [
+        "default",
+        1155349454
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-87-sd-br06-tee-xl": {
+    "title": "Reina del party tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050714,
+    "reference": "sd-br06-tee-xl",
+    "variant": 15117,
+    "sync": 5737525216,
+    "panels": [
+      [
+        "default",
+        1155349454
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-87-sd-br06-tee-2xl": {
+    "title": "Reina del party tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 512050714,
+    "reference": "sd-br06-tee-2xl",
+    "variant": 15118,
+    "sync": 5737525217,
+    "panels": [
+      [
+        "default",
+        1155349454
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-87-sd-br06-tee-3xl": {
+    "title": "Reina del party tee — 3XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 512050714,
+    "reference": "sd-br06-tee-3xl",
+    "variant": 16326,
+    "sync": 5737525218,
+    "panels": [
+      [
+        "default",
+        1155349454
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-87-sd-br06-tee-4xl": {
+    "title": "Reina del party tee — 4XL",
+    "cents": 4100,
+    "group": "Tees",
+    "productId": 512050714,
+    "reference": "sd-br06-tee-4xl",
+    "variant": 17500,
+    "sync": 5737525219,
+    "panels": [
+      [
+        "default",
+        1155349454
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-88-sd-br07-tee-s": {
+    "title": "Puerto Rico tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050715,
+    "reference": "sd-br07-tee-s",
+    "variant": 15114,
+    "sync": 5737525220,
+    "panels": [
+      [
+        "default",
+        1155349473
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-88-sd-br07-tee-m": {
+    "title": "Puerto Rico tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050715,
+    "reference": "sd-br07-tee-m",
+    "variant": 15115,
+    "sync": 5737525221,
+    "panels": [
+      [
+        "default",
+        1155349473
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-88-sd-br07-tee-l": {
+    "title": "Puerto Rico tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050715,
+    "reference": "sd-br07-tee-l",
+    "variant": 15116,
+    "sync": 5737525222,
+    "panels": [
+      [
+        "default",
+        1155349473
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-88-sd-br07-tee-xl": {
+    "title": "Puerto Rico tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050715,
+    "reference": "sd-br07-tee-xl",
+    "variant": 15117,
+    "sync": 5737525223,
+    "panels": [
+      [
+        "default",
+        1155349473
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-88-sd-br07-tee-2xl": {
+    "title": "Puerto Rico tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 512050715,
+    "reference": "sd-br07-tee-2xl",
+    "variant": 15118,
+    "sync": 5737525224,
+    "panels": [
+      [
+        "default",
+        1155349473
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-88-sd-br07-tee-3xl": {
+    "title": "Puerto Rico tee — 3XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 512050715,
+    "reference": "sd-br07-tee-3xl",
+    "variant": 16326,
+    "sync": 5737525225,
+    "panels": [
+      [
+        "default",
+        1155349473
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-88-sd-br07-tee-4xl": {
+    "title": "Puerto Rico tee — 4XL",
+    "cents": 4100,
+    "group": "Tees",
+    "productId": 512050715,
+    "reference": "sd-br07-tee-4xl",
+    "variant": 17500,
+    "sync": 5737525226,
+    "panels": [
+      [
+        "default",
+        1155349473
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-89-sd-br08-tee-s": {
+    "title": "El rey tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050716,
+    "reference": "sd-br08-tee-s",
+    "variant": 16523,
+    "sync": 5737525227,
+    "panels": [
+      [
+        "default",
+        1155349484
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-89-sd-br08-tee-m": {
+    "title": "El rey tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050716,
+    "reference": "sd-br08-tee-m",
+    "variant": 16524,
+    "sync": 5737525229,
+    "panels": [
+      [
+        "default",
+        1155349484
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-89-sd-br08-tee-l": {
+    "title": "El rey tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050716,
+    "reference": "sd-br08-tee-l",
+    "variant": 16525,
+    "sync": 5737525230,
+    "panels": [
+      [
+        "default",
+        1155349484
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-89-sd-br08-tee-xl": {
+    "title": "El rey tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050716,
+    "reference": "sd-br08-tee-xl",
+    "variant": 16526,
+    "sync": 5737525231,
+    "panels": [
+      [
+        "default",
+        1155349484
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-89-sd-br08-tee-2xl": {
+    "title": "El rey tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 512050716,
+    "reference": "sd-br08-tee-2xl",
+    "variant": 16527,
+    "sync": 5737525232,
+    "panels": [
+      [
+        "default",
+        1155349484
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-89-sd-br08-tee-3xl": {
+    "title": "El rey tee — 3XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 512050716,
+    "reference": "sd-br08-tee-3xl",
+    "variant": 16528,
+    "sync": 5737525234,
+    "panels": [
+      [
+        "default",
+        1155349484
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-89-sd-br08-tee-4xl": {
+    "title": "El rey tee — 4XL",
+    "cents": 4100,
+    "group": "Tees",
+    "productId": 512050716,
+    "reference": "sd-br08-tee-4xl",
+    "variant": 17507,
+    "sync": 5737525235,
+    "panels": [
+      [
+        "default",
+        1155349484
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-90-sd-br09-tee-s": {
+    "title": "Enamorarme tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050719,
+    "reference": "sd-br09-tee-s",
+    "variant": 16523,
+    "sync": 5737525236,
+    "panels": [
+      [
+        "default",
+        1155349490
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-90-sd-br09-tee-m": {
+    "title": "Enamorarme tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050719,
+    "reference": "sd-br09-tee-m",
+    "variant": 16524,
+    "sync": 5737525237,
+    "panels": [
+      [
+        "default",
+        1155349490
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-90-sd-br09-tee-l": {
+    "title": "Enamorarme tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050719,
+    "reference": "sd-br09-tee-l",
+    "variant": 16525,
+    "sync": 5737525238,
+    "panels": [
+      [
+        "default",
+        1155349490
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-90-sd-br09-tee-xl": {
+    "title": "Enamorarme tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050719,
+    "reference": "sd-br09-tee-xl",
+    "variant": 16526,
+    "sync": 5737525239,
+    "panels": [
+      [
+        "default",
+        1155349490
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-90-sd-br09-tee-2xl": {
+    "title": "Enamorarme tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 512050719,
+    "reference": "sd-br09-tee-2xl",
+    "variant": 16527,
+    "sync": 5737525240,
+    "panels": [
+      [
+        "default",
+        1155349490
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-90-sd-br09-tee-3xl": {
+    "title": "Enamorarme tee — 3XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 512050719,
+    "reference": "sd-br09-tee-3xl",
+    "variant": 16528,
+    "sync": 5737525241,
+    "panels": [
+      [
+        "default",
+        1155349490
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-90-sd-br09-tee-4xl": {
+    "title": "Enamorarme tee — 4XL",
+    "cents": 4100,
+    "group": "Tees",
+    "productId": 512050719,
+    "reference": "sd-br09-tee-4xl",
+    "variant": 17507,
+    "sync": 5737525242,
+    "panels": [
+      [
+        "default",
+        1155349490
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-91-sd-br10-tee-s": {
+    "title": "Todo me recuerda a ti tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050721,
+    "reference": "sd-br10-tee-s",
+    "variant": 15114,
+    "sync": 5737525249,
+    "panels": [
+      [
+        "default",
+        1155349478
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-91-sd-br10-tee-m": {
+    "title": "Todo me recuerda a ti tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050721,
+    "reference": "sd-br10-tee-m",
+    "variant": 15115,
+    "sync": 5737525250,
+    "panels": [
+      [
+        "default",
+        1155349478
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-91-sd-br10-tee-l": {
+    "title": "Todo me recuerda a ti tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050721,
+    "reference": "sd-br10-tee-l",
+    "variant": 15116,
+    "sync": 5737525251,
+    "panels": [
+      [
+        "default",
+        1155349478
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-91-sd-br10-tee-xl": {
+    "title": "Todo me recuerda a ti tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512050721,
+    "reference": "sd-br10-tee-xl",
+    "variant": 15117,
+    "sync": 5737525253,
+    "panels": [
+      [
+        "default",
+        1155349478
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-91-sd-br10-tee-2xl": {
+    "title": "Todo me recuerda a ti tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 512050721,
+    "reference": "sd-br10-tee-2xl",
+    "variant": 15118,
+    "sync": 5737525257,
+    "panels": [
+      [
+        "default",
+        1155349478
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-91-sd-br10-tee-3xl": {
+    "title": "Todo me recuerda a ti tee — 3XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 512050721,
+    "reference": "sd-br10-tee-3xl",
+    "variant": 16326,
+    "sync": 5737525262,
+    "panels": [
+      [
+        "default",
+        1155349478
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-91-sd-br10-tee-4xl": {
+    "title": "Todo me recuerda a ti tee — 4XL",
+    "cents": 4100,
+    "group": "Tees",
+    "productId": 512050721,
+    "reference": "sd-br10-tee-4xl",
+    "variant": 17500,
+    "sync": 5737525266,
+    "panels": [
+      [
+        "default",
+        1155349478
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-92-sd-br11-tee-s": {
+    "title": "Frontera · Horizonte tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512051101,
+    "reference": "sd-br11-tee-s",
+    "variant": 15114,
+    "sync": 5737528559,
+    "panels": [
+      [
+        "default",
+        1155349497
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-92-sd-br11-tee-m": {
+    "title": "Frontera · Horizonte tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512051101,
+    "reference": "sd-br11-tee-m",
+    "variant": 15115,
+    "sync": 5737528560,
+    "panels": [
+      [
+        "default",
+        1155349497
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-92-sd-br11-tee-l": {
+    "title": "Frontera · Horizonte tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512051101,
+    "reference": "sd-br11-tee-l",
+    "variant": 15116,
+    "sync": 5737528561,
+    "panels": [
+      [
+        "default",
+        1155349497
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-92-sd-br11-tee-xl": {
+    "title": "Frontera · Horizonte tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512051101,
+    "reference": "sd-br11-tee-xl",
+    "variant": 15117,
+    "sync": 5737528562,
+    "panels": [
+      [
+        "default",
+        1155349497
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-92-sd-br11-tee-2xl": {
+    "title": "Frontera · Horizonte tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 512051101,
+    "reference": "sd-br11-tee-2xl",
+    "variant": 15118,
+    "sync": 5737528563,
+    "panels": [
+      [
+        "default",
+        1155349497
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-92-sd-br11-tee-3xl": {
+    "title": "Frontera · Horizonte tee — 3XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 512051101,
+    "reference": "sd-br11-tee-3xl",
+    "variant": 16326,
+    "sync": 5737528564,
+    "panels": [
+      [
+        "default",
+        1155349497
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-92-sd-br11-tee-4xl": {
+    "title": "Frontera · Horizonte tee — 4XL",
+    "cents": 4100,
+    "group": "Tees",
+    "productId": 512051101,
+    "reference": "sd-br11-tee-4xl",
+    "variant": 17500,
+    "sync": 5737528565,
+    "panels": [
+      [
+        "default",
+        1155349497
+      ],
+      [
+        "label_outside",
+        1150658277
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
+  },
+  "str-93-sd-br12-tee-s": {
+    "title": "Jefe de jefes tee — S",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512051118,
+    "reference": "sd-br12-tee-s",
+    "variant": 16523,
+    "sync": 5737528583,
+    "panels": [
+      [
+        "default",
+        1155349502
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-93-sd-br12-tee-m": {
+    "title": "Jefe de jefes tee — M",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512051118,
+    "reference": "sd-br12-tee-m",
+    "variant": 16524,
+    "sync": 5737528584,
+    "panels": [
+      [
+        "default",
+        1155349502
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-93-sd-br12-tee-l": {
+    "title": "Jefe de jefes tee — L",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512051118,
+    "reference": "sd-br12-tee-l",
+    "variant": 16525,
+    "sync": 5737528585,
+    "panels": [
+      [
+        "default",
+        1155349502
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-93-sd-br12-tee-xl": {
+    "title": "Jefe de jefes tee — XL",
+    "cents": 3400,
+    "group": "Tees",
+    "productId": 512051118,
+    "reference": "sd-br12-tee-xl",
+    "variant": 16526,
+    "sync": 5737528586,
+    "panels": [
+      [
+        "default",
+        1155349502
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-93-sd-br12-tee-2xl": {
+    "title": "Jefe de jefes tee — 2XL",
+    "cents": 3600,
+    "group": "Tees",
+    "productId": 512051118,
+    "reference": "sd-br12-tee-2xl",
+    "variant": 16527,
+    "sync": 5737528587,
+    "panels": [
+      [
+        "default",
+        1155349502
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 0
+  },
+  "str-93-sd-br12-tee-3xl": {
+    "title": "Jefe de jefes tee — 3XL",
+    "cents": 3800,
+    "group": "Tees",
+    "productId": 512051118,
+    "reference": "sd-br12-tee-3xl",
+    "variant": 16528,
+    "sync": 5737528588,
+    "panels": [
+      [
+        "default",
+        1155349502
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2072
+  },
+  "str-93-sd-br12-tee-4xl": {
+    "title": "Jefe de jefes tee — 4XL",
+    "cents": 4100,
+    "group": "Tees",
+    "productId": 512051118,
+    "reference": "sd-br12-tee-4xl",
+    "variant": 17507,
+    "sync": 5737528589,
+    "panels": [
+      [
+        "default",
+        1155349502
+      ],
+      [
+        "label_outside",
+        1150658274
+      ]
+    ],
+    "threads": [],
+    "proofHold": false,
+    "setup": 0,
+    "taxGroup": "apparel",
+    "exceptionBps": 2272
   }
 }
