@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   smoke:
-    runs-on: ubuntu-24.04
+    runs-on: macos-15
     timeout-minutes: 16
     steps:
       - uses: actions/checkout@v4
@@ -20,10 +20,10 @@ jobs:
         run: |
           echo '{}' > package.json
           npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1
-          npx --no-install playwright install --with-deps chromium webkit
+          npx --no-install playwright install chromium webkit
       - name: Exercise public pages and stop before payment
         run: node qa/live.mjs
         if: ${{ !contains(github.event.head_commit.message, '[compare]') }}
-      - name: Compare one unpaid checkout in mobile WebKit and narrow Chromium
+      - name: Confirm mobile Stripe payment controls on Apple WebKit
         if: ${{ contains(github.event.head_commit.message, '[compare]') }}
         run: node qa/diagnose.mjs
