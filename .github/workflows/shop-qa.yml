@@ -22,6 +22,8 @@ jobs:
           npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1
           npx --no-install playwright install --with-deps chromium webkit
       - name: Exercise public pages and stop before payment
-        env:
-          CHECK_HANDOFF: ${{ contains(github.event.head_commit.message, '[handoff]') && 'yes' || 'no' }}
         run: node qa/live.mjs
+        if: ${{ !contains(github.event.head_commit.message, '[compare]') }}
+      - name: Compare one unpaid checkout in mobile WebKit and narrow Chromium
+        if: ${{ contains(github.event.head_commit.message, '[compare]') }}
+        run: node qa/diagnose.mjs
