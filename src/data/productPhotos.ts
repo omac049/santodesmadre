@@ -4,7 +4,8 @@ export const thumbnail = (src: string) => hasDetail(src) ? src.replace(/-(?:2000
 
 export function gridPhoto(src: string) {
   if (!hasDetail(src)) return { src };
-  const small = thumbnail(src);
+  // Avoid cached misses from the first release of the 800px catalog.
+  const small = thumbnail(src) + (src.endsWith('-800.webp') ? '?v=2' : '');
   const largeWidth = src.endsWith('-800.webp') ? 800 : 1080;
   const large = src.replace('-2000.webp', '-1080.webp');
   return {

@@ -8,11 +8,14 @@ const listedImages = {
   hooks: {
     'astro:build:done': async ({dir}) => {
       const page = await readFile(new URL('index.html',dir), 'utf8');
-      // Only ship responsive sizes for views that belong to a listed product or variant.
+      // Keep the actual filenames in src, srcset, gallery buttons and bag data.
+      // A listed 540px thumbnail can belong to an 800px or a 2000px original.
+      const listed = new Set(Array.from(page.matchAll(/\/ruido\/([\w.-]+\.webp)\b/g), m => m[1]));
       const photos = new URL('ruido/', dir);
       for (const name of await readdir(photos)) {
-        const detail = name.replace(/-(540|1080)\.webp$/, '-2000.webp');
-        if (!page.includes('/ruido/' + detail + '"')) await unlink(new URL(name, photos));
+        // Color changes can request responsive sizes after the page loads.
+        const original = name.replace(/-(?:540|1080)\.webp$/, '-2000.webp');
+        if (!listed.has(name) && !listed.has(original)) await unlink(new URL(name, photos));
       }
       const folder = new URL('proofs/',dir);
       for (const name of await readdir(folder)) {
