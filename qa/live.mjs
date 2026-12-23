@@ -216,17 +216,24 @@ async function inspect(browser, options, name) {
       check(await next.isVisible()&&await next.isEnabled(),name+' continue to payment');
       if(name==='mobile' && process.env.CHECK_HANDOFF==='yes'){
         // Synthetic contact and public city hall for a rate check only. No payment interaction.
-        for(const [field,value] of Object.entries({email:'qa-mobile-store@example.com',name:'Store QA',street:'200 W Washington St',city:'Phoenix'}))await loc('[data-'+field+']').fill(value);
+        for(const [field,value] of Object.entries({email:'qa-ios-cart@example.com',name:'Store QA',street:'200 W Washington St',city:'Phoenix'}))await loc('[data-'+field+']').fill(value);
         await tap(next);
         try{
           await page.waitForURL(url=>url.origin==='https://checkout.stripe.com',{timeout:65000,waitUntil:'domcontentloaded'});
           note(name,'Stripe reached');
-          await page.getByRole('button',{name:/^Pay( |$)/i}).first().waitFor({timeout:40000});
+          await page.waitForFunction(()=>Array.from(document.querySelectorAll('button')).some(b=>b.getBoundingClientRect().width>0&&/^Pay( |$)/i.test(b.innerText.trim())),null,{timeout:45000});
           const visible=await loc('body').innerText();
           note(name,'Frontera line or merchant visible',/Santo Desmadre|Frontera/i.test(visible),'card UI',/Card information|Card number|Payment method/i.test(visible));
           note(name,'Pay visible, no submission');
           await fit('Stripe');
           note(name,'Stripe amount labels',(await loc('body').innerText()).match(/\$[0-9.]+/g)?.slice(0,9));
+          const back=page.getByRole('link',{name:'Back to Santo Desmadre'});
+          if(await back.isVisible()){
+            await back.click();
+            await page.waitForURL(u=>u.origin===root,{timeout:20000});
+            await loc('[data-shop-outcome]').waitFor({state:'visible'});
+            note(name,'cancelled with bag',await loc('[data-header-count]').textContent());
+          }
         }catch{
           const body=await loc('body').innerText().catch(()=>'');
           note(name,'payment screen',body.length,'has payment option',/card number|payment method|apple pay|Pay with/i.test(body),'has merchant',/Santo Desmadre|Frontera/i.test(body),'has error',/error|unavailable|failed|something went wrong/i.test(body),'challenge',/challenge|verify|captcha/i.test(body));

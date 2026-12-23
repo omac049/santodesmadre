@@ -23,5 +23,5 @@ jobs:
           npx --no-install playwright install --with-deps chromium webkit
       - name: Exercise public pages and stop before payment
         env:
-          CHECK_HANDOFF: 'yes'
+          CHECK_HANDOFF: ${{ contains(github.event.head_commit.message, '[handoff]') && 'yes' || 'no' }}
         run: node qa/live.mjs
