@@ -23,6 +23,15 @@ jobs:
       - run: npm ci --prefix checkout-worker/ops --ignore-scripts
       - run: node --test checkout-worker/test/*.test.mjs checkout-worker/ops/*.test.mjs
       - run: npm run check
+      - name: Load previous product dates
+        if: vars.PUBLIC_MERCH_LIVE == 'true'
+        run: |
+          status=$(curl -sS --retry 2 --max-time 20 -o previous.tmp -w "%{http_code}" "https://santodesmother.com/catalog-dates.json?release=${{ github.run_id }}")
+          case "$status" in
+            200) mv previous.tmp .previous-catalog.json ;;
+            404) rm previous.tmp ;;
+            *) exit 1 ;;
+          esac
       - run: npm run build
         env:
           PUBLIC_MERCH_LIVE: ${{ vars.PUBLIC_MERCH_LIVE }}
@@ -30,6 +39,14 @@ jobs:
       # A pull request from a fork cannot read the live shop variables, so it builds without products.
       - if: vars.PUBLIC_MERCH_LIVE == 'true'
         run: node scripts/check-product-pages.mjs
+      - name: Desktop Chromium and mobile WebKit
+        if: vars.PUBLIC_MERCH_LIVE == 'true'
+        run: |
+          bash scripts/qa/setup.sh
+          python3 -m http.server 4173 -b 127.0.0.1 -d dist > /dev/null 2>&1 &
+          trap 'kill $!' EXIT
+          curl --retry 5 --retry-connrefused -sf http://127.0.0.1:4173/ -o /dev/null
+          node scripts/qa/discovery.mjs
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:

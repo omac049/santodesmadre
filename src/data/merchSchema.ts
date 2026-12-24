@@ -1,3 +1,5 @@
+import { chapterFor } from './discovery';
+import { descriptionFor } from './pieceNotes';
 import { cards, type StoreCard } from './studioMerch';
 import { merchLive, offersEnabled } from './shopStatus';
 import { usd, fromPrice } from './merch';
@@ -65,7 +67,8 @@ export function productStructuredData(p: StoreCard, site: string): Record<string
     } }),
   };
   const grouped = p.variants.length > 1;
-  const description = [p.name, p.detail, p.copy].filter(Boolean).join(' · ');
+  const description = descriptionFor(p);
+  const chapter = chapterFor(p);
   const variants = p.variants.map(v => {
     const link = grouped ? url + '?variant=' + encodeURIComponent(v.id) : url;
     return {
@@ -88,7 +91,8 @@ export function productStructuredData(p: StoreCard, site: string): Record<string
     { '@context': context, ...entity },
     { '@context': context, '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Shop', item: site },
-      { '@type': 'ListItem', position: 2, name: p.name, item: url },
+      { '@type': 'ListItem', position: 2, name: chapter.name, item: new URL(chapter.path, site).href },
+      { '@type': 'ListItem', position: 3, name: p.name, item: url },
     ] },
   ];
 }
