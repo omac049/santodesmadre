@@ -1,4 +1,6 @@
 // Run after the production build. Check what a crawler actually receives.
+import estimates from './us-shipping.json' with {type:'json'};
+import { isSticker, STICKER_FLAT_SHIPPING_CENTS } from '../checkout-worker/src/shipping.mjs';
 import sharp from 'sharp';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -139,7 +141,14 @@ for (const url of urls) {
     assert.equal(r.included_destination,'Free_listings');
     assert.equal(r.item_group_id,entity.productGroupID||'');
     assert(r.structured_description.startsWith('trained_algorithmic_media:"'));
-    assert(!r.shipping.startsWith('US::Standard:0.00')||catalog[r.id].cents>=minimum);
+    const item=catalog[r.id];
+    const free=shipping && item.cents>=minimum;
+    const sticker=isSticker(r.id);
+    const expected=free?0:sticker?STICKER_FLAT_SHIPPING_CENTS:estimates.cents[item.variant];
+    assert.equal(r.shipping_label,free?'free-us':sticker?'sticker-us':'quoted-us');
+    assert.match(r.shipping,/^US::Standard:\d+\.\d{2} USD$/);
+    assert.equal(Math.round(parseFloat(r.shipping.split(':').at(-1))*100),expected);
+    assert(free||expected>0);
   }
 }
 const linked=new Set();
