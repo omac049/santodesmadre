@@ -1,6 +1,8 @@
 ---
 import { offersEnabled as offers } from '../data/shopStatus';
 import { gridPhoto, hasDetail } from '../data/productPhotos';
+import PairBuilder from './PairBuilder.astro';
+import { altFor } from '../data/imageAlt';
 import RecordRack from './RecordRack.astro';
 import { collections, chapterFor, recommendations } from '../data/discovery';
 import { noteFor } from '../data/pieceNotes';
@@ -56,7 +58,7 @@ const chartFor = (key: string) => (sizeCharts.products as Record<string, string>
 <Base bag={shopEnabled}
   title={detail ? detail.name + ' | Santo Desmadre' : 'Santo Desmadre | Mexican-American Streetwear & Accessories'}
   description={detail ? productSummary(detail) : studio ? 'Sin Tanto Ruido · Private review' : 'Explore Santo Desmadre streetwear, graphic tees and accessories. Shop Sin Tanto Ruido and listen to the playlists behind the designs.'}
-  image={detail ? {src:detail.image, alt:detail.imageAlt} : {src:'/drop/0.webp',width:1080,height:1350,alt:'Sin Tanto Ruido graphic tees at the record shop'}}
+  image={detail ? {src:detail.image, alt:altFor(detail)} : {src:'/drop/0.webp',width:1080,height:1350,alt:'Sin Tanto Ruido graphic tees at the record shop'}}
   robots={studio || testPreview ? 'noindex, nofollow' : undefined}
   storePolicies={liveShop && !detail ? storePolicies(site) : undefined}
   structuredData={studio ? undefined : detail ? productStructuredData(detail, site) : merchStructuredData(site)}>
@@ -72,6 +74,7 @@ const chartFor = (key: string) => (sizeCharts.products as Record<string, string>
       {testBanner && <p class="shop-test-note">Test shop: no real payment is taken. Use Stripe test card details only.</p>}
     </div>
 
+    {liveShop && offers && <PairBuilder />}
     <StudioFilters />
     </>}
     {bagCatalog && <script id="bag-catalog" type="application/json" set:html={JSON.stringify(bagCatalog).replace(/</g, '\\u003c')} />}
@@ -81,22 +84,22 @@ const chartFor = (key: string) => (sizeCharts.products as Record<string, string>
         {products.map((product) => {
           const tribute = product.image.startsWith('/tu-lugar/');
           const gallery = tribute ? [
-            { label: product.group === 'Tees' ? 'Back' : 'Front', src: product.image, alt: product.imageAlt },
+            { label: product.group === 'Tees' ? 'Back' : 'Front', src: product.image, alt: altFor(product) },
             { label: product.group === 'Dad hat' ? 'Side' : 'Fit', src: product.image.replace('-0.webp', '-1.webp'), alt: product.name + ' · alternate view' },
             ...(product.group === 'Crewneck' ? [] : [{
               label: product.group === 'Tees' ? 'Front' : 'Back', src: product.image.replace('-0.webp', '-2.webp'), alt: product.name + ' · reverse side'
             }]),
           ] : product.chapter === 'Barras & Recuerdos' ? [
-            { label: 'Tee', src: product.image, alt: product.imageAlt },
+            { label: 'Tee', src: product.image, alt: altFor(product) },
             { label: 'Street style', src: product.image.replace('-800.webp', '-fit.webp'),
               alt: product.name + ' on the ' + (['82','84','86','88','90','92','93'].includes(product.number ?? '') ? 'left' : 'right') + ' in a two-person styling mockup' },
             { label: 'Artwork', src: product.image.replace('-800.webp', '-print.webp'), alt: 'Artwork · ' + product.name },
           ] : product.image.startsWith('/ruido/drop-') ? [
-            { label: 'Tee', src: product.image, alt: product.imageAlt },
+            { label: 'Tee', src: product.image, alt: altFor(product) },
             { label: 'Flat', src: product.image.replace('-2000.webp', '-flat.webp'), alt: product.name + ' laid flat' },
             { label: 'Artwork', src: product.image.replace('-2000.webp', '-print.webp'), alt: 'Artwork · ' + product.name },
           ] : product.image.startsWith('/ruido/sd12-') ? [
-            { label: 'Tee', src: product.image, alt: product.imageAlt },
+            { label: 'Tee', src: product.image, alt: altFor(product) },
             { label: 'Fit 1', src: product.image.replace('-2000.webp', '-fit1.webp'), alt: product.name + ' on a male model' },
             { label: 'Fit 2', src: product.image.replace('-2000.webp', '-fit2.webp'), alt: product.name + ' on a female model' },
             { label: 'Flat', src: product.image.replace('-2000.webp', '-flat.webp'), alt: product.name + ' laid flat' },
@@ -108,7 +111,7 @@ const chartFor = (key: string) => (sizeCharts.products as Record<string, string>
               {!detail && <>
               <button type="button" data-save aria-label={'Save ' + product.name} aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21 3 12C-3 4 7 0 12 6 17 0 27 4 21 12Z"/></svg></button>
               <button type="button" class="view" aria-label={"Quick view " + product.name} aria-haspopup="dialog">
-                <span class="product-media"><img {...gridPhoto(product.image)} alt={product.imageAlt} width="1000" height="1000" loading="lazy" decoding="async" /><span class="plus" aria-hidden="true">+</span></span>
+                <span class="product-media"><img {...gridPhoto(product.image)} alt={altFor(product)} width="1000" height="1000" loading="lazy" decoding="async" /><span class="plus" aria-hidden="true">+</span></span>
               </button>
                 <span class="summary-line">{product.chapter ?? 'Sacred Heart'}</span>
                 {liveShop ? <a class="product-name piece-link" href={productPath(product)}>{product.name}</a> : <span class="product-name">{product.name}</span>}
@@ -118,11 +121,11 @@ const chartFor = (key: string) => (sizeCharts.products as Record<string, string>
                 {!detail && <button data-close aria-label="Close product">×</button>}
                 {detail || hasDetail(product.image) || tribute ? (
                   <button type="button" class:list={["detail-photo", {"product-media": !!detail}]} aria-pressed="false" aria-label={'Zoom · ' + product.name}>
-                    <img src={detail ? def.img || product.image : product.image} alt={product.imageAlt} loading={detail ? 'eager' : 'lazy'} fetchpriority={detail ? 'high' : undefined} width={tribute ? 800 : 2000} height={tribute ? 800 : 2000} />
+                    <img src={detail ? def.img || product.image : product.image} alt={altFor(product)} loading={detail ? 'eager' : 'lazy'} fetchpriority={detail ? 'high' : undefined} width={tribute ? 800 : 2000} height={tribute ? 800 : 2000} />
                     <span aria-hidden="true">Zoom</span>
                   </button>
                 ) : (
-                  <img src={product.image} alt={product.imageAlt} loading="lazy" width="800" height="800"/>
+                  <img src={product.image} alt={altFor(product)} loading="lazy" width="800" height="800"/>
                 )}
               <div class="product-info">
                 {expanded && <p class="edition">{product.number && product.number + " / "}{product.chapter}</p>}
@@ -259,6 +262,13 @@ const chartFor = (key: string) => (sizeCharts.products as Record<string, string>
   import '../scripts/store';
 </script>
 <style>
+  @media(max-width:700px) {
+    .merch :global(.selectors){grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+    .merch :global(.selectors > *){min-width:0;max-width:100%}
+    .merch .product,.merch .product-name,.merch .summary-line{min-width:0;overflow-wrap:anywhere}
+    .merch-intro,.merch-intro .kicker{overflow-wrap:anywhere;min-width:0}
+    .merch-intro .collection-links{display:flex;flex-wrap:wrap;gap:.7rem 1rem}
+  }
   .size input:disabled + span {opacity:.6;text-decoration:line-through}
   #str-24 img {rotate:180deg}
   #str-54 img {rotate:-90deg}

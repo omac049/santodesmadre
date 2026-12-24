@@ -1,3 +1,4 @@
+import { growth } from './growth.mjs';
 import { press } from './press.mjs';
 import { render } from '../index-monitor.mjs';
 import { chromium, webkit, devices } from 'playwright';
@@ -40,6 +41,9 @@ for(const [engine,options] of [[chromium,{viewport:{width:1440,height:900}}],[we
  assert.equal(await testPage.locator('.line').count(),1);
  await press(testPage,base,other,products);
  await testPage.close();
+ const features=await create();
+ await growth(features,base,other,products);
+ await features.close();
  console.log(engine.name(),'private dashboard passed using simulated inspections');
  const routes=live?paths.filter(u=>!u.includes('/products/')&&!u.includes('/playlists/')||/olvida-tee|ghost-denim-jacket|puro-cumbion-de-la-tia|rotativo-tee|die-cut-sticker/.test(u)):paths;
  let cursor=0;
@@ -52,6 +56,7 @@ for(const [engine,options] of [[chromium,{viewport:{width:1440,height:900}}],[we
    const [width,total]=await p.evaluate(()=>[innerWidth,document.documentElement.scrollWidth]);
    assert(total<=width+2,path+' overflow '+total+'/'+width);
    if(path.startsWith('/products/')){
+     assert(!(await p.getAttribute('.detail-photo img','alt')).includes('Printful'),path);
      assert(await p.locator('.piece-note').isVisible(),path);
      assert.equal(await p.locator('.rack a').count(),4,path);
      assert(await p.locator('.add-button').isVisible(),path);

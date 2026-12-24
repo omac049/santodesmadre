@@ -1,0 +1,9 @@
+---
+import Guide from '../../../components/Guide.astro';
+import guides from '../../../data/guides.json';
+import { merchLive } from '../../../data/shopStatus';
+export function getStaticPaths(){
+  return merchLive ? [undefined,...guides.map(g=>g.slug)].map((slug,i)=>({params:{slug},props:{id:i-1}})) : [];
+}
+---
+<Guide lang="es" id={Astro.props.id}/>

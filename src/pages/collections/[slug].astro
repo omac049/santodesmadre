@@ -1,5 +1,7 @@
 ---
 import { editions } from '../../data/editions';
+import { altFor } from '../../data/imageAlt';
+import guides from '../../data/guides.json';
 import journal from '../../data/journal.json';
 import Base from '../../layouts/Base.astro';
 import { collections } from '../../data/discovery';
@@ -20,7 +22,7 @@ const data=[{'@context':'https://schema.org','@type':'CollectionPage',name:c.nam
  mainEntity:{'@type':'ItemList',numberOfItems:c.items.length,itemListElement:c.items.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.name,url:absolute(productPath(p))}))}},
  {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Shop',item:absolute('/')},{'@type':'ListItem',position:2,name:c.name,item:absolute(c.path)}]}];
 ---
-<Base title={title+' | Santo Desmadre'} description={description} image={{src:hero.image,alt:hero.imageAlt}} structuredData={data}>
+<Base title={title+' | Santo Desmadre'} description={description} image={{src:hero.image,alt:altFor(hero)}} structuredData={data}>
   <div class="wrap collection">
     <a class="all" href="/#shop">← Shop all pieces</a>
     <header class="sleeve">
@@ -28,9 +30,10 @@ const data=[{'@context':'https://schema.org','@type':'CollectionPage',name:c.nam
         <h1>{c.name}</h1><h2>{c.headline}</h2><p>{c.story}</p>
         <a class="sound" href={'/playlists/'+c.sound.slug+'/'}>▶ &nbsp; {c.sound.title}</a>
       </div>
-      <a class="cover" href={productPath(hero)}><img src={hero.image} width="800" height="800" alt={hero.imageAlt} fetchpriority="high"/><span>{hero.name} ↗</span></a>
+      <a class="cover" href={productPath(hero)}><img src={hero.image} width="800" height="800" alt={altFor(hero)} fetchpriority="high"/><span>{hero.name} ↗</span></a>
     </header>
     {feature && <aside><strong>El Desmadre</strong><a href={'/stories/'+feature.slug+'/'}>{feature.en[0]} ↗</a><a lang="es" href={'/es/historias/'+feature.slug+'/'}>{feature.es[0]} ↗</a></aside>}
+    <aside><strong>Shopping guides</strong>{guides.filter(g=>g.chapter===c.slug).map(g=><a href={'/guides/'+g.slug+'/'}>{g.en[0]} ↗</a>)}<a lang="es" href="/es/guias/">Guías en español ↗</a></aside>
     <h2>Shop {c.name}</h2>
     <RecordRack pieces={c.items}/>
     <nav aria-label="Other collections">{collections.filter(x=>x.slug!==c.slug).map(x=><a href={x.path}>{x.name} ↗</a>)}</nav>

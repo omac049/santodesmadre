@@ -1,0 +1,6 @@
+---
+import Quiz from '../../components/Quiz.astro';
+import { merchLive } from '../../data/shopStatus';
+export function getStaticPaths(){return merchLive?[{params:{slug:undefined}}]:[]}
+---
+<Quiz lang="en"/>

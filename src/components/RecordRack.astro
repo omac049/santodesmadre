@@ -1,16 +1,17 @@
 ---
+import { altFor } from '../data/imageAlt';
 import { productPath } from '../data/merchSchema';
 import { gridPhoto } from '../data/productPhotos';
 import { fromPrice, usd } from '../data/merch';
 import type { StoreCard } from '../data/studioMerch';
-interface Props { pieces: StoreCard[]; compact?: boolean }
-const {pieces,compact}=Astro.props;
+interface Props { pieces: StoreCard[]; compact?: boolean; es?: boolean }
+const {pieces,compact,es}=Astro.props;
 ---
 <ul class:list={['rack',{compact}]}>{pieces.map(p=><li>
   <a href={productPath(p)}>
-    <img data-item={p.key} {...gridPhoto(p.image)} alt={p.imageAlt} width="540" height="540" loading="lazy"/>
+    <img data-item={p.key} {...gridPhoto(p.image)} alt={altFor(p)} width="540" height="540" loading="lazy"/>
     <span>{p.name}</span>
-    <small>{p.variants.some(v=>v.cents!==fromPrice(p))?'From ':''}{usd(fromPrice(p))}</small>
+    <small>{p.variants.some(v=>v.cents!==fromPrice(p))?(es?'Desde ':'From '):''}{usd(fromPrice(p))}</small>
   </a>
 </li>)}</ul>
 <style>
