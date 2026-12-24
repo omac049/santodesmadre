@@ -1,10 +1,13 @@
 ---
 import '../styles/global.css';
+import { merchLive } from '../data/shopStatus';
 import Analytics from '../components/Analytics.astro';
 import { playlists } from '../data/playlists';
 import { GENRE_FILTERS } from '../data/playlistMeta';
 
 interface Props {
+  lang?: 'en'|'es';
+  versions?: {en:string,es:string};
   bag?: boolean;
   storePolicies?: Record<string, unknown>;
   title: string;
@@ -17,6 +20,8 @@ interface Props {
 }
 
 const { title, description, structuredData, robots, image, ogType = 'website' } = Astro.props;
+const {lang='en',versions}=Astro.props;
+const es=lang==='es';
 const canonical = new URL(Astro.url.pathname === '/merch/' ? '/' : Astro.url.pathname, Astro.site);
 const shareImage = image ?? { src: '/brand/logo-commercial-social.jpg', width: 1200, height: 630, alt: 'Santo Desmadre — In good music we trust' };
 const socialImage = new URL(shareImage.src, Astro.site);
@@ -50,7 +55,7 @@ const isStore = pathname === '/' || pathname === '/merch/';
 const isPlaylistsSection = pathname.startsWith('/playlists');
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -58,6 +63,8 @@ const isPlaylistsSection = pathname.startsWith('/playlists');
   <meta name="description" content={description} />
   {robots && <meta name="robots" content={robots} />}
   <link rel="canonical" href={canonical} />
+  {versions && Object.entries({...versions,'x-default':versions.en}).map(([language,path])=>
+    <link rel="alternate" hreflang={language} href={new URL(path, Astro.site)} />)}
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content={ogType} />
@@ -67,7 +74,7 @@ const isPlaylistsSection = pathname.startsWith('/playlists');
   {shareImage.width && <meta property="og:image:width" content={String(shareImage.width)} />}
   {shareImage.height && <meta property="og:image:height" content={String(shareImage.height)} />}
   {shareImage.alt && <meta property="og:image:alt" content={shareImage.alt} />}
-  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale" content={es?'es_US':'en_US'} />
   <meta name="twitter:card" content={(shareImage.width ?? 0) > (shareImage.height ?? 0) ? 'summary_large_image' : 'summary'} />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
@@ -81,13 +88,13 @@ const isPlaylistsSection = pathname.startsWith('/playlists');
 </head>
 <body class:list={{store:isStore || pathname.startsWith('/products/')}}>
 
-  <a class="skip" href="#content">Skip to content</a>
+  <a class="skip" href="#content">{es?'Ir al contenido':'Skip to content'}</a>
   <div class="mast"><header class="header wrap">
     <a class="wordmark" href="/" aria-label="Santo Desmadre home" aria-current={pathname === '/' ? 'page' : undefined}>
       SANTO <span>✦</span> DESMADRE
     </a>
-    <nav aria-label="Main navigation">
-      <a href={isStore ? '#shop' : '/#shop'} aria-current={isStore ? 'page' : undefined}>Shop</a>
+    <nav aria-label={es?'Navegación principal':'Main navigation'}>
+      <a href={isStore ? '#shop' : '/#shop'} aria-current={isStore ? 'page' : undefined}>{es?'Tienda':'Shop'}</a>
       <a href={isStore ? '#lookbook' : '/#lookbook'}>Lookbook</a>
       <a href="/playlists/" aria-current={isPlaylistsSection ? 'page' : undefined}>Playlists</a>
     </nav>
@@ -104,17 +111,18 @@ const isPlaylistsSection = pathname.startsWith('/playlists');
       <p lang="es" class="footer-tagline">Bendito sea el desmadre.</p>
     </div>
     <nav class="footer-nav" aria-label="Footer navigation">
-      <a href="/#shop">Shop</a>
+      {merchLive && <><a href="/stories/" lang="en">Stories</a><a href="/es/historias/" lang="es">Historias</a></>}
+      <a href="/#shop">{es?'Tienda':'Shop'}</a>
       <a href="/#lookbook">Lookbook</a>
-      <a href="/playlists/">All {playlists.length} playlists</a>
+      <a href="/playlists/">{es?'Todas las playlists':'All '+playlists.length+' playlists'}</a>
       {GENRE_FILTERS.map((genre) => (
         <a href={`/playlists/genre/${genre.key}/`}>{genre.shortLabel}</a>
       ))}
-      <a href="/#about">Our story</a>
-      <a href="/shipping/">Shipping</a>
-      <a href="/returns/">Returns</a>
-      <a href="/private-policy/">Privacy</a>
-      <a href="/tos/">Terms</a>
+      <a href="/#about">{es?'Nuestra historia':'Our story'}</a>
+      <a href="/shipping/">{es?'Envíos':'Shipping'}</a>
+      <a href="/returns/">{es?'Devoluciones':'Returns'}</a>
+      <a href="/private-policy/">{es?'Privacidad':'Privacy'}</a>
+      <a href="/tos/">{es?'Términos':'Terms'}</a>
     </nav>
     <div class="footer-meta">
       <Analytics />

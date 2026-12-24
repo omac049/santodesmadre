@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import journal from '../data/journal.json';
+import { cards } from '../data/studioMerch';
+import { productPath } from '../data/merchSchema';
+import { merchLive } from '../data/shopStatus';
+import { playlists } from '../data/playlists';
+import { collections } from '../data/discovery';
+
+type Language = 'en'|'es';
+interface Props {lang:Language; id:number}
+export function getStaticPaths(){
+  return merchLive ? (['en','es'] as const).flatMap(lang=>['',...journal.map(j=>j.slug)].map((slug,i)=>({
+    params:{journal:(lang==='es'?'es/historias':'stories')+(slug?'/'+slug:'')}, props:{lang,id:i-1}
+  }))) : [];
+}
+const {lang,id}=Astro.props;
+const es=lang==='es';
+const path=(language:Language,slug='')=>(language==='es'?'/es/historias/':'/stories/')+(slug?slug+'/':'');
+const issues=journal.map(j=>({
+  ...j, text:j[lang], cover:cards.find(c=>c.key===j.hero)!, extra:cards.find(c=>c.key===j.second)!,
+  chapter:collections.find(c=>c.slug===j.collection)!, song:playlists.find(p=>p.slug===j.music)!
+}));
+const issue=issues[id];
+const next=issues[(id+1)%issues.length];
+const versions={en:path('en',issue?.slug),es:path('es',issue?.slug)};
+const title=issue?issue.text[0]:'El Desmadre';
+const deck=issue?issue.text[1]:es?'Historias de la tienda, del barrio y de la música que nos acompaña. Mira los detalles de cada diseño y dale play a su lado B.':'Stories from the shop, the block and the records we keep coming back to. Look inside each design and listen to its B-side.';
+const art=(issue||next).cover;
+const url=(p:string)=>new URL(p,Astro.site).href;
+const data={
+ '@context':'https://schema.org',inLanguage:lang,url:url(versions[lang]),name:title,description:deck,
+ ...(issue?{'@type':'Article',headline:title,mainEntityOfPage:url(versions[lang]),image:url(art.image),
+ author:{'@type':'Organization',name:'Santo Desmadre',url:url('/')},articleSection:issue.chapter.name,
+ mentions:[issue.cover,issue.extra].map(c=>({'@type':'Thing',name:c.name,url:url(productPath(c))}))}:
+ {'@type':'CollectionPage',mainEntity:{'@type':'ItemList',itemListElement:issues.map((j,i)=>({'@type':'ListItem',position:i+1,name:j.text[0],url:url(path(lang,j.slug))}))}})
+};
+---
+<Base lang={lang} versions={versions} title={title+(issue?'':' · '+(es?'Historias, cultura y música':'Stories, Culture & Sound'))+' | Santo Desmadre'} description={deck} image={{src:art.image,alt:art.name}} ogType={issue?'article':'website'} structuredData={data}>
+ <div class="wrap press">
+  <div class="folio">
+   <a href={path(lang)}>El Desmadre &nbsp; / &nbsp; {es?'Historias':'Stories'}</a>
+   <a class="toggle" lang={es?'en':'es'} href={es?versions.en:versions.es}>{es?'English':'Español'} ↗</a>
+  </div>
+  <header>
+   <p class="eyebrow">{issue?'Nº '+String(id+1).padStart(2,'0')+' / '+issue.chapter.name:es?'Historias, cultura y música':'Stories, culture & sound'}</p>
+   <h1>{title}<span>✦</span></h1><p class="deck">{deck}</p>
+  </header>
+  {issue?<article>
+   <div class="essay">
+    {([2,4,6]).map(i=><section><h2>{issue.text[i]}</h2><p>{issue.text[i+1]}</p></section>)}
+    <a class="soundtrack" href={'/playlists/'+issue.song.slug+'/'}><small>▶ &nbsp; {es?'Dale play':'On the turntable'}</small><strong>{issue.song.title} ↗</strong></a>
+   </div>
+   <aside>
+    {[issue.cover,issue.extra].map((product,i)=><a class="piece" href={productPath(product)}>
+     <img src={product.image} alt={es?product.name:product.imageAlt} width="720" height="720" loading={i?'lazy':'eager'}/>
+     <strong>{product.name} ↗</strong></a>)}
+    <a class="chapter" href={issue.chapter.path}>{es?'Ver colección':'Shop the collection'} · {issue.chapter.name} →</a>
+   </aside>
+   <a class="next" href={path(lang,next.slug)}><small>{es?'Siguiente historia':'Read next'}</small>{next.text[0]} →</a>
+  </article>:<div class="issues">
+   {issues.map((j,i)=><a href={path(lang,j.slug)}>
+    <img src={j.cover.image} width="600" height="600" alt={es?j.cover.name:j.cover.imageAlt} loading={i>2?'lazy':'eager'}/>
+    <small>Nº {String(i+1).padStart(2,'0')} / {j.chapter.name}</small>
+    <h2>{j.text[0]} ↗</h2><p>{j.text[1]}</p></a>)}
+  </div>}
+ </div>
+</Base>
+<style>
+.press{padding-block:1.4rem 5rem;overflow-wrap:anywhere}
+.folio{display:flex;gap:1rem;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff45;padding-bottom:1rem;font-weight:bold}
+.toggle{padding:.7rem .9rem;border:1px solid var(--gold);white-space:nowrap}
+header{padding-block:clamp(2rem,5vw,4rem);max-width:62rem}
+h1,h2,.next{font:700 clamp(2.6rem,7vw,6rem)/1.04 Georgia,serif;letter-spacing:-.045em;text-wrap:balance;margin:.7rem 0}
+h1 span{font-size:.55em;color:#ed6956;margin-left:.2em}
+p{line-height:1.6;margin:0}.deck{font:italic clamp(1.2rem,2vw,1.6rem)/1.45 Georgia,serif;max-width:43rem}
+.issues,article{display:grid;gap:clamp(1.5rem,4vw,4rem);grid-template-columns:repeat(3,minmax(0,1fr))}
+article{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+small,.chapter{display:block;color:var(--gold);font-weight:700;margin-top:1rem}
+small{text-transform:uppercase;letter-spacing:.12em;margin-bottom:.4rem}
+img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#f8f5ec}
+h2,.next{font-size:clamp(1.65rem,3.2vw,2.55rem)}
+.essay p{font:1.18rem/1.7 Georgia,serif;max-width:60ch}
+section{margin-bottom:2.5rem}
+.piece{display:block;color:#171714;background:#f8f5ec;margin-bottom:1.5rem}
+.piece strong{display:block;padding:1rem}
+.soundtrack{display:block;background:#802920;color:#fff6e3;padding:1.5rem;font-size:1.2rem}.soundtrack small{margin-top:0;color:#ffe0ab}
+.next{grid-column:1/-1;border-top:1px solid #ffffff45;padding-top:1rem}
+a:hover{text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:850px){.issues{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){article,.issues{grid-template-columns:100%}aside{display:grid;gap:.6rem;grid-template-columns:repeat(2,minmax(0,1fr));grid-row:1}.chapter{grid-column:1/-1;margin:0}.piece{margin:0}.piece strong{padding:.7rem;font-size:.9rem}.folio{font-size:.85rem}}
+</style>
