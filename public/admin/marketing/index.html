@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src https://santodesmother.com; base-uri 'none'; form-action 'none'">
+<title>Marketing desk · Santo Desmadre</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#161917;color:#f8f1df;font:16px/1.5 system-ui;overflow-wrap:anywhere}
+main{width:min(1140px,92%);margin:auto;padding:2rem 0 5rem}header,.bar,.stats,nav{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #ffffff40;padding-bottom:1rem}
+h1,h2,h3{font:700 clamp(2.5rem,6vw,5rem)/1 Georgia;letter-spacing:-.04em;margin:.5em 0 .3em}h2{font-size:2rem}h3{font-size:1.6rem;margin:0}
+p{margin:.6em 0 1em}a,small,header strong,.accent{color:#f6c070}small,header strong{font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+button,.btn,select,input,textarea{font:inherit;max-width:100%;min-width:0;padding:.65rem .85rem;border:1px solid #fff6dc60;background:#212722;color:inherit;border-radius:5px}
+button,.btn,select{cursor:pointer;font-weight:600}.primary,button:hover,button[aria-pressed=true]{background:#f5c578;color:#151917;border-color:transparent}
+:focus-visible{outline:3px solid #e67255;outline-offset:3px}button:disabled{opacity:.5;cursor:default}nav{margin:1.5rem 0}#msg{color:#fad398}
+.stats>div{background:#282e29;flex:1 1 145px;padding:1rem 1.2rem;border-top:2px solid #df7858}
+.stats b{font:700 2.2rem Georgia;display:block}.muted{color:#c4cabf;font-size:.92rem}article{border-top:1px solid #ffffff35;padding:1.5rem 0;display:grid;gap:1.5rem;grid-template-columns:minmax(170px,26%) minmax(0,1fr)}
+img{width:100%;display:block;aspect-ratio:2/3;background:#272b26;object-fit:contain}textarea{width:100%;resize:vertical;margin:.5rem 0}
+label{display:grid;gap:.3rem;font-size:.9rem}input[type=file]{width:100%}#open{max-width:34rem;border:1px dashed #d4c49f;padding:1.5rem;margin:2rem 0}
+#results{margin:1rem 0}#results a{margin-right:.8rem}section{margin-top:1.6rem}summary{cursor:pointer;padding:.6em 0}details{border-top:1px solid #ffffff35;padding:1rem 0}#links a{display:inline-block;margin-right:1rem;padding:.6rem 0}
+@media(max-width:620px){article{grid-template-columns:100%;gap:1rem}img{width:min(76%,280px);margin:auto}.stats>div{flex-basis:42%;padding:.7rem}button,select{font-size:.93rem}.bar>*{max-width:100%}}
+</style></head><body>
+<main><header><strong>Santo ✦ Desmadre</strong><div class="bar"><a href="https://santodesmother.com/stories/">Stories ↗</a><button hidden id="save" class="primary">Save workspace</button></div></header>
+<h1>Marketing desk</h1>
+<div id="open"><label>Open your private marketing HTML or JSON backup<input id="file" type="file" accept=".html,.json"></label><p class="muted">Processed in this tab. Only store images are fetched. Nothing posts automatically.</p></div>
+<p id="msg" role="status"></p>
+<div id="desk" hidden>
+<p class="muted">Changes stay in this tab. Save a backup before closing. Import it here to resume.</p>
+<div class="stats" id="stats"></div>
+<nav aria-label="Workspace"><button id="queue" aria-pressed="true">Pinterest</button><button id="calendar">Calendar</button><button id="insights">Performance</button></nav>
+<div id="pins">
+<div class="bar"><input type="search" id="find" placeholder="Find a piece" aria-label="Find a piece">
+<select id="board" aria-label="Board"><option value="">All boards</option></select>
+<select id="state" aria-label="Stage"><option value="">All stages</option><option>Draft</option><option>Approved</option><option>Published</option></select>
+<select id="lang" aria-label="Language"><option value="en">English</option><option value="es">Español</option></select>
+<button id="csv">Export approved CSV</button></div>
+<p class="muted">Export includes up to 200 approved Pins in the chosen language across all boards. Importing the CSV into Pinterest can publish immediately. Confirm the boards first. Mark published only after verifying each public Pin.</p>
+<div id="results"></div><div class="bar"><button id="prev">← Previous</button><span id="range"></span><button id="next">Next →</button></div></div>
+<div id="plan" hidden><h2>Stories &amp; social</h2><p>Choose a start date for the suggested rotation. Each date is a planning reminder. No posts are scheduled.</p>
+<div class="bar"><label>First day<input id="start" type="date"></label><label>Week<select id="week"></select></label></div><section id="agenda"></section></div>
+<div id="metrics" hidden><h2>Organic search &amp; sales</h2>
+<p id="baseline"></p><div id="links"><a href="https://search.google.com/search-console/">Search Console ↗</a><a href="https://merchants.google.com/">Merchant Center ↗</a><a href="https://analytics.google.com/">GA4 ↗</a></div>
+<p>Manual snapshots. Enter sessions and purchases from the same reporting period and channel.</p>
+<div class="bar"><label>Period / channel<input id="period" maxlength="80"></label><label>Sessions<input type="number" min="0" id="visits"></label><label>Purchases<input type="number" min="0" id="orders"></label></div><p id="rate" class="accent"></p>
+<h2>Merchant Center</h2><div class="bar"><label>Checked<input type="date" id="checked"></label><label>In review<input id="review" min="0" type="number"></label><label>Approved<input id="approved" min="0" type="number"></label><label>Disapproved<input id="denied" min="0" type="number"></label></div>
+<h2>Product indexing</h2><label>Refresh from the indexing dashboard HTML<input type="file" id="refresh" accept=".html"></label><section id="index"></section></div>
+</div></main>
+<script id="workspace" type="application/json">null</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),root='https://santodesmother.com',say=text=>$('msg').textContent=text;
+const el=(tag,value,parent)=>{const node=document.createElement(tag);node.textContent=value;parent.append(node);return node};
+const link=(parent,text,url)=>{const a=el('a',text,parent);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a};
+const button=(parent,text,fn)=>{const b=el('button',text,parent);b.onclick=fn;return b};
+const bar=parent=>{const b=el('div','',parent);b.className='bar';return b};
+let data,offset=0,dirty=false;
+const change=()=>{dirty=true;say('Unsaved changes. Save the workspace to keep them.')};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+function download(content,name,type){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000);
+}
+const image=p=>root+'/pins/'+p.id+'.jpg';
+const target=p=>root+'/products/'+p.slug+'/?'+new URLSearchParams({utm_source:'pinterest',utm_medium:'organic_social',utm_campaign:p.campaign,utm_content:p.id});
+const copy=async(text,box)=>{try{await navigator.clipboard.writeText(text);say('Copied.')}catch{box.value=text;box.focus();box.select();say('Selected for manual copy.')}};
+function count(){
+ const s=$('stats');s.replaceChildren();
+ for(const key of ['Designs','Draft','Approved','Published']){
+  const b=el('div','',s);el('b',key==='Designs'?new Set(data.pins.map(p=>p.slug)).size:data.pins.filter(p=>p.state===key).length,b);el('span',key,b);
+ }
+ $('csv').disabled=!data.pins.some(p=>p.state==='Approved');
+}
+function show(){
+ count();const lang=$('lang').value;
+ const list=data.pins.filter(p=>(!$('board').value||p.board===$('board').value)&&(!$('state').value||p.state===$('state').value)&&p.title.toLowerCase().includes($('find').value.toLowerCase()));
+ if(offset>=list.length)offset=Math.max(0,Math.floor((list.length-1)/6)*6);
+ $('results').replaceChildren();$('prev').disabled=offset===0;$('next').disabled=offset+6>=list.length;
+ $('range').textContent=list.length?(offset+1)+'–'+Math.min(offset+6,list.length)+' of '+list.length:'No matches';
+ for(const p of list.slice(offset,offset+6)){
+  const row=el('article','',$('results')),a=link(row,'',image(p)),img=el('img','',a);
+  img.alt=p.title;img.src=image(p);img.loading='lazy';
+  const info=el('div','',row);
+  el('small',p.board+'  /  '+p.state,info);el('h3',p.title,info);
+  const caption=el('textarea','',info);caption.rows=4;caption.maxLength=500;caption.value=p[lang];caption.setAttribute('aria-label','Caption for '+p.title);
+  caption.oninput=()=>{p[lang]=caption.value;change()};
+  const tools=bar(info);button(tools,'Copy caption',()=>copy(p[lang],caption));
+  const fallback=el('textarea','',info);fallback.hidden=true;fallback.readOnly=true;fallback.setAttribute('aria-label','Tracked link');
+  button(tools,'Copy link',async()=>{await copy(target(p),fallback);if(fallback.value){fallback.hidden=false;fallback.select()}});
+  link(tools,'Product ↗',target(p));link(tools,'Artwork ↗',image(p));
+  const actions=bar(info);actions.style.marginTop='1rem';
+  const stage=s=>{p.state=s;change();show()};
+  if(p.state!=='Published')button(actions,p.state==='Draft'?'Approve':'Return to draft',()=>stage(p.state==='Draft'?'Approved':'Draft'));
+  if(p.state==='Approved'){
+   link(actions,'Create Pin ↗','https://www.pinterest.com/pin/create/button/?'+new URLSearchParams({media:image(p),url:target(p),description:p[lang]}));
+   button(actions,'Record live Pin',()=>{const url=prompt('Paste the published Pinterest Pin URL');if(!url)return;if(!/^https:\/\/(?:www\.)?pinterest\.com\/pin\/\d+\/?$/.test(url))return say('Enter the full public Pin URL.');if(data.pins.some(x=>x.live===url))return say('That link is already recorded.');p.live=url;stage('Published')});
+  }
+  if(p.state==='Published'){link(actions,'View Pin ↗',p.live);button(actions,'Correct status',()=>{if(confirm('Return to draft? The public Pin will stay on Pinterest.')){delete p.live;stage('Draft')}})}
+ }
+}
+function plan(){
+ const out=$('agenda');out.replaceChildren();
+ const w=Number($('week').value),story=data.stories[w%data.stories.length];
+ if(story){
+  el('small','Story to feature this week',out);
+  for(const lang of ['en','es']){
+   const item=el('p','',out);
+   link(item,story[lang]+' ↗',root+(lang==='en'?'/stories/':'/es/historias/')+story.slug+'/');
+   el('span',' · '+story[lang+'Deck'],item);
+  }
+ }
+ if(!$('start').value)return;
+ for(let i=7*w;i<7*w+7&&i*3<data.pins.length;i++){
+  const date=new Date($('start').value+'T12:00:00');date.setDate(date.getDate()+i);
+  const day=el('section','',out);
+  el('strong',date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}),day);
+  for(const p of data.pins.slice(i*3,i*3+3)){
+   const row=el('div','',day);link(row,p.title,target(p));el('span',' · '+p.state,row);
+  }
+ }
+}
+function performanceView(){
+ const v=$('visits').value,o=$('orders').value;
+ $('rate').textContent=v>0&&o!==''&&o>=0?'Purchases per 100 sessions · '+(100*o/v).toFixed(2):'Enter both counts to calculate the purchase rate.';
+ const out=$('index');out.replaceChildren();
+ for(const status of new Set(data.index.map(r=>r.status))){
+  const entries=data.index.filter(r=>r.status===status),d=el('details','',out);
+  el('summary',status+' · '+entries.length,d);
+  for(const r of entries){
+   const row=el('p','',d);link(row,r.url.split('/')[4],r.url);el('span',' '+[r.checked,r.reason].filter(Boolean).join(' · '),row)
+  }
+ }
+}
+const validSlug=s=>typeof s==='string'&&/^[a-z0-9-]+$/.test(s);
+const checkIndex=rows=>Array.isArray(rows)&&rows.every(r=>/^https:\/\/santodesmother\.com\/products\/[a-z0-9-]+\/$/.test(r.url)&&typeof r.status==='string');
+const fields=['start','period','visits','orders','checked','review','approved','denied'];
+function load(d){
+ if(!d?.pins?.length||!Array.isArray(d.stories)||!d.metrics||!checkIndex(d.index)||
+ !d.stories.every(s=>validSlug(s.slug))||!d.pins.every(p=>validSlug(p.slug)&&validSlug(p.campaign)&&[1,2,3].some(i=>p.id===p.slug+'-'+i)&&
+ ['Draft','Approved','Published'].includes(p.state)&&['title','board','en','es'].every(k=>typeof p[k]==='string')&&
+ (p.state!=='Published'||/^https:\/\/(?:www\.)?pinterest\.com\/pin\/\d+\/?$/.test(p.live)))||new Set(d.pins.map(p=>p.id)).size!==d.pins.length)throw Error();
+ data=d;$('desk').hidden=false;$('open').hidden=true;$('save').hidden=false;
+ for(const name of new Set(data.pins.map(p=>p.board)))$('board').add(new Option(name,name));
+ for(let w=0;w<Math.ceil(data.pins.length/21);w++)$('week').add(new Option(String(w+1),String(w)));
+ for(const field of fields){
+  $(field).value=data.metrics[field]??'';
+  $(field).oninput=()=>{data.metrics[field]=$(field).value;change();if(field==='start')plan();else performanceView()};
+ }
+ $('baseline').textContent=data.baseline??'';show();plan();performanceView();
+}
+const extract=(raw,tag)=>JSON.parse(raw.split('<script id="'+tag+'" type="application/json">')[1].split('<\/script>')[0]);
+$('file').onchange=async()=>{try{const raw=(await $('file').files[0].text()).trim();load(raw.startsWith('{')?JSON.parse(raw):extract(raw,'workspace'));say('Loaded in this tab.')}catch{say('Choose a valid Santo Desmadre marketing workspace.')}};
+$('refresh').onchange=async()=>{try{
+ const rows=extract(await $('refresh').files[0].text(),'snapshot');
+ if(!checkIndex(rows)||!rows.length)throw Error();
+ data.index=rows;performanceView();change();
+}catch{say('Choose a valid Santo Desmadre indexing report.')}};
+$('save').onclick=()=>{download(JSON.stringify(data),'Santo-Desmadre-Marketing.json','application/json');dirty=false;say('Keep the downloaded backup private.')};
+$('csv').onclick=()=>{
+ const rows=data.pins.filter(p=>p.state==='Approved').slice(0,200);
+ const lang=$('lang').value;
+ if(!rows.length||rows.some(p=>!p[lang].trim()||p[lang].length>500))return say('Review the approved captions first.');
+ const quote=value=>'"'+value.replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""')+'"';
+ const csv=['Title,Media URL,Pinterest board,Thumbnail,Description,Link,Publish date,Keywords',...rows.map(p=>[p.title.slice(0,100),image(p),p.board,'',p[lang],target(p),'',''].map(quote).join(','))].join('\r\n');
+ download(csv,'Santo-Pins-'+lang+'.csv','text/csv;charset=utf-8');say(rows.length+' approved Pins exported. Status unchanged.');
+};
+for(const id of ['board','state','find','lang'])$(id).oninput=()=>{offset=0;show()};
+$('prev').onclick=()=>{offset-=6;show()};$('next').onclick=()=>{offset+=6;show()};$('week').onchange=plan;
+for(const tab of ['queue','calendar','insights'])$(tab).onclick=()=>{
+ for(const [key,panel] of Object.entries({queue:'pins',calendar:'plan',insights:'metrics'})){
+  $(key).setAttribute('aria-pressed',String(key===tab));$(panel).hidden=key!==tab;
+ }
+ plan();performanceView();
+};
+const seed=JSON.parse($('workspace').textContent);if(seed)load(seed);
+</script></body></html>

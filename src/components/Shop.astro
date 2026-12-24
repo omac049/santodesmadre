@@ -12,7 +12,7 @@ import '../styles/store.css';
 import StudioFilters from '../components/StudioFilters.astro';
 import { studio, cards, expanded, showRuido, type StoreCard } from '../data/studioMerch';
 import { usd, fromPrice } from '../data/merch';
-import { merchStructuredData, productStructuredData, productPath, productSummary, storePolicies } from '../data/merchSchema';
+import { merchStructuredData, productStructuredData, productPath, productSlug, productSummary, storePolicies } from '../data/merchSchema';
 import sizeCharts from '../data/sizeCharts.json';
 import SizeChart from './SizeChart.astro';
 
@@ -38,6 +38,11 @@ interface Props { detail?: StoreCard }
 const { detail } = Astro.props;
 const site = Astro.site!.href;
 const chapter = detail && chapterFor(detail);
+const pin = detail && liveShop ? 'https://www.pinterest.com/pin/create/button/?'+new URLSearchParams({
+  url:new URL(productPath(detail)+'?utm_source=pinterest&utm_medium=organic_social&utm_campaign=shop_saves&utm_content='+productSlug(detail),site).href,
+  media:new URL('/pins/'+productSlug(detail)+'-1.jpg',site).href,
+  description:detail.name+' · Santo Desmadre. '+noteFor(detail)
+}) : '';
 const related = detail && recommendations(detail);
 const Panel = detail ? 'div' : 'dialog';
 const products = detail ? [detail] : cards;
@@ -168,6 +173,7 @@ const chartFor = (key: string) => (sizeCharts.products as Record<string, string>
                     {product.copy && <p>{product.copy}</p>}
                     <p class="piece-note">{noteFor(product)}</p>
                     {product.es && <p lang="es">{product.es}</p>}
+                    {pin && <p><a href={pin} target="_blank" rel="noopener noreferrer">Save on Pinterest ↗</a></p>}
                     {tribute && <a href="/tu-lugar-sigue-aqui/">Tu Lugar Sigue Aquí ↗</a>}
                   </div>}
                 </> : liveShop && <a class="full-piece" href={productPath(product)}>View product page →</a>}
@@ -244,7 +250,7 @@ const chartFor = (key: string) => (sizeCharts.products as Record<string, string>
   <Campaign gallery />
   <section class="story wrap" id="about">
     <div><p class="kicker">Santo Desmadre</p><h2 class="display" lang="es">Del clóset al baile<span>.</span></h2></div>
-    <div><p>It started with playlists. Now the last song at the baile and the hand-painted signs on the way home live on our tees, hats and prints.</p><a class="text-link" href="/playlists/">Explore the playlists <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2"><path d="M2 14 13 3M3 3h10v10"/></svg></a></div>
+    <div><p>It started with playlists. Now the last song at the baile and the hand-painted signs on the way home live on our tees, hats and prints.</p><a class="text-link" href="/playlists/">Explore the playlists <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2"><path d="M2 14 13 3M3 3h10v10"/></svg></a>{liveShop && <p>El Desmadre · <a href="/stories/">Stories</a> / <a lang="es" href="/es/historias/">Historias</a></p>}</div>
   </section>
   </>}
 </Base>

@@ -1,4 +1,6 @@
 ---
+import { editions } from '../../data/editions';
+import journal from '../../data/journal.json';
 import Base from '../../layouts/Base.astro';
 import { collections } from '../../data/discovery';
 import { merchLive } from '../../data/shopStatus';
@@ -10,28 +12,32 @@ export function getStaticPaths(){
 }
 interface Props { c: (typeof collections)[number] }
 const {c}=Astro.props;
+const [title,description,category]=editions[c.slug];
+const feature=journal.find(j=>j.collection===c.slug);
 const hero=c.items[0];
 const absolute=(path:string)=>new URL(path,Astro.site).href;
-const data=[{'@context':'https://schema.org','@type':'CollectionPage',name:c.name,url:absolute(c.path),description:c.story,
+const data=[{'@context':'https://schema.org','@type':'CollectionPage',name:c.name,url:absolute(c.path),description,
  mainEntity:{'@type':'ItemList',numberOfItems:c.items.length,itemListElement:c.items.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.name,url:absolute(productPath(p))}))}},
  {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Shop',item:absolute('/')},{'@type':'ListItem',position:2,name:c.name,item:absolute(c.path)}]}];
 ---
-<Base title={c.name+' Collection | Santo Desmadre'} description={c.story} image={{src:hero.image,alt:hero.imageAlt}} structuredData={data}>
+<Base title={title+' | Santo Desmadre'} description={description} image={{src:hero.image,alt:hero.imageAlt}} structuredData={data}>
   <div class="wrap collection">
     <a class="all" href="/#shop">← Shop all pieces</a>
     <header class="sleeve">
-      <div><p class="eyebrow">Santo Desmadre / {c.items.length} pieces</p>
+      <div><p class="eyebrow">{category} / {c.items.length} pieces</p>
         <h1>{c.name}</h1><h2>{c.headline}</h2><p>{c.story}</p>
         <a class="sound" href={'/playlists/'+c.sound.slug+'/'}>▶ &nbsp; {c.sound.title}</a>
       </div>
       <a class="cover" href={productPath(hero)}><img src={hero.image} width="800" height="800" alt={hero.imageAlt} fetchpriority="high"/><span>{hero.name} ↗</span></a>
     </header>
+    {feature && <aside><strong>El Desmadre</strong><a href={'/stories/'+feature.slug+'/'}>{feature.en[0]} ↗</a><a lang="es" href={'/es/historias/'+feature.slug+'/'}>{feature.es[0]} ↗</a></aside>}
     <h2>Shop {c.name}</h2>
     <RecordRack pieces={c.items}/>
     <nav aria-label="Other collections">{collections.filter(x=>x.slug!==c.slug).map(x=><a href={x.path}>{x.name} ↗</a>)}</nav>
   </div>
 </Base>
 <style>
+aside{display:flex;align-items:center;gap:1rem 2rem;flex-wrap:wrap;border-block:1px solid #ffffff40;padding:1.5rem 0;margin-bottom:2rem}aside strong{color:var(--gold)}aside a{color:inherit;text-underline-offset:.25em}
 .collection{padding-block:1.5rem 4rem}
 .all,.sound,nav a{display:inline-block;padding:.8rem 0;color:var(--gold);font-weight:700;text-underline-offset:.3em}
 .sleeve{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;margin:1rem 0 3rem;background:#f6f1e5;color:#191913}

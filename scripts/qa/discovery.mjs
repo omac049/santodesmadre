@@ -1,3 +1,4 @@
+import { press } from './press.mjs';
 import { render } from '../index-monitor.mjs';
 import { chromium, webkit, devices } from 'playwright';
 import assert from 'node:assert/strict';
@@ -37,6 +38,7 @@ for(const [engine,options] of [[chromium,{viewport:{width:1440,height:900}}],[we
  await testPage.locator('#filter').selectOption('');
  await testPage.locator('#q').fill('olvida');
  assert.equal(await testPage.locator('.line').count(),1);
+ await press(testPage,base,other,products);
  await testPage.close();
  console.log(engine.name(),'private dashboard passed using simulated inspections');
  const routes=live?paths.filter(u=>!u.includes('/products/')&&!u.includes('/playlists/')||/olvida-tee|ghost-denim-jacket|puro-cumbion-de-la-tia|rotativo-tee|die-cut-sticker/.test(u)):paths;

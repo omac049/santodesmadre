@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
-    "build": "astro build && node scripts/build-catalog.mjs",
+    "build": "astro build && node scripts/build-catalog.mjs && node scripts/pin-art.mjs",
     "preview": "astro preview",
     "assets:brand": "node scripts/generate-brand-assets.mjs"
   },
