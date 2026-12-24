@@ -13,14 +13,14 @@ const picks=['str-70','str-80'].map((key,i)=>tees.find(p=>p.key===key)??tees[i])
     <summary>Build Your Own Bundle <span lang="es">Arma tu combo</span></summary>
     <form>
       <div class="pair">
-        {picks.map((p,i)=><fieldset>
-          <legend>{i?'B / 02':'A / 01'}</legend>
+        {picks.map((p,i)=><div class="choice" role="group" aria-label={i?'Tee B':'Tee A'}>
+          <span class="side">{i?'B / 02':'A / 01'}</span>
           <a href={productPath(p)}><img src={thumbnail(p.image)} alt={altFor(p)} width="400" height="400" loading="lazy"/><strong>{p.name}</strong></a>
           <label>Tee / Playera<select data-design>
             {tees.map(t=><option value={t.key} data-path={productPath(t)} data-src={thumbnail(t.image)} data-description={altFor(t)} selected={t===p}>{t.name}</option>)}
           </select></label>
           <label>Size / Talla<select data-fit required><option value="">Choose / Elige</option></select></label>
-        </fieldset>)}
+        </div>)}
       </div>
       <p>Free standard US shipping · <span lang="es">Envío estándar gratis en EE. UU.</span></p>
       <p>Subtotal <output aria-live="polite"></output> · Before discounts & tax / Antes de descuentos e impuestos</p>
@@ -36,14 +36,27 @@ details{border:1px solid var(--gold);scroll-margin-top:7rem}
 details summary{background:var(--gold);padding:1.1rem;color:#171714;font-size:clamp(1.15rem,3vw,1.55rem);font-weight:850;cursor:pointer}
 summary span{display:inline-block;font-size:.95rem;font-weight:550}
 form{padding:clamp(.7rem,2.5vw,1.65rem)}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.7rem,3vw,2rem)}
-fieldset{margin:0;padding:0;min-width:0;border:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
-legend,output{color:var(--gold);font:bold 1.1rem monospace;padding:0 0 .7rem}
-fieldset a{color:inherit;text-underline-offset:.2em;overflow-wrap:anywhere;min-height:0}
+.choice{margin:0;padding:0;min-width:0;border:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
+.side,output{color:var(--gold);font:bold 1.1rem monospace;padding:0 0 .7rem}
+.choice a{color:inherit;text-underline-offset:.2em;overflow-wrap:anywhere;min-height:0}
 img{display:block;width:100%;height:auto;background:white;margin-bottom:.7rem}
 strong{display:block;min-height:3.9em;line-height:1.25}
 label{display:block;margin-top:.75rem;min-width:0}
-select{color-scheme:light}
+select{color-scheme:light;max-width:100%;min-width:0;text-overflow:ellipsis;box-sizing:border-box}
+.choice,.choice>*{min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}
+.choice img{max-inline-size:100%;aspect-ratio:1;object-fit:contain}
+.mix-bar,details,form,.pair{min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}
 select,form button[type=submit]{display:block;font:inherit;font-size:1rem;width:100%;min-height:48px;background:#faf4e8;border:0;color:#171714;border-radius:2px;padding:.4rem;margin-top:.35rem}
 form button[type=submit]{background:var(--gold);color:#171714;font-weight:800;cursor:pointer}
 [role=alert]:empty{display:none}
+@media(max-width:560px){
+ .pair{grid-template-columns:minmax(0,1fr);gap:1.1rem}
+ .choice{grid-template-columns:minmax(0,38%) minmax(0,1fr);column-gap:.9rem}
+ .side{grid-column:1/-1}
+ .choice a{grid-row:2/4;font-size:.93rem}
+ .choice label{grid-column:2;margin:0 0 .65rem}
+ .choice select{width:0;min-width:100%;padding:.35rem;font-size:1rem}
+ .choice strong{min-height:0}
+ .choice+.choice{padding-top:1rem;border-top:1px solid #ffffff40}
+}
 </style>

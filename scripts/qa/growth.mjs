@@ -19,7 +19,16 @@ export async function growth(page,base,other,products){
    assert(files.length&&new Set(files).size===files.length&&files.every(f=>f.startsWith(root+'/')),url);
    images+=files.length;
  }
- const fit=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),page.url());
+ const fit=async()=>{
+   const problem=await page.evaluate(async()=>{
+     await document.fonts.ready;
+     await new Promise(r=>requestAnimationFrame(r));
+     const width=document.documentElement.scrollWidth;
+     if(width<=innerWidth+2)return null;
+     return [innerWidth,width,Array.from(document.querySelectorAll('body *')).filter(x=>x.getBoundingClientRect().right>innerWidth+2&&x.offsetWidth&&x.closest('#build-a-bundle')).slice(0,8).map(x=>[x.tagName,x.className,x.offsetWidth])];
+   });
+   assert(!problem,page.url()+' overflow '+JSON.stringify(problem));
+ };
  const visit=async path=>{
    assert.equal((await page.goto(path)).status(),200,path);
    await fit();
@@ -130,6 +139,7 @@ export async function growth(page,base,other,products){
  const expected=Number((await box.locator('output').innerText()).replace('$',''));
  assert(expected>=65);
  await fit();
+ assert(await box.locator('select').evaluateAll(xs=>xs.every(x=>x.offsetWidth>=110&&x.getBoundingClientRect().right<=innerWidth)));
  await buy.click();
  await page.locator('[data-bag][open]').waitFor();
  const bag=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('sd-bag')).lines);

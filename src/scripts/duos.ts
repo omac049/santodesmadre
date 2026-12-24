@@ -32,7 +32,7 @@ export function initDuos(add: (pieces:Piece[])=>Result) {
   for (const card of cards) {
     const dialog = card.querySelector('dialog')!;
     const form = dialog.querySelector('form')!;
-    const fields = Array.from(form.querySelectorAll('fieldset'));
+    const fields = Array.from(form.querySelectorAll<HTMLElement>('.choice'));
     const submit = form.querySelector<HTMLButtonElement>('[type=submit]')!;
     const error = form.querySelector<HTMLElement>('.duo-error')!;
     const msg = (en:string,es:string) => section.lang==='es'?es:en;
