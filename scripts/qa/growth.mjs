@@ -27,12 +27,22 @@ export async function growth(page,base,other,products){
  // Verify every primary Pin asset, including the entire first publishing rotation.
  await visit('/quiz/');
  const sources=products.map(path=>'/pins/'+path.split('/')[2]+'-1.jpg');
- for(let i=0;i<sources.length;i+=6){
-   await page.evaluate(srcs=>Promise.all(srcs.map(async src=>{
-     const img=new Image();img.src=src;await img.decode().catch(()=>{throw Error('Pin failed to decode '+src)});
-     if(img.naturalWidth!==1000||img.naturalHeight!==1500)throw Error(src);
-   })),sources.slice(i,i+6));
- }
+ // Keep peak bitmap memory low on mobile. Report transport errors separately from bad JPEGs.
+ await page.evaluate(async sources=>{
+   for(const src of sources){
+     const response=await fetch(src);
+     if(!response.ok)throw Error(src+' HTTP '+response.status);
+     const file=URL.createObjectURL(await response.blob());
+     try{
+       const img=new Image();
+       img.src=file;
+       await img.decode().catch(()=>{throw Error('Pin failed to decode '+src)});
+       if(img.naturalWidth!==1000||img.naturalHeight!==1500)throw Error(src);
+       img.removeAttribute('src');
+     }finally{URL.revokeObjectURL(file)}
+   }
+ },sources);
+ console.log('All primary Pinterest assets decoded');
  await visit('/admin/marketing/');
  const pins=Array.from({length:3},(_,i)=>({id:'olvida-tee-'+(i+1),slug:'olvida-tee',campaign:'demo',title:'Sample',board:'Test',state:'Approved',publishDate:'2026-12-30',slot:i+1,en:'Test',es:'Prueba'}));
  const demo={pins,stories:[],metrics:{},index:[]};
@@ -58,7 +68,14 @@ export async function growth(page,base,other,products){
      assert.equal(await page.getAttribute('link[hreflang="'+(es?'en':'es')+'"]','href'),root+alt);
      for(const href of await page.locator('main a').evaluateAll(list=>list.map(a=>a.pathname)))
        assert(href==='/'||other.includes(href)||products.includes(href),href);
-     assert(await page.locator('main img').evaluateAll(list=>Promise.all(list.map(async i=>{i.loading='eager';await new Promise(resolve=>requestAnimationFrame(resolve));await i.decode().catch(()=>{throw Error('Broken product image '+i.src+' on '+location.pathname)});return i.naturalWidth>0&&!!i.alt&&!i.alt.includes('Printful')})).then(xs=>xs.every(Boolean))));
+     await page.locator('main img').evaluateAll(async list=>{
+       for(const i of list){
+         i.loading='eager';
+         await new Promise(resolve=>requestAnimationFrame(resolve));
+         await i.decode().catch(()=>{throw Error('Broken product image '+i.src+' on '+location.pathname)});
+         if(!i.naturalWidth||!i.alt||i.alt.includes('Printful'))throw Error('Image or description missing '+i.src);
+       }
+     });
      if(!quiz){
        assert.equal(await page.locator(slug?'.rack a':'.sleeves a').count(),slug?4:12);
        await fit();
