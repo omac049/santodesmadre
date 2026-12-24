@@ -1,0 +1,51 @@
+name: Check public single-item US shipping estimates
+on:
+  push:
+    branches: [qa/merchant-estimates-20261223]
+permissions:
+  contents: read
+jobs:
+  estimates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read bag estimates without checkout or personal information
+        env:
+          SHOP_API: ${{ vars.PUBLIC_CHECKOUT_API }}
+        run: |
+          node --input-type=module <<'JS'
+          import {catalog} from './checkout-worker/src/catalog.mjs';
+          import {minimum,RULE} from './checkout-worker/src/offer-policy.mjs';
+          import {isSticker} from './checkout-worker/src/shipping.mjs';
+          import {setTimeout as delay} from 'node:timers/promises';
+          import assert from 'node:assert/strict';
+          const endpoint = new URL('/api/shipping',process.env.SHOP_API);
+          assert.equal(endpoint.protocol,'https:');
+          const items=new Map();
+          for(const [id,v] of Object.entries(catalog)){
+            if(v.cents<minimum&&!isSticker(id))items.set(v.variant,id);
+          }
+          console.log('Distinct variant estimates:',items.size);
+          const rates={};
+          for(const [variant,id] of items){
+            for(let i=0;i<3;i++){
+              await delay(i?20000:1350);
+              const res=await fetch(endpoint,{method:'POST',redirect:'error',headers:{'Content-Type':'application/json',Origin:'https://santodesmother.com'},body:JSON.stringify({items:[{id,quantity:1}],estimate:true,ruleset:RULE}),signal:AbortSignal.timeout(16000)});
+              if(res.status===429||res.status>=500){console.log('Backoff',variant,res.status);continue}
+              assert.equal(res.status,200);
+              const v=await res.json();
+              assert(v.estimate===true && v.currency==='usd' && Number.isSafeInteger(v.shipping_cents)&&v.shipping_cents>0);
+              rates[variant]=v.shipping_cents;
+              console.log('Bag estimate',variant,v.shipping_cents);
+              break;
+            }
+            if(!rates[variant])throw Error('Estimate unavailable, halting');
+          }
+          console.log('US estimated cents',JSON.stringify(rates));
+          JS
