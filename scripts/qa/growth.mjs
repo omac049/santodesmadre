@@ -28,21 +28,32 @@ export async function growth(page,base,other,products){
  await visit('/quiz/');
  const sources=products.map(path=>'/pins/'+path.split('/')[2]+'-1.jpg');
  // Keep peak bitmap memory low on mobile. Report transport errors separately from bad JPEGs.
- await page.evaluate(async sources=>{
-   for(const src of sources){
-     const response=await fetch(src);
-     if(!response.ok)throw Error(src+' HTTP '+response.status);
-     const file=URL.createObjectURL(await response.blob());
-     try{
-       const img=new Image();
-       img.src=file;
-       await img.decode().catch(()=>{throw Error('Pin failed to decode '+src)});
-       if(img.naturalWidth!==1000||img.naturalHeight!==1500)throw Error(src);
-       img.removeAttribute('src');
-     }finally{URL.revokeObjectURL(file)}
-   }
- },sources);
- console.log('All primary Pinterest assets decoded');
+ const bad=[];
+ for(let i=0;i<sources.length;i+=10){
+   const batch=await page.context().newPage();
+   try{
+     await batch.goto('/quiz/');
+     const errors=await batch.evaluate(async sources=>{
+       const failures=[];
+       for(const src of sources){
+         try{
+           const response=await fetch(src);
+           if(!response.ok)throw Error('HTTP '+response.status);
+           const blob=await response.blob();
+           if(blob.type!=='image/jpeg'||blob.size<8000)throw Error(blob.type+' '+blob.size);
+           const bitmap=await createImageBitmap(blob);
+           try{if(bitmap.width!==1000||bitmap.height!==1500)throw Error('dimensions')}
+           finally{bitmap.close()}
+         }catch(e){failures.push(src+' '+String(e))}
+       }
+       return failures;
+     },sources.slice(i,i+10));
+     bad.push(...errors);
+   }finally{await batch.close()}
+ }
+ if(bad.length)console.error('Pin checks failed',bad);
+
+ console.log(sources.length-bad.length,'primary Pinterest assets decoded');
  await visit('/admin/marketing/');
  const pins=Array.from({length:3},(_,i)=>({id:'olvida-tee-'+(i+1),slug:'olvida-tee',campaign:'demo',title:'Sample',board:'Test',state:'Approved',publishDate:'2026-12-30',slot:i+1,en:'Test',es:'Prueba'}));
  const demo={pins,stories:[],metrics:{},index:[]};
@@ -153,5 +164,6 @@ export async function growth(page,base,other,products){
  assert.deepEqual(await bag(),[{id:ids[1],quantity:5}]);
  assert.match(await box.locator('[role=alert]').innerText(),/Limit/);
  await page.evaluate(()=>localStorage.clear());
+ assert.deepEqual(bad,[]);
  console.log('Growth passed:',images,'image references,',sources.length,'Pin images, calendar, 24 guides, both hubs, quiz outcomes and two-tee bag through simulated checkout and coupon');
 }
