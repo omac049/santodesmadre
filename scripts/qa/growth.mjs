@@ -1,0 +1,115 @@
+import assert from 'node:assert/strict';
+import guides from '../../src/data/guides.json' with {type:'json'};
+const root='https://santodesmother.com';
+export async function growth(page,base,other,products){
+ page.setDefaultTimeout(11000);
+ const get=async path=>{
+   const r=await fetch(base+path);
+   assert.equal(r.status,200,path);
+   return r.text();
+ };
+ assert((await get('/sitemap-index.xml')).includes(root+'/sitemap-images.xml</loc>'));
+ const xml=await get('/sitemap-images.xml');
+ assert(xml.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
+ const entries=Array.from(xml.matchAll(/<url><loc>(.*?)<\/loc>(.*?)<\/url>/g));
+ assert.deepEqual(entries.map(m=>new URL(m[1]).pathname).sort(),[...products].sort());
+ let images=0;
+ for(const [,url,nodes] of entries){
+   const files=Array.from(nodes.matchAll(/<image:loc>(.*?)<\/image:loc>/g),m=>m[1]);
+   assert(files.length&&new Set(files).size===files.length&&files.every(f=>f.startsWith(root+'/')),url);
+   images+=files.length;
+ }
+ const fit=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),page.url());
+ const visit=async path=>{
+   assert.equal((await page.goto(path)).status(),200,path);
+   await fit();
+ };
+ // Verify every primary Pin asset, including the entire first publishing rotation.
+ await visit('/admin/marketing/');
+ const sources=products.map(path=>'/pins/'+path.split('/')[2]+'-1.jpg');
+ for(let i=0;i<sources.length;i+=6){
+   await page.evaluate(srcs=>Promise.all(srcs.map(async src=>{
+     const img=new Image();img.src=src;await img.decode();
+     if(img.naturalWidth!==1000||img.naturalHeight!==1500)throw Error(src);
+   })),sources.slice(i,i+6));
+ }
+ const pins=Array.from({length:3},(_,i)=>({id:'sample-'+(i+1),slug:'sample',campaign:'demo',title:'Sample',board:'Test',state:'Approved',publishDate:'2026-12-30',slot:i+1,en:'Test',es:'Prueba'}));
+ const demo={pins,stories:[],metrics:{},index:[]};
+ await page.locator('#file').setInputFiles({name:'demo.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(demo))});
+ await page.locator('article').first().waitFor();
+ assert(await page.locator('#csv').isDisabled());
+ await page.click('#calendar');
+ assert.equal(await page.locator('#agenda a').count(),3);
+ assert.equal(await page.inputValue('#start'),'2026-12-30');
+ await fit();
+ assert.equal(guides.length,12);
+ for(const es of [false,true]){
+   const hub=es?'/es/guias/':'/guides/';
+   for(const slug of ['',...guides.map(g=>g.slug+'/'),'quiz']){
+     const quiz=slug==='quiz';
+     const path=quiz?(es?'/es/quiz/':'/quiz/'):hub+slug;
+     assert(other.includes(path),path);
+     await visit(path);
+     assert.equal(await page.locator('h1').count(),1);
+     assert.equal(await page.locator('html').getAttribute('lang'),es?'es':'en');
+     assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),root+path);
+     const alt=await page.getAttribute('main .switch','href');
+     assert.equal(await page.getAttribute('link[hreflang="'+(es?'en':'es')+'"]','href'),root+alt);
+     for(const href of await page.locator('main a').evaluateAll(list=>list.map(a=>a.pathname)))
+       assert(href==='/'||other.includes(href)||products.includes(href),href);
+     assert(await page.locator('main img').evaluateAll(list=>Promise.all(list.map(async i=>{i.loading='eager';await i.decode();return i.naturalWidth>0&&!!i.alt&&!i.alt.includes('Printful')})).then(xs=>xs.every(Boolean))));
+     if(!quiz){
+       assert.equal(await page.locator(slug?'.rack a':'.sleeves a').count(),slug?4:12);
+       await fit();
+     }
+   }
+   const vote=i=>page.click('[data-round]:visible [data-vote="'+i+'"]');
+   await vote(2);await page.click('[data-round]:visible [data-back]');
+   for(const [i,name] of ['parranda','rotativo','cabina','vinilo'].entries()){
+     await vote(i);await vote(i);await vote((i+1)%4);
+     assert(page.url().endsWith('#'+name));
+     assert.equal(await page.locator('[data-match]:visible .rack a').count(),2);
+     await fit();
+     if(i===0){
+       await page.reload();
+       await page.locator('[data-match]:visible').waitFor();
+       await page.click('[data-copy]');
+       await page.waitForFunction(()=>document.querySelector('[data-share] p').textContent.length>0);
+       assert((await page.getAttribute('.switch','href')).endsWith('#'+name));
+     }
+     await page.click('[data-reset]');
+   }
+   await vote(1);await vote(2);await vote(3);
+   assert(page.url().endsWith('#cabina'));
+ }
+ await page.click('[data-match]:visible a[href*="build-a-bundle"]');
+ const box=page.locator('#build-a-bundle');
+ const design=box.locator('select[data-design]'),size=box.locator('select[data-fit]');
+ const buy=box.locator('[type=submit]');
+ await buy.waitFor();
+ assert.equal(await design.first().inputValue(),'str-87');
+ assert(await box.locator('form').evaluate(f=>!f.checkValidity()));
+ await design.last().selectOption('str-70');
+ await size.first().selectOption({index:1});
+ await size.last().selectOption({index:2});
+ const ids=await size.evaluateAll(xs=>xs.map(x=>x.value));
+ const expected=Number((await box.locator('output').innerText()).replace('$',''));
+ assert(expected>=65);
+ await fit();
+ await buy.click();
+ await page.locator('[data-bag][open]').waitFor();
+ const bag=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('sd-bag')).lines);
+ assert.deepEqual((await bag()).map(p=>p.id),ids);
+ assert.equal(Number((await page.innerText('[data-bag-subtotal]')).replace('$','')),expected);
+ assert.match(await page.innerText('[data-progress]'),/reached free US shipping/);
+ await page.click('[data-checkout]');
+ await page.locator('[data-email]').waitFor();
+ await page.click('[data-bag] [data-close]');
+ // A capped second item must also prevent a partial add of the first.
+ await page.evaluate(id=>localStorage.setItem('sd-bag',JSON.stringify({saved:Date.now(),lines:[{id,quantity:5}]})),ids[1]);
+ await buy.click();
+ assert.deepEqual(await bag(),[{id:ids[1],quantity:5}]);
+ assert.match(await box.locator('[role=alert]').innerText(),/Limit/);
+ await page.evaluate(()=>localStorage.clear());
+ console.log('Growth passed:',images,'image references,',sources.length,'Pin images, calendar, 24 guides, both hubs, quiz outcomes and two-tee bag through checkout form');
+}

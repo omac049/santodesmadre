@@ -1,0 +1,130 @@
+---
+import Base from '../layouts/Base.astro';
+import { cards } from '../data/studioMerch';
+import { chapterFor } from '../data/discovery';
+import { offersEnabled } from '../data/shopStatus';
+import RecordRack from './RecordRack.astro';
+interface Props {lang:'en'|'es'}
+const {lang}=Astro.props;
+const es=lang==='es';
+const versions={en:'/quiz/',es:'/es/quiz/'};
+const t=(en:string,sp:string)=>es?sp:en;
+const title=t('What kind of desmadre are you?','¿Qué tipo de desmadre eres?');
+const intro=t('Three questions. One tee, an accessory and a soundtrack for your night.','Tres preguntas. Una playera, un accesorio y música para tu noche.');
+const questions=es?[
+ ['¿Dónde empieza el plan?','En la mesa de dominó','En la gasolinera, con el tanque lleno','A un lado de la cabina de la DJ','Entre cajas de discos usados'],
+ ['Te pasan el auxiliar. ¿Qué suena?','Salsa para abrir pista','Hip hop para manejar sin prisa','Barras que todos se saben','La cumbia favorita de mi tía'],
+ ['¿Qué queda de la noche?','Un café con la familia','Una foto bajo las luces de la ciudad','La voz ronca de tanto cantar','Un disco que llevaba años buscando']
+]:[
+ ['Where does the night start?','At the domino table','At the pump with a full tank','Right next to the DJ booth','Digging through used records'],
+ ['You get the aux. What’s first?','Salsa to fill the floor','Slow-cruise hip hop','A verse everyone knows','My tía’s favorite cumbia'],
+ ['What are you taking home?','One last coffee with family','A photo under the city lights','A raspy voice from singing along','An LP I’ve hunted for years']
+];
+const matches=[
+ ['parranda','70','45','La Parranda',t('You can turn a quick coffee into a full house. The coquí brings the güiro. You bring the extra chairs.','Conviertes un cafecito en casa llena. El coquí trae el güiro y tú sacas las sillas.')],
+ ['rotativo','80','33','La Fiebre',t('You take the long way home for one more song. Keep your keys in the waist bag and your eyes on those pop-up headlights.','Te vas por el camino largo para oír otra canción. Las llaves en la riñonera y la mirada en esos faros que se levantan.')],
+ ['cabina','87','24','La Cabina',t('You know exactly when the room needs a new record. A crown on the tee and a ghost by your sneakers keep the booth covered.','Sabes cuándo cambiar el disco. Una corona en la playera y un fantasma junto a los tenis te acompañan en la cabina.')],
+ ['vinilo','01','31','El Lado B',t('You read every sleeve, even when everyone else is ready to leave. The calaca on your tee and tote is coming along for the hunt.','Lees cada portada aunque todos se quieran ir. La calaca en tu playera y en tu bolsa te acompaña a buscar el siguiente disco.')]
+].map(([slug,tee,item,name,copy])=>{
+ const pair=[tee,item].map(n=>cards.find(p=>p.key==='str-'+n)!);
+ return {slug,name,copy,pair,chapter:chapterFor(pair[0])};
+});
+---
+<Base title={title+' | Santo Desmadre'} description={intro} lang={lang} versions={versions}>
+ <section class="wrap quiz">
+  <nav><a href={es?'/es/guias/':'/guides/'}>← {t('Shopping guides','Guías de compra')}</a><a class="switch" href={es?versions.en:versions.es}>{t('Español','English')} ↗</a></nav>
+  <div class="ticket">
+   <small>SANTO DESMADRE &nbsp; / &nbsp; {t('STYLE QUIZ','TEST DE ESTILO')}</small>
+   <h1>{title}</h1><p>{intro}</p>
+   <noscript>{t('Turn on JavaScript to play, or browse the guides above.','Activa JavaScript para jugar o visita las guías de arriba.')}</noscript>
+  </div>
+  {questions.map(([q,...answers],i)=><section data-round hidden={i!==0}>
+   <small>0{i+1} / 03</small><h2 tabindex="-1">{q}</h2>
+   <div class="answers">{[0,1,2,3].map(k=>{
+    const n=(k+i)%4;
+    return <button type="button" data-vote={n}><b aria-hidden="true">{String.fromCharCode(65+k)}</b>{answers[n]}</button>
+   })}</div>
+   {i>0 && <button data-back>← {t('Back','Atrás')}</button>}
+  </section>)}
+  {matches.map(m=><section data-match={m.slug} hidden>
+   <div class="result">
+    <div>
+     <small>✦ {t('YOUR MIX','TU MEZCLA')}</small>
+     <h2 tabindex="-1">{m.name}</h2><p>{m.copy}</p>
+     <a href={m.chapter.path}>{t('Shop','Ver')} {m.chapter.name} ↗</a>
+     <a href={'/playlists/'+m.chapter.sound.slug+'/'}>▶ {m.chapter.sound.title}</a>
+     {offersEnabled && <a href={'/?tee='+m.pair[0].key+'#build-a-bundle'}>{t('Start a two-tee bundle','Arma un combo de playeras')} →</a>}
+    </div>
+    <RecordRack pieces={m.pair} compact es={es}/>
+   </div>
+  </section>)}
+  <div data-share hidden>
+    <button data-copy>{t('Copy result link','Copiar enlace del resultado')}</button>
+    <button data-reset>{t('Play again','Otra vez')} ↺</button>
+    <p role="status"></p><input aria-label={t('Result link','Enlace del resultado')} hidden readonly/>
+  </div>
+ </section>
+</Base>
+<script>
+ const root=document.querySelector<HTMLElement>('.quiz')!;
+ const rounds=Array.from(root.querySelectorAll<HTMLElement>('[data-round]'));
+ const results=Array.from(root.querySelectorAll<HTMLElement>('[data-match]'));
+ const share=root.querySelector<HTMLElement>('[data-share]')!;
+ const link=root.querySelector<HTMLAnchorElement>('.switch')!;
+ const status=share.querySelector('p')!;
+ const input=share.querySelector('input')!;
+ const votes:number[]=[];
+ const es=document.documentElement.lang==='es';
+ function show(result?:HTMLElement,focus=true){
+   const current=result??rounds[votes.length];
+   for(const el of [...rounds,...results])el.hidden=el!==current;
+   share.hidden=!result;
+   link.hash=result?.dataset.match??'';
+   input.hidden=true;
+   status.textContent='';
+   if(focus)current.querySelector('h2')!.focus();
+ }
+ function start(focus=true){
+   votes.length=0;
+   const result=results.find(r=>r.dataset.match===location.hash.slice(1));
+   show(result,focus);
+ }
+ for(const button of root.querySelectorAll<HTMLButtonElement>('[data-vote]'))button.onclick=()=>{
+   votes.push(Number(button.dataset.vote));
+   if(votes.length<rounds.length)return show();
+   // A majority wins. With three different answers the soundtrack breaks the tie.
+   const winner=votes.find((n,i)=>votes.indexOf(n)!==i)??votes[1];
+   history.replaceState(null,'','#'+results[winner].dataset.match);
+   show(results[winner]);
+ };
+ for(const button of root.querySelectorAll<HTMLButtonElement>('[data-back]'))button.onclick=()=>{votes.pop();show()};
+ share.querySelector<HTMLButtonElement>('[data-reset]')!.onclick=()=>{
+   history.replaceState(null,'',location.pathname);
+   start();
+ };
+ share.querySelector<HTMLButtonElement>('[data-copy]')!.onclick=async()=>{
+   try{await navigator.clipboard.writeText(location.href);status.textContent=es?'Enlace copiado':'Link copied'}
+   catch{input.value=location.href;input.hidden=false;input.select();status.textContent=es?'Copia este enlace':'Copy this link'}
+ };
+ window.addEventListener('hashchange',()=>start());
+ start(false);
+</script>
+<style>
+.quiz{max-width:60rem;padding-block:3rem 6rem;overflow-wrap:anywhere}
+.quiz [hidden]{display:none}
+nav{display:flex;justify-content:space-between;gap:1rem}
+.quiz a{color:var(--gold);text-underline-offset:.24em;display:block;padding:.7rem 0}
+.ticket{padding:clamp(1.15rem,4vw,2.8rem);background:#f6f1e5;color:#211c17;border-bottom:.55rem solid #ac3424;margin:1rem 0 2rem}
+.ticket small{color:#922623}small{color:var(--gold);font:700 .88rem/1.4 monospace;letter-spacing:.07em}
+h1,h2{line-height:1.04;letter-spacing:-.04em;text-wrap:balance;margin:.65rem 0 1rem}
+h1{font-size:clamp(2rem,5vw,4rem)}h2{font-size:clamp(1.6rem,3.7vw,2.8rem);scroll-margin-top:8rem}
+p{line-height:1.5;margin:0 0 .7rem}
+.answers,.result{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+button,input{border:1px solid var(--gold);background:transparent;color:inherit;cursor:pointer;font:inherit;padding:1rem;text-align:left;max-width:100%;min-height:48px}
+button:hover,button:focus-visible,[data-copy]{background:var(--gold);color:#1b1612}
+.answers button{display:flex;align-items:center;gap:1rem}
+b{background:#97251b;color:white;border-radius:50%;width:2rem;line-height:2rem;text-align:center;flex-shrink:0}
+[data-share] button,[data-back]{margin:.8rem .5rem .8rem 0}
+input{display:block;width:100%}
+@media(max-width:680px){.answers,.result{grid-template-columns:1fr}.answers{gap:.6rem}.answers button{padding:.7rem}}
+</style>

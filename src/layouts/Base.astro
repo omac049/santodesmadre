@@ -111,7 +111,7 @@ const isPlaylistsSection = pathname.startsWith('/playlists');
       <p lang="es" class="footer-tagline">Bendito sea el desmadre.</p>
     </div>
     <nav class="footer-nav" aria-label="Footer navigation">
-      {merchLive && <><a href="/stories/" lang="en">Stories</a><a href="/es/historias/" lang="es">Historias</a></>}
+      {merchLive && <><a href={es?'/es/guias/':'/guides/'}>{es?'Guías de compra':'Shopping guides'}</a><a href={es?'/es/quiz/':'/quiz/'}>{es?'Tu desmadre':'Style quiz'}</a><a href="/stories/" lang="en">Stories</a><a href="/es/historias/" lang="es">Historias</a></>}
       <a href="/#shop">{es?'Tienda':'Shop'}</a>
       <a href="/#lookbook">Lookbook</a>
       <a href="/playlists/">{es?'Todas las playlists':'All '+playlists.length+' playlists'}</a>

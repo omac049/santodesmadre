@@ -31,6 +31,8 @@ function photo(url){
   if(!seenImages.has(path))seenImages.set(path,digest(readFileSync(path)));
   return seenImages.get(path);
 }
+const imageEntries=[];
+const escapeXml=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 for(const {url} of listing){
   const html=read(new URL(url).pathname.slice(1)+'index.html');
   const data=ld(html);
@@ -39,6 +41,14 @@ for(const {url} of listing){
   const key=html.match(/data-product="([^"]+)"/)[1];
   const number=key.startsWith('str-')?Number(key.slice(4)):0;
   const variants=product.hasVariant??[product];
+  // Include each large product or gallery image once per landing page.
+  const images=new Set([...variants.map(v=>v.image),...Array.from(html.matchAll(/data-view="([^"]+)"/g),m=>new URL(m[1],root).href)]);
+  for(const image of images){
+    assert.equal(new URL(image).origin,root);
+    assert(!image.includes('-540.webp')&&!image.includes('/pins/'),image);
+    photo(image);
+  }
+  imageEntries.push('<url><loc>'+escapeXml(url)+'</loc>'+Array.from(images,image=>'<image:image><image:loc>'+escapeXml(image)+'</image:loc></image:image>').join('')+'</url>');
   const details=product.description.slice(product.name.length+3).split(' · ')[0];
   const apparel=number ? number<=25||number>=55||number in age : !/sticker|art print|tote/i.test(product.name);
   const color=number && number<55 ? colors[number] : details;
@@ -71,9 +81,10 @@ for(const {url} of listing){
 const map='sitemap-products.xml';
 const xml=Object.entries(records).map(([url,{lastmod}])=>'<url><loc>'+url+'</loc><lastmod>'+lastmod+'</lastmod></url>').join('\n');
 writeFileSync('dist/'+map,'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+xml+'\n</urlset>');
+writeFileSync('dist/sitemap-images.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+imageEntries.join('\n')+'\n</urlset>');
 const idx=read('sitemap-index.xml');
 assert(idx.includes('</sitemapindex>'));
-writeFileSync('dist/sitemap-index.xml',idx.replace('</sitemapindex>','<sitemap><loc>'+root+'/'+map+'</loc></sitemap></sitemapindex>'));
+writeFileSync('dist/sitemap-index.xml',idx.replace('</sitemapindex>','<sitemap><loc>'+root+'/'+map+'</loc></sitemap><sitemap><loc>'+root+'/sitemap-images.xml</loc></sitemap></sitemapindex>'));
 writeFileSync('dist/catalog-dates.json',JSON.stringify(records));
 writeFileSync('dist/merchant-products.tsv',lines.join('\n')+'\n');
 console.log('Merchant catalog:',listing.length,'products,',ids.size,'offers');

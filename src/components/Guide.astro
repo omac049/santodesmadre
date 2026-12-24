@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import guides from '../data/guides.json';
+import RecordRack from './RecordRack.astro';
+import { cards } from '../data/studioMerch';
+import { productPath } from '../data/merchSchema';
+import { gridPhoto } from '../data/productPhotos';
+import { collections } from '../data/discovery';
+import { altFor } from '../data/imageAlt';
+import { offersEnabled } from '../data/shopStatus';
+interface Props {lang:'en'|'es'; id:number}
+const {lang,id}=Astro.props;
+const es=lang==='es';
+const issue=guides[id];
+const next=guides[(id+1)%guides.length];
+const path=(l:string,slug='')=>(l==='es'?'/es/guias/':'/guides/')+(slug?slug+'/':'');
+const versions={en:path('en',issue?.slug),es:path('es',issue?.slug)};
+const hub=es?'Guías de compra':'Shopping guides';
+const [title,intro,a,b]=issue?.[lang]??[hub,es?'Del primer cafecito a la última canción. Encuentra una playera, un regalo o dos piezas para llevar juntas.':'From the first cafecito to the last song. Find a tee, a gift or two pieces to wear together.'];
+const pick=(key:string)=>cards.find(p=>p.key===key)!;
+const items=issue?.keys.map(pick);
+const art=pick((issue??next).keys[0]);
+const chapter=collections.find(c=>c.slug===issue?.chapter);
+const url=(p:string)=>new URL(p,Astro.site).href;
+const list=items?items.map(p=>[p.name,productPath(p)]):guides.map(g=>[g[lang][0],path(lang,g.slug)]);
+const schema={'@context':'https://schema.org','@type':'CollectionPage',inLanguage:lang,name:title,url:url(versions[lang]),description:intro,
+ mainEntity:{'@type':'ItemList',numberOfItems:list.length,itemListElement:list.map(([name,href],i)=>({'@type':'ListItem',name,position:i+1,url:url(href)}))}};
+---
+<Base lang={lang} versions={versions} title={title+' | Santo Desmadre'} description={intro} image={{src:art.image,alt:altFor(art)}} structuredData={schema}>
+ <section class="wrap guide">
+  <nav><a href={issue?path(lang):'/#shop'}>← {issue?hub:es?'Tienda':'Shop'}</a>
+    <a class="switch" href={es?versions.en:versions.es}>{es?'English':'Español'} ↗</a></nav>
+  <header>
+   <small>SANTO DESMADRE &nbsp; ✦ &nbsp; {issue?String(id+1).padStart(2,'0')+'/12':es?'LA SELECCIÓN':'THE EDIT'}</small>
+   <h1>{title}</h1><p>{intro}</p>
+  </header>
+  {items?<><div class="sides">{[a,b].map((copy,i)=><section>
+    <h2>{es?'Lado':'Side'} {i?'B':'A'}</h2><p>{copy}</p>
+    <RecordRack compact es={es} pieces={items.slice(i*2,i*2+2)}/>
+  </section>)}</div>
+  {chapter && <a href={chapter.path}>{es?'Explora':'Explore'} {chapter.name} ↗</a>}
+  </>:<div class="sleeves">{guides.map((g,i)=>{
+    const p=pick(g.keys[0]);
+    return <a href={path(lang,g.slug)}>
+      <img {...gridPhoto(p.image)} alt={es?p.name:altFor(p)} width="540" height="540" loading={i<3?'eager':'lazy'}/>
+      <small>✦ {String(i+1).padStart(2,'0')}</small><h2>{g[lang][0]}</h2>
+    </a>
+  })}</div>}
+  <nav class="more">
+   <a href={es?'/es/quiz/':'/quiz/'}>{es?'¿Qué tipo de desmadre eres?':'Take the style quiz'} ↗</a>
+   {offersEnabled && <a href="/#build-a-bundle">{es?'Arma tu combo':'Build Your Own Bundle'} ↗</a>}
+   {issue && <a href={path(lang,next.slug)}>{es?'Sigue':'Next'} · {next[lang][0]} →</a>}
+  </nav>
+ </section>
+</Base>
+<style>
+.guide{padding-block:clamp(2rem,6vw,5rem);overflow-wrap:anywhere}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+nav a,.guide>a{color:var(--gold);text-underline-offset:.3em;padding:.5rem 0}
+header{background:#f6f1e5;color:#211d18;margin:2rem 0;padding:clamp(1.2rem,5vw,4rem);border-left:.55rem solid #aa2c20}
+small{font:700 .87rem ui-monospace,monospace;letter-spacing:.08em}
+header small{color:#842018}
+h1{font-size:clamp(2.1rem,5vw,4.6rem);margin:1rem 0;max-width:22ch;line-height:1.02;letter-spacing:-.04em;text-wrap:balance}
+p{font-size:clamp(1.03rem,1.55vw,1.23rem);line-height:1.55;max-width:60ch;margin:0}
+.sides,.sleeves{display:grid;gap:2rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.sides section{display:flex;flex-direction:column}.sides p{margin-bottom:auto}
+.sides h2,.sleeves small{color:var(--gold)}
+.sleeves{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sleeves a{text-decoration:none;color:inherit}.sleeves a:hover h2{text-decoration:underline}
+.sleeves img{display:block;width:100%;height:auto;margin-bottom:.8rem;background:white}
+h2{font-size:clamp(1.25rem,2.1vw,1.65rem);line-height:1.15;margin:.45rem 0 .9rem}
+.more{margin-top:2rem;border-top:1px solid #ffffff40;padding-top:1rem}
+@media(max-width:760px){.sides{grid-template-columns:1fr;gap:0}.sleeves{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.sleeves h2{font-size:1.08rem}}
+</style>

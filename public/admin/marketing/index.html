@@ -34,7 +34,7 @@ label{display:grid;gap:.3rem;font-size:.9rem}input[type=file]{width:100%}#open{m
 <button id="csv">Export approved CSV</button></div>
 <p class="muted">Export includes up to 200 approved Pins in the chosen language across all boards. Importing the CSV into Pinterest can publish immediately. Confirm the boards first. Mark published only after verifying each public Pin.</p>
 <div id="results"></div><div class="bar"><button id="prev">← Previous</button><span id="range"></span><button id="next">Next →</button></div></div>
-<div id="plan" hidden><h2>Stories &amp; social</h2><p>Choose a start date for the suggested rotation. Each date is a planning reminder. No posts are scheduled.</p>
+<div id="plan" hidden><h2>Stories &amp; social</h2><p>Planned dates use Phoenix time. Dated Pins are reserved for the publishing task and excluded from manual CSV exports. Published means a live URL was recorded. Undated workspaces show a suggested rotation only.</p>
 <div class="bar"><label>First day<input id="start" type="date"></label><label>Week<select id="week"></select></label></div><section id="agenda"></section></div>
 <div id="metrics" hidden><h2>Organic search &amp; sales</h2>
 <p id="baseline"></p><div id="links"><a href="https://search.google.com/search-console/">Search Console ↗</a><a href="https://merchants.google.com/">Merchant Center ↗</a><a href="https://analytics.google.com/">GA4 ↗</a></div>
@@ -65,7 +65,7 @@ function count(){
  for(const key of ['Designs','Draft','Approved','Published']){
   const b=el('div','',s);el('b',key==='Designs'?new Set(data.pins.map(p=>p.slug)).size:data.pins.filter(p=>p.state===key).length,b);el('span',key,b);
  }
- $('csv').disabled=!data.pins.some(p=>p.state==='Approved');
+ $('csv').disabled=!data.pins.some(p=>p.state==='Approved'&&!p.publishDate);
 }
 function show(){
  count();const lang=$('lang').value;
@@ -77,7 +77,7 @@ function show(){
   const row=el('article','',$('results')),a=link(row,'',image(p)),img=el('img','',a);
   img.alt=p.title;img.src=image(p);img.loading='lazy';
   const info=el('div','',row);
-  el('small',p.board+'  /  '+p.state,info);el('h3',p.title,info);
+  el('small',p.board+'  /  '+p.state+(p.publishDate?' · '+p.publishDate+' · '+p.slot+'/3':''),info);el('h3',p.title,info);
   const caption=el('textarea','',info);caption.rows=4;caption.maxLength=500;caption.value=p[lang];caption.setAttribute('aria-label','Caption for '+p.title);
   caption.oninput=()=>{p[lang]=caption.value;change()};
   const tools=bar(info);button(tools,'Copy caption',()=>copy(p[lang],caption));
@@ -87,14 +87,20 @@ function show(){
   const actions=bar(info);actions.style.marginTop='1rem';
   const stage=s=>{p.state=s;change();show()};
   if(p.state!=='Published')button(actions,p.state==='Draft'?'Approve':'Return to draft',()=>stage(p.state==='Draft'?'Approved':'Draft'));
-  if(p.state==='Approved'){
+  if(p.state==='Approved'&&!p.publishDate){
    link(actions,'Create Pin ↗','https://www.pinterest.com/pin/create/button/?'+new URLSearchParams({media:image(p),url:target(p),description:p[lang]}));
    button(actions,'Record live Pin',()=>{const url=prompt('Paste the published Pinterest Pin URL');if(!url)return;if(!/^https:\/\/(?:www\.)?pinterest\.com\/pin\/\d+\/?$/.test(url))return say('Enter the full public Pin URL.');if(data.pins.some(x=>x.live===url))return say('That link is already recorded.');p.live=url;stage('Published')});
   }
   if(p.state==='Published'){link(actions,'View Pin ↗',p.live);button(actions,'Correct status',()=>{if(confirm('Return to draft? The public Pin will stay on Pinterest.')){delete p.live;stage('Draft')}})}
  }
 }
+function rotation(){
+ const dated=data.pins.filter(p=>p.publishDate);
+ return dated.length?dated.sort((a,b)=>a.publishDate.localeCompare(b.publishDate)||a.slot-b.slot):
+   data.pins.filter(p=>p.campaign!=='tu-lugar-sigue-aqui'&&p.state!=='Published');
+}
 function plan(){
+ const pins=rotation();
  const out=$('agenda');out.replaceChildren();
  const w=Number($('week').value),story=data.stories[w%data.stories.length];
  if(story){
@@ -105,12 +111,12 @@ function plan(){
    el('span',' · '+story[lang+'Deck'],item);
   }
  }
- if(!$('start').value)return;
- for(let i=7*w;i<7*w+7&&i*3<data.pins.length;i++){
-  const date=new Date($('start').value+'T12:00:00');date.setDate(date.getDate()+i);
+ const start=pins[0]?.publishDate||$('start').value;if(!start)return;
+ for(let i=7*w;i<7*w+7&&i*3<pins.length;i++){
+  const date=new Date(start+'T12:00:00');date.setDate(date.getDate()+i);
   const day=el('section','',out);
   el('strong',date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}),day);
-  for(const p of data.pins.slice(i*3,i*3+3)){
+  for(const p of pins.slice(i*3,i*3+3)){
    const row=el('div','',day);link(row,p.title,target(p));el('span',' · '+p.state,row);
   }
  }
@@ -137,11 +143,12 @@ function load(d){
  (p.state!=='Published'||/^https:\/\/(?:www\.)?pinterest\.com\/pin\/\d+\/?$/.test(p.live)))||new Set(d.pins.map(p=>p.id)).size!==d.pins.length)throw Error();
  data=d;$('desk').hidden=false;$('open').hidden=true;$('save').hidden=false;
  for(const name of new Set(data.pins.map(p=>p.board)))$('board').add(new Option(name,name));
- for(let w=0;w<Math.ceil(data.pins.length/21);w++)$('week').add(new Option(String(w+1),String(w)));
+ const run=rotation();$('week').replaceChildren();for(let w=0;w<Math.ceil(run.length/21);w++)$('week').add(new Option(String(w+1),String(w)));
  for(const field of fields){
   $(field).value=data.metrics[field]??'';
   $(field).oninput=()=>{data.metrics[field]=$(field).value;change();if(field==='start')plan();else performanceView()};
  }
+ $('start').disabled=!!run[0]?.publishDate;if($('start').disabled)$('start').value=run[0].publishDate;
  $('baseline').textContent=data.baseline??'';show();plan();performanceView();
 }
 const extract=(raw,tag)=>JSON.parse(raw.split('<script id="'+tag+'" type="application/json">')[1].split('<\/script>')[0]);
@@ -153,7 +160,7 @@ $('refresh').onchange=async()=>{try{
 }catch{say('Choose a valid Santo Desmadre indexing report.')}};
 $('save').onclick=()=>{download(JSON.stringify(data),'Santo-Desmadre-Marketing.json','application/json');dirty=false;say('Keep the downloaded backup private.')};
 $('csv').onclick=()=>{
- const rows=data.pins.filter(p=>p.state==='Approved').slice(0,200);
+ const rows=data.pins.filter(p=>p.state==='Approved'&&!p.publishDate).slice(0,200);
  const lang=$('lang').value;
  if(!rows.length||rows.some(p=>!p[lang].trim()||p[lang].length>500))return say('Review the approved captions first.');
  const quote=value=>'"'+value.replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""')+'"';

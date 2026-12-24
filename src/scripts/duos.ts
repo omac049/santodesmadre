@@ -2,6 +2,7 @@ type Piece = { id:string; quantity:number; name:string; cents:number; size:strin
 type Result = 'busy' | 'full' | 'limit' | 'added';
 
 export function initDuos(add: (pieces:Piece[])=>Result) {
+  initBuilder(add);
   const section = document.querySelector<HTMLElement>('#duos');
   if (!section) return;
   const language = section.querySelectorAll<HTMLButtonElement>('[data-language]');
@@ -82,4 +83,76 @@ export function initDuos(add: (pieces:Piece[])=>Result) {
       }
     };
   }
+}
+
+function initBuilder(add:(pieces:Piece[])=>Result) {
+  const box=document.querySelector<HTMLDetailsElement>('#build-a-bundle');
+  if (!box) return;
+  const form=box.querySelector('form')!;
+  const error=form.querySelector('[role=alert]')!;
+  const fields=Array.from(form.querySelectorAll('fieldset'));
+  const price=(cents:number)=>'$'+(cents/100).toFixed(2);
+  const choices=fields.map(field=>{
+    const design=field.querySelector<HTMLSelectElement>('[data-design]')!;
+    const fit=field.querySelector<HTMLSelectElement>('[data-fit]')!;
+    const inputs=()=>Array.from(document.getElementById(design.value)?.querySelectorAll<HTMLInputElement>('[data-product-form] input[name=variant]:enabled')??[]);
+    function refresh(){
+      const option=design.selectedOptions[0];
+      field.querySelector('a')!.href=option.dataset.path!;
+      field.querySelector('strong')!.textContent=option.text;
+      const img=field.querySelector('img')!;
+      img.src=option.dataset.src!;
+      img.alt=option.dataset.description!;
+      fit.replaceChildren(new Option('Choose / Elige',''));
+      for (const input of inputs()) fit.add(new Option(input.dataset.label+' · '+price(Number(input.dataset.cents)),input.value));
+    }
+    design.onchange=refresh;
+    refresh();
+    return {design,fit,inputs,refresh};
+  });
+  const update=()=>{
+    error.textContent='';
+    let total=0;
+    for(const {inputs,fit} of choices) {
+      const options=inputs();
+      const picked=options.find(i=>i.value===fit.value);
+      total+=picked?Number(picked.dataset.cents):Math.min(...options.map(i=>Number(i.dataset.cents)));
+    }
+    form.querySelector('output')!.value=(choices.every(x=>x.fit.value)?'':'From / Desde ')+price(total);
+  };
+  const openPair=()=>{
+    if(location.hash!=='#build-a-bundle')return;
+    const key=new URLSearchParams(location.search).get('tee');
+    const first=choices[0];
+    if(key && Array.from(first.design.options).some(o=>o.value===key)) {
+      if(choices[1].design.value===key) {
+        choices[1].design.value=first.design.value;
+        choices[1].refresh();
+      }
+      first.design.value=key;
+      first.refresh();
+    }
+    box.open=true;
+    box.scrollIntoView({block:'start'});
+    update();
+  };
+  window.addEventListener('hashchange',openPair);
+  openPair();
+  form.onchange=update;
+  update();
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const pair:Piece[]=[];
+    for(const {design,fit,inputs} of choices){
+      const v=inputs().find(i=>i.value===fit.value);
+      if(!v){error.textContent='Choose both sizes · Elige las dos tallas';return}
+      const product=document.getElementById(design.value)!;
+      pair.push({id:v.value,name:product.querySelector('.product-name')!.textContent!.trim(),size:v.dataset.label!,quantity:1,
+        image:v.dataset.photo||product.querySelector<HTMLImageElement>('.product-media img')!.getAttribute('src')!,cents:Number(v.dataset.cents)});
+    }
+    const result=add(pair);
+    if(result==='added')document.querySelector<HTMLDialogElement>('[data-bag]')!.showModal();
+    else error.textContent= result==='limit'?'Limit of five per size and design · Máximo cinco por talla y diseño':
+      result==='full'?'Make room for both · Haz espacio para las dos':'Try again in a moment · Inténtalo en un momento';
+  };
 }
