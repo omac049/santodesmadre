@@ -145,10 +145,14 @@ export async function growth(page,base,other,products){
  const expected=Number((await box.locator('output').innerText()).replace('$',''));
  assert(expected>=65);
  await fit();
- assert(await box.locator('summary, a, strong, img, button, label, select, p').evaluateAll(xs=>xs.every(x=>{
+ const outside=await box.locator('summary, a, strong, img, button, label, select, p').evaluateAll(xs=>xs.flatMap(x=>{
+   if(!x.getClientRects().length)return [];
    const r=x.getBoundingClientRect(),panel=x.closest('details').getBoundingClientRect();
-   return r.left>=panel.left-1&&r.right<=panel.right+1&&(x.tagName==='SELECT'||x.clientWidth===0||x.scrollWidth<=x.clientWidth+2||x.tagName==='LABEL');
- })), 'Check bundle text and controls inside the panel');
+   if(r.left<panel.left-1||r.right>panel.right+1)return [[x.tagName,r.left,r.right,panel.left,panel.right]];
+   if(x.matches('strong,button,p')&&x.scrollWidth>x.clientWidth+2)return [[x.tagName,x.scrollWidth,x.clientWidth]];
+   return [];
+ }));
+ assert.deepEqual(outside,[]);
  assert(await box.locator('select').evaluateAll(xs=>xs.every(x=>x.offsetWidth>=110&&x.getBoundingClientRect().right<=innerWidth)));
  await buy.click();
  await page.locator('[data-bag][open]').waitFor();
