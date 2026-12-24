@@ -25,15 +25,16 @@ export async function growth(page,base,other,products){
    await fit();
  };
  // Verify every primary Pin asset, including the entire first publishing rotation.
- await visit('/admin/marketing/');
+ await visit('/quiz/');
  const sources=products.map(path=>'/pins/'+path.split('/')[2]+'-1.jpg');
  for(let i=0;i<sources.length;i+=6){
    await page.evaluate(srcs=>Promise.all(srcs.map(async src=>{
-     const img=new Image();img.src=src;await img.decode();
+     const img=new Image();img.src=src;await img.decode().catch(()=>{throw Error('Pin failed to decode '+src)});
      if(img.naturalWidth!==1000||img.naturalHeight!==1500)throw Error(src);
    })),sources.slice(i,i+6));
  }
- const pins=Array.from({length:3},(_,i)=>({id:'sample-'+(i+1),slug:'sample',campaign:'demo',title:'Sample',board:'Test',state:'Approved',publishDate:'2026-12-30',slot:i+1,en:'Test',es:'Prueba'}));
+ await visit('/admin/marketing/');
+ const pins=Array.from({length:3},(_,i)=>({id:'olvida-tee-'+(i+1),slug:'olvida-tee',campaign:'demo',title:'Sample',board:'Test',state:'Approved',publishDate:'2026-12-30',slot:i+1,en:'Test',es:'Prueba'}));
  const demo={pins,stories:[],metrics:{},index:[]};
  await page.locator('#file').setInputFiles({name:'demo.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(demo))});
  await page.locator('article').first().waitFor();
@@ -57,7 +58,7 @@ export async function growth(page,base,other,products){
      assert.equal(await page.getAttribute('link[hreflang="'+(es?'en':'es')+'"]','href'),root+alt);
      for(const href of await page.locator('main a').evaluateAll(list=>list.map(a=>a.pathname)))
        assert(href==='/'||other.includes(href)||products.includes(href),href);
-     assert(await page.locator('main img').evaluateAll(list=>Promise.all(list.map(async i=>{i.loading='eager';await i.decode();return i.naturalWidth>0&&!!i.alt&&!i.alt.includes('Printful')})).then(xs=>xs.every(Boolean))));
+     assert(await page.locator('main img').evaluateAll(list=>Promise.all(list.map(async i=>{i.loading='eager';await new Promise(resolve=>requestAnimationFrame(resolve));await i.decode().catch(()=>{throw Error('Broken product image '+i.src+' on '+location.pathname)});return i.naturalWidth>0&&!!i.alt&&!i.alt.includes('Printful')})).then(xs=>xs.every(Boolean))));
      if(!quiz){
        assert.equal(await page.locator(slug?'.rack a':'.sleeves a').count(),slug?4:12);
        await fit();
@@ -104,6 +105,30 @@ export async function growth(page,base,other,products){
  assert.match(await page.innerText('[data-progress]'),/reached free US shipping/);
  await page.click('[data-checkout]');
  await page.locator('[data-email]').waitFor();
+ // Exercise the checkout payload without contacting the Worker, Stripe or Printful.
+ const subtotal=Math.round(expected*100),discount=Math.round(subtotal/10);
+ let payload;
+ await page.route(/\/(shipping|checkout)$/,async route=>{
+   const req=route.request();
+   const headers={'access-control-allow-origin':base,'access-control-allow-methods':'POST, OPTIONS','access-control-allow-headers':'Content-Type'};
+   if(req.method()==='OPTIONS')return route.fulfill({status:204,headers});
+   if(req.url().endsWith('/shipping'))return route.fulfill({headers,json:{currency:'usd',subtotal_cents:subtotal,
+     discount_cents:discount,shipping_cents:0,due_cents:subtotal-discount,ruleset:'sd65-v1'}});
+   payload=req.postDataJSON();
+   await route.fulfill({headers,status:409,json:{error:'qa_stop'}});
+ });
+ for(const [key,value] of Object.entries({email:'test@example.com',name:'QA Tester',street:'123 Test Street',city:'Phoenix',zip:'85003'}))
+   await page.fill('[data-bag] input[data-'+key+']',value);
+ await page.selectOption('[data-bag] [data-state]','AZ');
+ await page.click('[data-bag] .promo summary');
+ await page.fill('[data-coupon]','PRIMERA10');
+ await Promise.all([page.waitForResponse(r=>r.url().endsWith('/checkout')&&r.request().method()==='POST'),page.click('[data-checkout]')]);
+ await page.locator('[data-checkout]:enabled').waitFor();
+ assert.deepEqual(payload.items,ids.map(id=>({id,quantity:1})));
+ assert.equal(payload.expected_shipping,0);
+ assert.equal(payload.expected_discount,discount);
+ assert.equal(payload.expected_cents,subtotal-discount);
+ assert.equal(payload.coupon,'PRIMERA10');
  await page.click('[data-bag] [data-close]');
  // A capped second item must also prevent a partial add of the first.
  await page.evaluate(id=>localStorage.setItem('sd-bag',JSON.stringify({saved:Date.now(),lines:[{id,quantity:5}]})),ids[1]);
@@ -111,5 +136,5 @@ export async function growth(page,base,other,products){
  assert.deepEqual(await bag(),[{id:ids[1],quantity:5}]);
  assert.match(await box.locator('[role=alert]').innerText(),/Limit/);
  await page.evaluate(()=>localStorage.clear());
- console.log('Growth passed:',images,'image references,',sources.length,'Pin images, calendar, 24 guides, both hubs, quiz outcomes and two-tee bag through checkout form');
+ console.log('Growth passed:',images,'image references,',sources.length,'Pin images, calendar, 24 guides, both hubs, quiz outcomes and two-tee bag through simulated checkout and coupon');
 }

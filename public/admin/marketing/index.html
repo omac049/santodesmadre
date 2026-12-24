@@ -32,7 +32,7 @@ label{display:grid;gap:.3rem;font-size:.9rem}input[type=file]{width:100%}#open{m
 <select id="state" aria-label="Stage"><option value="">All stages</option><option>Draft</option><option>Approved</option><option>Published</option></select>
 <select id="lang" aria-label="Language"><option value="en">English</option><option value="es">Español</option></select>
 <button id="csv">Export approved CSV</button></div>
-<p class="muted">Export includes up to 200 approved Pins in the chosen language across all boards. Importing the CSV into Pinterest can publish immediately. Confirm the boards first. Mark published only after verifying each public Pin.</p>
+<p class="muted">Export includes up to 200 undated approved Pins in the chosen language across all boards. Importing the CSV into Pinterest can publish immediately. Confirm the boards first. Mark published only after verifying each public Pin.</p>
 <div id="results"></div><div class="bar"><button id="prev">← Previous</button><span id="range"></span><button id="next">Next →</button></div></div>
 <div id="plan" hidden><h2>Stories &amp; social</h2><p>Planned dates use Phoenix time. Dated Pins are reserved for the publishing task and excluded from manual CSV exports. Published means a live URL was recorded. Undated workspaces show a suggested rotation only.</p>
 <div class="bar"><label>First day<input id="start" type="date"></label><label>Week<select id="week"></select></label></div><section id="agenda"></section></div>
@@ -75,12 +75,13 @@ function show(){
  $('range').textContent=list.length?(offset+1)+'–'+Math.min(offset+6,list.length)+' of '+list.length:'No matches';
  for(const p of list.slice(offset,offset+6)){
   const row=el('article','',$('results')),a=link(row,'',image(p)),img=el('img','',a);
-  img.alt=p.title;img.src=image(p);img.loading='lazy';
+  img.alt=p.alt||p.title;img.src=image(p);img.loading='lazy';
   const info=el('div','',row);
   el('small',p.board+'  /  '+p.state+(p.publishDate?' · '+p.publishDate+' · '+p.slot+'/3':''),info);el('h3',p.title,info);
-  const caption=el('textarea','',info);caption.rows=4;caption.maxLength=500;caption.value=p[lang];caption.setAttribute('aria-label','Caption for '+p.title);
+  if(p.publishDate)el('small','Bilingual caption · AI-Modified · Reserved for scheduled task',info);
+  const caption=el('textarea','',info);caption.rows=4;caption.maxLength=500;caption.value=p.pinCaption||p[lang];caption.readOnly=!!p.pinCaption;caption.setAttribute('aria-label','Caption for '+p.title);
   caption.oninput=()=>{p[lang]=caption.value;change()};
-  const tools=bar(info);button(tools,'Copy caption',()=>copy(p[lang],caption));
+  const tools=bar(info);button(tools,'Copy caption',()=>copy(caption.value,caption));
   const fallback=el('textarea','',info);fallback.hidden=true;fallback.readOnly=true;fallback.setAttribute('aria-label','Tracked link');
   button(tools,'Copy link',async()=>{await copy(target(p),fallback);if(fallback.value){fallback.hidden=false;fallback.select()}});
   link(tools,'Product ↗',target(p));link(tools,'Artwork ↗',image(p));
