@@ -11,6 +11,10 @@ assert(products.length>=110);
 assert(other.filter(p=>p.startsWith('/collections/')).length>=6);
 assert(other.filter(p=>p.startsWith('/playlists/')).length>=37);
 const feed=(await (await fetch(base+'/merchant-products.tsv')).text()).trim().split('\n').slice(1).map(row=>row.split('\t'));
+assert.equal(feed.length,new Set(feed.map(row=>row[0])).size);
+assert.equal(products.length,new Set(feed.map(row=>row[4])).size);
+assert(feed.every(r=>/^US::Standard:\d+\.\d{2} USD$/.test(r[17]) && r[18]==='Free_listings'));
+console.log('Verified US shipping on',feed.length,'offers');
 for(const [engine,options] of [[chromium,{viewport:{width:1440,height:900}}],[webkit,devices['iPhone 13']]]){
  const browser=await engine.launch();
  try{

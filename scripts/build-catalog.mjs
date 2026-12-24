@@ -5,6 +5,8 @@ import assert from 'node:assert/strict';
 import { catalog } from '../checkout-worker/src/catalog.mjs';
 import { minimum } from '../checkout-worker/src/offer-policy.mjs';
 import { isSticker, STICKER_FLAT_SHIPPING_CENTS } from '../checkout-worker/src/shipping.mjs';
+// Public bag estimates are per single item. Checkout always obtains a fresh, destination-specific quote.
+import estimates from './us-shipping.json' with {type:'json'};
 const root='https://santodesmother.com';
 const read=path=>readFileSync('dist/'+path,'utf8');
 const ld=html=>Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),m=>JSON.parse(m[1]));
@@ -51,7 +53,9 @@ for(const {url} of listing){
     ids.add(id);
     const free=promo&&catalog[id].cents>=minimum;
     const sticker=isSticker(id);
-    const shipping=free?'US::Standard:0.00 USD':sticker?'US::Standard:'+(STICKER_FLAT_SHIPPING_CENTS/100).toFixed(2)+' USD':'';
+    const rate=free ? 0 : sticker ? STICKER_FLAT_SHIPPING_CENTS : estimates.cents[catalog[id].variant];
+    assert(Number.isSafeInteger(rate) && (free ? rate===0 : rate>0), 'Missing US shipping estimate for '+id);
+    const shipping='US::Standard:'+(rate/100).toFixed(2)+' USD';
     const size=v.size||html.match(/class="one-option">\s*([^<]+)</)?.[1]||'One size';
     const title=v.name+(apparel?' · '+color:'');
     assert(plain(title).length<=150 && (!apparel || (color&&size)),id);
