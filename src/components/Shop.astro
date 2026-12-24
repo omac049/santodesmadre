@@ -262,6 +262,13 @@ const chartFor = (key: string) => (sizeCharts.products as Record<string, string>
   import '../scripts/store';
 </script>
 <style>
+  @media(max-width:700px) {
+    .merch :global(.selectors){grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+    .merch :global(.selectors > *){min-width:0;max-width:100%}
+    .merch .product,.merch .product-name,.merch .summary-line{min-width:0;overflow-wrap:anywhere}
+    .merch-intro,.merch-intro .kicker{overflow-wrap:anywhere;min-width:0}
+    .merch-intro .collection-links{display:flex;flex-wrap:wrap;gap:.7rem 1rem}
+  }
   .size input:disabled + span {opacity:.6;text-decoration:line-through}
   #str-24 img {rotate:180deg}
   #str-54 img {rotate:-90deg}

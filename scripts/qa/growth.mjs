@@ -25,8 +25,14 @@ export async function growth(page,base,other,products){
      await new Promise(r=>requestAnimationFrame(r));
      const width=document.documentElement.scrollWidth;
      if(width<=innerWidth+2)return null;
-     return [innerWidth,width,Array.from(document.querySelectorAll('body *')).filter(x=>x.getBoundingClientRect().right>innerWidth+2&&x.offsetWidth&&x.closest('#build-a-bundle')).slice(0,8).map(x=>[x.tagName,x.className,x.offsetWidth])];
+     const out=Array.from(document.querySelectorAll('body *')).filter(x=>x.getBoundingClientRect().right+scrollX>innerWidth+2&&x.offsetWidth).filter(x=>{
+       for(let p=x.parentElement;p&&p!==document.body;p=p.parentElement)if(getComputedStyle(p).overflowX!=='visible')return false;
+       return true;
+     }).map(x=>[x.tagName,x.id,String(x.className).slice(0,40),x.offsetWidth,Math.round(x.getBoundingClientRect().right+scrollX)]);
+     const wide=Array.from(document.querySelectorAll('main,main>*,.mast,.footer,#sides>*,#shop>*')).filter(x=>x.scrollWidth>x.clientWidth+1).map(x=>[x.id,x.className,x.scrollWidth,x.clientWidth]);
+     return [innerWidth,width,scrollX,out.slice(0,18),wide.slice(0,15)];
    });
+   if(problem)console.error('Page geometry',JSON.stringify(problem));
    assert(!problem,page.url()+' overflow '+JSON.stringify(problem));
  };
  const visit=async path=>{
