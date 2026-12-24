@@ -75,7 +75,10 @@ export async function growth(page,base,other,products){
      assert.equal(await page.locator('h1').count(),1);
      assert.equal(await page.locator('html').getAttribute('lang'),es?'es':'en');
      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),root+path);
-     const alt=await page.getAttribute('main .switch','href');
+     const target=new URL(await page.getAttribute('main .switch','href'),base);
+     assert.equal(target.origin,base);
+     const alt=target.pathname;
+     assert.equal(alt,quiz?(es?'/quiz/':'/es/quiz/'):(es?'/guides/':'/es/guias/')+slug);
      assert.equal(await page.getAttribute('link[hreflang="'+(es?'en':'es')+'"]','href'),root+alt);
      for(const href of await page.locator('main a').evaluateAll(list=>list.map(a=>a.pathname)))
        assert(href==='/'||other.includes(href)||products.includes(href),href);
@@ -92,6 +95,7 @@ export async function growth(page,base,other,products){
        await fit();
      }
    }
+   console.log(hub,'guides and language links verified');
    const vote=i=>page.click('[data-round]:visible [data-vote="'+i+'"]');
    await vote(2);await page.click('[data-round]:visible [data-back]');
    for(const [i,name] of ['parranda','rotativo','cabina','vinilo'].entries()){
@@ -111,6 +115,7 @@ export async function growth(page,base,other,products){
    await vote(1);await vote(2);await vote(3);
    assert(page.url().endsWith('#cabina'));
  }
+ console.log('Quiz replay, sharing and results verified');
  await page.click('[data-match]:visible a[href*="build-a-bundle"]');
  const box=page.locator('#build-a-bundle');
  const design=box.locator('select[data-design]'),size=box.locator('select[data-fit]');
@@ -131,6 +136,7 @@ export async function growth(page,base,other,products){
  assert.deepEqual((await bag()).map(p=>p.id),ids);
  assert.equal(Number((await page.innerText('[data-bag-subtotal]')).replace('$','')),expected);
  assert.match(await page.innerText('[data-progress]'),/reached free US shipping/);
+ console.log('Two-tee subtotal, selection and free shipping verified');
  await page.click('[data-checkout]');
  await page.locator('[data-email]').waitFor();
  // Exercise the checkout payload without contacting the Worker, Stripe or Printful.
@@ -143,7 +149,7 @@ export async function growth(page,base,other,products){
    if(req.url().endsWith('/shipping'))return route.fulfill({headers,json:{currency:'usd',subtotal_cents:subtotal,
      discount_cents:discount,shipping_cents:0,due_cents:subtotal-discount,ruleset:'sd65-v1'}});
    payload=req.postDataJSON();
-   await route.fulfill({headers,status:409,json:{error:'qa_stop'}});
+   await route.fulfill({headers,status:200,json:{error:'qa_stop'}});
  });
  for(const [key,value] of Object.entries({email:'test@example.com',name:'QA Tester',street:'123 Test Street',city:'Phoenix',zip:'85003'}))
    await page.fill('[data-bag] input[data-'+key+']',value);
@@ -152,6 +158,7 @@ export async function growth(page,base,other,products){
  await page.fill('[data-coupon]','PRIMERA10');
  await Promise.all([page.waitForResponse(r=>r.url().endsWith('/checkout')&&r.request().method()==='POST'),page.click('[data-checkout]')]);
  await page.locator('[data-checkout]:enabled').waitFor();
+ assert(await page.locator('[data-shop-status]').isVisible());
  assert.deepEqual(payload.items,ids.map(id=>({id,quantity:1})));
  assert.equal(payload.expected_shipping,0);
  assert.equal(payload.expected_discount,discount);
