@@ -28,7 +28,7 @@ const data=[{'@context':'https://schema.org','@type':'CollectionPage',name:c.nam
     </header>
     <h2>Shop {c.name}</h2>
     <RecordRack pieces={c.items}/>
-    <nav aria-label="Other collections">{collections.filter(x=>x!==c).map(x=><a href={x.path}>{x.name} ↗</a>)}</nav>
+    <nav aria-label="Other collections">{collections.filter(x=>x.slug!==c.slug).map(x=><a href={x.path}>{x.name} ↗</a>)}</nav>
   </div>
 </Base>
 <style>

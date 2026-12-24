@@ -14,7 +14,7 @@ const promo=home.includes('data-offers="sd65-v1"');
 const listing=ld(home).find(n=>n['@type']==='CollectionPage').mainEntity.itemListElement;
 const colors=['','Ivory','Black','White','Black','Ivory','White','Black','Ivory','Black','White','Forest green','Chile red','Cobalt blue','Forest green','Blue','Red','Medium blue','Black','Sand','White','Black','Black','White','White/Black','Black'];
 Object.assign(colors,{31:'Natural',32:'Black',33:'Black',34:'Cream',35:'Orange',36:'Navy',37:'White',38:'Black'});
-const age={35:'kids',36:'kids',37:'infant',38:'toddler'};
+const age={35:'kids',36:'kids',37:'toddler',38:'toddler'};
 const plain=x=>String(x).replace(/[\r\n\t]+/g,' ').replaceAll('"','″').trim();
 const generated=x=>'trained_algorithmic_media:"'+plain(x)+'"';
 const headers='id structured_title structured_description link canonical_link image_link availability price condition brand item_group_id size color gender age_group product_type shipping_label shipping included_destination'.split(' ');
