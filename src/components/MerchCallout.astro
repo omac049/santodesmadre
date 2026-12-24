@@ -40,7 +40,7 @@ const heading = playlistTitle ? 'Wear the soundtrack' : 'Wear the music';
       {picks.map((product) => (
         <li>
           <a href={merchLive ? productPath(product) : expanded ? shopHref + "#" + product.key : shopHref} class="mc-product">
-            <img {...gridPhoto(product.image)} alt={product.imageAlt} width="1000" height="1000" loading="lazy" decoding="async" />
+            <img data-item={product.key} {...gridPhoto(product.image)} alt={product.imageAlt} width="1000" height="1000" loading="lazy" decoding="async" />
             <span class="mc-name">{product.name}</span>
             <span class="mc-price">{merchLive || studio ? `From ${usd(fromPrice(product))}` : 'Coming soon'}</span>
           </a>
@@ -51,6 +51,7 @@ const heading = playlistTitle ? 'Wear the soundtrack' : 'Wear the music';
 </section>
 
 <style>
+  .mc-product img[data-item="str-24"] { rotate:180deg }
   .merch-callout { padding-block: clamp(3rem, 6vw, 5rem); border-bottom: 1px solid var(--line); }
   .mc-inner {
     display: grid;

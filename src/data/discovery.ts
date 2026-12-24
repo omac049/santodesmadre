@@ -49,13 +49,26 @@ export function recommendations(p:StoreCard) {
   const start=items.indexOf(p)+1;
   const more=[...items.slice(start),...items.slice(0,start-1)].slice(0,2);
   const pairs:Record<string,string>={
-    '17':'19 21', '19':'17 54', '21':'17 24', '20':'17 24', '24':'21 17',
+    '17':'20 24', '19':'23 45', '21':'17 54', '20':'17 24', '24':'20 17',
+    '01':'14 31','02':'18 33','03':'aguja 14','04':'21 31','05':'19 23','06':'14 47',
+    '07':'32 44','08':'49 15','09':'22 33','10':'31 aguja','11':'13 43',
+    '15':'34 23','16':'12 22','22':'09 18','23':'05 19','31':'14 47','32':'07 44','33':'18 25','34':'15 49',
+    '43':'17 20','44':'32 07','45':'53 46','46':'45 18','47':'31 14','48':'tee 31','49':'08 34',
+    '51':'53 54','52':'54 53','53':'54 45','54':'53 52',
+    '70':'19 31','71':'45 31','72':'14 aguja','73':'15 33','74':'22 24','75':'14 31',
+    '76':'17 24','77':'15 aguja','78':'17 maguey','79':'22 aguja','80':'14 22','81':'15 32',
+    '82':'14 31','83':'aguja 22','84':'17 24','85':'14 33','86':'31 47','87':'22 24',
+    '88':'19 31','89':'aguja 33','90':'14 48','91':'19 45','92':'15 32','93':'17 maguey',
+    surco:'14 aguja', transbordo:'camion 22',lunes:'maguey 31',taller:'45 fio',abarrotes:'puesto pilon',
+    paro:'14 aguja',puesto:'abarrotes pilon',desvelada:'45 47',camion:'transbordo 47',pilon:'abarrotes puesto',
+    valiente:'alacran puesto',alacran:'valiente 22',vuelta:'aguja 31',chispa:'22 maguey',voy:'aguja fio',
+    fio:'modo 45',modo:'fio 17',aire:'maguey 22',aguja:'surco 31',maguey:'aire 17',cruzado:'aguja 22',
     '40':'41 42', '41':'40 42', '42':'40 41', '12':'13 43','13':'12 11',
     '35':'36 32','36':'35 32','37':'38 53','38':'37 53','14':'31 47',
     '67':'69 68','68':'69 67','69':'68 67','18':'33 25','25':'18 33',
   };
   const wear=/tee|shirt|jersey|tank/i.test(p.name);
-  const companion=pick(pairs[p.number||'']??(wear?'17 aguja 31 14 21':'tee 31 aguja 19 47'));
+  const companion=pick(pairs[p.key.startsWith('str-') ? p.key.slice(4) : p.key]??(wear?'17 aguja 31 14 21':'tee 31 aguja 19 47'));
   const look=Array.from(new Set([...companion,...pick('aguja 31 19 21 47 45 54')]))
     .filter(x=>x.key!==p.key&&!more.includes(x)).slice(0,2);
   return {more,look};
