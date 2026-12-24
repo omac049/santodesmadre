@@ -32,7 +32,7 @@ export function initDuos(add: (pieces:Piece[])=>Result) {
   for (const card of cards) {
     const dialog = card.querySelector('dialog')!;
     const form = dialog.querySelector('form')!;
-    const fields = Array.from(form.querySelectorAll<HTMLElement>('.choice'));
+    const fields = Array.from(form.querySelectorAll('fieldset'));
     const submit = form.querySelector<HTMLButtonElement>('[type=submit]')!;
     const error = form.querySelector<HTMLElement>('.duo-error')!;
     const msg = (en:string,es:string) => section.lang==='es'?es:en;
@@ -90,7 +90,7 @@ function initBuilder(add:(pieces:Piece[])=>Result) {
   if (!box) return;
   const form=box.querySelector('form')!;
   const error=form.querySelector('[role=alert]')!;
-  const fields=Array.from(form.querySelectorAll('fieldset'));
+  const fields=Array.from(form.querySelectorAll<HTMLElement>('.choice'));
   const price=(cents:number)=>'$'+(cents/100).toFixed(2);
   const choices=fields.map(field=>{
     const design=field.querySelector<HTMLSelectElement>('[data-design]')!;
