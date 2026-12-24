@@ -1,4 +1,6 @@
 ---
+import { productPath } from '../data/merchSchema';
+import { merchLive } from '../data/shopStatus';
 import Duos from './Duos.astro';
 import { cards, type StoreCard } from '../data/studioMerch';
 import { fromPrice, usd } from '../data/merch';
@@ -65,7 +67,7 @@ if (/@(cover|url|prices)\d+@/.test(hero)) throw new Error('Unresolved sleeve art
     </div>
     <div class="grid">
       {featured.map(({p,tags},i)=><article class="item" data-kind={tags}>
-        <a href={'#'+p.key} data-piece={p.key} aria-haspopup="dialog">
+        <a href={merchLive ? productPath(p) : '#'+p.key} data-piece={merchLive ? undefined : p.key} aria-haspopup={merchLive ? undefined : 'dialog'}>
           <div class="pic"><span>SD / {String(i+1).padStart(2,'0')}</span><img {...gridPhoto(p.image)} alt="" width="540" height="540" loading="lazy" /><i>↗</i></div>
           <div class="info"><h3>{p.name}</h3><span>{price(p)}</span></div>
         </a>

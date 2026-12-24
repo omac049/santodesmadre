@@ -160,3 +160,11 @@ html:has(dialog[open]){overflow:hidden}
   .piece-panel .product-info {padding:0}
   .crumbs {padding:.8rem 0}
 }
+
+.store .crumbs,.collection-links{display:flex;flex-wrap:wrap;gap:.45rem .85rem}
+.collection-links{margin-bottom:1.6rem}
+.collection-links a{font-weight:700;padding:.75rem 0;color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.more-pieces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;border-top:1px solid var(--line);padding-top:2rem}
+.more-pieces h2{font:700 clamp(1.5rem,2.5vw,2rem)/1.1 var(--title);text-transform:uppercase}
+.more-pieces h2 a{color:var(--gold)}
+@media(max-width:780px){.more-pieces{grid-template-columns:1fr;gap:0}}

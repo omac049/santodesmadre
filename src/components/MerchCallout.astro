@@ -1,6 +1,8 @@
 ---
 // Cross-sell from playlist pages to the merch shop. Styles are scoped here so the
 // shared stylesheet (and the merch page layout) stay untouched.
+import { productPath } from '../data/merchSchema';
+import { playlistPicks } from '../data/discovery';
 import { gridPhoto } from '../data/productPhotos';
 import { featured, expanded, studio } from '../data/studioMerch';
 import { usd, fromPrice } from '../data/merch';
@@ -15,12 +17,14 @@ interface Props {
 
 const { playlistTitle, source } = Astro.props;
 const shopHref = '/';
-const heading = playlistTitle ? 'Rep the sound you just found' : 'Wear the music';
+const matches = playlistTitle && merchLive ? playlistPicks(playlistTitle) : [];
+const picks = matches.length===3 ? matches : featured;
+const heading = playlistTitle ? 'Wear the soundtrack' : 'Wear the music';
 ---
 <section class="merch-callout wrap" aria-labelledby={`merch-callout-${source}`}>
   <div class="mc-inner">
     <div class="mc-copy">
-      <p class="eyebrow"><span>✦</span> {studio ? 'PRIVATE PREVIEW · SIN TANTO RUIDO' : merchLive ? 'TANDA 01 · NOW AVAILABLE' : 'THE FIRST DROP · COMING SOON'}</p>
+      <p class="eyebrow"><span>✦</span> {studio ? 'PRIVATE PREVIEW · SIN TANTO RUIDO' : merchLive ? 'SANTO DESMADRE · SHOP' : 'THE FIRST DROP · COMING SOON'}</p>
       <h2 id={`merch-callout-${source}`}>{heading}<span class="period">.</span></h2>
       <p class="mc-text">
         {playlistTitle
@@ -33,10 +37,10 @@ const heading = playlistTitle ? 'Rep the sound you just found' : 'Wear the music
       </a>
     </div>
     <ul class="mc-products" role="list">
-      {featured.map((product) => (
+      {picks.map((product) => (
         <li>
-          <a href={expanded ? shopHref + "#" + product.key : shopHref} class="mc-product">
-            <img {...gridPhoto(product.image)} alt={product.imageAlt} width="1000" height="1000" loading="lazy" decoding="async" />
+          <a href={merchLive ? productPath(product) : expanded ? shopHref + "#" + product.key : shopHref} class="mc-product">
+            <img data-item={product.key} {...gridPhoto(product.image)} alt={product.imageAlt} width="1000" height="1000" loading="lazy" decoding="async" />
             <span class="mc-name">{product.name}</span>
             <span class="mc-price">{merchLive || studio ? `From ${usd(fromPrice(product))}` : 'Coming soon'}</span>
           </a>
@@ -47,6 +51,7 @@ const heading = playlistTitle ? 'Rep the sound you just found' : 'Wear the music
 </section>
 
 <style>
+  .mc-product img[data-item="str-24"] { rotate:180deg }
   .merch-callout { padding-block: clamp(3rem, 6vw, 5rem); border-bottom: 1px solid var(--line); }
   .mc-inner {
     display: grid;

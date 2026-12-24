@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import { collections } from '../../data/discovery';
+import { merchLive } from '../../data/shopStatus';
+import { productPath } from '../../data/merchSchema';
+import RecordRack from '../../components/RecordRack.astro';
+import '../../styles/store.css';
+export function getStaticPaths(){
+  return merchLive ? collections.filter(c=>c.path.startsWith('/collections/')).map(c=>({params:{slug:c.slug},props:{c}})) : [];
+}
+interface Props { c: (typeof collections)[number] }
+const {c}=Astro.props;
+const hero=c.items[0];
+const absolute=(path:string)=>new URL(path,Astro.site).href;
+const data=[{'@context':'https://schema.org','@type':'CollectionPage',name:c.name,url:absolute(c.path),description:c.story,
+ mainEntity:{'@type':'ItemList',numberOfItems:c.items.length,itemListElement:c.items.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.name,url:absolute(productPath(p))}))}},
+ {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Shop',item:absolute('/')},{'@type':'ListItem',position:2,name:c.name,item:absolute(c.path)}]}];
+---
+<Base title={c.name+' Collection | Santo Desmadre'} description={c.story} image={{src:hero.image,alt:hero.imageAlt}} structuredData={data}>
+  <div class="wrap collection">
+    <a class="all" href="/#shop">← Shop all pieces</a>
+    <header class="sleeve">
+      <div><p class="eyebrow">Santo Desmadre / {c.items.length} pieces</p>
+        <h1>{c.name}</h1><h2>{c.headline}</h2><p>{c.story}</p>
+        <a class="sound" href={'/playlists/'+c.sound.slug+'/'}>▶ &nbsp; {c.sound.title}</a>
+      </div>
+      <a class="cover" href={productPath(hero)}><img src={hero.image} width="800" height="800" alt={hero.imageAlt} fetchpriority="high"/><span>{hero.name} ↗</span></a>
+    </header>
+    <h2>Shop {c.name}</h2>
+    <RecordRack pieces={c.items}/>
+    <nav aria-label="Other collections">{collections.filter(x=>x.slug!==c.slug).map(x=><a href={x.path}>{x.name} ↗</a>)}</nav>
+  </div>
+</Base>
+<style>
+.collection{padding-block:1.5rem 4rem}
+.all,.sound,nav a{display:inline-block;padding:.8rem 0;color:var(--gold);font-weight:700;text-underline-offset:.3em}
+.sleeve{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;margin:1rem 0 3rem;background:#f6f1e5;color:#191913}
+.sleeve>div{padding:clamp(1.5rem,4vw,4rem)}
+.eyebrow{color:#982818;letter-spacing:.08em}
+h1,h2{font:700 clamp(2rem,3vw,3.4rem)/1 Barlow,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.02em;margin:1rem 0}
+h1{font-size:clamp(3rem,7vw,7.5rem);line-height:.92;overflow-wrap:anywhere}
+.sleeve h2{font:italic 1.5rem/1.2 Georgia,serif;text-transform:none}
+.sleeve p{max-width:48ch;line-height:1.55}
+.sound{color:#982818}
+.cover{display:block;background:white;text-decoration:none;position:relative}
+.cover img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.cover span{display:block;background:#aa2a19;color:white;padding:.8rem 1rem;font-weight:700}
+nav{border-top:1px solid var(--line);display:flex;gap:.2rem 1.5rem;flex-wrap:wrap}
+@media(max-width:720px){.sleeve{grid-template-columns:minmax(0,1fr)}.cover img{max-height:16rem}}
+</style>

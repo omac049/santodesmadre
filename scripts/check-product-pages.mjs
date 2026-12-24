@@ -17,7 +17,7 @@ function collectPhotos(html) {
 }
 collectPhotos(home);
 const index = ld(home).find(item => item['@type'] === 'CollectionPage').mainEntity.itemListElement;
-const sitemap = read('sitemap-0.xml');
+const sitemap = read('sitemap-products.xml');
 // Resolve the same cross-page policy references Google receives on each offer.
 const store = ld(home).find(node => node['@type'] === 'Organization');
 const returns = store.hasMerchantReturnPolicy;
@@ -96,3 +96,69 @@ for (const path of photoPaths) {
   assert(format === 'webp' && width && height, 'Invalid storefront image ' + path);
 }
 console.log('Checked', photoPaths.size, 'deployed product images including responsive sources.');
+
+const pathOf = url=>new URL(url).pathname;
+const productPaths = new Set([...urls].map(pathOf));
+const general=read('sitemap-0.xml');
+const maps=read('sitemap-index.xml');
+assert(maps.includes('/sitemap-products.xml</loc>') && !general.includes('/products/'));
+assert.equal((sitemap.match(/<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g)||[]).length,urls.size);
+const landing = new Set(), notes=new Set();
+const feed=read('merchant-products.tsv').trimEnd().split('\n');
+const header=feed.shift().split('\t');
+const rows=new Map(feed.map(line=>{
+  const cells=line.split('\t');
+  assert.equal(cells.length,header.length);
+  const row=Object.fromEntries(header.map((h,i)=>[h,cells[i]]));
+  return [row.id,row];
+}));
+assert.equal(rows.size,skus.size);
+assert.equal(feed.length,skus.size);
+for (const url of urls) {
+  const page=read(pathOf(url).slice(1)+'index.html');
+  const data=ld(page);
+  const crumb=data.find(n=>n['@type']==='BreadcrumbList').itemListElement;
+  assert.equal(crumb.length,3);
+  const category=pathOf(crumb[1].item);
+  assert(page.includes('href="'+category+'"'));
+  landing.add(category);
+  const note=page.match(/<p class="piece-note"[^>]*>([^<]+)</)?.[1];
+  assert(note && note.length>=40 && !notes.has(note),url);
+  notes.add(note);
+  const links=Array.from(page.matchAll(/href="(\/products\/[^"]+\/)"[^>]*>/g),m=>m[1]);
+  assert(links.every(p=>p!==pathOf(url)&&productPaths.has(p)),url);
+  assert(new Set(links).size>=4,url);
+  const entity=data.find(n=>['Product','ProductGroup'].includes(n['@type']));
+  for(const v of entity.hasVariant??[entity]){
+    const r=rows.get(v.sku);
+    assert.equal(r.link,v.url);
+    assert.equal(r.canonical_link,url);
+    assert.equal(r.image_link,v.image);
+    assert.equal(r.price,v.offers.price+' USD');
+    assert.equal(r.availability,v.offers.availability.endsWith('/InStock')?'in_stock':'out_of_stock');
+    assert.equal(r.included_destination,'Free_listings');
+    assert.equal(r.item_group_id,entity.productGroupID||'');
+    assert(r.structured_description.startsWith('trained_algorithmic_media:"'));
+    assert(!r.shipping.startsWith('US::Standard:0.00')||catalog[r.id].cents>=minimum);
+  }
+}
+const linked=new Set();
+for(const path of landing){
+  assert(general.includes(path+'</loc>') && home.includes('href="'+path+'"'),path);
+  const page=read(path.slice(1)+'index.html');
+  const list=ld(page).find(n=>n['@type']==='CollectionPage').mainEntity.itemListElement;
+  for(const item of list){
+    assert(page.includes('href="'+pathOf(item.url)+'"') && !linked.has(item.url));
+    linked.add(item.url);
+  }
+}
+assert.deepEqual(linked,urls);
+let mixes=0;
+for(const [,slug] of general.matchAll(/<loc>https:\/\/santodesmother\.com\/playlists\/([^/<>]+)\/<\/loc>/g)){
+  const html=read('playlists/'+slug+'/index.html');
+  const paths=Array.from(html.matchAll(/href="(\/products\/[^"]+\/)"[^>]*class="mc-product"/g),m=>m[1]);
+  assert(new Set(paths).size===3 && paths.every(path=>productPaths.has(path)),slug);
+  mixes++;
+}
+assert(mixes>0);
+console.log('Discovery verified:',mixes,'playlists,',landing.size,'collections,',notes.size,'unique notes,',rows.size,'feed rows');
