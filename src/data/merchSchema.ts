@@ -14,16 +14,22 @@ export const productSummary = (p: StoreCard) => {
   return [p.name, p.chapter, p.detail, price].filter(Boolean).join(' · ') + '. Made to order by Santo Desmadre. Ships within the US.';
 };
 
-// Publish storewide terms once. Quotes below the threshold depend on the address
-// and cart. The claims policy is not a blanket 30-day return window.
+// The Organization on the homepage defines these policies. Offers on other
+// pages reference them by absolute ID so rates and exceptions stay in sync.
+const returnsId = (site: string) => new URL('/#us-returns', site).href;
+const shippingId = (site: string) => new URL('/#us-standard-shipping', site).href;
+
 export function storePolicies(site: string) {
   return {
     hasMerchantReturnPolicy: {
-      '@type': 'MerchantReturnPolicy', applicableCountry: 'US',
+      '@type': 'MerchantReturnPolicy', '@id': returnsId(site), applicableCountry: 'US',
+      // A claims deadline for faulty or incorrect items is not a general return window.
       merchantReturnLink: new URL('/returns/', site).href,
     },
     ...(offersEnabled && { hasShippingService: {
-      '@type': 'ShippingService', name: 'Free standard US shipping on $65+ before discounts and tax',
+      '@type': 'ShippingService', '@id': shippingId(site),
+      name: 'Free standard US shipping on $65+ before discounts and tax',
+      description: 'Below $65, shipping depends on the items and destination. Stickers add $1.99 per order below the threshold.',
       url: new URL('/shipping/', site).href,
       shippingConditions: {
         '@type': 'ShippingConditions',
@@ -51,6 +57,13 @@ export function merchStructuredData(site: string): Record<string, unknown>[] {
 export function productStructuredData(p: StoreCard, site: string): Record<string, unknown>[] {
   if (!merchLive) return [];
   const url = new URL(productPath(p), site).href;
+  const policies = {
+    hasMerchantReturnPolicy: { '@id': returnsId(site) },
+    ...(offersEnabled && { shippingDetails: {
+      '@type': 'OfferShippingDetails',
+      hasShippingService: { '@id': shippingId(site) },
+    } }),
+  };
   const grouped = p.variants.length > 1;
   const description = [p.name, p.detail, p.copy].filter(Boolean).join(' · ');
   const variants = p.variants.map(v => {
@@ -63,6 +76,7 @@ export function productStructuredData(p: StoreCard, site: string): Record<string
         '@type': 'Offer', url: link, priceCurrency: 'USD', price: (v.cents / 100).toFixed(2),
         availability: context + (v.available === false ? '/OutOfStock' : '/InStock'),
         itemCondition: context + '/NewCondition', eligibleRegion: 'US',
+        ...policies,
       },
     };
   });
